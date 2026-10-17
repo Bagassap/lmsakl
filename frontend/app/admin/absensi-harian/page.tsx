@@ -149,13 +149,15 @@ function MobileSiswaCard({
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const canEdit = !!kelasId && !!tanggal && !isPulangView;
+  // Siswa yang hanya absen pulang tetap ditampilkan sebagai "Pulang" di tampilan Semua
+  const showPulang = isPulangView || (!s.status && !!s.waktuPulang);
   const ac = avatarColor(s.nama);
-  const waktu = isPulangView ? s.waktuPulang : s.waktuAbsen;
-  const lokasiRaw = isPulangView ? s.lokasiPulang : s.lokasi;
-  const fotoRaw = isPulangView ? s.fotoPulang : s.foto;
-  const ttdRaw = isPulangView ? s.ttdPulang : s.ttd;
+  const waktu = showPulang ? s.waktuPulang : s.waktuAbsen;
+  const lokasiRaw = showPulang ? s.lokasiPulang : s.lokasi;
+  const fotoRaw = showPulang ? s.fotoPulang : s.foto;
+  const ttdRaw = showPulang ? s.ttdPulang : s.ttd;
   const hasDok = !!(ttdRaw || lokasiRaw || fotoRaw);
-  const openDokumen = () => onOpenDokumen(s, isPulangView ? "pulang" : "hadir");
+  const openDokumen = () => onOpenDokumen(s, showPulang ? "pulang" : "hadir");
 
   async function saveStatus(status: StatusAbsensi) {
     if (!kelasId || !tanggal) return;
@@ -222,7 +224,12 @@ function MobileSiswaCard({
           </span>
         ) : (
           <button type="button" onClick={() => canEdit && setEditing((v) => !v)} disabled={!canEdit}>
-            <StatusBadge status={s.status} />
+            {showPulang ? (
+              <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold"
+                style={{ backgroundColor: PULANG_CFG.bg, color: PULANG_CFG.clr }}>
+                <PULANG_CFG.icon size={9} /> Pulang
+              </span>
+            ) : <StatusBadge status={s.status} />}
           </button>
         )}
         {hasDok && (
@@ -324,7 +331,8 @@ export default function AdminAbsensiHarianPage() {
     const sk = r?.rekap.SAKIT ?? 0;
     const al = r?.rekap.ALPA ?? 0;
     const tt = r?.siswa.length ?? k._count?.siswa ?? 0;
-    return { idx: idx < 0 ? 0 : idx, hd, iz, sk, al, tt, pct: tt > 0 ? Math.round((hd / tt) * 100) : 0 };
+    const pl = r?.pulangCount ?? 0;
+    return { idx: idx < 0 ? 0 : idx, hd, iz, sk, al, tt, pl, pct: tt > 0 ? Math.round((hd / tt) * 100) : 0 };
   }
   const kelasPageSlice = kelasList.slice(kelasPage * KELAS_PER_PAGE, kelasPage * KELAS_PER_PAGE + KELAS_PER_PAGE);
   const kelasPageCount = Math.ceil(kelasList.length / KELAS_PER_PAGE);
@@ -413,7 +421,7 @@ export default function AdminAbsensiHarianPage() {
                         </div>
                         <div className="relative">
                           <p className="truncate text-xl font-black leading-tight text-slate-800 dark:text-white">{k.nama}</p>
-                          <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{s.hd}/{s.tt} hadir hari ini</p>
+                          <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{s.hd}/{s.tt} hadir · {s.pl} pulang</p>
                         </div>
                       </button>
                     );
@@ -646,7 +654,7 @@ export default function AdminAbsensiHarianPage() {
                         className={`flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left transition-colors ${isSelected ? "bg-primary/10" : ""}`}>
                         <div className="min-w-0">
                           <p className={`truncate text-sm font-bold ${isSelected ? "text-primary" : "text-slate-800 dark:text-slate-100"}`}>{k.nama}</p>
-                          <p className="truncate text-[11px] text-slate-400">{s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}</p>
+                          <p className="truncate text-[11px] text-slate-400">{s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al} · Pulang {s.pl}</p>
                         </div>
                         <span className={`shrink-0 rounded-lg px-2 py-1 text-xs font-bold ${isSelected ? "bg-primary/15 text-primary" : "bg-slate-100 text-slate-500"}`}>
                           {s.pct}%

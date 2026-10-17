@@ -107,7 +107,7 @@ function RingkasanKehadiranCard({
   kelasList, selectedId, onSelectKelas, kelasStat, siswaList, tanggal, rekap, hadirPct, total, pulangCount, belumAbsen, kelasNama,
 }: {
   kelasList: Kelas[]; selectedId: string; onSelectKelas: (id: string) => void;
-  kelasStat: (k: Kelas) => { hd: number; tt: number; pct: number };
+  kelasStat: (k: Kelas) => { hd: number; tt: number; pl: number; pct: number };
   siswaList: SiswaAbsensi[]; tanggal: string;
   rekap: RekapKelas["rekap"]; hadirPct: number; total: number; pulangCount: number; belumAbsen: number; kelasNama?: string;
 }) {
@@ -179,7 +179,7 @@ function RingkasanKehadiranCard({
                       {k.nama}
                     </p>
                     <p className="truncate text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-                      {s.hd}/{s.tt} hadir · {s.pct}%
+                      {s.hd}/{s.tt} hadir · {s.pl} pulang
                     </p>
                   </div>
                 </button>
@@ -301,8 +301,10 @@ function MobileSiswaCard({
 }) {
   const [editing, setEditing] = useState(false);
   const isPulangView = activeFilter === "PULANG";
-  const waktu = isPulangView ? siswa.waktuPulang : siswa.waktuAbsen;
-  const hasDok = !!((isPulangView ? siswa.ttdPulang : siswa.ttd) || (isPulangView ? siswa.lokasiPulang : siswa.lokasi) || (isPulangView ? siswa.fotoPulang : siswa.foto));
+  // Siswa yang hanya absen pulang tetap ditampilkan sebagai "Pulang" di tampilan Semua
+  const showPulang = isPulangView || (!siswa.status && !!siswa.waktuPulang);
+  const waktu = showPulang ? siswa.waktuPulang : siswa.waktuAbsen;
+  const hasDok = !!((showPulang ? siswa.ttdPulang : siswa.ttd) || (showPulang ? siswa.lokasiPulang : siswa.lokasi) || (showPulang ? siswa.fotoPulang : siswa.foto));
   const ac = avatarColor(siswa.nama);
 
   return (
@@ -322,7 +324,12 @@ function MobileSiswaCard({
           </span>
         ) : (
           <button type="button" disabled={!canEdit} onClick={() => setEditing((v) => !v)}>
-            <StatusBadge status={siswa.status} />
+            {showPulang ? (
+              <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold"
+                style={{ backgroundColor: PULANG_CFG.bg, color: PULANG_CFG.clr }}>
+                <PULANG_CFG.icon size={10} /> Pulang
+              </span>
+            ) : <StatusBadge status={siswa.status} />}
           </button>
         )}
       </div>
@@ -417,7 +424,8 @@ export default function GuruAbsensiHarianPage() {
     const r = rekapAll.find((x) => x.kelasId === k.id);
     const hd = r?.rekap.HADIR ?? 0;
     const tt = r?.siswa.length ?? k._count?.siswa ?? 0;
-    return { hd, tt, pct: tt > 0 ? Math.round((hd / tt) * 100) : 0 };
+    const pl = r?.pulangCount ?? 0;
+    return { hd, tt, pl, pct: tt > 0 ? Math.round((hd / tt) * 100) : 0 };
   }
 
   const filteredSiswa = !activeFilter
@@ -754,7 +762,7 @@ export default function GuruAbsensiHarianPage() {
                   pagedSiswa.map((s) => (
                     <MobileSiswaCard key={s.siswaId} siswa={s} activeFilter={activeFilter}
                       canEdit={activeFilter !== "PULANG"} onSaveStatus={saveStatusMobile} saving={savingSiswaId === s.siswaId}
-                      onOpenDokumen={() => { setDokumenSiswa(s); setDokumenSource(activeFilter === "PULANG" ? "pulang" : "hadir"); }} />
+                      onOpenDokumen={() => { setDokumenSiswa(s); setDokumenSource(activeFilter === "PULANG" || (!s.status && !!s.waktuPulang) ? "pulang" : "hadir"); }} />
                   ))
                 )}
 

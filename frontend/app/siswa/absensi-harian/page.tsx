@@ -16,6 +16,24 @@ import type { StatusAbsensi, AbsenWindow } from "@/components/absensi-harian/typ
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { compressImage, readAsDataUrl, describePhotoError } from "@/lib/compressImage";
 
+// Aksen mobile: header tetap merah brand, bagian lain dibedakan warnanya agar tidak monoton
+const MOBILE_RED = "#D7263D";
+const MOBILE_DARK = "#5E0000";
+// Datang & Pulang sama-sama merah; merah tua gelap untuk elemen netral (judul riwayat, tab tidak aktif)
+const MOBILE_DATANG = MOBILE_RED;
+const MOBILE_PULANG = MOBILE_RED;
+const MOBILE_HEADER_BG = BRAND_GRADIENT;
+const mobileTabAccent = (tab: "DATANG" | "PULANG") => (tab === "PULANG" ? MOBILE_PULANG : MOBILE_DATANG);
+// Status riwayat: merah & merah tua gelap dibagi 1:1
+const MOBILE_STATUS_CLR: Record<StatusAbsensi, string> = {
+  HADIR: MOBILE_DARK, SAKIT: MOBILE_DARK, IZIN: MOBILE_RED, ALPA: MOBILE_RED,
+};
+// Ikon 3D glossy (kilau atas + bayangan dalam), sama seperti ikon header halaman lain
+const glossy3d = (clr: string): React.CSSProperties => ({
+  background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${clr}`,
+  boxShadow: `0 5px 10px -3px ${clr}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
+});
+
 type StatusSaya = {
   sudahAbsen: boolean;
   sudahPulang: boolean;
@@ -81,6 +99,7 @@ export default function SiswaAbsensiHarianPage() {
 
   const [jam, setJam] = useState("--:--:--");
   const [selectedRiwayatTab, setSelectedRiwayatTab] = useState<Tab>("DATANG");
+  const riwayatTabAutoRef = useRef(false);
   const [riwayatData, setRiwayatData] = useState<RiwayatRow[] | null>(null);
   const [riwayatLoading, setRiwayatLoading] = useState(false);
   const [riwayatDetail, setRiwayatDetail] = useState<{ tab: Tab; row: RiwayatRow } | null>(null);
@@ -104,6 +123,10 @@ export default function SiswaAbsensiHarianPage() {
       ]);
       const d: StatusSaya = await statusRes.json();
       setData(d);
+      if (!riwayatTabAutoRef.current) {
+        riwayatTabAutoRef.current = true;
+        if (d.sudahPulang && !d.sudahAbsen) setSelectedRiwayatTab("PULANG");
+      }
       if (dashRes.ok) {
         const dash = await dashRes.json();
         if (dash?.absensi) setSummary(dash.absensi);
@@ -431,7 +454,7 @@ export default function SiswaAbsensiHarianPage() {
             )}
           </div>
 
-          <div className="relative isolate -m-4 lg:hidden" style={{ background: BRAND_GRADIENT }}>
+          <div className="relative isolate -m-4 lg:hidden" style={{ background: MOBILE_HEADER_BG }}>
             <div className="relative flex items-center px-4 pb-3 pt-4">
               <button type="button" onClick={() => router.push("/siswa/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -441,11 +464,11 @@ export default function SiswaAbsensiHarianPage() {
             </div>
             <div className="space-y-4 rounded-t-[28px] bg-surface p-4 dark:bg-[#1c2434]">
 
-            <div className="rounded-[28px] p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]" style={{ background: BRAND_GRADIENT }}>
-              <p className="text-xs font-semibold text-[#F0A3AC]">{formatTgl(today)}</p>
-              <p className="mt-1 font-mono text-4xl font-black tabular-nums text-white">{jam}</p>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold"
-                style={{ color: data?.sudahAbsen && data?.sudahPulang ? "#2962FF" : data?.sudahAbsen ? BRAND_GRADIENT : "#94A3B8" }}>
+            <div className="rounded-[28px] bg-white p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+              <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">{formatTgl(today)}</p>
+              <p className="mt-1 font-mono text-4xl font-black tabular-nums text-slate-800 dark:text-white">{jam}</p>
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-800"
+                style={{ color: data?.sudahAbsen && data?.sudahPulang ? MOBILE_DARK : data?.sudahAbsen ? MOBILE_RED : MOBILE_DARK }}>
                 <Clock size={12} />
                 {data?.sudahAbsen && data?.sudahPulang
                   ? "Absensi hari ini lengkap"
@@ -457,9 +480,9 @@ export default function SiswaAbsensiHarianPage() {
 
             <div className="rounded-[28px] bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
               <div className="grid grid-cols-2 gap-3">
-                <RiwayatTabCard icon={LogIn} label="Absen Datang" active={selectedRiwayatTab === "DATANG"}
+                <RiwayatTabCard icon={LogIn} label="Absen Datang" accent={MOBILE_DATANG} active={selectedRiwayatTab === "DATANG"}
                   onClick={() => setSelectedRiwayatTab("DATANG")} />
-                <RiwayatTabCard icon={LogOut} label="Absen Pulang" active={selectedRiwayatTab === "PULANG"}
+                <RiwayatTabCard icon={LogOut} label="Absen Pulang" accent={MOBILE_PULANG} active={selectedRiwayatTab === "PULANG"}
                   onClick={() => setSelectedRiwayatTab("PULANG")} />
               </div>
             </div>
@@ -467,7 +490,7 @@ export default function SiswaAbsensiHarianPage() {
             <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-                  style={{ background: selectedRiwayatTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT }}>
+                  style={glossy3d(MOBILE_DARK)}>
                   {selectedRiwayatTab === "DATANG" ? <LogIn size={18} /> : <LogOut size={18} />}
                 </span>
                 <div className="min-w-0">
@@ -488,12 +511,12 @@ export default function SiswaAbsensiHarianPage() {
                 ) : (
                   riwayatData.map((row) => {
                     const waktu = selectedRiwayatTab === "DATANG" ? row.waktuAbsen : row.waktuPulang;
-                    const rowAccent = selectedRiwayatTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT;
+                    const rowAccent = selectedRiwayatTab === "DATANG" && row.status ? MOBILE_STATUS_CLR[row.status] : mobileTabAccent(selectedRiwayatTab);
                     return (
                       <button key={row.tanggal} type="button"
                         onClick={() => setRiwayatDetail({ tab: selectedRiwayatTab, row })}
                         className="flex w-full items-center gap-3 rounded-2xl bg-slate-50 p-3 text-left dark:bg-slate-800">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: rowAccent }}>
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={glossy3d(rowAccent)}>
                           <Clock size={16} />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -520,7 +543,7 @@ export default function SiswaAbsensiHarianPage() {
                     : (needsActionDatang ? "DATANG" : needsActionPulang ? "PULANG" : (data?.sudahAbsen ? "PULANG" : "DATANG"));
               const mainNeedsAction = mainTab === "DATANG" ? needsActionDatang : needsActionPulang;
               const mainDone = mainTab === "DATANG" ? data?.sudahAbsen : data?.sudahPulang;
-              const mainAccent = mainTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT;
+              const mainAccent = mobileTabAccent(mainTab);
               const mainName = mainTab === "DATANG" ? "Absen Datang" : "Absen Pulang";
               const label = mainDone ? `${mainName} Sudah Tercatat` : mainNeedsAction ? `${mainName} Sekarang` : `${mainName} Ditutup`;
               return (
@@ -565,7 +588,7 @@ export default function SiswaAbsensiHarianPage() {
                       onReload={() => {}}
                       showMap
                       onWhite
-                      accentColor={BRAND_GRADIENT}
+                      accentColor={riwayatDetail.row.status ? MOBILE_STATUS_CLR[riwayatDetail.row.status] : MOBILE_DARK}
                     />
                   ) : (
                     <RingkasanAbsen
@@ -579,7 +602,7 @@ export default function SiswaAbsensiHarianPage() {
                       onReload={() => {}}
                       showMap
                       onWhite
-                      accentColor={PULANG_CFG.clr}
+                      accentColor={MOBILE_PULANG}
                     />
                   )}
                 </MobileDetailModal>
@@ -618,7 +641,7 @@ function RingkasanAbsen({
       <>
         <div className="relative px-6 py-8 text-center">
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", damping: 10, delay: 0.1 }}
-            className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full shadow-lg" style={{ background: accentColor }}>
+            className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full" style={glossy3d(accentColor)}>
             <CheckCircle2 size={30} className="text-white" />
           </motion.div>
           <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">{title}</h2>
@@ -935,20 +958,22 @@ function FormAbsen({
   );
 }
 
-function RiwayatTabCard({ icon: Icon, label, active, onClick }: {
+function RiwayatTabCard({ icon: Icon, label, accent, active, onClick }: {
   icon: typeof LogIn;
   label: string;
+  accent: string;
   active: boolean;
   onClick: () => void;
 }) {
   return (
     <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onClick}
       className="flex flex-col items-center gap-2 rounded-3xl p-4 text-center"
-      style={{ background: active ? BRAND_GRADIENT : "#F5F7FA" }}>
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white">
-        <Icon size={20} style={{ color: active ? BRAND_GRADIENT : "#94A3B8" }} />
+      style={{ background: active ? accent : "#F7E8E8" }}>
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white"
+        style={active ? { ...glossy3d("#FFFFFF33"), boxShadow: "0 5px 10px -3px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.6), inset 0 -3px 4px rgba(0,0,0,0.18)" } : glossy3d(MOBILE_DARK)}>
+        <Icon size={20} />
       </span>
-      <p className="text-[11px] font-bold" style={{ color: active ? "#fff" : "#64748B" }}>{label}</p>
+      <p className="text-[11px] font-bold" style={{ color: active ? "#fff" : MOBILE_DARK }}>{label}</p>
     </motion.button>
   );
 }
@@ -1025,7 +1050,7 @@ function MobileFormAbsen({
   const catatanMissing = isIzinSakit && !catatan.trim();
   const canSubmit = !submitting && !compressingFoto && !fotoMissing && !lokasiMissing && !ttdMissing && !catatanMissing;
 
-  const accentColor = activeTipe === "PULANG" ? `linear-gradient(135deg,${PULANG_CFG.clr}dd,${PULANG_CFG.clr})` : BRAND_GRADIENT;
+  const accentColor = activeTipe === "PULANG" ? MOBILE_PULANG : MOBILE_DATANG;
   const fotoLabel = isIzinSakit ? "Foto Surat Izin/Sakit" : "Foto Selfie";
 
   function goNext() {
@@ -1122,11 +1147,11 @@ function MobileFormAbsen({
                       <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border p-6 text-center"
                         style={{
                           borderColor: lokasiMissing ? "#C25858" : "#e2e8f0",
-                          backgroundColor: lokasi ? "#2962FF18" : "#8B000018",
+                          backgroundColor: lokasi ? `${MOBILE_DARK}18` : `${MOBILE_RED}18`,
                         }}>
                         <span className="flex h-12 w-12 items-center justify-center rounded-full"
-                          style={{ backgroundColor: lokasi ? "#2962FF33" : "#8B000033" }}>
-                          <MapPin size={22} style={{ color: lokasi ? "#2962FF" : "#8B0000" }} />
+                          style={{ backgroundColor: lokasi ? `${MOBILE_DARK}33` : `${MOBILE_RED}33` }}>
+                          <MapPin size={22} style={{ color: lokasi ? MOBILE_DARK : MOBILE_RED }} />
                         </span>
                         {lokasiLoading ? (
                           <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
@@ -1154,7 +1179,7 @@ function MobileFormAbsen({
                       <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Pilih status kehadiranmu hari ini</p>
                       <div className="mt-5 space-y-2.5">
                         {(["HADIR", "IZIN", "SAKIT"] as const).map((s) => {
-                          const c = STATUS_CFG[s];
+                          const c = { ...STATUS_CFG[s], clr: MOBILE_STATUS_CLR[s], bg: `${MOBILE_STATUS_CLR[s]}14` };
                           const active = statusPilihan === s;
                           const Icon = c.icon;
                           return (

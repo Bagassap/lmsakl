@@ -120,7 +120,9 @@ export function AbsensiHarianTable({
           <div className="divide-y divide-slate-50 dark:divide-slate-700/30">
             {pagedSiswa.map((s, idx) => {
               const ac = avatarColor(s.nama);
-              const isPulangView = activeFilter === "PULANG";
+              // Siswa yang hanya absen pulang (tanpa status datang) tetap ditampilkan sebagai "Pulang" di tampilan Semua
+              const pulangOnly = !activeFilter && !s.status && !!s.waktuPulang;
+              const isPulangView = activeFilter === "PULANG" || pulangOnly;
               const waktu = isPulangView ? s.waktuPulang : s.waktuAbsen;
               const lokasiRaw = isPulangView ? s.lokasiPulang : s.lokasi;
               const fotoRaw = isPulangView ? s.fotoPulang : s.foto;
@@ -145,7 +147,7 @@ export function AbsensiHarianTable({
                   />
                   <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{s.nama}</p>
                   <p className="truncate text-xs font-medium tabular-nums text-slate-400 dark:text-slate-500">{s.nis ?? "—"}</p>
-                  {isPulangView ? (
+                  {isPulangView && !isEditingRow ? (
                     <span className="inline-flex w-fit items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold"
                       style={{ backgroundColor: PULANG_CFG.bg, color: PULANG_CFG.clr }}>
                       <PULANG_CFG.icon size={10} /> Pulang
@@ -204,7 +206,7 @@ export function AbsensiHarianTable({
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
                   <div className="flex items-center justify-end gap-1.5">
-                    {!isPulangView && canEdit && (
+                    {activeFilter !== "PULANG" && canEdit && (
                       <button type="button" onClick={() => setEditingSiswaId(isEditingRow ? null : s.siswaId)}
                         title="Edit status kehadiran"
                         className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-all hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600">
