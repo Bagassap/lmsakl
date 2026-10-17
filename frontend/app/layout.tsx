@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ToastProvider } from "@/components/shared/ToastSystem";
+import { WhatsAppBantuan } from "@/components/shared/WhatsAppBantuan";
 
 const satoshi = localFont({
   src: [
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-black">
         <ToastProvider>
           {children}
+          <WhatsAppBantuan />
         </ToastProvider>
       </body>
     </html>
