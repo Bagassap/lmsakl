@@ -10,8 +10,8 @@ function LampiranGuru({ tugas }: { tugas: TugasItem }) {
   if (!tugas.fileUrl) return null;
   return (
     <a href={tugas.fileUrl} target="_blank" rel="noopener noreferrer"
-      className="mb-4 flex shrink-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-[#93B4FF] hover:bg-[#EEF1FF] dark:border-slate-600 dark:bg-slate-700/40 dark:text-slate-200 dark:hover:bg-slate-700">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF1FF] text-[#0540F2] dark:bg-[#F2CB05]/30 dark:text-[#0540F2]">
+      className="mb-4 flex shrink-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-[#8F6DD3] hover:bg-[#F1EDFA] dark:border-slate-600 dark:bg-slate-700/40 dark:text-slate-200 dark:hover:bg-slate-700">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F1EDFA] text-[#00AAFA] dark:bg-[#000000]/30 dark:text-[#8F6DD3]">
         <Download size={14} />
       </span>
       <span className="min-w-0 flex-1 truncate">
@@ -54,19 +54,19 @@ function SubmitFileModal({
         className="w-full max-w-md overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-2xl"
         style={{ maxHeight: "92vh" }}
         onClick={(e) => e.stopPropagation()}>
-        <div className="relative px-6 py-5 overflow-hidden" style={{ background: "#056CF2" }}>
-          <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10" />
+        <div className="relative px-6 py-5 overflow-hidden" style={{ background: "#A1F919" }}>
+          <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-black/10" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                <Send size={18} className="text-white" />
+              <div className="w-10 h-10 rounded-xl bg-black/10 flex items-center justify-center shrink-0">
+                <Send size={18} className="text-black" />
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold text-white/60 uppercase tracking-widest">Kumpulkan Tugas</p>
-                <p className="text-base font-extrabold text-white leading-tight line-clamp-1">{tugas.judul}</p>
+                <p className="text-[10px] font-bold text-black/60 uppercase tracking-widest">Kumpulkan Tugas</p>
+                <p className="text-base font-extrabold text-black leading-tight line-clamp-1">{tugas.judul}</p>
               </div>
             </div>
-            <button onClick={onClose} className="w-8 h-8 shrink-0 rounded-xl bg-white/20 flex items-center justify-center text-white hover:bg-white/30">
+            <button onClick={onClose} className="w-8 h-8 shrink-0 rounded-xl bg-black/10 flex items-center justify-center text-black hover:bg-black/20">
               <X size={15} />
             </button>
           </div>
@@ -87,7 +87,7 @@ function SubmitFileModal({
               onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             {file ? (
               <div className="flex items-center justify-center gap-2 text-sm text-slate-700 dark:text-slate-200">
-                <FileIcon size={16} className="text-[#0540F2]" /><span className="font-medium">{file.name}</span>
+                <FileIcon size={16} className="text-[#5D900F] dark:text-[#A1F919]" /><span className="font-medium">{file.name}</span>
               </div>
             ) : (
               <div><Upload size={26} className="mx-auto text-slate-300 mb-2" /><p className="text-sm text-slate-500">Klik untuk upload PDF/PPT/DOC/ZIP/RAR jawaban (maks. 100MB)</p></div>
@@ -97,7 +97,7 @@ function SubmitFileModal({
             <label className="text-xs font-semibold text-slate-500 mb-1 block">Catatan (opsional)</label>
             <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2}
               placeholder="Tambahkan keterangan jika diperlukan..."
-              className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none focus:border-[#6B93FF] placeholder:text-slate-400" />
+              className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none focus:border-[#A1F919] placeholder:text-slate-400" />
           </div>
           <div className="flex gap-3">
             <button type="button" onClick={onClose}
@@ -105,8 +105,8 @@ function SubmitFileModal({
               Batal
             </button>
             <button type="submit" disabled={saving || !file}
-              className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60 flex items-center justify-center gap-2"
-              style={{ background: "#056CF2" }}>
+              className="flex-1 py-2.5 rounded-xl text-sm font-bold text-black disabled:opacity-60 flex items-center justify-center gap-2"
+              style={{ background: "#A1F919" }}>
               {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kumpulkan</>}
             </button>
           </div>
@@ -133,7 +133,7 @@ function SubmitSoalModal({
   });
   const [catatan, setCatatan] = useState("");
   const [saving, setSaving] = useState(false);
-  const warna = isPg ? "#0540F2" : "#04198C";
+  const warna = isPg ? "#A1F919" : "#00AAFA";
 
   async function submit() {
     setSaving(true);
@@ -199,10 +199,10 @@ function SubmitSoalModal({
                           <button key={huruf} type="button"
                             onClick={() => setJawaban((prev) => ({ ...prev, [s.id]: huruf }))}
                             className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm transition-all ${
-                              active ? "border-[#2A6AFF] bg-[#FCF0F1] dark:bg-[#5C1420]/20" : "border-slate-200 hover:border-[#B0BFDF] dark:border-slate-600"
+                              active ? "border-[#A1F919] bg-[#FFFFFF] dark:bg-[#000000]/20" : "border-slate-200 hover:border-[#FFFFFF] dark:border-slate-600"
                             }`}>
                             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                              active ? "bg-[#0540F2] text-white" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
+                              active ? "bg-[#A1F919] text-[#000000] dark:text-[#A1F919]" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
                             }`}>{huruf}</span>
                             <span className="text-slate-700 dark:text-slate-200">{teks}</span>
                           </button>
@@ -213,7 +213,7 @@ function SubmitSoalModal({
                     <textarea rows={3} value={jawaban[s.id] ?? ""}
                       onChange={(e) => setJawaban((prev) => ({ ...prev, [s.id]: e.target.value }))}
                       placeholder="Tulis jawabanmu..."
-                      className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#6B93FF] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                      className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#8F6DD3] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                   )}
                 </div>
               ))}
@@ -226,7 +226,7 @@ function SubmitSoalModal({
             <label className="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">Catatan (opsional)</label>
             <input value={catatan} onChange={(e) => setCatatan(e.target.value)}
               placeholder="Tambahkan keterangan jika diperlukan..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#6B93FF] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#8F6DD3] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
           </div>
           <button onClick={submit} disabled={saving || soalList.length === 0}
             className="flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-sm disabled:opacity-60"

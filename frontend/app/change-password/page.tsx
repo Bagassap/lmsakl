@@ -20,12 +20,12 @@ export default async function ChangePasswordPage() {
   const { profileCompleted, bypassIdentityVerification, role } = await getVerificationState();
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0540F2] px-4 py-12 sm:px-6">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FFFFFF] px-4 py-12 sm:px-6">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(5,64,242,0.045) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(62,3,179,0.045) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
       />

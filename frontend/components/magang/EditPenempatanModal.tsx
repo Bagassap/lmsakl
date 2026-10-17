@@ -10,7 +10,7 @@ import type { TempatMagang, PenempatanMagang } from "./types";
 
 type GuruOption = { id: string; user: { id: string; nama: string } };
 
-const INPUT_CLS = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#056CF2]/30 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200";
+const INPUT_CLS = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/30 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200";
 
 export function EditPenempatanModal({
   penempatan, tempatList, guruList, onClose, onSaved,
@@ -65,7 +65,7 @@ export function EditPenempatanModal({
       <motion.div initial={{ opacity: 0, scale: 0.94, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 24 }}
         transition={{ type: "spring", damping: 26, stiffness: 300 }}
         className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-900 sm:rounded-3xl">
-        <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#04198C] px-6 py-5">
+        <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#3E03B3] px-6 py-5">
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
             <Briefcase size={18} className="text-white" />
@@ -135,7 +135,7 @@ export function EditPenempatanModal({
             Batal
           </button>
           <button onClick={save} disabled={saving}
-            className="rounded-xl bg-[#04198C] px-5 py-2 text-xs font-bold text-white disabled:opacity-50">
+            className="rounded-xl bg-[#3E03B3] px-5 py-2 text-xs font-bold text-white disabled:opacity-50">
             {saving ? "Menyimpan..." : "Simpan Perubahan"}
           </button>
         </div>

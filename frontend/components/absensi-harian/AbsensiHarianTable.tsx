@@ -106,7 +106,7 @@ export function AbsensiHarianTable({
     <>
       <div className="flex-1 overflow-x-auto">
         <div className="min-w-225">
-          <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#1C2434" }}>
+          <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#000000" }}>
             <span />
             <span />
             <span className="text-[10px] font-bold uppercase tracking-wider text-white">Nama</span>
@@ -164,7 +164,7 @@ export function AbsensiHarianTable({
                             className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all hover:scale-105 disabled:cursor-wait disabled:opacity-50"
                             style={{
                               backgroundColor: active ? cfg.bg : "transparent",
-                              color: active ? cfg.text : "#94a3b8",
+                              color: active ? cfg.clr : "#94a3b8",
                               borderColor: active ? cfg.clr + "60" : "#e2e8f040",
                             }}>
                             {cfg.label}
@@ -183,7 +183,7 @@ export function AbsensiHarianTable({
                   <div className="min-w-0">
                     {lokasiParsed ? (
                       <button onClick={openDokumen} title="Lihat lokasi absen"
-                        className="block max-w-full truncate text-left text-[11px] text-[#0540F2] hover:underline">
+                        className="block max-w-full truncate text-left text-[11px] text-[#3E03B3] hover:underline">
                         {lokasiParsed.lat.slice(0, 8)}…
                       </button>
                     ) : (
@@ -217,7 +217,7 @@ export function AbsensiHarianTable({
                     {hasDok && (
                       <button onClick={openDokumen}
                         className="group flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:shadow-md hover:scale-105 active:scale-95"
-                        style={{ background: "#0D1240" }}>
+                        style={{ background: "#3E03B3" }}>
                         <Eye size={11} /> Lihat
                       </button>
                     )}
@@ -251,7 +251,7 @@ export function AbsensiHarianTable({
                       <button onClick={() => setTablePage(i)}
                         className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                           i === tablePage
-                            ? "bg-[#04198C] text-white shadow-sm"
+                            ? "bg-[#3E03B3] text-white shadow-sm"
                             : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                         }`}>
                         {i + 1}

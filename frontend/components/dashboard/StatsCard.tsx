@@ -4,14 +4,6 @@ import { useEffect } from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
-const THEMES: { from: string; to: string; onLime: boolean }[] = [
-  // Kombinasi menu biru + kuning, warna polos
-  { from: "#0540F2", to: "#0540F2", onLime: false },
-  { from: "#F2CB05", to: "#F2CB05", onLime: true },
-  { from: "#0540F2", to: "#0540F2", onLime: false },
-  { from: "#F2CB05", to: "#F2CB05", onLime: true },
-];
-
 function useCountUp(target: number, duration = 1200) {
   const mv = useMotionValue(0);
   const rounded = useTransform(mv, (v) => Math.round(v));
@@ -32,7 +24,6 @@ export interface StatsCardProps {
   index?: number;
   from?: string;
   to?: string;
-  compact?: boolean;
 }
 
 export default function StatsCard({
@@ -42,45 +33,34 @@ export default function StatsCard({
   suffix = "",
   sub,
   delay = 0,
-  index = 0,
 }: StatsCardProps) {
   const count = useCountUp(value);
-  const theme = THEMES[index % THEMES.length];
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -4, boxShadow: "0 12px 32px rgba(0,0,0,0.10)" }}
+      whileHover={{ y: -3, boxShadow: "0 12px 32px rgba(0,0,0,0.10)" }}
       transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="relative flex items-center gap-2.5 overflow-hidden rounded-xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] sm:gap-4 sm:rounded-3xl sm:p-5"
+      className="flex items-center gap-2.5 rounded-xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] cursor-default sm:gap-4 sm:rounded-2xl sm:p-5"
     >
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[radial-gradient(circle,rgba(0,0,0,0.9)_1px,transparent_1px)] bg-size-[16px_16px]"
-      />
-
-      <motion.span
-        initial={{ scale: 0.6, opacity: 0, rotate: -15 }}
-        animate={{ scale: 1, opacity: 1, rotate: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        whileHover={{ scale: 1.1, rotate: 8 }}
-        className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-sm sm:h-14 sm:w-14 sm:rounded-2xl ${theme.onLime ? "text-black" : "text-white"}`}
-        style={{ background: `linear-gradient(135deg, ${theme.from}, ${theme.to})` }}
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
+        style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}
       >
-        <Icon size={16} className="sm:hidden" />
-        <Icon size={24} className="hidden sm:block" />
-      </motion.span>
+        <Icon size={16} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" strokeWidth={1.8} />
+        <Icon size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" strokeWidth={1.8} />
+      </div>
 
-      <div className="relative min-w-0 flex-1">
+      <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-1">
-          <motion.span className="text-lg font-bold text-slate-800 tabular-nums dark:text-white sm:text-2xl">
+          <motion.span className="text-lg font-bold text-slate-800 tabular-nums dark:text-white sm:text-3xl">
             {count}
           </motion.span>
-          {suffix && <span className="text-[11px] font-semibold text-slate-400 sm:text-sm">{suffix}</span>}
+          {suffix && <span className="text-[11px] font-semibold text-slate-400 sm:text-base">{suffix}</span>}
         </div>
         <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{label}</p>
-        {sub && <p className="mt-0.5 truncate text-[9px] text-slate-400 dark:text-slate-500 sm:mt-1 sm:text-xs">{sub}</p>}
+        {sub && <p className="mt-0.5 truncate text-[9px] text-slate-400 dark:text-slate-500 sm:mt-1.5 sm:text-[11px]">{sub}</p>}
       </div>
     </motion.div>
   );

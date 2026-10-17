@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LayoutGrid, X, Lock, ChevronRight } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
+import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
 
 const SIDE_KEYS = ["absensi-harian", "materi", "pengumuman"];
@@ -26,6 +27,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const pathname = usePathname();
   const { items, pendingResetCount } = useDashboardMenu(user);
   const [moreOpen, setMoreOpen] = useState(false);
+  const appMode = useIsAppMode();
 
   const dashboardItem = items.find((i) => i.key === "dashboard");
   const side = SIDE_KEYS
@@ -45,7 +47,25 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
 
   return (
     <>
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-100 bg-white pb-[env(safe-area-inset-bottom)] dark:border-slate-700 dark:bg-[#1c2434] lg:hidden">
+      {appMode && (
+        // Lapisan blur di belakang bilah mengambang: konten yang lewat di
+        // bawahnya jadi buram dengan batas yang halus.
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-32 bg-linear-to-t from-surface via-surface/70 to-transparent backdrop-blur-md dark:from-[#0F172A] dark:via-[#0F172A]/70 lg:hidden"
+          style={{
+            WebkitMaskImage: "linear-gradient(to top, #000 55%, transparent)",
+            maskImage: "linear-gradient(to top, #000 55%, transparent)",
+          }}
+        />
+      )}
+      <nav
+        className={
+          appMode
+            ? "fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-stretch rounded-[28px] border border-slate-100 bg-white/95 shadow-[0_12px_32px_-8px_rgba(62,3,179,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-[#1E293B]/95 lg:hidden"
+            : "fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-100 bg-white pb-[env(safe-area-inset-bottom)] dark:border-white/6 dark:bg-[#1E293B] lg:hidden"
+        }
+      >
         {leftPinned.map((item) => {
           const active = isItemActive(item, pathname);
           return (
@@ -95,9 +115,9 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
         >
           <LayoutGrid size={20} className={moreActive ? "text-primary" : "text-slate-400 dark:text-slate-500"} />
           {pendingResetCount > 0 && (
-            <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#04198C]" />
+            <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#A1F919]" />
           )}
-          <span className={`text-[10px] font-semibold ${moreActive ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
+          <span className={`text-[10px] font-semibold ${moreActive ? "text-[#3E03B3]" : "text-slate-400 dark:text-slate-500"}`}>
             Lainnya
           </span>
         </button>
@@ -114,7 +134,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
             <motion.div
               initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="absolute inset-x-0 bottom-0 flex max-h-[75vh] flex-col rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] dark:bg-[#1c2434]"
+              className="absolute inset-x-0 bottom-0 flex max-h-[75vh] flex-col rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] dark:bg-[#1E293B]"
             >
               <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-700">
                 <p className="text-sm font-bold text-slate-800 dark:text-white">Menu Lainnya</p>
@@ -184,7 +204,7 @@ function MoreMenuItem({ item, colorStart, pendingResetCount, onNavigate }: {
       </span>
       <span className="flex-1">{item.label}</span>
       {item.key === "manajemen-password" && pendingResetCount > 0 && (
-        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#DC2626] px-1.5 text-[10px] font-bold text-white">
+        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#A1F919] px-1.5 text-[10px] font-bold text-black">
           {pendingResetCount > 99 ? "99+" : pendingResetCount}
         </span>
       )}

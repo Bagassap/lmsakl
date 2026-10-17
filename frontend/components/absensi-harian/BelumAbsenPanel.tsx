@@ -132,7 +132,7 @@ function DetailModal({
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-500 hover:bg-slate-100">
+          <button onClick={onClose} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-slate-500 hover:bg-slate-100 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600">
             <X size={15} />
           </button>
         </div>
@@ -184,7 +184,7 @@ function DetailModal({
                           <Clock size={10} className="shrink-0" /> Hadir pukul {formatJam(s.waktuAbsen)}
                         </p>
                       ) : s.status === "ALPA" ? (
-                        <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] font-medium text-[#056CF2]">
+                        <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] font-medium text-[#5D900F] dark:text-[#A1F919]">
                           <MinusCircle size={10} className="shrink-0" /> Ditandai alpa
                         </p>
                       ) : (

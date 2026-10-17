@@ -2,12 +2,27 @@
 
 import type { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 type Props = { hadir: number; sakit: number; izin: number; alpha: number; total: number };
 
+function useIsDark(): boolean {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const el = document.documentElement;
+    const sync = () => setDark(el.classList.contains("dark"));
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+  return dark;
+}
+
 export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
+  const isDark = useIsDark();
   const pct = (n: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
   const hadirPct = pct(hadir);
   const sakitPct = pct(sakit);
@@ -15,10 +30,10 @@ export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
   const alphaPct = pct(alpha);
 
   const LEGEND = [
-    { label: "Hadir",  color: "#056CF2", pct: hadirPct, val: hadir },
-    { label: "Sakit",  color: "#D97706", pct: sakitPct, val: sakit },
-    { label: "Izin",   color: "#04198C", pct: izinPct,  val: izin },
-    { label: "Alpha",  color: "#0540F2", pct: alphaPct, val: alpha },
+    { label: "Hadir",  color: "#3E03B3", pct: hadirPct, val: hadir },
+    { label: "Sakit",  color: "#5D900F", pct: sakitPct, val: sakit },
+    { label: "Izin",   color: "#5D900F", pct: izinPct,  val: izin },
+    { label: "Alpha",  color: "#5D900F", pct: alphaPct, val: alpha },
   ];
 
   const options: ApexOptions = {
@@ -32,7 +47,7 @@ export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
           background: "transparent",
         },
         track: {
-          background: "#F1F5F9",
+          background: isDark ? "#334155" : "#FFFFFF",
           strokeWidth: "100%",
           margin: 6,
         },
@@ -51,7 +66,7 @@ export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
         },
       },
     },
-    colors: ["#056CF2", "#D97706", "#04198C", "#0540F2"],
+    colors: ["#3E03B3", "#A1F919", "#A1F919", "#A1F919"],
     series: [hadirPct, sakitPct, izinPct, alphaPct],
     labels: ["Hadir", "Sakit", "Izin", "Alpha"],
     stroke: { lineCap: "round" },

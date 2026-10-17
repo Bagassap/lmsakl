@@ -5,6 +5,9 @@ import { Search, X, Users, CheckCircle2, XCircle, Filter, KeyRound, UserCheck, S
 import { Avatar } from "@/components/shared/Avatar";
 import { kelasShort } from "@/components/data-siswa/shared";
 
+const REF_PRIMARY = "#3E03B3";
+const REF_SUCCESS = "#5D900F";
+
 export type StatusFilter = "" | "sudah" | "belum";
 
 type WaliInfo = {
@@ -42,7 +45,7 @@ export function FilterBarPassword({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-white">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${REF_PRIMARY}1a`, color: REF_PRIMARY }}>
               <Filter size={13} />
             </span>
             Kelola Password <span className="font-medium text-slate-400 dark:text-slate-500">({displayedCount})</span>
@@ -57,7 +60,7 @@ export function FilterBarPassword({
             <select
               value={selectedKelasId}
               onChange={(e) => onSelectKelas(e.target.value)}
-              className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#3E03B3] focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               {kelasList.map((k) => <option key={k.id} value={k.id}>{kelasShort(k.nama)}</option>)}
             </select>
@@ -71,7 +74,7 @@ export function FilterBarPassword({
               value={search}
               onChange={(e) => onSearch(e.target.value)}
               placeholder="Cari nama atau NIS…"
-              className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
+              className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#3E03B3] focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
             />
             <AnimatePresence>
               {search && (
@@ -89,22 +92,29 @@ export function FilterBarPassword({
       </div>
 
       {wali && (
-        <div className="relative mt-4 flex items-center justify-between gap-2 rounded-2xl border border-[#DDE6FF] bg-[#F0F4FF]/50 p-3 dark:border-[#0B0940]/30 dark:bg-[#0B0940]/10">
+        <div className="relative mt-4 flex items-center justify-between gap-2 rounded-2xl border border-slate-200 p-3.5 dark:border-slate-700">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Avatar src={wali.fotoProfil} nama={wali.nama} sizePx={34} fallbackBg="#0D1240" textClassName="text-xs font-bold" />
+            <Avatar src={wali.fotoProfil} nama={wali.nama} sizePx={34} fallbackBg="#3E03B3" textClassName="text-xs font-bold" />
             <div className="min-w-0">
-              <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#750000] dark:text-[#056CF2]">
+              <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
                 <UserCheck size={11} /> Wali Kelas
               </p>
               <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{wali.nama}</p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${wali.mustChangePassword ? "bg-[#04198C] text-white" : "bg-[#056CF2] text-white"}`}>
-              {wali.mustChangePassword ? "Belum Ganti" : "Sudah Ganti"}
-            </span>
+            {wali.mustChangePassword ? (
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#A1F919] px-2.5 py-1 text-[10px] font-semibold text-black">
+                Belum Ganti
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[10px] font-semibold" style={{ backgroundColor: `${REF_SUCCESS}26`, color: REF_SUCCESS }}>
+                Sudah Ganti
+              </span>
+            )}
             <button onClick={onResetWali}
-              className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm hover:brightness-95">
+              className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-colors hover:brightness-95"
+              style={{ background: REF_PRIMARY }}>
               <KeyRound size={11} /> Reset
             </button>
           </div>
@@ -121,19 +131,20 @@ export function FilterBarPassword({
               type="button"
               whileTap={{ scale: 0.95 }}
               onClick={() => onStatusFilter(opt.value)}
-              className="relative rounded-lg px-3.5 py-1.5 text-xs font-semibold"
+              className="relative rounded-md px-3.5 py-1.5 text-xs font-semibold"
             >
               {active && (
                 <motion.span
                   layoutId="password-status-pill-active"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#056CF2] shadow-sm"
+                  className="absolute inset-0 rounded-md shadow-sm"
+                  style={{ backgroundColor: REF_SUCCESS }}
                 />
               )}
               <span className={`relative flex items-center gap-1.5 transition-colors ${active ? "text-white" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"}`}>
                 <Icon size={12} />
                 {opt.label}
-                <span className={`rounded-full px-1.5 text-[10px] ${active ? "bg-white/20" : "bg-slate-100 dark:bg-slate-700"}`}>
+                <span className={`rounded-lg px-1.5 text-[10px] ${active ? "bg-white/20" : "bg-slate-100 dark:bg-slate-700"}`}>
                   {opt.count}
                 </span>
               </span>

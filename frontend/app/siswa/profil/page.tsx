@@ -34,9 +34,9 @@ type SiswaProfil = {
   user: { id: string; nama: string; email: string | null; fotoProfil?: string | null } | null;
 };
 
-const ACCENT_VIOLET = "#0540F2";
-const ACCENT_ORANGE = "#0540F2";
-const PROFILE_CARD_GRADIENT = "#0B0940";
+const ACCENT_VIOLET = "#3E03B3";
+const ACCENT_ORANGE = "#A1F919";
+const PROFILE_CARD_GRADIENT = "#3E03B3";
 
 // Ikon info profil bergiliran dari 4 warna utama; di grid 2 kolom urutan ini juga beda secara vertikal
 function infoIconProps(k: number) {
@@ -58,7 +58,7 @@ function formatTanggal(iso: string | null): string {
 }
 
 const INPUT =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all focus:border-[#04198c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#04198c]/12 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:placeholder:text-slate-600 dark:focus:bg-slate-800";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all focus:border-[#00AAFA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00AAFA]/12 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:placeholder:text-slate-600 dark:focus:bg-slate-800";
 
 function EditProfilModal({
   siswa, kelasGradient, onClose, onSave,
@@ -128,7 +128,7 @@ function EditProfilModal({
       >
         <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
         <motion.div
-          className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-[#1c2434]"
+          className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-[#1E293B]"
           initial={{ scale: 0.92, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.92, opacity: 0 }}
@@ -149,7 +149,7 @@ function EditProfilModal({
             </button>
           </div>
           <div className="max-h-[60vh] space-y-4 overflow-y-auto px-6 py-5">
-            <p className="rounded-xl bg-[#EEF1FF] px-3.5 py-2.5 text-xs text-[#04198C] dark:bg-[#04198C]/20 dark:text-[#93B4FF]">
+            <p className="rounded-xl bg-[#F1EDFA] px-3.5 py-2.5 text-xs text-[#3E03B3] dark:bg-[#000000]/20 dark:text-[#8F6DD3]">
               Lengkapi data diri kamu di bawah ini.
             </p>
             <div className="flex flex-col gap-1.5">
@@ -218,7 +218,7 @@ function EditProfilModal({
                 </div>
               </div>
             </div>
-            {error && <p className="text-xs text-[#04198C]">{error}</p>}
+            {error && <p className="text-xs text-[#5D900F] dark:text-[#A1F919]">{error}</p>}
           </div>
           <div className="flex justify-end gap-3 border-t border-slate-100 px-6 py-4 dark:border-slate-700/50">
             <button onClick={onClose}
@@ -227,7 +227,7 @@ function EditProfilModal({
             </button>
             <motion.button
               onClick={handleSave} disabled={saving}
-              whileHover={{ scale: 1.03, boxShadow: "0 8px 24px rgba(37,99,235,0.4)" }}
+              whileHover={{ scale: 1.03, boxShadow: "0 8px 24px rgba(0,170,250,0.4)" }}
               whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
               style={{ background: kelasGradient }}
@@ -277,11 +277,12 @@ function SectionCard({
   children: React.ReactNode;
   action?: React.ReactNode;
 }) {
+  const fg = gradient === "#A1F919" ? "#000000" : "#FFFFFF";
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/50 dark:bg-[#1c2434]">
+    <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/50 dark:bg-[#1E293B]">
       <div
         className="flex items-center justify-between px-5 py-3.5"
-        style={{ background: gradient, borderBottom: "1px solid rgba(255,255,255,0.15)" }}
+        style={{ background: gradient, color: fg, borderBottom: "1px solid rgba(255,255,255,0.15)" }}
       >
         <div className="flex items-center gap-2.5">
           <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/20">
@@ -329,7 +330,7 @@ export default function SiswaProfilPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#DA8F8F] border-t-[#750000]" />
+        <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#3E03B3] border-t-violet-600" />
       </div>
     );
   }
@@ -349,7 +350,7 @@ export default function SiswaProfilPage() {
   const isP = profil.jenisKelamin === "Perempuan";
   const kelasGrad = PROFILE_CARD_GRADIENT;
   const avatarGrad = isP
-    ? "#0D1240"
+    ? "#3E03B3"
     : kelasGrad;
   const tglLahir = [profil.tempatLahir, formatTanggal(profil.tanggalLahir)].filter(Boolean).join(", ") || "—";
   const jurusanShort = (profil.jurusan ?? "—").replace(
@@ -359,18 +360,24 @@ export default function SiswaProfilPage() {
 
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-        <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
-            <User size={22} className="text-white sm:hidden" />
-            <User size={26} className="hidden text-white sm:block" />
-          </div>
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Profil Saya</span>
-            <h1 className="text-xl font-extrabold leading-tight text-slate-800 dark:text-white sm:text-2xl">Profil Saya</h1>
+      <motion.div
+        initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
+        className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800"
+      >
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
+              style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              <User size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
+              <User size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
+            </div>
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Profil Saya</span>
+              <h1 className="text-xl font-extrabold leading-tight text-slate-800 dark:text-white sm:text-2xl">Profil Saya</h1>
+            </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -378,7 +385,7 @@ export default function SiswaProfilPage() {
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="grid gap-5 lg:grid-cols-3"
       >
-        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/50 dark:bg-[#1c2434]">
+        <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/50 dark:bg-[#1E293B]">
           <div className="relative h-24" style={{ background: kelasGrad }}>
             <div className="pointer-events-none absolute inset-0 opacity-30"
               style={{ backgroundImage: "radial-gradient(circle at 80% 20%, rgba(255,255,255,0.3) 0%, transparent 60%)" }} />
@@ -389,7 +396,7 @@ export default function SiswaProfilPage() {
 
           <div className="flex flex-col items-center px-6 pb-6">
             <div className="relative -mt-12 mb-4">
-              <div className="rounded-full shadow-xl ring-4 ring-white dark:ring-[#1c2434]">
+              <div className="rounded-full shadow-xl ring-4 ring-white dark:ring-[#1E293B]">
                 <Avatar
                   src={profil.user?.fotoProfil}
                   nama={nama}
@@ -402,7 +409,7 @@ export default function SiswaProfilPage() {
                 type="button"
                 onClick={() => setShowChangeFoto(true)}
                 title="Ganti foto profil"
-                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-white shadow-md transition hover:brightness-90 dark:border-[#1c2434]"
+                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-white shadow-md transition hover:brightness-90 dark:border-[#000000]"
                 style={{ background: kelasGrad }}
               >
                 <Camera size={13} />
@@ -410,9 +417,9 @@ export default function SiswaProfilPage() {
             </div>
 
             <h2 className="text-center text-lg font-extrabold text-slate-800 dark:text-white">{nama}</h2>
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#04198C]/10 px-3.5 py-1.5 dark:bg-[#6B93FF]/15">
-              <IdCard size={14} className="text-[#0540F2] dark:text-[#0540F2]" />
-              <span className="font-mono text-sm font-extrabold tracking-wide text-[#04198C] dark:text-[#93B4FF]">
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#3E03B3]/10 px-3.5 py-1.5 dark:bg-[#8F6DD3]/15">
+              <IdCard size={14} className="text-[#3E03B3] dark:text-[#8F6DD3]" />
+              <span className="font-mono text-sm font-extrabold tracking-wide text-[#3E03B3] dark:text-[#8F6DD3]">
                 NIS {profil.nis}
               </span>
             </div>
@@ -426,8 +433,8 @@ export default function SiswaProfilPage() {
             {profil.jenisKelamin && (
               <span className={`mt-3 rounded-lg px-3.5 py-1.5 text-[11px] font-bold ${
                 isP
-                  ? "bg-[#F0F4FF] text-[#750000] dark:bg-[#0B0940]/20 dark:text-[#056CF2]"
-                  : "bg-[#EEF1FF] text-[#04198C] dark:bg-[#04198C]/20 dark:text-[#6B93FF]"
+                  ? "bg-[#3E03B3] text-[#3E03B3] dark:bg-[#00AAFA]/20 dark:text-[#3E03B3]"
+                  : "bg-[#3E03B3] text-[#3E03B3] dark:bg-[#00AAFA]/20 dark:text-[#3E03B3]"
               }`}>
                 {profil.jenisKelamin}
               </span>
@@ -444,7 +451,7 @@ export default function SiswaProfilPage() {
 
             <motion.button
               onClick={() => setShowEdit(true)}
-              whileHover={{ scale: 1.03, boxShadow: "0 8px 24px rgba(37,99,235,0.4)" }}
+              whileHover={{ scale: 1.03, boxShadow: "0 8px 24px rgba(0,170,250,0.4)" }}
               whileTap={{ scale: 0.97 }}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-white"
               style={{ background: kelasGrad }}

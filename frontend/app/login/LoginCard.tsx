@@ -31,16 +31,16 @@ export function LoginCard() {
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent shadow-none sm:h-auto sm:max-w-235 sm:flex-row-reverse sm:gap-4 sm:rounded-[36px] sm:bg-white sm:p-5 sm:shadow-[0_0_0_1px_rgba(180,83,9,0.14),0_4px_16px_rgba(5,64,242,0.08),0_20px_56px_rgba(5,64,242,0.14),0_40px_100px_rgba(180,83,9,0.10)]"
+      className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent shadow-none sm:h-auto sm:max-w-235 sm:flex-row-reverse sm:gap-4 sm:rounded-[36px] sm:bg-white sm:p-5 sm:shadow-[0_0_0_1px_rgba(62,3,179,0.18),0_4px_16px_rgba(0,0,0,0.06),0_20px_56px_rgba(0,170,250,0.12),0_40px_100px_rgba(62,3,179,0.07)]"
     >
       <div
-        className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-6 py-8 sm:min-h-0 sm:w-[300px] sm:shrink-0 sm:flex-none sm:rounded-3xl sm:px-10 sm:py-12"
-        style={{ backgroundColor: "#0540F2" }}
+        className="relative flex flex-1 min-h-0 flex-col items-center justify-center overflow-hidden px-6 py-8 sm:min-h-0 sm:w-[320px] sm:shrink-0 sm:flex-none sm:rounded-3xl sm:px-10 sm:py-12"
+        style={{ backgroundColor: "#3E03B3" }}
       >
         <Scale className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 text-[#B0BFDF]/[0.08] sm:h-36 sm:w-36" />
 
-        <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#2A6AFF]/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-[#5C1420]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#3E03B3]/50 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-[#3E03B3]/30 blur-3xl" />
 
         <div className="relative z-10 flex flex-col items-center text-center">
           <motion.div
@@ -76,20 +76,10 @@ export function LoginCard() {
               <span>Keuangan Lembaga</span>
             </h1>
 
-            <div className="mx-auto mt-3 h-px w-16 sm:mt-4 bg-[linear-gradient(90deg,transparent,rgba(5,64,242,0.9),rgba(220,38,38,0.6),transparent)]" />
-
-            <p className="mt-3 text-[11.5px] font-light leading-relaxed text-[#FCF0F1]/60">
-              Sistem Pembelajaran &amp; Presensi
-              <br />
-              Digital Siswa
-            </p>
-
-            <div className="mt-4 flex justify-center sm:mt-5">
-              <span className="inline-flex items-center gap-2 rounded-lg border border-[#B0BFDF]/25 bg-white/[0.08] px-3.5 py-1.5 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#FCF0F1]/80">
-                <span className="h-1 w-1 shrink-0 rounded-full bg-[#E8828C]" />
-                SMK Ma&apos;arif NU 01 Limpung
-              </span>
-            </div>
+            <div
+              className="mx-auto mt-3 h-px w-16 sm:mt-4"
+              style={{ background: "rgba(62,3,179,0.8)" }}
+            />
           </div>
         </div>
       </div>

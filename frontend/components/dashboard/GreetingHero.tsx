@@ -1,9 +1,9 @@
 "use client";
 
 const ROLE_BADGE: Record<string, { label: string; cls: string }> = {
-  ADMIN: { label: "Admin",  cls: "bg-primary/10 text-primary" },
-  GURU:  { label: "Guru",   cls: "bg-primary/10 text-primary" },
-  SISWA: { label: "Siswa",  cls: "bg-primary/10 text-primary" },
+  ADMIN: { label: "Admin",  cls: "bg-[#F1EDFA] text-[#3E03B3] dark:bg-[#000000]/30 dark:text-[#8F6DD3]" },
+  GURU:  { label: "Guru",   cls: "bg-[#F1EDFA] text-[#3E03B3] dark:bg-[#000000]/30 dark:text-[#8F6DD3]" },
+  SISWA: { label: "Siswa",  cls: "bg-[#F1EDFA] text-[#3E03B3] dark:bg-[#000000]/30 dark:text-[#8F6DD3]" },
 };
 
 function getGreeting(): { emoji: string; text: string } {
@@ -33,15 +33,8 @@ export default function GreetingHero({
   const badge       = ROLE_BADGE[role] ?? ROLE_BADGE.SISWA;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-      <div className="relative flex items-center gap-3 sm:gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl sm:h-14 sm:w-14 sm:text-3xl"
-          style={{
-            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2",
-            boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
-          }}>
-          {emoji}
-        </div>
+    <div className="relative overflow-hidden rounded-3xl border border-slate-100 bg-white px-6 py-7 shadow-sm dark:border-slate-700 dark:bg-slate-800 md:px-8 md:py-8">
+      <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0 flex-1">
           <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{text}</span>
           <div className="flex min-w-0 flex-nowrap items-center gap-1.5 sm:flex-wrap sm:gap-2">

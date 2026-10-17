@@ -12,7 +12,6 @@ import { SiswaPasswordTable, type SiswaPasswordItem } from "./SiswaPasswordTable
 import { CreateAccountModal } from "./CreateAccountModal";
 import { ImportSiswaModal } from "./ImportSiswaModal";
 import { KelolaGuruModal } from "./KelolaGuruModal";
-import { glossyIcon, iconColor } from "@/lib/iconPalette";
 
 type KelasWithWali = {
   id: string;
@@ -134,6 +133,7 @@ export default function ManajemenPasswordClient() {
     }
   }
 
+
   const accountById = useMemo(() => {
     const map: Record<string, AccountStatus> = {};
     for (const a of accountList) map[a.id] = a;
@@ -162,9 +162,10 @@ export default function ManajemenPasswordClient() {
     <div>
       <div className="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
-            <KeyRound size={22} className="text-white sm:hidden" />
-            <KeyRound size={26} className="hidden text-white sm:block" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
+            style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+            <KeyRound size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
+            <KeyRound size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
           </div>
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Superadmin</span>
@@ -173,7 +174,7 @@ export default function ManajemenPasswordClient() {
         </div>
       </div>
 
-      <div className="relative -mx-4 -mt-4 bg-primary lg:hidden">
+      <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#3E03B3" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/admin/dashboard")}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -181,7 +182,7 @@ export default function ManajemenPasswordClient() {
           </button>
           <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">Manajemen Password</h1>
         </div>
-        <div className="h-7 rounded-t-[28px] bg-surface dark:bg-[#1c2434]" />
+        <div className="h-7 rounded-t-[28px] bg-surface dark:bg-[#0F172A]" />
       </div>
 
       <div className="mt-0 grid grid-cols-1 items-start gap-4 lg:mt-5 lg:grid-cols-3">
@@ -213,34 +214,28 @@ export default function ManajemenPasswordClient() {
               onClick={() => setKelolaGuruOpen(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               title="Kelola Guru"
-              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-2 py-3 transition-all hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-700/40 dark:hover:bg-slate-700/60">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={glossyIcon(iconColor(0))}>
-                <GraduationCap size={16} />
-              </span>
-              <span className="text-[10px] font-bold leading-tight text-slate-700 dark:text-slate-200">Kelola Guru</span>
+              className="flex flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-white shadow-sm transition-all hover:brightness-105"
+              style={{ background: "#3E03B3" }}>
+              <GraduationCap size={18} />
+              <span className="text-[10px] font-bold leading-tight">Kelola Guru</span>
             </motion.button>
             <motion.button
               onClick={() => setImportSiswaOpen(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               title="Impor Massal"
-              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-2 py-3 transition-all hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-700/40 dark:hover:bg-slate-700/60">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={glossyIcon(iconColor(1))}>
-                <FileSpreadsheet size={16} />
-              </span>
-              <span className="text-[10px] font-bold leading-tight text-slate-700 dark:text-slate-200">Impor Massal</span>
+              className="flex flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-white shadow-sm transition-all hover:brightness-105"
+              style={{ background: "#3E03B3" }}>
+              <FileSpreadsheet size={18} />
+              <span className="text-[10px] font-bold leading-tight">Impor Massal</span>
             </motion.button>
             <motion.button
               onClick={() => setCreateAccountOpen(true)}
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               title="Buat Akun"
-              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-2 py-3 transition-all hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-700/40 dark:hover:bg-slate-700/60">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={glossyIcon(iconColor(2))}>
-                <UserPlus size={16} />
-              </span>
-              <span className="text-[10px] font-bold leading-tight text-slate-700 dark:text-slate-200">Buat Akun</span>
+              className="flex flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-white shadow-sm transition-all hover:brightness-105"
+              style={{ background: "#3E03B3" }}>
+              <UserPlus size={18} />
+              <span className="text-[10px] font-bold leading-tight">Buat Akun</span>
             </motion.button>
           </div>
 

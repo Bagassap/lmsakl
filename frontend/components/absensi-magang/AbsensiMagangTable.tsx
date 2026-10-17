@@ -9,7 +9,6 @@ import { useToast } from "@/components/shared/ToastSystem";
 import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
 import { STATUS_CFG, PULANG_CFG, avatarColor, parseLokasi } from "@/components/absensi-harian/shared";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi } from "./types";
-import { iconSoft } from "@/lib/iconPalette";
 
 const GRID_COLS = "28px 40px 2.2fr 1.3fr 1fr 1fr 1.3fr 60px 60px 116px";
 
@@ -161,7 +160,7 @@ export function AbsensiMagangTable({
                             className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all hover:scale-105 disabled:cursor-wait disabled:opacity-50"
                             style={{
                               backgroundColor: active ? cfg.bg : "transparent",
-                              color: active ? cfg.text : "#94a3b8",
+                              color: active ? cfg.clr : "#94a3b8",
                               borderColor: active ? cfg.clr + "60" : "#e2e8f040",
                             }}>
                             {cfg.label}
@@ -180,7 +179,7 @@ export function AbsensiMagangTable({
                   <div className="min-w-0">
                     {lokasiParsed ? (
                       <button onClick={openDokumen} title="Lihat lokasi absen"
-                        className="block max-w-full truncate text-left text-[11px] text-[#0540F2] hover:underline">
+                        className="block max-w-full truncate text-left text-[11px] text-[#3E03B3] hover:underline">
                         {lokasiParsed.lat.slice(0, 8)}…
                       </button>
                     ) : (
@@ -190,16 +189,16 @@ export function AbsensiMagangTable({
                   <div className="flex justify-center">
                     {fotoRaw ? (
                       <button onClick={openDokumen} title="Lihat foto selfie"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg" style={iconSoft("#0540F2")}>
-                        <Camera size={13} />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#F6FEE8] dark:hover:bg-[#48700B]/20">
+                        <Camera size={13} className="text-[#5D900F] dark:text-[#A1F919]" />
                       </button>
                     ) : <Camera size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
                   <div className="flex justify-center">
                     {ttdRaw ? (
                       <button onClick={openDokumen} title="Lihat tanda tangan"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg" style={iconSoft("#F2CB05")}>
-                        <PenTool size={13} />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#3E03B3] dark:hover:bg-[#00AAFA]/20">
+                        <PenTool size={13} className="text-[#3E03B3]" />
                       </button>
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
@@ -214,7 +213,7 @@ export function AbsensiMagangTable({
                     {hasDok && (
                       <button onClick={openDokumen}
                         className="group flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:shadow-md hover:scale-105 active:scale-95"
-                        style={{ background: "#0540F2" }}>
+                        style={{ background: "#3E03B3" }}>
                         <Eye size={11} /> Lihat
                       </button>
                     )}
@@ -248,7 +247,7 @@ export function AbsensiMagangTable({
                       <button onClick={() => setTablePage(i)}
                         className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                           i === tablePage
-                            ? "bg-[#0540F2] text-white shadow-sm"
+                            ? "bg-[#3E03B3] text-white shadow-sm"
                             : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                         }`}>
                         {i + 1}

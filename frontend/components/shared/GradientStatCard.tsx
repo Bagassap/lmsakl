@@ -2,18 +2,16 @@
 
 import { motion } from "framer-motion";
 import type { ComponentType } from "react";
-import { iconFg } from "@/lib/iconPalette";
 
 type Tone = "blue" | "navy" | "green" | "lime" | "red" | "ink";
 
 const TONE_HEX: Record<Tone, string> = {
-  // Kombinasi menu biru + kuning
-  navy: "#0540F2",
-  blue: "#F2CB05",
-  green: "#F2CB05",
-  lime: "#F2CB05",
-  red: "#0540F2",
-  ink: "#0540F2",
+  blue: "#3E03B3",
+  navy: "#00AAFA",
+  green: "#A1F919",
+  lime: "#A1F919",
+  red: "#A1F919",
+  ink: "#000000",
 };
 
 const cardVariants = {
@@ -32,7 +30,7 @@ export function GradientStatCard({
   icon: ComponentType<{ size?: number; className?: string }>;
   tone: Tone;
 }) {
-  const fg = iconFg(TONE_HEX[tone]);
+  const fg = TONE_HEX[tone] === "#A1F919" ? "#000000" : "#FFFFFF";
 
   return (
     <motion.div

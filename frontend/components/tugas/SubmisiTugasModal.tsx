@@ -93,11 +93,11 @@ export function SubmisiTugasModal({
 
               <div className="hidden shrink-0 border-b border-slate-100 dark:border-slate-700 lg:grid lg:grid-cols-5">
                 {[
-                  { label: "Total", val: rows.length, color: "#0540F2" },
-                  { label: "Diterima", val: cntDiterima, color: "#A16207" },
-                  { label: "Revisi", val: cntRevisi, color: "#0540F2" },
-                  { label: "Menunggu", val: cntMenunggu, color: "#04198C" },
-                  { label: "Belum Kumpul", val: belumLoading ? "…" : belumList.length, color: "#0B0940" },
+                  { label: "Total", val: rows.length, color: "#3E03B3" },
+                  { label: "Diterima", val: cntDiterima, color: "#5D900F" },
+                  { label: "Revisi", val: cntRevisi, color: "#5D900F" },
+                  { label: "Menunggu", val: cntMenunggu, color: "#3E03B3" },
+                  { label: "Belum Kumpul", val: belumLoading ? "…" : belumList.length, color: "#5D900F" },
                 ].map((st, i) => (
                   <div key={i} className="border-r border-slate-100 p-4 text-center last:border-r-0 dark:border-slate-700">
                     <p className="text-2xl font-extrabold" style={{ color: st.color }}>{st.val}</p>
@@ -115,7 +115,7 @@ export function SubmisiTugasModal({
                 </button>
                 <button onClick={() => setTab("belum")}
                   className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2 text-xs font-bold transition-colors ${
-                    tab === "belum" ? "bg-[#F0F4FF] text-[#04198C] dark:bg-[#0B0940]/20" : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                    tab === "belum" ? "bg-[#F6FEE8] text-[#5D900F] dark:text-[#A1F919] dark:bg-[#48700B]/20" : "text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
                   }`}>
                   <UserX size={13} /> Belum Mengumpulkan ({belumLoading ? "…" : belumList.length})
                 </button>
@@ -129,21 +129,21 @@ export function SubmisiTugasModal({
                     </div>
                   ) : belumList.length === 0 ? (
                     <div className="py-16 text-center">
-                      <CheckCircle size={36} className="mx-auto mb-3 text-[#0540F2]" />
+                      <CheckCircle size={36} className="mx-auto mb-3 text-[#F6FEE8]" />
                       <p className="text-sm font-semibold text-slate-400">Semua siswa sudah mengumpulkan tugas ini</p>
                     </div>
                   ) : belumList.map((s) => {
                     const nama = s.user?.nama || s.nama || "Siswa";
                     return (
                       <div key={s.id} className="flex flex-wrap items-center gap-3 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-700/20 transition-colors">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DDE6FF] text-sm font-bold text-[#04198C] dark:bg-[#0B0940]/30">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F6FEE8] text-sm font-bold text-[#5D900F] dark:text-[#A1F919] dark:bg-[#48700B]/30">
                           {nama[0]?.toUpperCase() ?? "?"}
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{nama}</p>
                           {s.kelas && <p className="text-xs text-slate-400">{s.kelas.nama}</p>}
                         </div>
-                        <span className="shrink-0 rounded-lg bg-[#F0F4FF] px-2.5 py-1 text-[11px] font-bold text-[#04198C] dark:bg-[#0B0940]/20">
+                        <span className="shrink-0 rounded-lg bg-[#F6FEE8] px-2.5 py-1 text-[11px] font-bold text-[#5D900F] dark:text-[#A1F919] dark:bg-[#48700B]/20">
                           Belum Kumpul
                         </span>
                       </div>
@@ -173,8 +173,8 @@ export function SubmisiTugasModal({
                         </span>
                       )}
                       {isLockdown && !!s.jumlahPercobaan && (
-                        <span className={`shrink-0 rounded-lg px-2 py-1 text-[10px] font-bold ${
-                          s.terkunci ? "bg-[#E0E8FF] text-[#04198C] dark:bg-[#5C1420]/20" : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400"
+                        <span className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold ${
+                          s.terkunci ? "bg-[#F6FEE8] text-[#5D900F] dark:text-[#A1F919] dark:bg-[#48700B]/20" : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400"
                         }`}>
                           Percobaan {s.jumlahPercobaan}/{maksimalPercobaanEfektif(s)}
                         </span>
@@ -205,8 +205,8 @@ export function SubmisiTugasModal({
                   return (
                     <div key={s.id}>
                       <div className="hidden flex-wrap items-center gap-3 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-700/20 transition-colors lg:flex">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${isDone ? "text-black" : "text-white"}`}
-                          style={{ backgroundColor: isDone ? "#F2CB05" : sc.color }}>
+                        <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
+                          style={{ backgroundColor: isDone ? "#A1F919" : sc.color }}>
                           {nama[0]?.toUpperCase() ?? "?"}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -244,8 +244,8 @@ export function SubmisiTugasModal({
 
                       <div className="flex flex-col gap-3 px-4 py-4 lg:hidden">
                         <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${isDone ? "text-black" : "text-white"}`}
-                            style={{ backgroundColor: isDone ? "#F2CB05" : sc.color }}>
+                          <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
+                            style={{ backgroundColor: isDone ? "#A1F919" : sc.color }}>
                             {nama[0]?.toUpperCase() ?? "?"}
                           </div>
                           <div className="min-w-0 flex-1">

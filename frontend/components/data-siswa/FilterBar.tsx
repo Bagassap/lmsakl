@@ -3,14 +3,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X, Users, Mars, Venus, Filter, Sparkles, School, ChevronDown } from "lucide-react";
 import { kelasShort, type SiswaCardData, type KelasRef } from "./shared";
-import { iconFg, iconSoft } from "@/lib/iconPalette";
 
-const REF_PRIMARY = "#0540F2";
-const REF_FEMALE = "#F2CB05";
+const REF_PRIMARY = "#3E03B3";
+const REF_MALE = "#3E03B3";
+const REF_FEMALE = "#5D900F";
 
 const GENDER_PILLS = [
-  { value: "" as const, label: "Semua", icon: Users, color: "#F2CB05" },
-  { value: "Laki-laki" as const, label: "Laki-laki", icon: Mars, color: REF_PRIMARY },
+  { value: "" as const, label: "Semua", icon: Users, color: "#64748B" },
+  { value: "Laki-laki" as const, label: "Laki-laki", icon: Mars, color: REF_MALE },
   { value: "Perempuan" as const, label: "Perempuan", icon: Venus, color: REF_FEMALE },
 ];
 
@@ -22,6 +22,7 @@ export function FilterBar({
   isFiltered, onReset,
   loading, totalCount, displayedCount,
   compact = false,
+  toolbarExtra,
 }: {
   search: string; onSearch: (v: string) => void;
   filterGender: string; onFilterGender: (v: string) => void;
@@ -30,6 +31,7 @@ export function FilterBar({
   isFiltered: boolean; onReset: () => void;
   loading: boolean; totalCount: number; displayedCount: number;
   compact?: boolean;
+  toolbarExtra?: React.ReactNode;
 }) {
   const genderCount = (value: string) =>
     value ? siswaList.filter((s) => s.jenisKelamin === value).length : siswaList.length;
@@ -45,7 +47,7 @@ export function FilterBar({
       <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-white">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={iconSoft(REF_PRIMARY)}>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${REF_PRIMARY}1a`, color: REF_PRIMARY }}>
               <Filter size={13} />
             </span>
             Data Siswa <span className="font-medium text-slate-400 dark:text-slate-500">({displayedCount})</span>
@@ -62,7 +64,7 @@ export function FilterBar({
               <select
                 value={selectedKelasId}
                 onChange={(e) => onSelectKelas(e.target.value)}
-                className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#0540F2] focus:outline-none focus:ring-2 focus:ring-[#0540F2]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#3E03B3] focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 {kelasList.map((k) => <option key={k.id} value={k.id}>{kelasShort(k.nama)}</option>)}
               </select>
@@ -82,7 +84,7 @@ export function FilterBar({
                 value={search}
                 onChange={(e) => onSearch(e.target.value)}
                 placeholder="Cari nama atau NIS…"
-                className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#0540F2] focus:outline-none focus:ring-2 focus:ring-[#0540F2]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
+                className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#3E03B3] focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
               />
               <AnimatePresence>
                 {search && (
@@ -109,7 +111,7 @@ export function FilterBar({
                       title={opt.label}
                       onClick={() => onFilterGender(opt.value)}
                       className="flex h-9 w-9 items-center justify-center rounded-md transition-colors"
-                      style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : { color: "#94a3b8" }}
+                      style={active ? { backgroundColor: opt.color, color: "#fff" } : { color: "#94a3b8" }}
                     >
                       <OptIcon size={15} />
                     </button>
@@ -117,6 +119,8 @@ export function FilterBar({
                 })}
               </div>
             )}
+
+            {toolbarExtra}
           </div>
         </div>
       </div>
@@ -175,12 +179,12 @@ export function FilterBar({
                 Ringkasan Jenis Kelamin
               </p>
               <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-600">
-                {lPct > 0 && <div style={{ width: `${lPct}%`, backgroundColor: REF_PRIMARY }} />}
+                {lPct > 0 && <div style={{ width: `${lPct}%`, backgroundColor: REF_MALE }} />}
                 {pPct > 0 && <div style={{ width: `${pPct}%`, backgroundColor: REF_FEMALE }} />}
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <span className="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                  <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: REF_PRIMARY }} />
+                  <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: REF_MALE }} />
                   Laki-laki <span className="font-bold text-slate-800 dark:text-white">{lCount}</span>
                   <span className="text-slate-400 dark:text-slate-500">({lPct}%)</span>
                 </span>
@@ -202,13 +206,13 @@ export function FilterBar({
             Filter aktif:
           </span>
           {search && (
-            <span className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium" style={iconSoft(REF_PRIMARY)}>
+            <span className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium" style={{ backgroundColor: `${REF_PRIMARY}1a`, color: REF_PRIMARY }}>
               <Search size={12} /> &ldquo;{search}&rdquo;
               <button type="button" onClick={() => onSearch("")}><X size={12} /></button>
             </span>
           )}
           {filterGender && (
-            <span className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium" style={{ backgroundColor: `${filterGender === "Laki-laki" ? REF_PRIMARY : REF_FEMALE}1a`, color: filterGender === "Laki-laki" ? REF_PRIMARY : REF_FEMALE }}>
+            <span className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium" style={{ backgroundColor: `${filterGender === "Laki-laki" ? REF_MALE : REF_FEMALE}1a`, color: filterGender === "Laki-laki" ? REF_MALE : REF_FEMALE }}>
               {filterGender === "Laki-laki" ? <Mars size={12} /> : <Venus size={12} />} {filterGender}
               <button type="button" onClick={() => onFilterGender("")}><X size={12} /></button>
             </span>
@@ -216,7 +220,7 @@ export function FilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="text-xs font-semibold text-slate-400 transition-colors hover:text-[#04198C] dark:text-slate-500"
+            className="text-xs font-semibold text-slate-400 transition-colors hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:text-slate-500"
           >
             Clear all
           </button>

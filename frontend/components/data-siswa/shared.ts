@@ -25,10 +25,21 @@ export type SiswaCardData = {
   user: { id: string; nama: string; email: string | null; mustChangePassword?: boolean; fotoProfil?: string | null } | null;
 };
 
-export const JURUSAN_OPTIONS = ["Akuntansi dan Keuangan Lembaga"];
+export const JURUSAN_OPTIONS = [
+  "Pengembangan Perangkat Lunak dan Gim",
+  "Pengembangan Gim",
+  "Rekayasa Perangkat Lunak",
+];
 
 export function getNama(s: SiswaCardData): string {
   return s.nama ?? s.user?.nama ?? "—";
+}
+
+export function waLink(noHp: string | null | undefined): string | null {
+  const digits = (noHp ?? "").replace(/\D/g, "");
+  if (!digits) return null;
+  const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits.startsWith("62") ? digits : `62${digits}`;
+  return `https://wa.me/${normalized}`;
 }
 
 export function getInitials(name: string): string {
@@ -40,14 +51,10 @@ export function toTitleCase(str: string): string {
 }
 
 export function kelasShort(kelas: string): string {
-  return kelas.replace("Akuntansi dan Keuangan Lembaga", "AKL");
-}
-
-export function waLink(noHp: string | null | undefined): string | null {
-  const digits = (noHp ?? "").replace(/\D/g, "");
-  if (!digits) return null;
-  const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits.startsWith("62") ? digits : `62${digits}`;
-  return `https://wa.me/${normalized}`;
+  return kelas
+    .replace("Pengembangan Perangkat Lunak dan Gim", "PPLG")
+    .replace("Pengembangan Gim", "Gim")
+    .replace("Rekayasa Perangkat Lunak", "RPL");
 }
 
 export function formatTglShort(iso: string | null): string {
@@ -90,21 +97,8 @@ export function formatAlamatLengkap(s: AlamatFields): string {
   return parts.length > 0 ? parts.join(", ") : "—";
 }
 
-export const AVATAR_PALETTE = [
-  "#0B0940", // charcoal gelap
-  "#0d1240", // charcoal
-  "#0540f2", // oren
-  "#056cf2", // powder blue
-  "#04198c", // powder blue gelap
-  "#9c9776", // platinum gelap
-  "#04198c", // charcoal muted
-  "#93b4ff", // powder blue terang
-] as const;
-
-export function avatarColorFor(seed: string): string {
-  let sum = 0;
-  for (const c of seed) sum += c.charCodeAt(0);
-  return AVATAR_PALETTE[sum % AVATAR_PALETTE.length];
+export function avatarColorFor(_seed: string): string {
+  return "#3E03B3";
 }
 
 export function hasGenderData(list: { jenisKelamin: string | null }[]): boolean {

@@ -11,7 +11,9 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const qs = new URLSearchParams();
   const kelasId = searchParams.get("kelasId");
+  const siswaId = searchParams.get("siswaId");
   if (kelasId) qs.set("kelasId", kelasId);
+  if (siswaId) qs.set("siswaId", siswaId);
 
   let backendRes: Response;
   try {

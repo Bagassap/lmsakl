@@ -59,24 +59,24 @@ export function SubmisiSayaModal({
             </div>
             <div className="space-y-4 overflow-y-auto p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" style={{ maxHeight: "calc(92vh - 84px)" }}>
               {(tipe === "PILIHAN_GANDA" || tipe === "ESSAY" || tipe === "SPREADSHEET") && target.nilai !== null && (
-                <div className="flex items-center justify-between rounded-xl border border-[#B0BFDF] bg-[#FCF0F1] px-4 py-3 dark:border-[#0540F2]/30 dark:bg-[#0540F2]/10">
-                  <p className="text-sm font-bold text-[#04198C] dark:text-[#2A6AFF]">Nilai Kamu</p>
-                  <p className="text-2xl font-black leading-none text-[#C22540] dark:text-[#2A6AFF]">{target.nilai}</p>
+                <div className="flex items-center justify-between rounded-xl border border-[#F1F5F8] bg-[#F1F5F8] px-4 py-3 dark:border-[#C3F84A]/30 dark:bg-[#C3F84A]/10">
+                  <p className="text-sm font-bold text-[#1C2B33] dark:text-[#C3F84A]">Nilai Kamu</p>
+                  <p className="text-2xl font-black leading-none text-[#1C2B33] dark:text-[#C3F84A]">{target.nilai}</p>
                 </div>
               )}
               {isDiterima && (
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#FEF3C7] dark:bg-[#F2CB05]/10 border border-[#FEF3C7] dark:border-[#F2CB05]/20">
-                  <CheckCircle size={18} className="text-[#0B0940] shrink-0" />
-                  <p className="text-sm font-bold text-[#A16207] dark:text-[#BEF264]">Tugas kamu telah diterima!</p>
+                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F6FEE8] dark:bg-[#A1F919]/10 border border-[#F6FEE8] dark:border-[#A1F919]/20">
+                  <CheckCircle size={18} className="text-[#5D900F] dark:text-[#A1F919] shrink-0" />
+                  <p className="text-sm font-bold text-[#48700B] dark:text-[#A1F919]">Tugas kamu telah diterima!</p>
                 </div>
               )}
               {isRevisi && (
-                <div className="rounded-xl border border-[#B0BFDF] dark:border-[#0540F2]/30 bg-[#FCF0F1] dark:bg-[#0540F2]/10 px-4 py-4">
+                <div className="rounded-xl border border-[#FFFFFF] dark:border-[#A1F919]/30 bg-[#FFFFFF] dark:bg-[#A1F919]/10 px-4 py-4">
                   <div className="flex items-start gap-2.5">
-                    <AlertCircle size={15} className="text-[#0540F2] mt-0.5 shrink-0" />
+                    <AlertCircle size={15} className="text-[#5D900F] dark:text-[#A1F919] mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs font-bold text-[#04198C] dark:text-[#2A6AFF] mb-1.5">Catatan dari Guru/Admin</p>
-                      <p className="text-sm text-[#7A1626] dark:text-[#E8828C] leading-relaxed whitespace-pre-line">
+                      <p className="text-xs font-bold text-[#000000] dark:text-[#A1F919] mb-1.5">Catatan dari Guru/Admin</p>
+                      <p className="text-sm text-[#000000] dark:text-[#A1F919] leading-relaxed whitespace-pre-line">
                         {target.pesanRevisi || "Silakan perbaiki tugas kamu dan kirim ulang."}
                       </p>
                     </div>
@@ -98,7 +98,7 @@ export function SubmisiSayaModal({
               {isSpreadsheet ? (
                 <button onClick={() => setViewSpreadsheet(true)}
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "#F2CB05" }}>
+                  style={{ background: "#0082FB" }}>
                   <Sheet size={14} /> Lihat Spreadsheet Terkirim
                 </button>
               ) : isSoalBased ? (
@@ -114,8 +114,8 @@ export function SubmisiSayaModal({
               )}
               {isRevisi && (
                 <button onClick={onKirimUlang}
-                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "#0540F2" }}>
+                  className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold"
+                  style={{ background: "#A1F919", color: "#000000" }}>
                   <Send size={13} /> Kirim Ulang Tugas
                 </button>
               )}

@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ToastProvider } from "@/components/shared/ToastSystem";
 import { WhatsAppBantuan } from "@/components/shared/WhatsAppBantuan";
+import { PwaInstall } from "@/components/shared/PwaInstall";
 
 const satoshi = localFont({
   src: [
@@ -25,6 +26,15 @@ export const metadata: Metadata = {
   title: "LMS AKL | SMK Ma'arif NU 01 Limpung",
   description:
     "Sistem pembelajaran digital untuk siswa, guru, dan admin jurusan Akuntansi dan Keuangan Lembaga SMK Ma'arif NU 01 Limpung.",
+  appleWebApp: {
+    capable: true,
+    title: "LMS AKL",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#D7263D",
 };
 
 export default function RootLayout({
@@ -38,6 +48,7 @@ export default function RootLayout({
         <ToastProvider>
           {children}
           <WhatsAppBantuan />
+          <PwaInstall />
         </ToastProvider>
       </body>
     </html>

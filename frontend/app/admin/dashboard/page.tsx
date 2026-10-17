@@ -17,12 +17,12 @@ import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal
 import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
-import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-import { ICON_BLUE, ICON_YELLOW, ICON_RED, iconColor, iconSoft } from "@/lib/iconPalette";
-const P = ICON_BLUE;
-const R = ICON_RED;
-const B = ICON_YELLOW;
-const G = ICON_YELLOW;
+import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
+import { iconColor, iconSoft } from "@/lib/iconPalette";
+const P = "#3E03B3";   
+const R = "#5D900F";   
+const B = "#3E03B3";   
+const G = "#5D900F";   
 
 
 interface Pengumuman {
@@ -45,7 +45,7 @@ interface DashboardData {
 
 
 function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-[10px] bg-slate-100 dark:bg-[#1c2434] ${className}`} />;
+  return <div className={`animate-pulse rounded-[10px] bg-slate-100 dark:bg-[#1E293B] ${className}`} />;
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
@@ -66,7 +66,7 @@ function SectionCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.06)] dark:bg-[#1c2434] ${className}`}
+      className={`flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.06)] dark:bg-[#1E293B] ${className}`}
       style={style}
     >
       <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-7.5 py-4 dark:border-slate-700/40">
@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
       suffix: " hadir",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#0540F2",
+      gradient: "#0064E0",
       onLime: false,
       icon: Calendar,
     },
@@ -175,7 +175,7 @@ export default function AdminDashboardPage() {
       suffix: " item",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#F2CB05",
+      gradient: "#EF4444",
       onLime: true,
       icon: Megaphone,
     },
@@ -187,7 +187,7 @@ export default function AdminDashboardPage() {
       suffix: " siswa",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#F2CB05",
+      gradient: "#C3F84A",
       onLime: false,
       icon: Briefcase,
     },
@@ -199,11 +199,11 @@ export default function AdminDashboardPage() {
       suffix: " kelas",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#056CF2",
+      gradient: "#0082FB",
       onLime: false,
       icon: FileText,
     },
-  ] as const;
+  ];
 
   return (
     <>
@@ -224,7 +224,7 @@ export default function AdminDashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="col-span-12 flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] xl:col-span-4"
+          className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-4"
         >
           <div className="mb-1">
             <h2 className="text-base font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
@@ -239,7 +239,7 @@ export default function AdminDashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="col-span-12 flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] xl:col-span-8"
+          className="col-span-12 flex flex-col rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-8"
         >
           <div className="mb-2 flex items-start justify-between">
             <div>
@@ -251,7 +251,7 @@ export default function AdminDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#0540F2" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#A1F919" }} />Total
               </span>
             </div>
           </div>
@@ -336,11 +336,11 @@ export default function AdminDashboardPage() {
 
       <div className="relative z-10 space-y-5 p-4">
 
-      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(5,64,242,0.35)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(62,3,179,0.35)] dark:bg-[#1E293B]">
         <Link
           href="/admin/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-          style={{ background: `linear-gradient(135deg, ${P}, #04198C)` }}
+          style={{ background: `linear-gradient(135deg, ${P}, #00AAFA)` }}
         >
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />
@@ -365,11 +365,11 @@ export default function AdminDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/admin/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
-            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, color: ICON_YELLOW, dark: true },
-            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: ICON_BLUE },
-            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_YELLOW, dark: true },
-            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_BLUE, badge: data.pengumuman.length },
+            { href: "/admin/materi", label: "Materi", icon: BookOpen, tone: "indigo" as const },
+            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, tone: "emerald" as const },
+            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, tone: "amber" as const },
+            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "violet" as const },
+            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "sky" as const, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -378,13 +378,10 @@ export default function AdminDashboardPage() {
             >
               <Link href={s.href} className="flex flex-col items-center gap-1.5">
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl"
-                  style={{
-                    background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${s.color}`,
-                    boxShadow: `0 5px 10px -3px ${s.color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-                  }}>
-                  <s.icon size={19} style={{ color: s.dark ? "#0B0940" : "#fff" }} />
+                  style={icon3dStyle(s.tone)}>
+                  <s.icon size={19} style={{ color: "#fff" }} />
                   {!!s.badge && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A1F919] px-1 text-[9px] font-bold text-black shadow-sm">
                       {s.badge}
                     </span>
                   )}
@@ -403,32 +400,27 @@ export default function AdminDashboardPage() {
           { icon: School, label: "Total Kelas", value: data.totalKelas },
           { icon: Calendar, label: "% Hadir", value: `${data.kehadiran.persen}%` },
         ].map((s, i) => {
-          const color = WALLET_GRADIENTS[i];
-          const onLime = WALLET_ON_LIME[i];
           return (
             <motion.div key={s.label}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.4 + i * 0.05 }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-800"
+              className="flex items-center gap-2.5 rounded-2xl bg-white p-3 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.08)] dark:bg-[#1E293B]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                style={{
-                  background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${color}`,
-                  boxShadow: `0 5px 10px -3px ${color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-                }}>
-                <s.icon size={16} style={{ color: onLime ? "#1c2434" : "#fff" }} />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                style={icon3dStyle(toneAt(i))}>
+                <s.icon size={17} style={{ color: "#fff" }} />
               </span>
               <div className="flex min-w-0 items-baseline gap-1.5">
                 <p className="text-sm font-extrabold leading-none text-slate-800 dark:text-white">{s.value}</p>
-                <p className="truncate text-[10px] leading-none text-slate-400 dark:text-slate-500">{s.label}</p>
+                <p className="truncate text-[10px] leading-none text-slate-500 dark:text-slate-400">{s.label}</p>
               </div>
             </motion.div>
           );
         })}
       </div>
 
-      <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <h2 className="text-sm font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi kehadiran hari ini</p>
         <StatisticRainbow
@@ -437,7 +429,7 @@ export default function AdminDashboardPage() {
         />
       </div>
 
-      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <button type="button" onClick={() => setKelasExpanded((v) => !v)}
           className="flex w-full items-center justify-between px-5 py-5">
           <div className="min-w-0 text-left">
@@ -460,7 +452,7 @@ export default function AdminDashboardPage() {
                   {kelasData.map((row) => (
                     <li key={row.kelas} className="flex items-center gap-3 px-5 py-3.5">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                        style={{ background: "#0540F2" }}>
+                        style={{ background: "#3E03B3" }}>
                         {row.kelas.charAt(0)}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -480,7 +472,7 @@ export default function AdminDashboardPage() {
         </AnimatePresence>
       </div>
 
-      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <div className="flex items-center justify-between px-5 pt-5">
           <h2 className="text-sm font-bold text-slate-800 dark:text-white">Pengumuman Terbaru</h2>
           <ViewAll href="/admin/pengumuman" />

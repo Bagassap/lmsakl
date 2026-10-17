@@ -49,7 +49,7 @@ const EMPTY: FormState = {
 };
 
 const INPUT_CLASS =
-  "w-full rounded-xl border border-black/10 bg-black/3 px-3.5 py-2.5 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#0540F2] focus:bg-white focus:ring-2 focus:ring-[#0540F2]/15";
+  "w-full rounded-xl border border-black/10 bg-black/3 px-3.5 py-2.5 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-blue focus:bg-white focus:ring-2 focus:ring-blue/15";
 
 export function LengkapiProfilForm() {
   const [values, setValues] = useState<FormState>(EMPTY);
@@ -117,9 +117,9 @@ export function LengkapiProfilForm() {
     >
       <motion.div
         variants={item}
-        className="flex items-start gap-2.5 rounded-xl border border-[#0540F2]/15 bg-[#0540F2]/5 px-3.5 py-3"
+        className="flex items-start gap-2.5 rounded-xl border border-blue/15 bg-blue/5 px-3.5 py-3"
       >
-        <Sparkles size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
+        <Sparkles size={16} className="mt-0.5 shrink-0 text-blue" />
         <p className="text-xs leading-relaxed text-black/65">
           Data ini digunakan sekolah untuk keperluan administrasi dan komunikasi. Isi dengan data yang benar.
         </p>
@@ -165,7 +165,7 @@ export function LengkapiProfilForm() {
             placeholder="Contoh: 08123456789" className={INPUT_CLASS}
           />
           {values.noHp.trim().length > 0 && !phoneValid && (
-            <p className="text-[11px] text-[#04198C]">Format nomor HP tidak valid.</p>
+            <p className="text-[11px] text-[#5D900F] dark:text-[#A1F919]">Format nomor HP tidak valid.</p>
           )}
         </motion.div>
       </div>
@@ -181,7 +181,7 @@ export function LengkapiProfilForm() {
 
       <motion.div variants={item} className="rounded-2xl border border-black/8 bg-black/2 p-4">
         <div className="mb-3 flex items-center gap-2">
-          <MapPin size={15} className="text-[#0540F2]" />
+          <MapPin size={15} className="text-blue" />
           <span className="text-sm font-semibold text-black/80">Alamat Lengkap</span>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -224,7 +224,7 @@ export function LengkapiProfilForm() {
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border-l-4 border-l-[#0540F2] bg-[#0540F2] px-3 py-2 text-sm font-medium text-white"
+          className="rounded-lg border-l-4 border-l-[#A1F919] bg-[#000000] px-3 py-2 text-sm font-medium text-white"
         >
           {error}
         </motion.p>
@@ -236,8 +236,8 @@ export function LengkapiProfilForm() {
         disabled={!canSubmit}
         whileHover={canSubmit ? { scale: 1.02 } : undefined}
         whileTap={canSubmit ? { scale: 0.98 } : undefined}
-        className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(5,64,242,0.55)] transition-all hover:shadow-[0_14px_40px_-8px_rgba(5,64,242,0.70)] hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
-        style={{ background: "#0540F2" }}
+        className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(62,3,179,0.55)] transition-all hover:shadow-[0_14px_40px_-8px_rgba(62,3,179,0.70)] hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-50"
+        style={{ background: "#3E03B3" }}
       >
         {loading ? (
           <>

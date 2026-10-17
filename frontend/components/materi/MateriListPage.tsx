@@ -10,7 +10,6 @@ import {
 import { useToast } from "@/components/shared/ToastSystem";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
 import { MateriFormModal, type MateriItem } from "./MateriFormModal";
-import { iconColor, iconFg, iconSoft } from "@/lib/iconPalette";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
@@ -23,8 +22,11 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 const ROW_PALETTES = [
-  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
-  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
+  { bar: "#3E03B3", gradient: "#3E03B3" },
+  { bar: "#A1F919", gradient: "#A1F919" },
+  { bar: "#A1F919", gradient: "#A1F919" },
+  { bar: "#A1F919", gradient: "#A1F919" },
+  { bar: "#00AAFA", gradient: "#00AAFA" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -100,36 +102,37 @@ export function MateriListPage({
   const chunked = useMemo(() => chunkOf4(filtered), [filtered]);
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="hidden space-y-5 lg:block">
       {!embedded && (
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-          <div className="relative flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
-              <BookOpen size={22} className="text-white sm:hidden" />
-              <BookOpen size={26} className="hidden text-white sm:block" />
+          <div className="relative flex items-center gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)]"
+              style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              <BookOpen size={26} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Manajemen Materi</span>
-              <h1 className="text-xl font-extrabold leading-tight text-slate-800 dark:text-white sm:text-2xl">Materi Pembelajaran</h1>
+              <h1 className="text-2xl font-extrabold leading-tight text-slate-800 dark:text-white">Materi Pembelajaran</h1>
             </div>
           </div>
         </div>
       )}
 
       <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
-        <div className="px-5 pt-5 pb-0 bg-primary-light/40">
+        <div className="px-5 pt-5 pb-0" style={{ background: "rgba(62,3,179,0.05)" }}>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#F2CB05]">
-                <BookOpen size={14} className="text-[#0B0940]" />
+              <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: "#3E03B3" }}>
+                <BookOpen size={14} className="text-white" />
               </div>
               <p className="text-base font-bold text-slate-800 dark:text-slate-100">Daftar Materi</p>
-              <span className="ml-1 rounded-lg bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">{filtered.length} materi</span>
+              <span className="ml-1 rounded-lg bg-[#3E03B3]/10 px-2 py-0.5 text-[10px] font-bold text-[#3E03B3]">{filtered.length} materi</span>
             </div>
             {canCreate && (
               <button onClick={() => { setEditItem(null); setModalOpen(true); }}
-                className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl text-white shadow-sm bg-primary">
+                className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-xl text-white shadow-sm"
+                style={{ background: "#3E03B3" }}>
                 <Plus size={13} /> Tambah Materi
               </button>
             )}
@@ -138,21 +141,21 @@ export function MateriListPage({
             <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
             <input value={search} onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari judul materi, mapel, atau kelas..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#8F6DD3] focus:ring-2 focus:ring-[#F1EDFA] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
           </div>
         </div>
 
         <AnimatePresence>
           {!canCreate && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#E0E8FF] bg-[#FCF0F1] px-4 py-3 text-sm text-[#04198C] dark:border-[#5C1420]/40 dark:bg-[#5C1420]/20 dark:text-[#2A6AFF]">
+              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-sm text-[#000000] dark:border-[#000000]/40 dark:bg-[#000000]/20 dark:text-[#A1F919]">
               <AlertCircle size={14} className="shrink-0" />
               Anda belum terdaftar sebagai pengampu mata pelajaran apa pun, jadi belum bisa menambahkan materi. Hubungi admin bila ini keliru.
             </motion.div>
           )}
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
+              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#F6FEE8] bg-[#F6FEE8] px-4 py-3 text-sm text-[#5D900F] dark:border-[#48700B]/40 dark:bg-[#48700B]/20 dark:text-[#A1F919]">
               <AlertCircle size={14} className="shrink-0" />{error}
             </motion.div>
           )}
@@ -168,8 +171,8 @@ export function MateriListPage({
                 <motion.button
                   onClick={() => { setEditItem(null); setModalOpen(true); }}
                   whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-                  className="mx-auto flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white bg-primary"
-                >
+                  className="mx-auto flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white"
+                  style={{ background: "#3E03B3" }}>
                   <Plus size={14} /> Tambah Materi Pertama
                 </motion.button>
               )}
@@ -194,8 +197,8 @@ export function MateriListPage({
                     <tr key={m.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient, color: iconFg(rp.gradient) }}>
-                            <FileText size={13} />
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
+                            <FileText size={13} style={{ color: rp.gradient === "#A1F919" ? "#000000" : "#FFFFFF" }} />
                           </div>
                           <p className="max-w-[220px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
                         </div>
@@ -225,23 +228,23 @@ export function MateriListPage({
                       <td className="whitespace-nowrap px-5 py-3.5">
                         <div className="flex items-center justify-end gap-1">
                           <button onClick={() => router.push(`${rolePrefix}/materi/${m.id}`)} title="Lihat materi"
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-primary/10 hover:text-primary">
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F1EDFA] hover:text-[#00AAFA] dark:hover:bg-[#000000]/20">
                             <Eye size={14} />
                           </button>
                           {m.fileUrl && (
                             <a href={m.fileUrl} target="_blank" rel="noopener noreferrer" title="Unduh file"
-                              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-primary/10 hover:text-primary">
+                              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F1EDFA] hover:text-[#00AAFA] dark:hover:bg-[#000000]/20">
                               <Download size={14} />
                             </a>
                           )}
                           {canEdit(m) && (
                             <>
                               <button onClick={() => { setEditItem(m); setModalOpen(true); }} title="Edit"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#FCF0F1] hover:text-[#0540F2] dark:hover:bg-[#5C1420]/20">
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#FFFFFF] hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:hover:bg-[#000000]/20">
                                 <Pencil size={14} />
                               </button>
                               <button onClick={() => handleDelete(m)} title="Hapus"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#0540F2] dark:hover:bg-[#F2CB05]/20">
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:hover:bg-[#48700B]/20">
                                 <Trash2 size={14} />
                               </button>
                             </>
@@ -264,7 +267,8 @@ export function MateriListPage({
             <span className="text-xs font-bold text-slate-400 dark:text-slate-500">{filtered.length} materi</span>
             {canCreate && (
               <button type="button" onClick={() => { setEditItem(null); setModalOpen(true); }}
-                className="flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-bold text-white shadow-sm">
+                className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-white shadow-sm"
+                style={{ background: "#3E03B3" }}>
                 <Plus size={13} /> Tambah
               </button>
             )}
@@ -273,16 +277,14 @@ export function MateriListPage({
           {uniqueMapel.length > 1 && (
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <button type="button" onClick={() => setMapelFilter(null)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors ${
-                  mapelFilter === null ? "bg-primary text-white" : "bg-white text-slate-500"
-                }`}>
+                className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors"
+                style={mapelFilter === null ? { background: "#3E03B3", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
                 Semua
               </button>
               {uniqueMapel.map((mp) => (
                 <button key={mp} type="button" onClick={() => setMapelFilter(mp)}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors ${
-                    mapelFilter === mp ? "bg-primary text-white" : "bg-white text-slate-500"
-                  }`}>
+                  className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors"
+                  style={mapelFilter === mp ? { background: "#3E03B3", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
                   {mp}
                 </button>
               ))}
@@ -292,34 +294,35 @@ export function MateriListPage({
           <AnimatePresence>
             {!canCreate && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex items-center gap-2 rounded-2xl border border-[#E0E8FF] bg-[#FCF0F1] px-4 py-3 text-sm text-[#04198C] dark:border-[#5C1420]/40 dark:bg-[#5C1420]/20 dark:text-[#2A6AFF]">
+                className="flex items-center gap-2 rounded-2xl border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-sm text-[#000000] dark:border-[#000000]/40 dark:bg-[#000000]/20 dark:text-[#A1F919]">
                 <AlertCircle size={14} className="shrink-0" />
                 Anda belum terdaftar sebagai pengampu mata pelajaran apa pun, jadi belum bisa menambahkan materi.
               </motion.div>
             )}
             {error && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex items-center gap-2 rounded-2xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
+                className="flex items-center gap-2 rounded-2xl border border-[#F6FEE8] bg-[#F6FEE8] px-4 py-3 text-sm text-[#5D900F] dark:border-[#48700B]/40 dark:bg-[#48700B]/20 dark:text-[#A1F919]">
                 <AlertCircle size={14} className="shrink-0" />{error}
               </motion.div>
             )}
           </AnimatePresence>
 
           {loading && (
-            <div className="rounded-3xl bg-white py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1c2434]">
+            <div className="rounded-3xl bg-white py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
               <p className="text-sm text-slate-400">Memuat data...</p>
             </div>
           )}
           {!loading && filtered.length === 0 && (
-            <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1c2434]">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                <BookOpen size={24} className="text-primary" />
+            <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B318" }}>
+                <BookOpen size={24} style={{ color: "#3E03B3" }} />
               </div>
               <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada materi dengan kata kunci "${search.trim()}"` : "Belum ada materi"}</p>
               {!search.trim() && canCreate && (
                 <motion.button onClick={() => { setEditItem(null); setModalOpen(true); }}
                   whileTap={{ scale: 0.97 }}
-                  className="mt-4 flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white">
+                  className="mt-4 flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white"
+                  style={{ background: "#3E03B3" }}>
                   <Plus size={14} /> Tambah Materi Pertama
                 </motion.button>
               )}
@@ -331,12 +334,12 @@ export function MateriListPage({
                 <motion.div key={gi}
                   initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: gi * 0.05 }}
-                  className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-[#1c2434]">
-                  {group.map((m, mi) => (
+                  className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-[#1E293B]">
+                  {group.map((m) => (
                     <button key={m.id} type="button" onClick={() => setDetailItem(m)}
                       className="flex w-full items-center gap-3 p-4 text-left">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={iconSoft(iconColor(gi * 4 + mi))}>
-                        <FileText size={18} />
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: "#3E03B318" }}>
+                        <FileText size={18} style={{ color: "#3E03B3" }} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold text-slate-800 dark:text-white">{m.judul}</p>
@@ -349,7 +352,7 @@ export function MateriListPage({
                           </span>
                         </div>
                       </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B314", color: "#3E03B3" }}>
                         <ChevronRight size={15} />
                       </span>
                     </button>
@@ -363,7 +366,7 @@ export function MateriListPage({
 
       <AnimatePresence>
         {detailItem && (
-          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#0540F2">
+          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#3E03B3">
             <div className="relative px-6 pb-6 pt-10 text-center">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/8" />
@@ -397,7 +400,7 @@ export function MateriListPage({
 
             <div className="relative flex flex-col gap-2 px-6 pb-6 pt-4">
               <button type="button" onClick={() => { setDetailItem(null); router.push(`${rolePrefix}/materi/${detailItem.id}`); }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-extrabold text-primary shadow-lg">
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-extrabold text-[#3E03B3] shadow-lg">
                 <Eye size={16} /> Lihat Materi
               </button>
               {detailItem.fileUrl && (

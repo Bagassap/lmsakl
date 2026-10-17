@@ -15,8 +15,7 @@ import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
-import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-import { ICON_BLUE, ICON_YELLOW, ICON_RED, iconColor, iconSoft } from "@/lib/iconPalette";
+import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 
 
 interface Pengumuman {
@@ -35,16 +34,16 @@ interface DashboardData {
 }
 
 
-const P = ICON_BLUE;
-const R = ICON_RED;
-const G = ICON_YELLOW;
+const P = "#3E03B3";
+const R = "#5D900F";
+const G = "#5D900F";
 
 function Skeleton({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700/60 ${className}`} />;
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
-  UMUM: P, AKADEMIK: G, EKSKUL: G, DARURAT: R,
+  UMUM: P, AKADEMIK: "#3E03B3", EKSKUL: G, DARURAT: R,
 };
 const kColor = (k: string) => KATEGORI_COLOR[k] ?? P;
 
@@ -60,14 +59,14 @@ function SectionCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] ${className}`}
     >
       <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-slate-700/40">
         <div className="flex items-center gap-2.5">
           {Icon && (
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-              style={iconSoft(iconColor)}>
-              <Icon size={14} />
+              style={{ background: `${iconColor}18` }}>
+              <Icon size={14} style={{ color: iconColor }} />
             </div>
           )}
           <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{title}</span>
@@ -115,7 +114,7 @@ export default function GuruDashboardPage() {
   if (loading) return (
     <div className="space-y-5">
       <Skeleton className="h-28 rounded-3xl" />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{[0,1,2,3].map(i => <Skeleton key={i} className="h-28" />)}</div>
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">{[0,1,2,3].map(i => <Skeleton key={i} className="h-28" />)}</div>
       <div className="grid grid-cols-12 gap-4">
         <Skeleton className="col-span-12 h-72 xl:col-span-4" />
         <Skeleton className="col-span-12 h-72 xl:col-span-8" />
@@ -129,7 +128,7 @@ export default function GuruDashboardPage() {
 
   if (error) return (
     <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-      <AlertCircle size={40} className="text-[#0540F2]" />
+      <AlertCircle size={40} className="text-[#5D900F] dark:text-[#A1F919]" />
       <p className="text-sm text-slate-500 dark:text-slate-400">{error}</p>
       <button onClick={load} className="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white"
         style={{ backgroundColor: P }}>
@@ -152,11 +151,9 @@ export default function GuruDashboardPage() {
       label: "Absensi Harian",
       value: data.kehadiran.hadir,
       suffix: " hadir",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: user.nama,
-      footerRightLabel: "Guru",
-      gradient: "#0540F2",
-      onLime: false,
+      gradient: "#00AAFA",
       icon: ClipboardCheck,
     },
     {
@@ -164,11 +161,9 @@ export default function GuruDashboardPage() {
       label: "Siswa Diampu",
       value: data.siswaAmpu,
       suffix: " siswa",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: user.nama,
-      footerRightLabel: "Guru",
-      gradient: "#F2CB05",
-      onLime: true,
+      gradient: "#A1F919",
       icon: Users,
     },
     {
@@ -176,11 +171,9 @@ export default function GuruDashboardPage() {
       label: "Kelas Wali",
       value: kelasWali.length,
       suffix: " kelas",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: user.nama,
-      footerRightLabel: "Guru",
-      gradient: "#F2CB05",
-      onLime: false,
+      gradient: "#3E03B3",
       icon: GraduationCap,
     },
     {
@@ -188,20 +181,20 @@ export default function GuruDashboardPage() {
       label: "Pengumuman",
       value: data.pengumuman.length,
       suffix: " info",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: user.nama,
-      footerRightLabel: "Guru",
-      gradient: "#056CF2",
-      onLime: false,
+      gradient: "#A1F919",
       icon: Megaphone,
     },
-  ] as const;
+  ];
 
   return (
     <>
     <div className="hidden space-y-5 lg:block">
 
-      <GreetingHero nama={user.nama} role={user.role} />
+      <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+        <GreetingHero nama={user.nama} role={user.role} />
+      </motion.div>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatsCard icon={Users}         label="Siswa Diampu" value={data.siswaAmpu}        sub="Di kelas yang Anda ampu" index={0} delay={0.05} />
@@ -215,7 +208,7 @@ export default function GuruDashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="col-span-12 flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] xl:col-span-4"
+          className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-4"
         >
           <h2 className="text-base font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi absensi kelas wali hari ini</p>
@@ -228,7 +221,7 @@ export default function GuruDashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="col-span-12 flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] xl:col-span-8"
+          className="col-span-12 flex flex-col rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-8"
         >
           <div className="mb-3 flex items-start justify-between">
             <div>
@@ -240,7 +233,7 @@ export default function GuruDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#0540F2" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#A1F919" }} />Total
               </span>
             </div>
           </div>
@@ -254,7 +247,7 @@ export default function GuruDashboardPage() {
         </motion.div>
       </div>
 
-      <QuickAccessGrid cards={CARDS} />
+      <QuickAccessGrid cards={CARDS.map((c) => ({ ...c, footerRightLabel: "Guru" }))} />
 
       <div className="grid grid-cols-12 gap-4 md:gap-5">
 
@@ -271,7 +264,7 @@ export default function GuruDashboardPage() {
                   transition={{ delay: 0.5 + i * 0.06 }}
                   className="flex items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/30">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                    style={{ background: "#0D1240" }}>
+                    style={{ background: "#3E03B3" }}>
                     {k.nama.charAt(0)}
                   </div>
                   <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{k.nama}</p>
@@ -281,12 +274,12 @@ export default function GuruDashboardPage() {
           )}
         </SectionCard>
 
-        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={G}
+        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={R}
           action={
             <div className="flex items-center gap-2">
               {data.pengumuman.length > 0 &&
                 <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
-                  style={iconSoft(G)}>{data.pengumuman.length}</span>
+                  style={{ background: `${R}18`, color: R }}>{data.pengumuman.length}</span>
               }
               <ViewAll href="/guru/pengumuman" />
             </div>
@@ -304,8 +297,8 @@ export default function GuruDashboardPage() {
                   className="group relative flex cursor-pointer items-center gap-3 overflow-hidden px-5 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-700/20">
                   <div className="absolute inset-y-0 left-0 w-0.5 rounded-r" style={{ backgroundColor: kColor(p.kategori) }} />
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={iconSoft(iconColor(i))}>
-                    <Bell size={14} />
+                    style={{ background: `${kColor(p.kategori)}18` }}>
+                    <Bell size={14} style={{ color: kColor(p.kategori) }} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
@@ -318,7 +311,7 @@ export default function GuruDashboardPage() {
                     </div>
                   </div>
                   <span className="shrink-0 rounded-lg px-2 py-0.5 text-[9px] font-bold"
-                    style={iconSoft(kColor(p.kategori))}>{p.kategori}</span>
+                    style={{ background: `${kColor(p.kategori)}18`, color: kColor(p.kategori) }}>{p.kategori}</span>
                 </motion.li>
               ))}
             </ul>
@@ -329,15 +322,15 @@ export default function GuruDashboardPage() {
     </div>
 
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
-      <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px] bg-primary" />
+      <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px]" style={{ background: "#3E03B3" }} />
 
       <div className="relative z-10 space-y-5 p-4">
 
-      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(5,64,242,0.35)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(62,3,179,0.35)] dark:bg-[#1E293B]">
         <Link
           href="/guru/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-          style={{ background: `linear-gradient(135deg, ${P}, #04198C)` }}
+          style={{ background: `linear-gradient(135deg, ${P}, #00AAFA)` }}
         >
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />
@@ -362,11 +355,11 @@ export default function GuruDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/guru/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
-            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, color: ICON_YELLOW, dark: true },
-            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, color: ICON_BLUE },
-            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_YELLOW, dark: true },
-            { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_BLUE, badge: data.pengumuman.length },
+            { href: "/guru/materi", label: "Materi", icon: BookOpen, tone: "indigo" as const },
+            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, tone: "emerald" as const },
+            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, tone: "amber" as const },
+            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "violet" as const },
+            { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "sky" as const, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -375,13 +368,10 @@ export default function GuruDashboardPage() {
             >
               <Link href={s.href} className="flex flex-col items-center gap-1.5">
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl"
-                  style={{
-                    background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${s.color}`,
-                    boxShadow: `0 5px 10px -3px ${s.color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-                  }}>
-                  <s.icon size={19} style={{ color: s.dark ? "#0B0940" : "#fff" }} />
+                  style={icon3dStyle(s.tone)}>
+                  <s.icon size={19} style={{ color: "#fff" }} />
                   {!!s.badge && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A1F919] px-1 text-[9px] font-bold text-black shadow-sm">
                       {s.badge}
                     </span>
                   )}
@@ -400,32 +390,27 @@ export default function GuruDashboardPage() {
           { icon: TrendingUp, label: "Hadir", value: hadirCount },
           { icon: Calendar, label: "% Hadir", value: `${data.kehadiran.persen}%` },
         ].map((s, i) => {
-          const color = WALLET_GRADIENTS[i];
-          const onLime = WALLET_ON_LIME[i];
           return (
             <motion.div key={s.label}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.4 + i * 0.05 }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-800"
+              className="flex items-center gap-2.5 rounded-2xl bg-white p-3 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.08)] dark:bg-[#1E293B]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                style={{
-                  background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${color}`,
-                  boxShadow: `0 5px 10px -3px ${color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-                }}>
-                <s.icon size={16} style={{ color: onLime ? "#1c2434" : "#fff" }} />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                style={icon3dStyle(toneAt(i))}>
+                <s.icon size={17} style={{ color: "#fff" }} />
               </span>
               <div className="flex min-w-0 items-baseline gap-1.5">
                 <p className="text-sm font-extrabold leading-none text-slate-800 dark:text-white">{s.value}</p>
-                <p className="truncate text-[10px] leading-none text-slate-400 dark:text-slate-500">{s.label}</p>
+                <p className="truncate text-[10px] leading-none text-slate-500 dark:text-slate-400">{s.label}</p>
               </div>
             </motion.div>
           );
         })}
       </div>
 
-      <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <h2 className="text-sm font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi absensi kelas wali hari ini</p>
         <StatisticRainbow
@@ -434,7 +419,7 @@ export default function GuruDashboardPage() {
         />
       </div>
 
-      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <div className="flex items-center justify-between px-5 pt-5">
           <h2 className="text-sm font-bold text-slate-800 dark:text-white">Kelas Wali Saya</h2>
         </div>
@@ -445,7 +430,7 @@ export default function GuruDashboardPage() {
             {kelasWali.map((k) => (
               <li key={k.id} className="flex items-center gap-3 px-5 py-3.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                  style={{ background: "#0D1240" }}>
+                  style={{ background: "#3E03B3" }}>
                   {k.nama.charAt(0)}
                 </div>
                 <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{k.nama}</p>
@@ -455,7 +440,7 @@ export default function GuruDashboardPage() {
         )}
       </div>
 
-      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <div className="flex items-center justify-between px-5 pt-5">
           <h2 className="text-sm font-bold text-slate-800 dark:text-white">Pengumuman Terbaru</h2>
           <ViewAll href="/guru/pengumuman" />
@@ -464,12 +449,12 @@ export default function GuruDashboardPage() {
           <p className="px-5 py-8 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada pengumuman</p>
         ) : (
           <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-700/40">
-            {data.pengumuman.slice(0, 3).map((p, i) => (
+            {data.pengumuman.slice(0, 3).map((p) => (
               <li key={p.id}
                 onClick={() => setSelectedSlug(p.slug)}
                 className="flex cursor-pointer items-center gap-3 px-5 py-3.5 active:bg-slate-50 dark:active:bg-slate-700/20">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(iconColor(i))}>
-                  <Bell size={14} />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${kColor(p.kategori)}18` }}>
+                  <Bell size={14} style={{ color: kColor(p.kategori) }} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>

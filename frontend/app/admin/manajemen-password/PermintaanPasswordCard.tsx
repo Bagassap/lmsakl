@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import { Avatar } from "@/components/shared/Avatar";
-import { iconSoft } from "@/lib/iconPalette";
 
 export type PasswordResetRequest = {
   id: string;
@@ -67,11 +66,7 @@ export function PermintaanPasswordCard({
   return (
     <div className="flex flex-1 flex-col p-5">
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-          style={{
-            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2",
-            boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
-          }}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
           <Inbox size={18} />
         </span>
         <div>
@@ -82,7 +77,7 @@ export function PermintaanPasswordCard({
 
       <div className="grid grid-cols-2 gap-2.5">
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={iconSoft("#F2CB05")}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B31A", color: "#3E03B3" }}>
             <Clock size={15} />
           </span>
           <div className="min-w-0">
@@ -91,7 +86,7 @@ export function PermintaanPasswordCard({
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={iconSoft("#0540F2")}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#5D900F1A", color: "#5D900F" }}>
             <CheckCircle2 size={15} />
           </span>
           <div className="min-w-0">
@@ -104,22 +99,22 @@ export function PermintaanPasswordCard({
       <div className="mt-3 flex-1 space-y-2 overflow-y-auto border-t border-slate-100 pt-3 dark:border-slate-700/50" style={{ maxHeight: 280 }}>
         {loading ? (
           <div className="flex items-center justify-center py-6">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#3E03B3] border-t-violet-500" />
           </div>
         ) : pending.length === 0 ? (
           <div className="flex flex-col items-center gap-1.5 py-6 text-center">
-            <CheckCircle2 size={20} className="text-[#0540F2]" />
+            <CheckCircle2 size={20} className="text-[#5D900F] dark:text-[#A1F919]" />
             <p className="text-xs font-medium text-slate-400 dark:text-slate-500">Tidak ada permintaan pending</p>
           </div>
         ) : (
           pending.map((r) => (
-            <div key={r.id} className="rounded-xl border-l-4 border-[#2A6AFF] bg-[#FCF0F1]/50 p-2.5 dark:bg-[#5C1420]/10">
+            <div key={r.id} className="rounded-xl border-l-4 border-[#A1F919] bg-[#F6FEE8]/50 p-2.5 dark:bg-[#000000]/10">
               <div className="flex items-start gap-2">
                 <Avatar
                   src={r.user?.fotoProfil}
                   nama={r.namaPengaju}
                   sizePx={30}
-                  fallbackBg={r.user ? (r.user.role === "SISWA" ? "#056CF2" : "#0D1240") : "linear-gradient(135deg,#94a3b8,#64748b)"}
+                  fallbackBg={r.user ? (r.user.role === "SISWA" ? "#3E03B3" : "#3E03B3") : "#94a3b8"}
                   textClassName="text-[10px] font-bold"
                 />
                 <div className="min-w-0 flex-1">
@@ -137,7 +132,8 @@ export function PermintaanPasswordCard({
               <div className="mt-2 flex items-center gap-1.5">
                 {r.user && (
                   <button onClick={() => onProcess(r)}
-                    className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-primary px-2 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all hover:brightness-95">
+                    className="flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-all hover:brightness-95"
+                    style={{ background: "#00AAFA" }}>
                     <KeyRound size={11} /> Proses
                   </button>
                 )}
@@ -183,9 +179,9 @@ export function PermintaanPasswordCard({
                 <>
                   <div className="flex-1 space-y-2 overflow-y-auto">
                     {pagedRiwayat.map((r) => (
-                      <div key={r.id} className="flex flex-col gap-2 rounded-xl border-l-4 border-[#6B93FF] bg-slate-50 p-3 dark:bg-slate-700/30 sm:flex-row sm:items-center sm:justify-between">
+                      <div key={r.id} className="flex flex-col gap-2 rounded-xl border-l-4 border-[#A1F919] bg-slate-50 p-3 dark:bg-slate-700/30 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex min-w-0 items-center gap-3">
-                          <Avatar src={r.user?.fotoProfil} nama={r.namaPengaju} sizePx={32} fallbackBg="linear-gradient(135deg,#94a3b8,#64748b)" textClassName="text-xs font-bold" />
+                          <Avatar src={r.user?.fotoProfil} nama={r.namaPengaju} sizePx={32} fallbackBg="#94a3b8" textClassName="text-xs font-bold" />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <p className="text-sm font-semibold text-slate-800 dark:text-white">{r.namaPengaju}</p>

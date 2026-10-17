@@ -2,16 +2,15 @@ import { LoginCard } from "./LoginCard";
 
 export default function LoginPage() {
   return (
-    <main className="relative flex min-h-[100dvh] items-end justify-center overflow-hidden bg-[#0540F2] sm:items-center sm:bg-[#FEF3C7] sm:px-6 sm:py-12">
+    <main className="relative flex min-h-[100dvh] items-end justify-center overflow-hidden bg-[#3E03B3] sm:items-center sm:bg-[#FFFFFF] sm:px-6 sm:py-12">
       <div
-        className="pointer-events-none absolute -left-32 -top-32 hidden h-96 w-96 rounded-full blur-3xl sm:block"
-        style={{ background: "radial-gradient(circle, rgba(5,64,242,0.16), transparent 70%)" }}
+        className="pointer-events-none absolute inset-0 hidden sm:block"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(62,3,179,0.045) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
       />
-      <div
-        className="pointer-events-none absolute -bottom-32 -right-24 hidden h-96 w-96 rounded-full blur-3xl sm:block"
-        style={{ background: "radial-gradient(circle, rgba(185,28,28,0.14), transparent 70%)" }}
-      />
-
       <LoginCard />
     </main>
   );

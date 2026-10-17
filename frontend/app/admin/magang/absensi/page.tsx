@@ -19,9 +19,9 @@ import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
 import { Avatar } from "@/components/shared/Avatar";
 import { MobileDatePicker } from "@/components/shared/MobileDatePicker";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
-import { STATUS_CFG, PULANG_CFG, WALLET_GRADIENTS, WALLET_ON_LIME, WALLET_ON_TEXT, MONTH_NAMES, RANGE_MODE_CARDS, reportCardFg, todayJakarta, formatTgl, formatTglSlash, avatarColor } from "@/components/absensi-harian/shared";
+import { STATUS_CFG, PULANG_CFG, WALLET_GRADIENTS, WALLET_ON_TEXT, MONTH_NAMES, RANGE_MODE_CARDS, todayJakarta, formatTgl, formatTglSlash, avatarColor } from "@/components/absensi-harian/shared";
+import { OptionCard3D } from "@/components/shared/Icon3D";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi, RekapTempat, TempatMagang } from "@/components/absensi-magang/types";
-import { iconFg } from "@/lib/iconPalette";
 
 function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
   const toast = useToast();
@@ -58,13 +58,13 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: "#04198C" }}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0540F2]">
+        style={{ background: "#A1F919" }}>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#5D900F] dark:text-[#A1F919]">
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
-          <p className="truncate text-sm font-extrabold text-white">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
-          <p className="truncate text-[10.5px] font-semibold text-white">
+          <p className="truncate text-sm font-extrabold text-black">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
+          <p className="truncate text-[10.5px] font-semibold text-black/70">
             {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
           </p>
         </div>
@@ -74,13 +74,13 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
 
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
-      className="flex w-full items-center gap-2.5 rounded-2xl border-2 border-transparent bg-[#FCF0F1] px-4 py-3 text-left transition-all hover:border-[#E0E8FF] disabled:cursor-default disabled:opacity-50 dark:bg-[#5C1420]/15 dark:hover:border-[#5C1420]/60">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+      className="flex w-full items-center gap-2.5 rounded-2xl border-2 border-transparent bg-[#F6FEE8] px-4 py-3 text-left transition-all hover:border-[#F6FEE8] disabled:cursor-default disabled:opacity-50 dark:bg-[#48700B]/15 dark:hover:border-[#48700B]/60">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#A1F919] text-black">
         {sent ? <Check size={15} /> : <Bell size={15} />}
       </span>
       <div className="min-w-0">
-        <p className="truncate text-sm font-bold text-[#04198C] dark:text-[#2A6AFF]">{sent ? "Terkirim!" : "Kirim Pengingat Absen PKL (Semua Tempat)"}</p>
-        <p className="truncate text-[11px] font-semibold text-[#C22540] dark:text-[#2A6AFF]/80">
+        <p className="truncate text-sm font-bold text-[#48700B] dark:text-[#A1F919]">{sent ? "Terkirim!" : "Kirim Pengingat Absen PKL (Semua Tempat)"}</p>
+        <p className="truncate text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]/80">
           {belum.length > 0 ? `${belum.length} siswa belum absen di seluruh tempat PKL` : "Semua siswa PKL sudah absen"}
         </p>
       </div>
@@ -91,7 +91,7 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
 function KehadiranSlimCard({ hadirPct, tempatNama, onClick }: { hadirPct: number; tempatNama?: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick}
-      className="flex w-full flex-col rounded-3xl bg-white p-4 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98] dark:bg-[#1c2434]">
+      className="flex w-full flex-col rounded-3xl bg-white p-4 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98] dark:bg-[#1E293B]">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate text-[11px] font-semibold text-slate-400 dark:text-slate-500">
@@ -100,14 +100,14 @@ function KehadiranSlimCard({ hadirPct, tempatNama, onClick }: { hadirPct: number
           <p className="mt-0.5 text-2xl font-black text-slate-800 dark:text-white">{hadirPct}%</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-white" style={{ background: "#3E03B3" }}>
             <TrendingUp size={18} />
           </span>
           <ArrowRight size={16} className="text-slate-300" />
         </div>
       </div>
       <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${hadirPct}%` }} />
+        <div className="h-full rounded-full transition-all" style={{ width: `${hadirPct}%`, background: "#3E03B3" }} />
       </div>
     </button>
   );
@@ -124,7 +124,7 @@ function StatusRingRow({ label, icon: Icon, value, total, color, onClick }: {
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-2 text-left">
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
         <svg viewBox="0 0 36 36" className="h-10 w-10 -rotate-90">
-          <circle cx="18" cy="18" r={r} stroke="#F0F4FF" strokeWidth="4" fill="none" />
+          <circle cx="18" cy="18" r={r} stroke="#FFFFFF" strokeWidth="4" fill="none" />
           <circle cx="18" cy="18" r={r} stroke={color} strokeWidth="4" fill="none"
             strokeDasharray={`${dash} ${circumference - dash}`} strokeLinecap="round" />
         </svg>
@@ -216,7 +216,7 @@ function MobileSiswaCard({
                   className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all disabled:cursor-wait disabled:opacity-50"
                   style={{
                     backgroundColor: active ? cfg.bg : "transparent",
-                    color: active ? cfg.text : "#94a3b8",
+                    color: active ? cfg.clr : "#94a3b8",
                     borderColor: active ? cfg.clr + "60" : "#e2e8f040",
                   }}>
                   {cfg.label}
@@ -243,7 +243,7 @@ function MobileSiswaCard({
         )}
         {hasDok && (
           <button onClick={openDokumen}
-            className="flex items-center gap-1 rounded-lg bg-primary px-2 py-1 text-[10px] font-bold text-white">
+            className="flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold text-white" style={{ background: "#3E03B3" }}>
             <Eye size={10} /> Lihat
           </button>
         )}
@@ -337,7 +337,7 @@ export default function AdminMagangAbsensiPage() {
 
   const hadirPct = total > 0 ? Math.round((rekap.HADIR / total) * 100) : 0;
   const filterOptions: { key: FilterAbsensi | null; label: string; icon: React.ElementType; count: number; color: string }[] = [
-    { key: null, label: "Semua", icon: Users, count: total, color: "#F2CB05" },
+    { key: null, label: "Semua", icon: Users, count: total, color: "#334155" },
     { key: "HADIR", label: "Hadir", icon: STATUS_CFG.HADIR.icon, count: rekap.HADIR, color: STATUS_CFG.HADIR.clr },
     { key: "IZIN", label: "Izin", icon: STATUS_CFG.IZIN.icon, count: rekap.IZIN, color: STATUS_CFG.IZIN.clr },
     { key: "SAKIT", label: "Sakit", icon: STATUS_CFG.SAKIT.icon, count: rekap.SAKIT, color: STATUS_CFG.SAKIT.clr },
@@ -349,14 +349,17 @@ export default function AdminMagangAbsensiPage() {
     <>
       <div className="hidden space-y-5 p-1 lg:block">
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-          <div className="relative flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
-              <ClipboardCheck size={22} className="text-white sm:hidden" />
-              <ClipboardCheck size={26} className="hidden text-white sm:block" />
-            </div>
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Presensi PKL</span>
-              <h1 className="text-xl font-extrabold leading-tight text-slate-800 dark:text-white sm:text-2xl">Absensi PKL</h1>
+          <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
+                style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+                <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
+                <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
+              </div>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Presensi PKL</span>
+                <h1 className="text-xl font-extrabold leading-tight text-slate-800 dark:text-white sm:text-2xl">Absensi PKL</h1>
+              </div>
             </div>
           </div>
         </div>
@@ -393,22 +396,22 @@ export default function AdminMagangAbsensiPage() {
                     const s = tempatStat(t);
                     const isSelected = t.id === selectedId;
                     const idx = s.idx % WALLET_GRADIENTS.length;
-                    const gradient = WALLET_GRADIENTS[idx];
-                    const onLime = WALLET_ON_LIME[idx];
+                    const bg = WALLET_GRADIENTS[idx];
                     const onText = WALLET_ON_TEXT[idx];
                     return (
                       <button type="button" key={t.id} onClick={() => setSelectedId(t.id)}
-                        className={`relative flex h-40 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99] ${onLime ? "text-black" : "text-white"}`}
+                        className="relative flex h-40 flex-col justify-between overflow-hidden rounded-2xl px-4 py-4 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
                         style={{
-                          background: gradient,
-                          boxShadow: isSelected ? `0 8px 24px ${gradient}59` : "0 8px 24px rgba(0,0,0,0.15)",
+                          background: bg,
+                          color: onText,
+                          boxShadow: isSelected ? `0 8px 24px ${bg}59` : "0 8px 24px rgba(0,0,0,0.15)",
                           outline: isSelected ? `2px solid ${onText}` : "2px solid transparent",
                           outlineOffset: "3px",
                         }}>
                         <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full" style={{ backgroundColor: `${onText}1a` }} />
 
                         <div className="relative flex items-center justify-between">
-                          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl ${onLime ? "bg-black/15" : "bg-white/20"}`}>
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: `${onText}33` }}>
                             <Briefcase size={16} />
                           </span>
                           <span className="text-[11px] font-bold tabular-nums" style={{ color: `${onText}CC` }}>{s.pct}%</span>
@@ -416,7 +419,7 @@ export default function AdminMagangAbsensiPage() {
 
                         <div className="relative">
                           <p className="truncate text-lg font-black leading-tight">{t.namaTempat}</p>
-                          <p className={`mt-0.5 truncate text-[11px] font-medium ${onLime ? "text-black/70" : "text-white/75"}`}>
+                          <p className="mt-0.5 truncate text-[11px] font-medium" style={{ color: `${onText}BF` }}>
                             {s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}
                           </p>
                           <div className="mt-2 h-1.5 w-full rounded-full" style={{ backgroundColor: `${onText}33` }}>
@@ -476,8 +479,8 @@ export default function AdminMagangAbsensiPage() {
                   <button key={String(opt.key)} type="button"
                     onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                     className="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-5 sm:py-2.5 sm:text-sm"
-                    style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : {}}>
-                    <span className={`flex items-center gap-1 sm:gap-2 ${active ? "" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
+                    style={active ? { backgroundColor: opt.color, color: "#fff" } : {}}>
+                    <span className={`flex items-center gap-1 sm:gap-2 ${active ? "text-white" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
                       <opt.icon size={13} className="sm:hidden" />
                       <opt.icon size={16} className="hidden sm:block" />
                       {opt.label}
@@ -492,15 +495,15 @@ export default function AdminMagangAbsensiPage() {
 
             <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-[11px] dark:border-slate-700">
               <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                <Users size={12} className="text-primary" />
+                <Users size={12} className="text-[#3E03B3]" />
                 Total {total} siswa
               </span>
               <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                <TrendingUp size={12} className="text-primary" />
+                <TrendingUp size={12} className="text-[#3E03B3]" />
                 Kehadiran {hadirPct}%
               </span>
               <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                <LogOut size={12} className="text-primary" />
+                <LogOut size={12} className="text-[#3E03B3]" />
                 Sudah pulang {pulangCount} siswa
               </span>
             </div>
@@ -529,7 +532,7 @@ export default function AdminMagangAbsensiPage() {
 
           <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
                 <FileText size={18} />
               </span>
               <div>
@@ -537,36 +540,27 @@ export default function AdminMagangAbsensiPage() {
                 <p className="text-[11px] text-slate-400 dark:text-slate-500">Ekspor rekap absensi PKL ke PDF/Excel</p>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2">
-              {RANGE_MODE_CARDS.map((opt) => {
-                const active = exportRange.rangeMode === opt.key;
-                const fg = reportCardFg(opt.gradient);
-                return (
-                  <button key={opt.key} type="button" onClick={() => exportRange.setRangeMode(opt.key)}
-                    className="flex flex-col items-center gap-1 rounded-xl px-2 py-3 text-center shadow-sm transition-all"
-                    style={{ background: opt.gradient, color: fg, opacity: active ? 1 : 0.55, outline: active ? `2px solid ${fg}` : "2px solid transparent", outlineOffset: active ? "2px" : "0" }}>
-                    <opt.icon size={16} />
-                    <span className="text-[11px] font-bold">{opt.label}</span>
-                    <span className="text-[9px] leading-tight" style={{ color: `${fg}BF` }}>{opt.caption}</span>
-                  </button>
-                );
-              })}
+            <div className="grid grid-cols-1 gap-2">
+              {RANGE_MODE_CARDS.map((opt) => (
+                <OptionCard3D key={opt.key} icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
+                  active={exportRange.rangeMode === opt.key} onClick={() => exportRange.setRangeMode(opt.key)} />
+              ))}
             </div>
 
             {exportRange.rangeMode === "mingguan" && (
               <input type="date" value={exportRange.weekAnchor} onChange={(e) => exportRange.setWeekAnchor(e.target.value)}
                 title={`Minggu: ${formatTgl(exportRange.weekRange.start)} – ${formatTgl(exportRange.weekRange.end)}`}
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
             )}
 
             {exportRange.rangeMode === "bulanan" && (
               <div className="mt-2 flex items-center gap-1.5">
                 <select value={exportRange.bulan} onChange={(e) => exportRange.setBulan(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
                   {MONTH_NAMES.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
                 </select>
                 <select value={exportRange.tahun} onChange={(e) => exportRange.setTahun(Number(e.target.value))}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
                   {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map((y) => <option key={y} value={y}>{y}</option>)}
                 </select>
               </div>
@@ -576,14 +570,14 @@ export default function AdminMagangAbsensiPage() {
               <ExportButtons tempatMagangId={selectedId} tempatNama={selected?.tempatMagang.namaTempat ?? "Tempat"} range={exportRange.range} siswaList={siswaList} />
             </div>
             <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-              <Download size={11} className="shrink-0 text-primary" />
+              <Download size={11} className="shrink-0 text-[#3E03B3]" />
               Pilih rentang waktu, lalu klik salah satu tombol ekspor
             </p>
           </div>
         </div>
       </div>
 
-      <div className="relative -m-4 lg:hidden" style={{ background: "#0540F2" }}>
+      <div className="relative -m-4 lg:hidden" style={{ background: "#3E03B3" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/admin/dashboard")}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -592,9 +586,9 @@ export default function AdminMagangAbsensiPage() {
           <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">Absensi PKL</h1>
         </div>
 
-        <div className="space-y-4 rounded-t-[28px] bg-surface p-4 dark:bg-[#1c2434]">
+        <div className="space-y-4 rounded-t-[28px] bg-[#FFFFFF] p-4 dark:bg-[#1E293B]">
 
-          <div className="flex items-center gap-2 rounded-3xl bg-white p-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+          <div className="flex items-center gap-2 rounded-3xl bg-white p-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
             <button type="button" onClick={() => setTempatPickerOpen(true)}
               className="flex h-11 min-w-0 flex-1 items-center justify-between rounded-xl bg-slate-50 px-3 text-left dark:bg-slate-700/40">
               <span className="truncate text-sm font-bold text-slate-700 dark:text-slate-200">
@@ -609,11 +603,11 @@ export default function AdminMagangAbsensiPage() {
 
           <div className="grid grid-cols-2 gap-2.5">
             <FlatStatTile icon={ClipboardCheck} value={`${sudahAbsen}/${total}`} label="Progres Absen"
-              bg="#04198C" fg="#FFFFFF" />
+              bg="#00AAFA" fg="#FFFFFF" />
             <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} bold />
           </div>
 
-          <div className="rounded-3xl bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+          <div className="rounded-3xl bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
             <p className="text-[12.5px] font-bold text-slate-800 dark:text-white">Rincian Status</p>
             <div className="mt-1 divide-y divide-slate-100 dark:divide-slate-700/40">
               <StatusRingRow label="Hadir" icon={STATUS_CFG.HADIR.icon} value={rekap.HADIR} total={total}
@@ -641,7 +635,7 @@ export default function AdminMagangAbsensiPage() {
                 onClick={() => setTempatPickerOpen(false)} />
               <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
                 transition={{ type: "spring", damping: 28, stiffness: 300 }}
-                className="relative z-10 flex w-full flex-col overflow-hidden rounded-t-3xl bg-white dark:bg-[#1c2434]"
+                className="relative z-10 flex w-full flex-col overflow-hidden rounded-t-3xl bg-white dark:bg-[#1E293B]"
                 style={{ maxHeight: "80vh" }}>
                 <div className="flex items-center justify-between px-5 pt-5">
                   <h3 className="text-base font-extrabold text-slate-800 dark:text-white">Pilih Tempat PKL</h3>
@@ -658,14 +652,15 @@ export default function AdminMagangAbsensiPage() {
                       <button key={t.id} type="button"
                         onClick={() => { setSelectedId(t.id); setTempatPickerOpen(false); }}
                         className="flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left transition-colors"
-                        style={isSelected ? { background: "#E0E8FF" } : undefined}>
+                        style={isSelected ? { background: "#F1EDFA" } : undefined}>
                         <div className="min-w-0">
                           <p className={`truncate text-sm font-bold ${isSelected ? "" : "text-slate-800 dark:text-slate-100"}`}
-                            style={isSelected ? { color: "#0540F2" } : undefined}>{t.namaTempat}</p>
+                            style={isSelected ? { color: "#3E03B3" } : undefined}>{t.namaTempat}</p>
                           <p className="truncate text-[11px] text-slate-400">{s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}</p>
                         </div>
-                        <span className="shrink-0 rounded-lg px-2 py-1 text-xs font-bold"
-                          style={{ color: isSelected ? "#0540F2" : "#64748B", background: isSelected ? "#E0E8FF" : "#F1F5F9" }}>
+                        <span className={`shrink-0 rounded-lg px-2 py-1 text-xs font-bold ${
+                            isSelected ? "bg-[#F1EDFA] text-[#3E03B3] dark:bg-[#3E03B3]/30 dark:text-[#C4B5FD]" : "bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-300"
+                          }`}>
                           {s.pct}%
                         </span>
                       </button>
@@ -684,8 +679,8 @@ export default function AdminMagangAbsensiPage() {
           {statusPageOpen && (
             <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed inset-0 z-50 flex flex-col bg-surface dark:bg-[#1c2434]">
-              <div className="shrink-0 bg-primary pb-3 pt-4">
+              className="fixed inset-0 z-50 flex flex-col bg-[#FFFFFF] dark:bg-[#1E293B]">
+              <div className="shrink-0 pb-3 pt-4" style={{ background: "#3E03B3" }}>
                 <div className="relative flex items-center justify-between px-4">
                   <button type="button" onClick={() => setStatusPageOpen(false)}
                     className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -695,7 +690,7 @@ export default function AdminMagangAbsensiPage() {
                     Status Kehadiran <span className="font-medium text-white/70">({total})</span>
                   </h1>
                   <button type="button" onClick={() => setLaporanOpen(true)}
-                    className="relative z-10 flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-primary active:scale-95">
+                    className="relative z-10 flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 active:scale-95" style={{ color: "#3E03B3" }}>
                     <Download size={12} />
                     <span className="text-[11px] font-bold">Unduh</span>
                   </button>
@@ -710,9 +705,9 @@ export default function AdminMagangAbsensiPage() {
                       <button key={String(opt.key)} type="button"
                         onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                         className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors"
-                        style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : { backgroundColor: "#fff" }}>
-                        <opt.icon size={13} className={active ? "" : "text-slate-400"} />
-                        <span className={active ? "" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
+                        style={active ? { backgroundColor: opt.color, color: "#fff" } : { backgroundColor: "#fff" }}>
+                        <opt.icon size={13} className={active ? "text-white" : "text-slate-400"} />
+                        <span className={active ? "text-white" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
                         <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold dark:bg-slate-700"
                           style={active ? { color: opt.color } : undefined}>
                           {opt.count}
@@ -722,7 +717,7 @@ export default function AdminMagangAbsensiPage() {
                   })}
                 </div>
 
-                <div className="mt-3 overflow-hidden rounded-3xl bg-white dark:bg-[#1c2434]">
+                <div className="mt-3 overflow-hidden rounded-3xl bg-white dark:bg-[#1E293B]">
                   {loading ? (
                     <div className="space-y-3 p-4">
                       {Array.from({ length: 4 }).map((_, i) => (
@@ -750,7 +745,7 @@ export default function AdminMagangAbsensiPage() {
                 </div>
 
                 {filteredSiswa.length > 0 && (
-                  <div className="mt-3 space-y-2 rounded-2xl bg-white px-4 py-3 dark:bg-[#1c2434]">
+                  <div className="mt-3 space-y-2 rounded-2xl bg-white px-4 py-3 dark:bg-[#1E293B]">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs text-slate-400 dark:text-slate-500">{tableStart}–{tableEnd} dari {filteredSiswa.length}</span>
                       <PageSizeToggle value={tablePageSize} onChange={setTablePageSize} />
@@ -786,11 +781,11 @@ export default function AdminMagangAbsensiPage() {
                 onClick={() => setLaporanOpen(false)} />
               <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
                 transition={{ type: "spring", damping: 28, stiffness: 300 }}
-                className="relative z-10 flex w-full flex-col overflow-hidden rounded-t-3xl bg-white dark:bg-[#1c2434]"
+                className="relative z-10 flex w-full flex-col overflow-hidden rounded-t-3xl bg-white dark:bg-[#1E293B]"
                 style={{ maxHeight: "88vh" }}>
                 <div className="flex items-center justify-between px-5 pt-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
                       <FileText size={16} />
                     </span>
                     <div>
@@ -805,36 +800,27 @@ export default function AdminMagangAbsensiPage() {
                 </div>
 
                 <div className="overflow-y-auto px-5 pb-6 pt-4">
-                  <div className="grid grid-cols-3 gap-2">
-                    {RANGE_MODE_CARDS.map((opt) => {
-                      const active = exportRange.rangeMode === opt.key;
-                      const fg = reportCardFg(opt.gradient);
-                      return (
-                        <button key={opt.key} type="button" onClick={() => exportRange.setRangeMode(opt.key)}
-                          className={`flex flex-col items-center gap-1 rounded-xl px-2 py-3 text-center transition-all ${active ? "shadow-sm" : "bg-slate-100 dark:bg-slate-700/50"}`}
-                          style={active ? { background: opt.gradient, color: fg } : { color: "#94A3B8" }}>
-                          <opt.icon size={16} />
-                          <span className="text-[11px] font-bold">{opt.label}</span>
-                          <span className="text-[9px] leading-tight" style={active ? { color: fg } : { color: "#94A3B8" }}>{opt.caption}</span>
-                        </button>
-                      );
-                    })}
+                  <div className="grid grid-cols-1 gap-2">
+                    {RANGE_MODE_CARDS.map((opt) => (
+                      <OptionCard3D key={opt.key} icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
+                        active={exportRange.rangeMode === opt.key} onClick={() => exportRange.setRangeMode(opt.key)} />
+                    ))}
                   </div>
 
                   {exportRange.rangeMode === "mingguan" && (
                     <input type="date" value={exportRange.weekAnchor} onChange={(e) => exportRange.setWeekAnchor(e.target.value)}
                       title={`Minggu: ${formatTgl(exportRange.weekRange.start)} – ${formatTgl(exportRange.weekRange.end)}`}
-                      className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
+                      className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
                   )}
 
                   {exportRange.rangeMode === "bulanan" && (
                     <div className="mt-3 flex items-center gap-1.5">
                       <select value={exportRange.bulan} onChange={(e) => exportRange.setBulan(Number(e.target.value))}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
                         {MONTH_NAMES.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
                       </select>
                       <select value={exportRange.tahun} onChange={(e) => exportRange.setTahun(Number(e.target.value))}
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
                         {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map((y) => <option key={y} value={y}>{y}</option>)}
                       </select>
                     </div>
@@ -844,7 +830,7 @@ export default function AdminMagangAbsensiPage() {
                     <ExportButtons tempatMagangId={selectedId} tempatNama={selected?.tempatMagang.namaTempat ?? "Tempat"} range={exportRange.range} siswaList={siswaList} />
                   </div>
                   <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-                    <Download size={11} className="shrink-0 text-primary" />
+                    <Download size={11} className="shrink-0 text-[#3E03B3]" />
                     Pilih rentang waktu, lalu ketuk salah satu tombol ekspor
                   </p>
                 </div>

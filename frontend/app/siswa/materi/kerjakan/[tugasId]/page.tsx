@@ -265,7 +265,7 @@ export default function KerjakanTugasPage() {
   if (phase === "error") {
     return (
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white p-6 text-center dark:bg-slate-900">
-        <ShieldAlert size={40} className="text-red-400" />
+        <ShieldAlert size={40} className="text-[#5D900F] dark:text-[#A1F919]" />
         <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{errorMsg}</p>
         <button onClick={() => router.replace("/siswa/materi?tab=tugas")}
           className="rounded-xl px-5 py-2.5 text-sm font-bold text-white bg-primary">
@@ -278,7 +278,7 @@ export default function KerjakanTugasPage() {
   if (phase === "diterima") {
     return (
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white p-6 text-center dark:bg-slate-900">
-        <CheckCircle2 size={40} className="text-[#0540F2]" />
+        <CheckCircle2 size={40} className="text-[#5D900F] dark:text-[#A1F919]" />
         <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">Tugas ini sudah diterima, tidak perlu dikerjakan lagi.</p>
         <button onClick={() => router.replace("/siswa/materi?tab=tugas")}
           className="rounded-xl px-5 py-2.5 text-sm font-bold text-white bg-primary">
@@ -447,7 +447,7 @@ export default function KerjakanTugasPage() {
                     <textarea rows={4} value={jawaban[s.id] ?? ""}
                       onChange={(e) => setJawaban((prev) => ({ ...prev, [s.id]: e.target.value }))}
                       placeholder="Tulis jawabanmu..."
-                      className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-primary dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#3E03B3] focus:bg-white dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                   )}
                 </div>
               ))}
@@ -471,7 +471,7 @@ export default function KerjakanTugasPage() {
               </button>
               <button onClick={() => { setShowConfirmSelesai(false); doSubmit(false); }} disabled={submitting}
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold text-black disabled:opacity-60"
-                style={{ background: "#F2CB05" }}>
+                style={{ background: "#A1F919" }}>
                 {submitting ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
                 Ya, Kumpulkan
               </button>

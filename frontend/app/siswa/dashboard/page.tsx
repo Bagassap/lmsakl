@@ -15,8 +15,10 @@ import { QuickAccessGrid } from "@/components/dashboard/QuickAccessCard";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
 import { timeAgo } from "@/components/dashboard/ActivityList";
-import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-import { ICON_BLUE, ICON_YELLOW, ICON_RED, iconColor, iconSoft } from "@/lib/iconPalette";
+import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
+import { SiswaAppHome } from "@/components/dashboard/SiswaAppHome";
+import { useIsAppMode } from "@/lib/pwaInstall";
+import { ICON_BLUE, ICON_RED, ICON_YELLOW, iconColor, iconSoft } from "@/lib/iconPalette";
 
 
 interface Pengumuman {
@@ -59,7 +61,7 @@ function SectionCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={`flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] ${className}`}
     >
       <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-3.5 dark:border-slate-700/40">
         <div className="flex items-center gap-2.5">
@@ -89,6 +91,7 @@ function ViewAll({ href }: { href: string }) {
 
 
 export default function SiswaDashboardPage() {
+  const appMode = useIsAppMode();
   const [user, setUser]       = useState<{ nama: string; role: string; id: string } | null>(null);
   const [data, setData]       = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -125,7 +128,7 @@ export default function SiswaDashboardPage() {
 
   if (error) return (
     <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-      <AlertCircle size={40} className="text-[#0540F2]" />
+      <AlertCircle size={40} className="text-[#5D900F] dark:text-[#A1F919]" />
       <p className="text-sm text-slate-500 dark:text-slate-400">{error}</p>
       <button onClick={load} className="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white"
         style={{ backgroundColor: P }}>
@@ -143,69 +146,70 @@ export default function SiswaDashboardPage() {
     {
       href: "/siswa/absensi-harian",
       label: "Absensi Harian",
-      display: `${absensi.persentase}% hadir`,
+      value: `${absensi.persentase}% hadir`,
       small: false,
       validThru: data.kelas,
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#0540F2",
-      onLime: false,
+      gradient: "#0064E0",
       icon: ClipboardCheck,
     },
     {
       href: "/siswa/absensi-harian",
       label: "Total Hadir",
-      display: `${absensi.hadir}x`,
+      value: `${absensi.hadir}x`,
       small: false,
       validThru: data.kelas,
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#F2CB05",
-      onLime: true,
+      gradient: "#C3F84A",
       icon: CheckCircle,
     },
     {
       href: "/siswa/pengumuman",
       label: "Pengumuman",
-      display: `${data.pengumuman.length} info`,
+      value: `${data.pengumuman.length} info`,
       small: false,
       validThru: data.kelas,
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#F2CB05",
-      onLime: false,
+      gradient: "#EF4444",
       icon: Megaphone,
     },
     {
       href: "/siswa/magang",
       label: "Magang / PKL",
-      display: belumMagang ? "Belum Magang" : `${magang.hadir ?? 0}x hadir`,
+      value: belumMagang ? "Belum Magang" : `${magang.hadir ?? 0}x hadir`,
       small: belumMagang,
       validThru: data.kelas,
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#056CF2",
-      onLime: false,
+      gradient: "#0082FB",
       icon: GraduationCap,
     },
-  ] as const;
+  ];
 
   return (
     <>
+      {appMode ? (
+        <div className="lg:hidden">
+          <SiswaAppHome />
+        </div>
+      ) : (
       <div className="relative isolate -m-4 overflow-hidden lg:hidden">
         <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px] bg-primary" />
 
         <div className="relative z-10 space-y-5 p-4">
 
-        <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(5,64,242,0.35)] dark:bg-[#1c2434]">
+        <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(62,3,179,0.35)] dark:bg-[#1E293B]">
           <Link
             href="/siswa/absensi-harian"
             className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-            style={{ background: `linear-gradient(135deg, ${P}, #04198C)` }}
+            style={{ background: `linear-gradient(135deg, ${P}, #00AAFA)` }}
           >
             <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />
@@ -230,11 +234,11 @@ export default function SiswaDashboardPage() {
 
           <div className="grid grid-cols-5 gap-1.5 pt-4">
             {[
-              { href: "/siswa/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
-              { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_YELLOW, dark: true, badge: data.pengumuman.length },
-              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, color: ICON_BLUE },
-              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, color: ICON_YELLOW, dark: true },
-              { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, color: ICON_BLUE },
+              { href: "/siswa/materi", label: "Materi", icon: BookOpen, tone: "indigo" as const },
+              { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "sky" as const, badge: data.pengumuman.length },
+              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, tone: "amber" as const },
+              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, tone: "violet" as const },
+              { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, tone: "emerald" as const },
             ].map((s, i) => (
               <motion.div key={s.href}
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -243,13 +247,10 @@ export default function SiswaDashboardPage() {
               >
                 <Link href={s.href} className="flex flex-col items-center gap-1.5">
                   <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl"
-                    style={{
-                      background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${s.color}`,
-                      boxShadow: `0 5px 10px -3px ${s.color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-                    }}>
-                    <s.icon size={19} style={{ color: s.dark ? "#0B0940" : "#fff" }} />
+                    style={icon3dStyle(s.tone)}>
+                    <s.icon size={19} style={{ color: "#fff" }} />
                     {!!s.badge && (
-                      <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
+                      <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A1F919] px-1 text-[9px] font-bold text-black shadow-sm">
                         {s.badge}
                       </span>
                     )}
@@ -268,32 +269,27 @@ export default function SiswaDashboardPage() {
             { icon: MinusCircle, label: "Alpa", value: absensi.alpa },
             { icon: TrendingUp, label: "Kehadiran", value: `${absensi.persentase}%` },
           ].map((s, i) => {
-            const color = WALLET_GRADIENTS[i];
-            const onLime = WALLET_ON_LIME[i];
             return (
               <motion.div key={s.label}
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: 0.4 + i * 0.05 }}
                 whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-800"
+                className="flex items-center gap-2.5 rounded-2xl bg-white p-3 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.08)] dark:bg-[#1E293B]"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                  style={{
-                    background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${color}`,
-                    boxShadow: `0 5px 10px -3px ${color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-                  }}>
-                  <s.icon size={16} style={{ color: onLime ? "#1c2434" : "#fff" }} />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                  style={icon3dStyle(toneAt(i))}>
+                  <s.icon size={17} style={{ color: "#fff" }} />
                 </span>
                 <div className="flex min-w-0 items-baseline gap-1.5">
                   <p className="text-sm font-extrabold leading-none text-slate-800 dark:text-white">{s.value}</p>
-                  <p className="truncate text-[10px] leading-none text-slate-400 dark:text-slate-500">{s.label}</p>
+                  <p className="truncate text-[10px] leading-none text-slate-500 dark:text-slate-400">{s.label}</p>
                 </div>
               </motion.div>
             );
           })}
         </div>
 
-        <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+        <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
           <h2 className="text-sm font-bold text-slate-800 dark:text-white">Statistik Absensi</h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Rekap kehadiran semester ini</p>
           <StatisticRainbow
@@ -303,7 +299,7 @@ export default function SiswaDashboardPage() {
           />
         </div>
 
-        <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+        <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
           <div className="flex items-center justify-between px-5 pt-5">
             <h2 className="text-sm font-bold text-slate-800 dark:text-white">Pengumuman Terbaru</h2>
             <ViewAll href="/siswa/pengumuman" />
@@ -331,6 +327,7 @@ export default function SiswaDashboardPage() {
         </div>
         </div>
       </div>
+      )}
 
       <div className="hidden space-y-5 lg:block">
 
@@ -348,7 +345,7 @@ export default function SiswaDashboardPage() {
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.25 }}
-            className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434] xl:col-span-4"
+            className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-4"
           >
             <h2 className="text-base font-bold text-slate-800 dark:text-white">Statistik Absensi</h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Rekap kehadiran semester ini</p>

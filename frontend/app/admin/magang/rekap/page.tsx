@@ -33,9 +33,10 @@ export default function AdminMagangRekapPage() {
     <div className="space-y-6">
       <div className="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
-            <FileBarChart size={22} className="text-white sm:hidden" />
-            <FileBarChart size={26} className="hidden text-white sm:block" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
+            style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+            <FileBarChart size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
+            <FileBarChart size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
           </div>
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">PKL</span>
@@ -44,7 +45,7 @@ export default function AdminMagangRekapPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[1fr_2.3fr]">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[280px_1fr]">
         <div>
           <div className="hidden rounded-3xl border border-slate-100 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:block">
             <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kategori</p>
@@ -52,8 +53,8 @@ export default function AdminMagangRekapPage() {
               <button type="button" onClick={() => setCategory("lapor-diri")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl bg-primary px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(5,64,242,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "lapor-diri" ? "2px solid #0540F2" : "none",
+                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(0,130,251,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "lapor-diri" ? "2px solid #0082FB" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
@@ -69,19 +70,18 @@ export default function AdminMagangRekapPage() {
               <button type="button" onClick={() => setCategory("laporan")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  background: "#F2CB05",
-                  color: "#000000",
-                  boxShadow: category === "laporan" ? "0 8px 24px rgba(195,248,74,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "laporan" ? "2px solid #F2CB05" : "none",
+                  background: "#A1F919", color: "#000000",
+                  boxShadow: category === "laporan" ? "0 8px 24px rgba(161,249,25,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "laporan" ? "2px solid #A1F919" : "none",
                   outlineOffset: "3px",
                 }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-black/10" />
-                <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-black/15">
+                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#000000]/10" />
+                <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-[#000000]/15">
                   <BarChart3 size={16} />
                 </div>
                 <div className="relative min-w-0">
                   <p className="truncate text-xl font-black leading-tight">Laporan</p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-black/75">{menungguReview} menunggu review</p>
+                  <p className="mt-0.5 truncate text-[11px] font-medium text-[#000000]/75">{menungguReview} menunggu review</p>
                 </div>
               </button>
             </div>
@@ -95,8 +95,8 @@ export default function AdminMagangRekapPage() {
               </button>
               <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">Rekap &amp; Laporan PKL</h1>
             </div>
-            <div className="rounded-t-[28px] bg-surface px-4 py-3 dark:bg-[#1c2434]">
-              <div className="rounded-3xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
+            <div className="rounded-t-[28px] bg-[#FFFFFF] px-4 py-3 dark:bg-[#1E293B]">
+              <div className="rounded-3xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
                 <div className="isolate flex gap-1.5 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/60">
                   <button type="button" onClick={() => setCategory("lapor-diri")}
                     className="relative flex flex-1 items-center justify-center gap-1.5 rounded-xl py-3 text-sm font-bold transition-colors"
@@ -112,11 +112,11 @@ export default function AdminMagangRekapPage() {
                     style={{ color: category === "laporan" ? "#000000" : "#94a3b8" }}>
                     {category === "laporan" && (
                       <motion.span layoutId="rekapMagangAdminTabPill" className="absolute inset-0 rounded-xl"
-                        style={{ background: "#F2CB05" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                        style={{ background: "#C3F84A" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
                     )}
                     <span className="relative z-10 flex items-center gap-1.5"><BarChart3 size={15} /> Laporan</span>
                     {menungguReview > 0 && (
-                      <span className="absolute -right-1 -top-1 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white">
+                      <span className="absolute -right-1 -top-1 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A1F919] px-1 text-[9px] font-bold text-black">
                         {menungguReview}
                       </span>
                     )}

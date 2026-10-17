@@ -31,13 +31,11 @@ export function LengkapiFotoProfilCard() {
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="relative z-10 flex w-full max-w-lg flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_0_0_1px_rgba(5,64,242,0.12),0_4px_16px_rgba(5,64,242,0.08),0_20px_56px_rgba(5,64,242,0.14),0_40px_100px_rgba(5,64,242,0.10)]"
+      className="relative z-10 flex w-full max-w-3xl flex-col gap-3 rounded-[36px] bg-white p-4 shadow-[0_0_0_1px_rgba(62,3,179,0.18),0_4px_16px_rgba(0,0,0,0.06),0_20px_56px_rgba(0,170,250,0.12),0_40px_100px_rgba(62,3,179,0.07)] sm:flex-row-reverse sm:gap-4 sm:p-5"
     >
       <div
-        className="relative overflow-hidden px-6 py-5 sm:px-8 sm:py-6"
-        style={{
-          backgroundColor: "#0540F2",
-        }}
+        className="relative overflow-hidden rounded-3xl px-6 py-5 sm:w-[280px] sm:shrink-0 sm:px-8 sm:py-12"
+        style={{ backgroundColor: "#3E03B3" }}
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.15]"

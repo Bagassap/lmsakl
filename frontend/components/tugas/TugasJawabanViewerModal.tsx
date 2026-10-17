@@ -19,7 +19,7 @@ export function TugasJawabanViewerModal({
   onSaveNilai?: (nilai: number) => Promise<void>;
 }) {
   const isPg = tipe === "PILIHAN_GANDA";
-  const warna = isPg ? "#0540F2" : "#04198C";
+  const warna = isPg ? "#A1F919" : "#00AAFA";
   const sorted = [...jawaban].sort((a, b) => (a.soal?.urutan ?? 0) - (b.soal?.urutan ?? 0));
   const benar = sorted.filter((j) => j.soal?.jawabanBenar && j.jawabanPilihan === j.soal.jawabanBenar).length;
   const nilaiAkhir = isPg ? nilaiPilihanGanda({ nilai, jawaban: sorted }) : null;
@@ -90,11 +90,11 @@ export function TugasJawabanViewerModal({
                     const isCorrect = isPg && !!soal?.jawabanBenar && j.jawabanPilihan === soal.jawabanBenar;
                     const isWrong = isPg && !!soal?.jawabanBenar && !!j.jawabanPilihan && j.jawabanPilihan !== soal.jawabanBenar;
                     return (
-                      <div key={j.id} className={`rounded-xl border p-4 ${isCorrect ? "border-[#93B4FF] bg-[#EEF1FF]/50 dark:bg-[#04198C]/10" : isWrong ? "border-[#DA8F8F] bg-[#F0F4FF]/50 dark:bg-[#0B0940]/10" : "border-slate-100 dark:border-slate-700"}`}>
+                      <div key={j.id} className={`rounded-xl border p-4 ${isCorrect ? "border-[#F6FEE8] bg-[#F6FEE8]/50 dark:bg-[#48700B]/10" : isWrong ? "border-[#F6FEE8] bg-[#F6FEE8]/50 dark:bg-[#48700B]/10" : "border-slate-100 dark:border-slate-700"}`}>
                         <div className="mb-3 flex items-start justify-between gap-2">
                           <p className="text-sm font-bold text-slate-800 dark:text-white">{idx + 1}. {soal?.pertanyaan}</p>
                           {isPg && soal?.jawabanBenar && (
-                            isCorrect ? <CheckCircle size={16} className="shrink-0 text-[#0540F2]" /> : <XCircle size={16} className="shrink-0 text-[#0540F2]" />
+                            isCorrect ? <CheckCircle size={16} className="shrink-0 text-[#5D900F] dark:text-[#A1F919]" /> : <XCircle size={16} className="shrink-0 text-[#5D900F] dark:text-[#A1F919]" />
                           )}
                         </div>
                         {isPg ? (
@@ -107,12 +107,12 @@ export function TugasJawabanViewerModal({
                               return (
                                 <div key={huruf}
                                   className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-sm ${
-                                    isKey ? "border-[#93B4FF] bg-[#EEF1FF] dark:bg-[#04198C]/20"
-                                    : isSelected ? "border-[#2A6AFF] bg-[#F0F4FF] dark:bg-[#0B0940]/20"
+                                    isKey ? "border-[#A1F919] bg-[#F6FEE8] dark:bg-[#48700B]/20"
+                                    : isSelected ? "border-[#A1F919] bg-[#F6FEE8] dark:bg-[#48700B]/20"
                                     : "border-slate-100 dark:border-slate-700"
                                   }`}>
                                   <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                                    isKey ? "bg-[#056CF2] text-white" : isSelected ? "bg-[#04198C] text-white" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
+                                    isKey ? "bg-[#A1F919] text-black" : isSelected ? "bg-[#A1F919] text-black" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
                                   }`}>{huruf}</span>
                                   <span className="text-slate-700 dark:text-slate-200">{teks}</span>
                                   {isSelected && <span className="ml-auto text-[10px] font-bold text-slate-400">Dipilih siswa</span>}
@@ -130,8 +130,8 @@ export function TugasJawabanViewerModal({
                             </div>
                             {soal?.jawabanBenar && (
                               <div>
-                                <p className="mb-1 text-[11px] font-bold text-[#056CF2]">Kunci Jawaban</p>
-                                <p className="whitespace-pre-wrap rounded-lg border border-[#93B4FF] bg-[#EEF1FF]/50 px-3.5 py-2.5 text-sm text-slate-700 dark:border-[#04198C] dark:bg-[#04198C]/10 dark:text-slate-200">
+                                <p className="mb-1 text-[11px] font-bold text-[#5D900F] dark:text-[#A1F919]">Kunci Jawaban</p>
+                                <p className="whitespace-pre-wrap rounded-lg border border-[#F6FEE8] bg-[#F6FEE8]/50 px-3.5 py-2.5 text-sm text-slate-700 dark:border-[#48700B] dark:bg-[#48700B]/10 dark:text-slate-200">
                                   {soal.jawabanBenar}
                                 </p>
                               </div>

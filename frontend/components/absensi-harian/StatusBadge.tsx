@@ -14,7 +14,7 @@ export function StatusBadge({ status }: { status: StatusAbsensi | null }) {
   return (
     <span
       className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold"
-      style={{ backgroundColor: cfg.bg, color: cfg.text }}
+      style={{ backgroundColor: cfg.bg, color: cfg.clr }}
     >
       <Icon size={10} />
       {cfg.label}

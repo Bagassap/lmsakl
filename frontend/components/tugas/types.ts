@@ -92,9 +92,9 @@ export function isTugasActive(t: { deadline: string }) {
 }
 
 export function statusInfo(s: StatusTugas) {
-  if (s === "DITERIMA") return { bg: "#FEF3C7", color: "#A16207", label: "Diterima" };
-  if (s === "REVISI") return { bg: "#E0E8FF", color: "#04198C", label: "Perlu Revisi" };
-  return { bg: "#E8EEFF", color: "#04198C", label: "Menunggu Review" };
+  if (s === "DITERIMA") return { bg: "#F6FEE8", color: "#5D900F", label: "Diterima" };
+  if (s === "REVISI") return { bg: "#F2F2F2", color: "#000000", label: "Perlu Revisi" };
+  return { bg: "#E6F7FF", color: "#00AAFA", label: "Menunggu Review" };
 }
 
 export function tipeLabel(tipe: string) {

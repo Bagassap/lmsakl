@@ -13,7 +13,6 @@ import {
 import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
-import { iconSoft } from "@/lib/iconPalette";
 
 function MobileRow({ icon: Icon, label, value, href }: {
   icon: React.ElementType; label: string; value: string | null | undefined; href?: string | null;
@@ -25,7 +24,7 @@ function MobileRow({ icon: Icon, label, value, href }: {
       </span>
       {href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" title="Kirim pesan WhatsApp"
-          className="mt-1 block break-words text-sm font-bold text-emerald-600 underline decoration-emerald-200 dark:text-emerald-400">
+          className="mt-1 block break-words text-sm font-bold text-[#5D900F] underline decoration-[#F6FEE8] dark:text-[#A1F919]">
           {value}
         </a>
       ) : (
@@ -35,34 +34,34 @@ function MobileRow({ icon: Icon, label, value, href }: {
   );
 }
 
-const HEADER_GRADIENT = "#0B0940";
-const REF_PRIMARY = "#0540F2";
-const REF_SUCCESS = "#056cf2";
+const HEADER_GRADIENT = "#3E03B3";
+const REF_PRIMARY = "#3E03B3";
+const REF_SUCCESS = "#5D900F";
 
 function FieldItem({ icon: Icon, label, value, full, href }: {
   icon: React.ElementType; label: string; value: string | null | undefined; full?: boolean; href?: string | null;
 }) {
   return (
-    <div className={full ? "col-span-2" : undefined}>
-      <div className="flex items-center gap-1.5 text-slate-400 dark:text-slate-500">
-        <Icon size={12} className="shrink-0" />
-        <p className="text-[10px] font-bold uppercase tracking-wider">{label}</p>
+    <div className={`flex items-start gap-1.5 ${full ? "col-span-2" : ""}`}>
+      <Icon size={12} className="mt-0.5 shrink-0 text-slate-400 dark:text-slate-500" />
+      <div className="min-w-0">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</p>
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Kirim pesan WhatsApp"
+            className="mt-1.5 inline-block break-words text-[15px] font-bold text-[#5D900F] transition-colors hover:text-[#48700B] hover:underline dark:text-[#A1F919] dark:hover:text-[#A1F919]"
+          >
+            {value}
+          </a>
+        ) : (
+          <p className="mt-1.5 break-words text-[15px] font-bold text-slate-800 dark:text-white">
+            {value || "—"}
+          </p>
+        )}
       </div>
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Kirim pesan WhatsApp"
-          className="mt-1.5 inline-block break-words text-[15px] font-bold text-emerald-600 transition-colors hover:text-emerald-700 hover:underline dark:text-emerald-400 dark:hover:text-emerald-300"
-        >
-          {value}
-        </a>
-      ) : (
-        <p className="mt-1.5 break-words text-[15px] font-bold text-slate-800 dark:text-white">
-          {value || "—"}
-        </p>
-      )}
     </div>
   );
 }
@@ -90,7 +89,6 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
           transition={{ type: "spring", damping: 26, stiffness: 300 }}
           className="relative z-10 mx-4 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-y-auto rounded-3xl bg-white shadow-2xl dark:bg-slate-800 sm:mx-0">
 
-          
           <div className="relative shrink-0 overflow-hidden px-6 py-5" style={{ background: HEADER_GRADIENT }}>
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute -bottom-10 -left-6 h-28 w-28 rounded-full bg-white/8" />
@@ -120,7 +118,6 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
             </div>
           </div>
 
-          
           <div className="px-4 py-5 sm:px-6">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="space-y-4">
@@ -150,22 +147,6 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center gap-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-700/30">
-                  <ProgressRing percent={pct} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-slate-700 dark:text-white">Kelengkapan Data {pct}%</p>
-                    {missing.length === 0 ? (
-                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#04198C] dark:text-[#6B93FF]">
-                        <CheckCircle2 size={11} /> Semua data sudah lengkap
-                      </p>
-                    ) : (
-                      <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">
-                        Belum lengkap: {missing.map((m) => m.label).join(", ")}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-700/30">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-white">
                     <KeyRound size={14} style={{ color: REF_PRIMARY }} />
@@ -174,7 +155,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                   {sudahGanti === null ? (
                     <span className="text-xs text-slate-400 dark:text-slate-500">Belum ada akun</span>
                   ) : sudahGanti ? (
-                    <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium" style={iconSoft(REF_SUCCESS)}>
+                    <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium" style={{ backgroundColor: `${REF_SUCCESS}26`, color: REF_SUCCESS }}>
                       <CheckCircle2 size={12} />
                       Sudah Ganti
                     </span>
@@ -184,6 +165,22 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                       Masih NIS
                     </span>
                   )}
+                </div>
+
+                <div className="flex items-center gap-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-700/30">
+                  <ProgressRing percent={pct} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-slate-700 dark:text-white">Kelengkapan Data {pct}%</p>
+                    {missing.length === 0 ? (
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#5D900F] dark:text-[#A1F919]">
+                        <CheckCircle2 size={11} /> Semua data sudah lengkap
+                      </p>
+                    ) : (
+                      <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-500">
+                        Belum lengkap: {missing.map((m) => m.label).join(", ")}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <div>
@@ -211,7 +208,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
               {onEdit && (
                 <motion.button
                   type="button" onClick={onEdit}
-                  whileHover={{ scale: 1.03, boxShadow: "0 8px 20px rgba(37,99,235,0.4)" }}
+                  whileHover={{ scale: 1.03, boxShadow: "0 8px 20px rgba(0,170,250,0.4)" }}
                   whileTap={{ scale: 0.97 }}
                   className="flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2.5 text-sm font-bold text-white shadow-sm sm:py-1.5 sm:text-xs"
                   style={{ background: HEADER_GRADIENT }}
@@ -242,18 +239,18 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                   {onResetPassword && siswa.user && (
                     <button type="button" onClick={() => { onResetPassword(); setActionsOpen(false); }}
                       className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/50">
-                      <KeyRound size={15} style={{ color: REF_PRIMARY }} /> Reset Password
+                      <KeyRound size={15} className="text-[#3E03B3]" /> Reset Password
                     </button>
                   )}
                   {onImpersonate && siswa.user && (
                     <button type="button" onClick={() => { onImpersonate(); setActionsOpen(false); }}
                       className="flex w-full items-center gap-2.5 border-t border-slate-100 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700/50 dark:text-slate-200 dark:hover:bg-slate-700/50">
-                      <Eye size={15} style={{ color: REF_PRIMARY }} /> Pantau Akun
+                      <Eye size={15} className="text-[#3E03B3]" /> Pantau Akun
                     </button>
                   )}
                   {onKeluarkan && (
                     <button type="button" onClick={() => { onKeluarkan(); setActionsOpen(false); }}
-                      className="flex w-full items-center gap-2.5 border-t border-slate-100 px-4 py-3 text-left text-sm font-semibold text-red-500 hover:bg-red-50 dark:border-slate-700/50 dark:hover:bg-red-900/20">
+                      className="flex w-full items-center gap-2.5 border-t border-slate-100 px-4 py-3 text-left text-sm font-semibold text-[#5D900F] dark:text-[#A1F919] hover:bg-[#F6FEE8] dark:border-slate-700/50 dark:hover:bg-[#48700B]/20">
                       <Trash2 size={15} /> Keluarkan Siswa
                     </button>
                   )}
@@ -301,7 +298,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-slate-800 dark:text-white">Kelengkapan Data {pct}%</p>
                   {missing.length === 0 ? (
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#04198C] dark:text-[#6B93FF]">
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#5D900F] dark:text-[#A1F919]">
                       <CheckCircle2 size={11} /> Semua data sudah lengkap
                     </p>
                   ) : (
