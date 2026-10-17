@@ -180,7 +180,8 @@ export class AuthService {
       const mismatchMessage =
         'Data konfirmasi tidak sesuai dengan data akun ini. Pastikan Anda login dengan akun milik Anda sendiri.';
       if (!user.profileCompleted) {
-        const coreName = (s: string) => s.split(',')[0].trim().toLowerCase();
+        // Spasi berlebih (mis. "Serly  Alisia" dari data impor) tidak boleh membuat verifikasi gagal
+        const coreName = (s: string) => s.split(',')[0].replace(/\s+/g, ' ').trim().toLowerCase();
         const expected = user.nama ? coreName(user.nama) : '';
         const given = dto.namaKonfirmasi ? coreName(dto.namaKonfirmasi) : '';
         if (!given) {
