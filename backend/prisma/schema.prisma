@@ -265,6 +265,7 @@ model Tugas {
   fileUrl        String?
   fileName       String?
   starterSpreadsheet String?  @db.Text
+  starterSpreadsheetSourceUrl String?
   durasiMenit        Int?
   createdById    String
   createdBy      User     @relation(fields: [createdById], references: [id])

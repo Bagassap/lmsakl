@@ -49,6 +49,10 @@ export class UpdateTugasDto {
 
   @IsString()
   @IsOptional()
+  starterSpreadsheetSourceUrl?: string;
+
+  @IsString()
+  @IsOptional()
   spreadsheetStarterLinks?: string;
 
   @IsString()

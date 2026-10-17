@@ -67,6 +67,7 @@ export type TugasItem = {
   fileUrl: string | null;
   fileName: string | null;
   starterSpreadsheet: string | null;
+  starterSpreadsheetSourceUrl: string | null;
   durasiMenit?: number | null;
   createdBy: { id: string; nama: string; role: string };
   createdAt: string;
