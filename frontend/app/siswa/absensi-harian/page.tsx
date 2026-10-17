@@ -618,7 +618,7 @@ export default function SiswaAbsensiHarianPage() {
                       onReload={() => {}}
                       showMap
                       onWhite
-                      accentColor={riwayatDetail.row.status ? MOBILE_STATUS_CLR[riwayatDetail.row.status] : MOBILE_PRIMARY}
+                      accentColor={appMode ? MOBILE_PRIMARY : riwayatDetail.row.status ? MOBILE_STATUS_CLR[riwayatDetail.row.status] : MOBILE_PRIMARY}
                     />
                   ) : (
                     <RingkasanAbsen
@@ -1061,6 +1061,7 @@ function MobileFormAbsen({
   submitting: boolean;
   onSubmit: () => void;
 }) {
+  const app = useIsAppMode();
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -1146,7 +1147,7 @@ function MobileFormAbsen({
                         ) : (
                           <button onClick={() => fileInputRef.current?.click()} disabled={compressingFoto}
                             className={`mx-auto flex h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#D7263D] hover:text-[#D7263D] disabled:cursor-wait disabled:opacity-70 ${
-                              fotoMissing ? "border-[#F0566A] dark:border-[#000000]" : "border-slate-200 dark:border-slate-600"
+                              fotoMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
                             }`}>
                             {compressingFoto ? (
                               <>

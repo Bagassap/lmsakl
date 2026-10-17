@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ChevronLeft, Clock, Lock, Sparkles } from "lucide-react";
+import { useIsAppMode } from "@/lib/pwaInstall";
+import { useSiswaFitur } from "@/components/dashboard/useDashboardMenu";
 
 type FeatureType = "magang" | "ujian-ukk";
 
@@ -26,19 +29,29 @@ interface Props { role?: "guru" | "siswa"; type?: FeatureType; }
 
 export default function LockedFeature({ role = "siswa", type = "magang" }: Props) {
   const router = useRouter();
+  const app = useIsAppMode();
   const isGuru = role === "guru";
   const cfg = CONFIG[type];
+  // Siswa kelas XII yang fiturnya sudah diaktifkan admin tidak perlu melihat halaman
+  // "belum aktif" ini: langsung arahkan ke halaman fitur.
+  const fitur = useSiswaFitur(role === "siswa");
+  const aktif = role === "siswa" && fitur.kelasXII && (type === "magang" ? fitur.magangAktif : fitur.ukkAktif);
+  const target = type === "magang" ? fitur.magangHref : fitur.ukkHref;
+  useEffect(() => {
+    if (aktif) router.replace(target);
+  }, [aktif, target, router]);
+  if (aktif) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden" style={{ background: BRAND_GRADIENT }}>
-      <div className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full bg-white/10" />
-      <div className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-white/6" />
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden" style={{ background: app ? "#FFFFFF" : BRAND_GRADIENT }}>
+      <div className={`pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full ${app ? "bg-[#FDECEE]" : "bg-white/10"}`} />
+      <div className={`pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full ${app ? "bg-[#FDECEE]" : "bg-white/6"}`} />
       <div className="pointer-events-none absolute top-10 left-[55%] h-20 w-20 rounded-full bg-white/5" />
 
       <button
         type="button"
         onClick={() => router.push(`/${role}/dashboard`)}
-        className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm active:bg-white/25 sm:left-6 sm:top-6"
+        className={`absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-sm sm:left-6 sm:top-6 ${app ? "bg-slate-100 text-slate-700" : "bg-white/15 text-white active:bg-white/25"}`}
       >
         <ChevronLeft size={20} />
       </button>
@@ -53,14 +66,14 @@ export default function LockedFeature({ role = "siswa", type = "magang" }: Props
           <motion.div
             animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.15, 0.5] }}
             transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 rounded-full bg-white/20"
+            className={`absolute inset-0 rounded-full ${app ? "bg-[#FDECEE]" : "bg-white/20"}`}
           />
           <motion.div
             animate={{ y: [0, -4, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 shadow-lg backdrop-blur-sm"
+            className={`relative flex h-14 w-14 items-center justify-center rounded-2xl shadow-lg backdrop-blur-sm ${app ? "bg-[#FDECEE]" : "bg-white/20"}`}
           >
-            <Clock size={24} className="text-white" strokeWidth={1.8} />
+            <Clock size={24} className={app ? "text-[#D7263D]" : "text-white"} strokeWidth={1.8} />
           </motion.div>
         </div>
 
@@ -68,13 +81,13 @@ export default function LockedFeature({ role = "siswa", type = "magang" }: Props
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.15 }}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1 backdrop-blur-sm"
+          className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 backdrop-blur-sm ${app ? "bg-[#FDECEE]" : "bg-white/15"}`}
         >
-          <Lock size={10} className="text-white/90" />
-          <span className="text-[11px] font-bold uppercase tracking-widest text-white/90">Belum Aktif</span>
+          <Lock size={10} className={app ? "text-[#D7263D]" : "text-white/90"} />
+          <span className={`text-[11px] font-bold uppercase tracking-widest ${app ? "text-[#D7263D]" : "text-white/90"}`}>Belum Aktif</span>
         </motion.div>
 
-        <h1 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+        <h1 className={`text-2xl font-extrabold leading-tight sm:text-3xl ${app ? "text-slate-900" : "text-white"}`}>
           Program {cfg.title}
         </h1>
 
@@ -83,8 +96,8 @@ export default function LockedFeature({ role = "siswa", type = "magang" }: Props
           transition={{ duration: 2.5, repeat: Infinity }}
           className="flex items-center gap-2"
         >
-          <Sparkles size={12} className="text-white/70" />
-          <span className="text-xs text-white/70">{cfg.footerHint(isGuru)}</span>
+          <Sparkles size={12} className={app ? "text-slate-400" : "text-white/70"} />
+          <span className={`text-xs ${app ? "text-slate-500" : "text-white/70"}`}>{cfg.footerHint(isGuru)}</span>
         </motion.div>
       </motion.div>
     </div>

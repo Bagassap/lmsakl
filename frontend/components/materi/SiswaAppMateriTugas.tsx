@@ -14,7 +14,7 @@ import {
 import type { MateriItem } from "@/components/materi/MateriFormModal";
 
 const ACCENT = "#D7263D";
-const PURPLE = "#D7263D";
+const ACCENT_RED = "#D7263D";
 
 type Tab = "materi" | "tugas";
 type Selected = { kind: "materi"; item: MateriItem; i: number } | { kind: "tugas"; item: TugasItem; i: number } | null;
@@ -55,7 +55,7 @@ function MetaIcon({ children, color }: { children: React.ReactNode; color: strin
 function Row({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl bg-slate-100 px-4 py-3.5 dark:bg-slate-800">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ background: `${PURPLE}22`, color: PURPLE }}>
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ background: `${ACCENT_RED}22`, color: ACCENT_RED }}>
         <Icon size={13} />
       </span>
       <span className="flex-1 text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</span>
@@ -193,7 +193,7 @@ export function SiswaAppMateriTugas({
                     <Tile i={i} icon={tab === "materi" ? BookOpen : ClipboardList} size="h-24 w-full" iconSize={34} rounded="rounded-2xl" />
                     <p className="mt-3 line-clamp-2 min-h-10 text-sm font-bold leading-snug text-slate-900 dark:text-white">{item.judul}</p>
                     <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                      <MetaIcon color={PURPLE}><FileText size={10} /></MetaIcon>
+                      <MetaIcon color={ACCENT_RED}><FileText size={10} /></MetaIcon>
                       <span className="truncate">{item.mapel}</span>
                     </div>
                     <p className="mt-2 flex items-center gap-1 text-sm font-extrabold" style={{ color: meta.done ? "#5D900F" : ACCENT }}>
@@ -332,7 +332,7 @@ function DetailScreen({ selected, onBack, onBuka, onKumpulkan, onLihatSubmisi }:
         </div>
         {t?.fileUrl && (
           <a href={t.fileUrl} target="_blank" rel="noopener noreferrer"
-            className="mt-3 block text-center text-sm font-bold underline" style={{ color: PURPLE }}>
+            className="mt-3 block text-center text-sm font-bold underline" style={{ color: ACCENT_RED }}>
             Buka lampiran tugas
           </a>
         )}

@@ -18,6 +18,7 @@ import { timeAgo } from "@/components/dashboard/ActivityList";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 import { SiswaAppHome } from "@/components/dashboard/SiswaAppHome";
 import { useIsAppMode } from "@/lib/pwaInstall";
+import { useSiswaFitur } from "@/components/dashboard/useDashboardMenu";
 import { ICON_BLUE, ICON_RED, ICON_YELLOW, iconColor, iconSoft } from "@/lib/iconPalette";
 
 
@@ -92,6 +93,7 @@ function ViewAll({ href }: { href: string }) {
 
 export default function SiswaDashboardPage() {
   const appMode = useIsAppMode();
+  const fitur = useSiswaFitur();
   const [user, setUser]       = useState<{ nama: string; role: string; id: string } | null>(null);
   const [data, setData]       = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -176,11 +178,11 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#D7263D",
+      gradient: "#A1F919",
       icon: Megaphone,
     },
     {
-      href: "/siswa/magang",
+      href: fitur.magangHref,
       label: "Magang / PKL",
       value: belumMagang ? "Belum Magang" : `${magang.hadir ?? 0}x hadir`,
       small: belumMagang,
@@ -188,7 +190,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#00AAFA",
+      gradient: "#D7263D",
       icon: GraduationCap,
     },
   ];
@@ -236,8 +238,8 @@ export default function SiswaDashboardPage() {
             {[
               { href: "/siswa/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
               { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
-              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, tone: "emerald" as const },
-              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, tone: "amber" as const },
+              { href: fitur.magangHref, label: "PKL", icon: GraduationCap, tone: "emerald" as const },
+              { href: fitur.ukkHref, label: "UKK", icon: FileText, tone: "amber" as const },
               { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, tone: "indigo" as const },
             ].map((s, i) => (
               <motion.div key={s.href}

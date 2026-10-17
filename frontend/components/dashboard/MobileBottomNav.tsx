@@ -28,6 +28,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const { items, pendingResetCount } = useDashboardMenu(user);
   const [moreOpen, setMoreOpen] = useState(false);
   const appMode = useIsAppMode();
+  const ACT = appMode ? "#D7263D" : "#D7263D";
 
   const dashboardItem = items.find((i) => i.key === "dashboard");
   const side = SIDE_KEYS
@@ -117,7 +118,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
           {pendingResetCount > 0 && (
             <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#A1F919]" />
           )}
-          <span className={`text-[10px] font-semibold ${moreActive ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
+          <span className={`text-[10px] font-semibold ${moreActive ? (appMode ? "text-[#D7263D]" : "text-[#D7263D]") : "text-slate-400 dark:text-slate-500"}`}>
             Lainnya
           </span>
         </button>
