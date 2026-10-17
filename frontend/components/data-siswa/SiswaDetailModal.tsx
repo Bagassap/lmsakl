@@ -34,8 +34,8 @@ function MobileRow({ icon: Icon, label, value, href }: {
   );
 }
 
-const HEADER_GRADIENT = "#3E03B3";
-const REF_PRIMARY = "#3E03B3";
+const HEADER_GRADIENT = "#D7263D";
+const REF_PRIMARY = "#D7263D";
 const REF_SUCCESS = "#5D900F";
 
 function FieldItem({ icon: Icon, label, value, full, href }: {
@@ -239,13 +239,13 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                   {onResetPassword && siswa.user && (
                     <button type="button" onClick={() => { onResetPassword(); setActionsOpen(false); }}
                       className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/50">
-                      <KeyRound size={15} className="text-[#3E03B3]" /> Reset Password
+                      <KeyRound size={15} className="text-[#D7263D]" /> Reset Password
                     </button>
                   )}
                   {onImpersonate && siswa.user && (
                     <button type="button" onClick={() => { onImpersonate(); setActionsOpen(false); }}
                       className="flex w-full items-center gap-2.5 border-t border-slate-100 px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700/50 dark:text-slate-200 dark:hover:bg-slate-700/50">
-                      <Eye size={15} className="text-[#3E03B3]" /> Pantau Akun
+                      <Eye size={15} className="text-[#D7263D]" /> Pantau Akun
                     </button>
                   )}
                   {onKeluarkan && (

@@ -137,7 +137,7 @@ export function KelolaGuruModal({
             transition={{ type: "spring", damping: 26, stiffness: 300 }}
             className="relative z-10 flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-900 sm:rounded-3xl">
 
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#3E03B3] px-6 py-5">
+            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#D7263D] px-6 py-5">
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-6 right-20 h-16 w-16 rounded-full bg-white/8" />
               <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
@@ -202,10 +202,10 @@ export function KelolaGuruModal({
                         <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                           <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Mapel:</span>
                           {(g.guru?.mapelDiampu ?? []).map((m) => (
-                            <span key={m.id} className="flex items-center gap-1 rounded-lg bg-[#F1EDFA] px-2.5 py-1 text-[11px] font-semibold text-[#3E03B3] dark:bg-[#000000]/20 dark:text-[#8F6DD3]">
+                            <span key={m.id} className="flex items-center gap-1 rounded-lg bg-[#FDECEE] px-2.5 py-1 text-[11px] font-semibold text-[#D7263D] dark:bg-[#000000]/20 dark:text-[#F07A8A]">
                               {m.nama}
                               <button type="button" disabled={busy} onClick={() => hapusMapel(g.id, m.id)}
-                                className="rounded-full hover:bg-[#F1EDFA] dark:hover:bg-[#2D0281]/40">
+                                className="rounded-full hover:bg-[#FDECEE] dark:hover:bg-[#A61B2E]/40">
                                 <X size={10} />
                               </button>
                             </span>
@@ -216,7 +216,7 @@ export function KelolaGuruModal({
                               onChange={(e) => setMapelInput((prev) => ({ ...prev, [g.id]: e.target.value }))}
                               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); tambahMapel(g.id); } }}
                               placeholder="Tambah mapel…"
-                              className="w-28 rounded-lg border border-dashed border-slate-300 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-slate-600 focus:outline-none focus:ring-1 focus:ring-[#3E03B3] dark:border-slate-600 dark:text-slate-300"
+                              className="w-28 rounded-lg border border-dashed border-slate-300 bg-transparent px-2.5 py-1 text-[11px] font-semibold text-slate-600 focus:outline-none focus:ring-1 focus:ring-[#D7263D] dark:border-slate-600 dark:text-slate-300"
                             />
                             <button type="button" disabled={busy || !(mapelInput[g.id] ?? "").trim()} onClick={() => tambahMapel(g.id)}
                               className="flex h-5 w-5 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300">
@@ -231,7 +231,7 @@ export function KelolaGuruModal({
                             <span className="text-[11px] text-slate-400">Bukan wali kelas</span>
                           ) : (
                             g.guru!.kelasWali.map((k) => (
-                              <span key={k.id} className="rounded-lg bg-[#3E03B3] px-2.5 py-1 text-[11px] font-semibold text-white">
+                              <span key={k.id} className="rounded-lg bg-[#D7263D] px-2.5 py-1 text-[11px] font-semibold text-white">
                                 {k.nama}
                               </span>
                             ))

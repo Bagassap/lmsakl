@@ -7,7 +7,7 @@ export default function LengkapiFotoProfilPage() {
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(62,3,179,0.045) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(215,38,61,0.045) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
       />

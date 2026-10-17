@@ -38,7 +38,7 @@ export function SubmisiSayaModal({
             style={{ maxHeight: "92vh" }}
             onClick={(e) => e.stopPropagation()}>
             <div className="relative px-6 py-5 overflow-hidden"
-              style={{ background: isDiterima ? "#F2CB05" : isRevisi ? "#0540F2" : "#04198C" }}>
+              style={{ background: isDiterima ? "#A1F919" : isRevisi ? "#D7263D" : "#A61B2E" }}>
               <div className={`pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full ${isDiterima ? "bg-black/5" : "bg-white/10"}`} />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -59,9 +59,9 @@ export function SubmisiSayaModal({
             </div>
             <div className="space-y-4 overflow-y-auto p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" style={{ maxHeight: "calc(92vh - 84px)" }}>
               {(tipe === "PILIHAN_GANDA" || tipe === "ESSAY" || tipe === "SPREADSHEET") && target.nilai !== null && (
-                <div className="flex items-center justify-between rounded-xl border border-[#F1F5F8] bg-[#F1F5F8] px-4 py-3 dark:border-[#C3F84A]/30 dark:bg-[#C3F84A]/10">
-                  <p className="text-sm font-bold text-[#1C2B33] dark:text-[#C3F84A]">Nilai Kamu</p>
-                  <p className="text-2xl font-black leading-none text-[#1C2B33] dark:text-[#C3F84A]">{target.nilai}</p>
+                <div className="flex items-center justify-between rounded-xl border border-[#F1F5F8] bg-[#F1F5F8] px-4 py-3 dark:border-[#A1F919]/30 dark:bg-[#A1F919]/10">
+                  <p className="text-sm font-bold text-[#1E293B] dark:text-[#A1F919]">Nilai Kamu</p>
+                  <p className="text-2xl font-black leading-none text-[#1E293B] dark:text-[#A1F919]">{target.nilai}</p>
                 </div>
               )}
               {isDiterima && (
@@ -98,7 +98,7 @@ export function SubmisiSayaModal({
               {isSpreadsheet ? (
                 <button onClick={() => setViewSpreadsheet(true)}
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "#0082FB" }}>
+                  style={{ background: "#00AAFA" }}>
                   <Sheet size={14} /> Lihat Spreadsheet Terkirim
                 </button>
               ) : isSoalBased ? (

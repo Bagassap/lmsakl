@@ -6,19 +6,19 @@
   --background: #F8FAFC;
   --foreground: #000000;
 
-  --color-brand: #3E03B3;
-  --color-brand-dark: #00AAFA;
+  --color-brand: #D7263D;
+  --color-brand-dark: #A61B2E;
   --color-accent: #A1F919;
 
-  --color-lavender: #F1EDFA;
-  --color-pink: #F1EDFA;
-  --color-violet: #3E03B3;
+  --color-lavender: #FDECEE;
+  --color-pink: #FDECEE;
+  --color-violet: #D7263D;
   --color-blue: #00AAFA;
-  --color-navy: #00AAFA;
+  --color-navy: #A61B2E;
   --color-deep: #000000;
 
   --color-success: #A1F919;
-  --color-error: #000000;
+  --color-error: #D7263D;
 }
 
 @theme inline {
@@ -39,9 +39,9 @@
   --color-success: var(--color-success);
   --color-error: var(--color-error);
 
-  --color-primary: #3E03B3;
-  --color-primary-light: #F1EDFA;
-  --color-primary-dark: #00AAFA;
+  --color-primary: #D7263D;
+  --color-primary-light: #FDECEE;
+  --color-primary-dark: #A61B2E;
 
   --color-surface: #F8FAFC;
 }
@@ -102,8 +102,8 @@ html.dark .thin-scrollbar::-webkit-scrollbar-thumb:hover {
 
 html.dark [style^="color: rgb(62, 3, 179)"]:not(.bg-white),
 html.dark [style*=" color: rgb(62, 3, 179)"]:not(.bg-white),
-html.dark [style^="color:#3E03B3"]:not(.bg-white),
-html.dark [style*=";color:#3E03B3"]:not(.bg-white),
-html.dark .text-\[\#3E03B3\]:not(.bg-white):not([class*="dark:text-"]) {
-  color: #c4b5fd !important;
+html.dark [style^="color:#D7263D"]:not(.bg-white),
+html.dark [style*=";color:#D7263D"]:not(.bg-white),
+html.dark .text-\[\#D7263D\]:not(.bg-white):not([class*="dark:text-"]) {
+  color: #f5a3ae !important;
 }

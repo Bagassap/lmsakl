@@ -8,8 +8,8 @@ import { icon3dStyle, MENU_TONE } from "@/components/shared/Icon3D";
 import { STATUS_CFG, formatTgl } from "@/components/absensi-harian/shared";
 import type { StatusAbsensi, AbsenWindow } from "@/components/absensi-harian/types";
 
-const ACCENT = "#F26A3D";
-const ACCENT_SOFT = "#FFE9E2";
+const ACCENT = "#D7263D";
+const ACCENT_SOFT = "#FDECEE";
 
 type Tab = "DATANG" | "PULANG";
 
@@ -69,10 +69,10 @@ export function AbsensiAppMobile<R extends RowLite>({
       : "Belum absen hari ini";
 
   const rekap = summary ? [
-    { label: "Hadir", value: summary.hadir, icon: CheckCircle2, tone: "emerald" as const },
-    { label: "Izin", value: summary.izin, icon: FileSignature, tone: "sky" as const },
-    { label: "Sakit", value: summary.sakit, icon: Thermometer, tone: "amber" as const },
-    { label: "Alpa", value: summary.alpa, icon: XCircle, tone: "violet" as const },
+    { label: "Hadir", value: summary.hadir, icon: CheckCircle2, tone: "sky" as const },
+    { label: "Izin", value: summary.izin, icon: FileSignature, tone: "emerald" as const },
+    { label: "Sakit", value: summary.sakit, icon: Thermometer, tone: "indigo" as const },
+    { label: "Alpa", value: summary.alpa, icon: XCircle, tone: "red" as const },
   ] : [];
 
   return (
@@ -90,7 +90,7 @@ export function AbsensiAppMobile<R extends RowLite>({
         <p className="mt-1 font-mono text-4xl font-black tabular-nums" style={{ color: ACCENT }}>{jam}</p>
         <div
           className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold"
-          style={{ color: data?.sudahAbsen && data?.sudahPulang ? "#5D900F" : data?.sudahAbsen ? "#3E03B3" : "#64748B" }}
+          style={{ color: data?.sudahAbsen && data?.sudahPulang ? "#5D900F" : data?.sudahAbsen ? "#D7263D" : "#64748B" }}
         >
           <Clock size={12} /> {statusText}
         </div>
@@ -102,7 +102,7 @@ export function AbsensiAppMobile<R extends RowLite>({
         onClick={() => mainNeedsAction && onOpenWizard(mainTab)}
         className="flex w-full items-center justify-center gap-2 rounded-full py-4 text-base font-bold"
         style={mainNeedsAction
-          ? { background: ACCENT, color: "#fff", boxShadow: "0 10px 24px -8px rgba(242,106,61,0.7)" }
+          ? { background: ACCENT, color: "#fff", boxShadow: "0 10px 24px -8px rgba(215,38,61,0.7)" }
           : { background: "#E2E8F0", color: "#94A3B8" }}
       >
         {mainTab === "DATANG" ? <LogIn size={18} /> : <LogOut size={18} />}

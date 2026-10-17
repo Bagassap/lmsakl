@@ -20,8 +20,8 @@ function formatDate(iso: string): string {
 }
 
 const ROW_PALETTES = [
-  { bar: "#3E03B3", gradient: "#3E03B3", tint: "#F1EDFA" },
-  { bar: "#00AAFA", gradient: "#00AAFA", tint: "#F1EDFA" },
+  { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
+  { bar: "#00AAFA", gradient: "#00AAFA", tint: "#FDECEE" },
   { bar: "#A1F919", gradient: "#A1F919", tint: "#F6FEE8" },
   { bar: "#A1F919", gradient: "#A1F919", tint: "#F6FEE8" },
 ];
@@ -72,8 +72,8 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
       {!embedded && (
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)]"
-              style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)]"
+              style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
               <BookOpen size={26} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
             </div>
             <div>
@@ -85,19 +85,19 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
       )}
 
       <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
-        <div className="px-5 pt-5 pb-0" style={{ background: "rgba(62,3,179,0.05)" }}>
+        <div className="px-5 pt-5 pb-0" style={{ background: "rgba(215,38,61,0.05)" }}>
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: "#3E03B3" }}>
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: "#D7263D" }}>
               <BookOpen size={14} className="text-white" />
             </div>
             <p className="text-base font-bold text-slate-800 dark:text-slate-100">Daftar Materi</p>
-            <span className="ml-1 rounded-lg bg-[#3E03B3]/10 px-2 py-0.5 text-[10px] font-bold text-[#3E03B3]">{filtered.length} materi</span>
+            <span className="ml-1 rounded-lg bg-[#D7263D]/10 px-2 py-0.5 text-[10px] font-bold text-[#D7263D]">{filtered.length} materi</span>
           </div>
           <div className="relative mb-4">
             <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
             <input value={search} onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Cari judul materi, mapel, atau deskripsi..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#8F6DD3] focus:ring-2 focus:ring-[#F1EDFA] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#F07A8A] focus:ring-2 focus:ring-[#FDECEE] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
           </div>
         </div>
 
@@ -141,7 +141,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
                     {m.fileUrl ? (
                       <button onClick={() => router.push(`/siswa/materi/${m.id}`)} title="Buka Modul"
                         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white shadow-sm"
-                        style={{ background: "#3E03B3" }}>
+                        style={{ background: "#D7263D" }}>
                         <BookOpen size={14} />
                       </button>
                     ) : (
@@ -190,7 +190,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
                           {m.fileUrl ? (
                             <button onClick={() => router.push(`/siswa/materi/${m.id}`)}
                               className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:brightness-105"
-                              style={{ background: "#3E03B3" }}>
+                              style={{ background: "#D7263D" }}>
                               <BookOpen size={12} /> Buka Modul
                             </button>
                           ) : (
@@ -213,13 +213,13 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button type="button" onClick={() => setMapelFilter(null)}
               className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors"
-              style={mapelFilter === null ? { background: "#3E03B3", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
+              style={mapelFilter === null ? { background: "#D7263D", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
               Semua
             </button>
             {uniqueMapel.map((mp) => (
               <button key={mp} type="button" onClick={() => setMapelFilter(mp)}
                 className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors"
-                style={mapelFilter === mp ? { background: "#3E03B3", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
+                style={mapelFilter === mp ? { background: "#D7263D", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
                 {mp}
               </button>
             ))}
@@ -242,8 +242,8 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
         )}
         {!loading && filtered.length === 0 && (
           <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B318" }}>
-              <BookOpen size={24} style={{ color: "#3E03B3" }} />
+            <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D18" }}>
+              <BookOpen size={24} style={{ color: "#D7263D" }} />
             </div>
             <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada materi dengan kata kunci "${search.trim()}"` : "Belum ada materi dari gurumu"}</p>
           </div>
@@ -258,8 +258,8 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
                 {group.map((m) => (
                   <button key={m.id} type="button" onClick={() => setDetailItem(m)}
                     className="flex w-full items-center gap-3 p-4 text-left">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: "#3E03B318" }}>
-                      <FileText size={18} style={{ color: "#3E03B3" }} />
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: "#D7263D18" }}>
+                      <FileText size={18} style={{ color: "#D7263D" }} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-slate-800 dark:text-white">{m.judul}</p>
@@ -272,7 +272,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
                         </span>
                       </div>
                     </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B314", color: "#3E03B3" }}>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D14", color: "#D7263D" }}>
                       <ChevronRight size={15} />
                     </span>
                   </button>
@@ -285,7 +285,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
 
       <AnimatePresence>
         {detailItem && (
-          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#3E03B3">
+          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#D7263D">
             <div className="relative px-6 pb-6 pt-10 text-center">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/8" />
@@ -316,7 +316,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
             <div className="relative px-6 pb-6 pt-4">
               {detailItem.fileUrl ? (
                 <button type="button" onClick={() => { setDetailItem(null); router.push(`/siswa/materi/${detailItem.id}`); }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-extrabold text-[#3E03B3] shadow-lg">
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-extrabold text-[#D7263D] shadow-lg">
                   <BookOpen size={16} /> Buka Modul
                 </button>
               ) : (

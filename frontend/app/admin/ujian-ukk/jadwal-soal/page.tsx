@@ -19,11 +19,11 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), { ssr: false, loa
   </div>
 )});
 
-const PRIMARY = "#3E03B3";
+const PRIMARY = "#D7263D";
 
 const PALETTE = [
-  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
-  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
+  { bg: "#FDECEE", text: "#D7263D", bar: "#D7263D", gradient: "#D7263D" },
+  { bg: "#F6FEE8", text: "#000000", bar: "#000000", gradient: "#A1F919" },
 ];
 function rowPalette(idx: number) { return PALETTE[idx % PALETTE.length]; }
 
@@ -40,9 +40,9 @@ function isValidDriveUrl(url: string) {
 function statusBadge(s: StatusSubmisi) {
   if (s === "DITERIMA") return { bg: "#F6FEE8", text: "#5D900F", icon: <CheckCircle size={10} /> };
   if (s === "REVISI")   return { bg: "#F2F2F2", text: "#000000", icon: <AlertCircle size={10} /> };
-  return { bg: "#F1EDFA", text: "#3E03B3", icon: <Clock size={10} /> };
+  return { bg: "#FDECEE", text: "#D7263D", icon: <Clock size={10} /> };
 }
-function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#3E03B3", GURU: "#3E03B3", SISWA: "#A1F919" }; return m[role] ?? "#64748b"; }
+function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#D7263D", GURU: "#D7263D", SISWA: "#A1F919" }; return m[role] ?? "#64748b"; }
 
 function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
   const today = new Date();
@@ -115,8 +115,8 @@ function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
               <div
                 className="w-9 h-9 flex items-center justify-center rounded-full text-sm transition-all cursor-default select-none"
                 style={{
-                  background: isUkk ? "#3E03B3" : "transparent",
-                  color:      isUkk ? "#fff" : isToday ? "#3E03B3" : "inherit",
+                  background: isUkk ? "#D7263D" : "transparent",
+                  color:      isUkk ? "#fff" : isToday ? "#D7263D" : "inherit",
                   fontWeight: isUkk || isToday ? 700 : 400,
                 }}>
                 {d.getDate()}
@@ -126,7 +126,7 @@ function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
                   {tasks.map((tk) => (
                     <div key={tk.id}
                       className="whitespace-nowrap text-[10px] font-semibold px-2.5 py-1 rounded-lg shadow-lg text-white"
-                      style={{ background: "#3E03B3" }}>
+                      style={{ background: "#D7263D" }}>
                       {tk.judul}
                     </div>
                   ))}
@@ -142,7 +142,7 @@ function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
 
 interface TahapanForm { hariKe: number; judul: string; tanggal: string; jamMulai: string; jamSelesai: string; lokasi: string; penguji: string; keterangan: string; }
 
-const INPUT_CLS = "w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#3E03B3] focus:ring-2 focus:ring-[#3E03B3] dark:focus:ring-[#00AAFA]/30 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-500";
+const INPUT_CLS = "w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#D7263D] focus:ring-2 focus:ring-[#D7263D] dark:focus:ring-[#00AAFA]/30 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-500";
 
 function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClose: () => void; onSave: (d: TahapanForm) => Promise<void>; initial?: Partial<TahapanForm>; }) {
   const [form, setForm] = useState<TahapanForm>({ hariKe: 1, judul: "", tanggal: "", jamMulai: "08:00", jamSelesai: "12:00", lokasi: "", penguji: "", keterangan: "", ...initial });
@@ -164,7 +164,7 @@ function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClo
             style={{ maxHeight: "92vh" }}>
 
             <div className="relative flex items-center gap-4 px-6 py-5 overflow-hidden"
-              style={{ background: "#0B0940" }}>
+              style={{ background: "#000000" }}>
               <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10 pointer-events-none"/>
               <div className="absolute -bottom-6 right-20 w-28 h-28 rounded-full bg-white/7 pointer-events-none"/>
               <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-sm">
@@ -270,7 +270,7 @@ function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClo
                 <motion.button type="submit" disabled={saving}
                   whileHover={{ scale: saving ? 1 : 1.02 }} whileTap={{ scale: saving ? 1 : 0.97 }}
                   className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60 flex items-center justify-center gap-2"
-                  style={{ background: "#3E03B3" }}>
+                  style={{ background: "#D7263D" }}>
                   {saving ? <><Loader2 size={14} className="animate-spin"/> Menyimpan...</> : <><Send size={13}/> {isEdit ? "Perbarui" : "Simpan Task"}</>}
                 </motion.button>
               </div>
@@ -294,7 +294,7 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
   const [driveUrl, setDriveUrl]     = useState("");
   const [saving, setSaving]         = useState(false);
   const fileRef                     = useRef<HTMLInputElement>(null);
-  const onLime                      = gradient === "#F2CB05";
+  const onLime                      = gradient === "#A1F919";
 
   useEffect(() => {
     if (open) { setJudul(""); setKeterangan(""); setFile(null); setMode("file"); setDriveUrl(""); setTahapanId(tahapanList[0]?.id ?? ""); }
@@ -353,13 +353,13 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
                 <label className="text-xs font-semibold text-slate-500 mb-1 block">Judul</label>
                 <input required value={judul} onChange={(e)=>setJudul(e.target.value)}
                   placeholder="Masukkan judul..."
-                  className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none focus:border-[#8F6DD3]"/>
+                  className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none focus:border-[#F07A8A]"/>
               </div>
               <div>
                 <label className="text-xs font-semibold text-slate-500 mb-1 block">Keterangan</label>
                 <textarea value={keterangan} onChange={(e)=>setKeterangan(e.target.value)} rows={3}
                   placeholder="Keterangan tambahan (opsional)..."
-                  className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none focus:border-[#8F6DD3]"/>
+                  className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none focus:border-[#F07A8A]"/>
               </div>
               <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-700/50">
                 <button type="button" onClick={()=>setMode("file")}
@@ -399,7 +399,7 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
                       className="w-full bg-transparent text-sm text-slate-700 outline-none dark:text-slate-200"/>
                   </div>
                   {driveUrl.trim() !== "" && !linkValid && (
-                    <p className="mt-1 text-[11px] font-semibold text-[#0540F2]">Link harus dari Google Drive (drive.google.com atau docs.google.com)</p>
+                    <p className="mt-1 text-[11px] font-semibold text-[#D7263D]">Link harus dari Google Drive (drive.google.com atau docs.google.com)</p>
                   )}
                 </div>
               )}
@@ -470,7 +470,7 @@ function UploadSoalModal({ open, onClose, onUpload, tahapanList }: { open: boole
                   className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none" />
               </div>
               <div onClick={() => fileRef.current?.click()}
-                className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-6 text-center cursor-pointer hover:border-[#8F6DD3] transition-colors">
+                className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-6 text-center cursor-pointer hover:border-[#F07A8A] transition-colors">
                 <input ref={fileRef} type="file" accept=".pdf,.zip" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
                 {file ? (
                   <div className="flex items-center justify-center gap-2 text-sm text-slate-700 dark:text-slate-200">
@@ -631,8 +631,8 @@ export default function AdminJadwalSoalPage() {
 
           <div className="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-                style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
                 <FileText size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden"/>
                 <FileText size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block"/>
               </div>
@@ -657,7 +657,7 @@ export default function AdminJadwalSoalPage() {
                   style={{maxHeight:"92vh"}}>
 
                   <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                    style={{background:"#3E03B3"}}>
+                    style={{background:"#D7263D"}}>
                     <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                     <div className="absolute -bottom-6 right-24 w-24 h-24 rounded-full bg-white/8 pointer-events-none"/>
                     <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-sm">
@@ -708,7 +708,7 @@ export default function AdminJadwalSoalPage() {
                   ) : (
                     <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
                       <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-white dark:bg-slate-800">
-                        <FileText size={30} className="text-[#3E03B3]"/>
+                        <FileText size={30} className="text-[#D7263D]"/>
                       </div>
                       <div>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada file jadwal</p>
@@ -737,7 +737,7 @@ export default function AdminJadwalSoalPage() {
                     return (
                       <>
                         <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                          style={{background:"#3E03B3"}}>
+                          style={{background:"#D7263D"}}>
                           <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                           <div className="absolute -bottom-6 right-24 w-24 h-24 rounded-full bg-white/8 pointer-events-none"/>
                           <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-sm">
@@ -788,7 +788,7 @@ export default function AdminJadwalSoalPage() {
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
                             <div className="w-16 h-16 rounded-2xl flex items-center justify-center bg-white dark:bg-slate-800">
-                              <FileText size={30} className="text-[#3E03B3]"/>
+                              <FileText size={30} className="text-[#D7263D]"/>
                             </div>
                             <div>
                               <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>
@@ -811,7 +811,7 @@ export default function AdminJadwalSoalPage() {
                 <div className="flex flex-col gap-4">
               <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#3E03B3", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#D7263D", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
                 <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-white/20">
                   <CalendarDays size={16} />
@@ -849,7 +849,7 @@ export default function AdminJadwalSoalPage() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
                       className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left text-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
-                      style={{ background: "#3E03B3" }}>
+                      style={{ background: "#D7263D" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10" />
                       <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
                         <CalendarDays size={14} />
@@ -879,17 +879,17 @@ export default function AdminJadwalSoalPage() {
               <div className="flex flex-col gap-6">
 
             <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
-              <div className="px-5 pt-5 pb-0" style={{background:"rgba(5,64,242,0.05)"}}>
+              <div className="px-5 pt-5 pb-0" style={{background:"rgba(215,38,61,0.05)"}}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#0540F2"}}>
+                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
                       <BookOpen size={14} className="text-white"/>
                     </div>
                     <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
                   </div>
                   <button onClick={() => { setEditTarget(null); setOpenTahapan(true); }}
                     className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-white shadow-sm sm:px-4"
-                    style={{background:"#0540F2"}}>
+                    style={{background:"#D7263D"}}>
                     <Plus size={13} /> <span className="hidden sm:inline">Tambah Task</span>
                   </button>
                 </div>
@@ -902,15 +902,15 @@ export default function AdminJadwalSoalPage() {
                 <div className="flex gap-6 border-b border-slate-100 dark:border-slate-700">
                   <button onClick={() => setTab("active")}
                     className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active" ? "border-primary" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="active"?{color:"#0540F2"}:{}}>
+                    style={tab==="active"?{color:"#D7263D"}:{}}>
                     Active Task
-                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#0540F2"}}>{active.length}</span>}
+                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
                   </button>
                   <button onClick={() => setTab("completed")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#A16207]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="completed"?{color:"#A16207"}:{}}>
+                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#5D900F]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
+                    style={tab==="completed"?{color:"#5D900F"}:{}}>
                     Completed
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#A16207"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#5D900F"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>
@@ -942,7 +942,7 @@ export default function AdminJadwalSoalPage() {
                         const rp  = rowPalette(idx);
                         const sudahKumpul = submisiList.length;
                         const pct = Math.min(Math.round((sudahKumpul / Math.max(submisiList.length || 12, 1)) * 100), 100);
-                        const onLime = rp.gradient === "#F2CB05";
+                        const onLime = rp.gradient === "#A1F919";
                         return (
                           <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
                             <td className="px-4 py-3">
@@ -980,7 +980,7 @@ export default function AdminJadwalSoalPage() {
                                   <Pencil size={12}/>
                                 </button>
                                 <button onClick={() => deleteTahapan(t.id)}
-                                  className="rounded-lg p-1.5 text-slate-300 hover:bg-[#FDEBEA] hover:text-[#056CF2] dark:hover:bg-[#04198C]/20">
+                                  className="rounded-lg p-1.5 text-slate-300 hover:bg-[#FDECEE] hover:text-[#D7263D] dark:hover:bg-[#A61B2E]/20">
                                   <Trash2 size={12}/>
                                 </button>
                               </div>
@@ -1000,7 +1000,7 @@ export default function AdminJadwalSoalPage() {
                       return (
                         <div key={t.id} className="flex items-center gap-3 p-3">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                            <span className="text-xs font-bold" style={{ color: rp.gradient === "#F2CB05" ? "#1c2434" : "#FFFFFF" }}>{idx + 1}</span>
+                            <span className="text-xs font-bold" style={{ color: rp.gradient === "#A1F919" ? "#1c2434" : "#FFFFFF" }}>{idx + 1}</span>
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
@@ -1058,7 +1058,7 @@ export default function AdminJadwalSoalPage() {
                 className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
 
                 <div className="relative p-6 shrink-0"
-                  style={{background:"#3E03B3"}}>
+                  style={{background:"#D7263D"}}>
                   <div className="pointer-events-none absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10"/>
                   <button onClick={() => setSubmisiModalTahapan(null)}
                     className="absolute top-4 right-4 p-1.5 rounded-lg bg-white/20 hover:bg-white/30 transition-colors">
@@ -1093,10 +1093,10 @@ export default function AdminJadwalSoalPage() {
 
                 <div className="grid grid-cols-2 shrink-0 divide-x divide-y divide-slate-100 border-b border-slate-100 dark:divide-slate-700 dark:border-slate-700 sm:grid-cols-4 sm:divide-y-0">
                   {[
-                    { label: "Total",    val: rows.length,   color: "#3E03B3" },
+                    { label: "Total",    val: rows.length,   color: "#D7263D" },
                     { label: "Diterima", val: cntDiterima,   color: "#5D900F" },
                     { label: "Revisi",   val: cntRevisi,     color: "#5D900F" },
-                    { label: "Menunggu", val: cntMenunggu,   color: "#3E03B3" },
+                    { label: "Menunggu", val: cntMenunggu,   color: "#D7263D" },
                   ].map((st, i) => (
                     <div key={i} className="p-4 text-center">
                       <p className="text-2xl font-extrabold" style={{color:st.color}}>{st.val}</p>
@@ -1135,7 +1135,7 @@ export default function AdminJadwalSoalPage() {
                         </span>
                         <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `http://localhost:3001${s.fileUrl}`}
                           target="_blank" rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0 bg-[#F1EDFA] dark:bg-[#3E03B3]/30 text-[#3E03B3] dark:text-[#C4B5FD]">
+                          className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0 bg-[#FDECEE] dark:bg-[#D7263D]/30 text-[#D7263D] dark:text-[#F5A3AE]">
                           <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0">
                             <path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/>
                           </svg>
@@ -1196,7 +1196,7 @@ export default function AdminJadwalSoalPage() {
         }}
         tahapanList={filePool ? [filePool] : []}
         title="Tambah Jadwal"
-        gradient="#0540F2"
+        gradient="#D7263D"
         showTahapan={false}
       />
 
@@ -1210,7 +1210,7 @@ export default function AdminJadwalSoalPage() {
         }}
         tahapanList={filePool ? [filePool] : []}
         title="Upload Soal"
-        gradient="#F2CB05"
+        gradient="#A1F919"
         showTahapan={false}
       />
 

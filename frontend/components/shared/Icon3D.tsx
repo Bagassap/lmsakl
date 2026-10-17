@@ -1,28 +1,30 @@
 import type { CSSProperties, ElementType } from "react";
 
-export type Tone3D = "indigo" | "emerald" | "amber" | "violet" | "sky";
+export type Tone3D = "indigo" | "emerald" | "amber" | "red" | "sky";
 
+// Nada ikon 3D mengikuti LMS PPLG, kecuali ungu (violet) diganti merah khas AKL
 export const TONE_3D: Record<Tone3D, [string, string]> = {
   indigo: ["#6366F1", "#4338CA"],
   emerald: ["#10B981", "#0F766E"],
   amber: ["#F59E0B", "#EA580C"],
-  violet: ["#7C3AED", "#6B21A8"],
+  red: ["#F0566A", "#B3172C"],
   sky: ["#38BDF8", "#2563EB"],
 };
 
-export const TONE_ORDER: Tone3D[] = ["sky", "emerald", "violet", "indigo", "amber"];
+// Urutan & penempatan warna sengaja berbeda dari PPLG agar tata letak pewarnaan AKL tidak sama persis
+export const TONE_ORDER: Tone3D[] = ["red", "sky", "emerald", "amber", "indigo"];
 
 export const MENU_TONE = {
-  dashboard: "indigo",
-  materi: "indigo",
-  tugas: "indigo",
-  dataSiswa: "emerald",
-  catatan: "emerald",
-  magang: "amber",
-  ukk: "violet",
-  pengumuman: "sky",
-  absensi: "sky",
-  akun: "indigo",
+  dashboard: "red",
+  materi: "sky",
+  tugas: "sky",
+  dataSiswa: "indigo",
+  catatan: "indigo",
+  magang: "emerald",
+  ukk: "amber",
+  pengumuman: "red",
+  absensi: "emerald",
+  akun: "red",
 } as const satisfies Record<string, Tone3D>;
 
 export function toneAt(i: number): Tone3D {
@@ -30,23 +32,18 @@ export function toneAt(i: number): Tone3D {
 }
 
 const COLOR_TONE: Record<string, Tone3D> = {
+  "#D7263D": "red",
+  "#A61B2E": "red",
+  "#F0566A": "red",
   "#00AAFA": "sky",
-  "#0082FB": "sky",
-  "#0064E0": "sky",
   "#A1F919": "emerald",
-  "#C3F84A": "emerald",
   "#5D900F": "emerald",
   "#48700B": "emerald",
-  "#00D67F": "emerald",
-  "#3E03B3": "indigo",
-  "#2D0281": "indigo",
-  "#0033FF": "indigo",
-  "#000000": "violet",
-  "#FF7A00": "amber",
-  "#EF4444": "amber",
+  "#000000": "indigo",
+  "#F59E0B": "amber",
 };
 
-export function toneFromColor(color: string | undefined | null, fallback: Tone3D = "indigo"): Tone3D {
+export function toneFromColor(color: string | undefined | null, fallback: Tone3D = "red"): Tone3D {
   if (!color) return fallback;
   const hex = color.match(/#[0-9a-fA-F]{6}/)?.[0]?.toUpperCase();
   return (hex && COLOR_TONE[hex]) || fallback;

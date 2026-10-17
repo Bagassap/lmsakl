@@ -152,7 +152,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#0064E0",
+      gradient: "#00AAFA",
       icon: ClipboardCheck,
     },
     {
@@ -164,7 +164,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#C3F84A",
+      gradient: "#A1F919",
       icon: CheckCircle,
     },
     {
@@ -176,7 +176,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#EF4444",
+      gradient: "#D7263D",
       icon: Megaphone,
     },
     {
@@ -188,7 +188,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#0082FB",
+      gradient: "#00AAFA",
       icon: GraduationCap,
     },
   ];
@@ -205,7 +205,7 @@ export default function SiswaDashboardPage() {
 
         <div className="relative z-10 space-y-5 p-4">
 
-        <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(62,3,179,0.35)] dark:bg-[#1E293B]">
+        <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(215,38,61,0.35)] dark:bg-[#1E293B]">
           <Link
             href="/siswa/absensi-harian"
             className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
@@ -234,11 +234,11 @@ export default function SiswaDashboardPage() {
 
           <div className="grid grid-cols-5 gap-1.5 pt-4">
             {[
-              { href: "/siswa/materi", label: "Materi", icon: BookOpen, tone: "indigo" as const },
-              { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "sky" as const, badge: data.pengumuman.length },
-              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, tone: "amber" as const },
-              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, tone: "violet" as const },
-              { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, tone: "emerald" as const },
+              { href: "/siswa/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
+              { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
+              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, tone: "emerald" as const },
+              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, tone: "amber" as const },
+              { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, tone: "indigo" as const },
             ].map((s, i) => (
               <motion.div key={s.href}
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}

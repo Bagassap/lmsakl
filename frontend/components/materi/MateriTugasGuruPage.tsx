@@ -128,8 +128,8 @@ export function MateriTugasGuruPage() {
     <div className="space-y-6">
       <div className="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-            style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+            style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
             <BookOpen size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
             <BookOpen size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
           </div>
@@ -148,9 +148,9 @@ export function MateriTugasGuruPage() {
               <button type="button" onClick={() => setCategory("materi")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  background: "#3E03B3",
-                  boxShadow: category === "materi" ? "0 8px 24px rgba(62,3,179,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "materi" ? "2px solid #3E03B3" : "none",
+                  background: "#D7263D",
+                  boxShadow: category === "materi" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "materi" ? "2px solid #D7263D" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
@@ -185,7 +185,7 @@ export function MateriTugasGuruPage() {
             </div>
           </div>
 
-          <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#3E03B3" }}>
+          <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
             <div className="relative flex items-center px-4 pb-3 pt-4">
               <button type="button" onClick={() => router.push("/guru/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -200,11 +200,11 @@ export function MateriTugasGuruPage() {
                 {category === "materi" ? (
                   <input value={searchMateri} onChange={(e) => setSearchMateri(e.target.value)}
                     placeholder="Cari judul materi, mapel..."
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none focus:border-[#3E03B3] focus:ring-2 focus:ring-[#3E03B3]/15 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200" />
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none focus:border-[#D7263D] focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200" />
                 ) : (
                   <input value={searchTugas} onChange={(e) => setSearchTugas(e.target.value)}
                     placeholder="Cari nama tugas atau mapel..."
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none focus:border-[#3E03B3] focus:ring-2 focus:ring-[#3E03B3]/15 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200" />
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none focus:border-[#D7263D] focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200" />
                 )}
               </div>
 
@@ -214,7 +214,7 @@ export function MateriTugasGuruPage() {
                   style={{ color: category === "materi" ? "#fff" : "#94a3b8" }}>
                   {category === "materi" && (
                     <motion.span layoutId="materiTugasGuruTabPill" className="absolute inset-0 rounded-xl"
-                      style={{ background: "#3E03B3" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                      style={{ background: "#D7263D" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5"><BookOpen size={15} /> Materi</span>
                 </button>

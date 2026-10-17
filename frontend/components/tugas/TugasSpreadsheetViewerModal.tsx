@@ -54,7 +54,7 @@ export function TugasSpreadsheetViewerModal({
           <motion.div initial={{ opacity: 0, y: "100%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
             className="relative flex h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-4" style={{ background: "#0540F2" }}>
+            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-4" style={{ background: "#D7263D" }}>
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
                 <Sheet size={18} className="text-white" />
@@ -95,7 +95,7 @@ export function TugasSpreadsheetViewerModal({
                 <input type="number" min={0} max={100} step={1} value={nilaiInput}
                   onChange={(e) => setNilaiInput(e.target.value)}
                   placeholder="0-100"
-                  className="w-24 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#F2CB05] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                  className="w-24 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#A1F919] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                 <button onClick={handleSaveNilai} disabled={saving || nilaiInput === ""}
                   className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm disabled:opacity-60">
                   <Save size={13} /> {saving ? "Menyimpan…" : "Simpan Nilai"}

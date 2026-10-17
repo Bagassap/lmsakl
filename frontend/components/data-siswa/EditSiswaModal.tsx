@@ -9,11 +9,7 @@ import {
 import { useToast } from "@/components/shared/ToastSystem";
 import { type SiswaCardData, type KelasRef, getNama, toTitleCase, formatTglShort } from "./shared";
 
-const JURUSAN_OPTIONS = [
-  "Pengembangan Perangkat Lunak dan Gim",
-  "Pengembangan Gim",
-  "Rekayasa Perangkat Lunak",
-];
+const JURUSAN_OPTIONS = ["Akuntansi dan Keuangan Lembaga"];
 
 const INPUT =
   "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/12 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:placeholder:text-slate-600 dark:focus:bg-slate-800";
@@ -206,9 +202,9 @@ export function EditSiswaModal({ siswa, kelasList, onClose, onSave }: {
                 Batal
               </button>
               <motion.button type="button" onClick={handleSave} disabled={saving}
-                whileHover={{ scale: 1.03, boxShadow: "0 8px 24px #3E03B355" }} whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.03, boxShadow: "0 8px 24px #D7263D55" }} whileTap={{ scale: 0.97 }}
                 className="flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-white shadow-md transition-opacity disabled:opacity-60"
-                style={{ backgroundColor: "#3E03B3" }}>
+                style={{ backgroundColor: "#D7263D" }}>
                 {saving
                   ? <><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />Menyimpan…</>
                   : <><Sparkles size={14} />Simpan</>}

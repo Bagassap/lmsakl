@@ -2,17 +2,17 @@ import type { CSSProperties } from "react";
 
 // 4 warna utama ikon, mengikuti dashboard admin Lungo. Semua ikon berwarna wajib memakai salah satunya,
 // dan deretan ikon diwarnai bergiliran dengan iconColor(i) agar ikon yang berdampingan tidak pernah sama.
-export const ICON_BLUE = "#0540F2";
-export const ICON_YELLOW = "#F2CB05";
-export const ICON_RED = "#DC2626";
-export const ICON_PURPLE = "#7C3AED";
+export const ICON_BLUE = "#D7263D";
+export const ICON_YELLOW = "#A1F919";
+export const ICON_RED = "#D7263D";
+export const ICON_PURPLE = "#D7263D";
 
-export const ICON_TINT_BLUE = "#E0E8FF";
-export const ICON_TINT_YELLOW = "#FEF3C7";
-export const ICON_TINT_RED = "#FEE2E2";
-export const ICON_TINT_PURPLE = "#EDE9FE";
+export const ICON_TINT_BLUE = "#FDECEE";
+export const ICON_TINT_YELLOW = "#F6FEE8";
+export const ICON_TINT_RED = "#FDECEE";
+export const ICON_TINT_PURPLE = "#FDECEE";
 
-// Kombinasi warna menu: biru + kuning bergiliran. Merah & ungu hanya untuk status bermakna (Alpa, Sakit, Revisi, dll).
+// Sisa palet ikon lama AKL, disesuaikan ke palet baru: merah (ICON_BLUE) + lime (ICON_YELLOW) bergiliran. Merah & ungu hanya untuk status bermakna (Alpa, Sakit, Revisi, dll).
 // Panjang tetap 4 karena ada pemakaian index tetap seperti [2] / [3].
 export const ICON_COLORS = [ICON_BLUE, ICON_YELLOW, ICON_BLUE, ICON_YELLOW] as const;
 export const ICON_TINTS = [ICON_TINT_BLUE, ICON_TINT_YELLOW, ICON_TINT_BLUE, ICON_TINT_YELLOW] as const;
@@ -27,7 +27,7 @@ export function iconTint(i: number): string {
 
 // Warna glyph/teks di atas ikon: kuning terlalu terang untuk putih, jadi pakai navy
 export function iconFg(clr: string): string {
-  return clr.toUpperCase() === ICON_YELLOW ? "#0B0940" : "#FFFFFF";
+  return clr.toUpperCase() === ICON_YELLOW ? "#000000" : "#FFFFFF";
 }
 
 // Tile ikon 3D glossy (kilau atas + bayangan dalam)
@@ -42,6 +42,6 @@ export function glossyIcon(clr: string): CSSProperties {
 // Ikon gaya lembut (latar tint + glyph berwarna). Kuning dibuat solid dengan glyph navy agar tetap terlihat.
 export function iconSoft(clr: string): CSSProperties {
   return clr.toUpperCase() === ICON_YELLOW
-    ? { background: ICON_YELLOW, color: "#0B0940" }
+    ? { background: ICON_YELLOW, color: "#000000" }
     : { background: `${clr}18`, color: clr };
 }

@@ -20,9 +20,9 @@ import { AbsensiAppMobile } from "@/components/absensi-harian/AbsensiAppMobile";
 import { iconFg } from "@/lib/iconPalette";
 
 // Kombinasi menu absensi: biru (primary) + kuning (aksen). Teks/glyph di atas kuning memakai navy.
-const MOBILE_PRIMARY = "#0540F2";
-const MOBILE_DEEP = "#F2CB05";
-const MOBILE_INK = "#0B0940";
+const MOBILE_PRIMARY = "#D7263D";
+const MOBILE_DEEP = "#A1F919";
+const MOBILE_INK = "#000000";
 // Datang & Pulang sama-sama primary; kuning untuk elemen netral (judul riwayat, tab tidak aktif)
 const MOBILE_DATANG = MOBILE_PRIMARY;
 const MOBILE_PULANG = MOBILE_PRIMARY;
@@ -78,7 +78,7 @@ type RiwayatRow = {
   catatanPulang: string | null;
 };
 
-const INSECURE_CONTEXT_MSG = "Akses GPS memerlukan koneksi aman. Silakan buka melalui https://pplg.smklimpung.id, jangan menggunakan alamat IP langsung.";
+const INSECURE_CONTEXT_MSG = "Akses GPS memerlukan koneksi aman. Silakan buka melalui https://lmsakl.smklimpung.id, jangan menggunakan alamat IP langsung.";
 
 function getWindowInfo(window_: AbsenWindow, pulangLabel: string): { label: string; range: string } {
   if (window_ === "HADIR") return { label: "Jendela Absen Datang", range: "06:00 – 09:00 (Sen-Jum)" };
@@ -316,8 +316,8 @@ export default function SiswaAbsensiHarianPage() {
             <motion.div
               initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", damping: 12, stiffness: 300, delay: 0.05 }}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-              style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+              style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
               <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
               <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
             </motion.div>
@@ -331,7 +331,7 @@ export default function SiswaAbsensiHarianPage() {
 
       {loading ? (
         <div className="flex items-center justify-center rounded-2xl border border-slate-100 bg-white py-20 dark:border-slate-700 dark:bg-slate-800">
-          <Loader2 size={24} className="animate-spin text-[#3E03B3]" />
+          <Loader2 size={24} className="animate-spin text-[#D7263D]" />
         </div>
       ) : (
         <>
@@ -435,8 +435,8 @@ export default function SiswaAbsensiHarianPage() {
                     <motion.div key="pulang-closed" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-12 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
                       <div className={`flex h-16 w-16 items-center justify-center rounded-full ${window_ === "HADIR" ? "" : "bg-[#F6FEE8] dark:bg-[#48700B]/20"}`}
-                        style={window_ === "HADIR" ? { background: "#F1EDFA" } : undefined}>
-                        {window_ === "HADIR" ? <Clock size={26} style={{ color: "#3E03B3" }} /> : <AlertCircle size={26} className="text-[#5D900F] dark:text-[#A1F919]" />}
+                        style={window_ === "HADIR" ? { background: "#FDECEE" } : undefined}>
+                        {window_ === "HADIR" ? <Clock size={26} style={{ color: "#D7263D" }} /> : <AlertCircle size={26} className="text-[#5D900F] dark:text-[#A1F919]" />}
                       </div>
                       <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">
                         {window_ === "HADIR" ? "Belum Waktunya" : "Waktu Sudah Berakhir"}
@@ -856,7 +856,7 @@ function FormAbsen({
         </div>
       ) : (
         <button onClick={() => fileInputRef.current?.click()} disabled={compressingFoto}
-          className={`flex h-18 w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#3E03B3] hover:text-[#3E03B3] disabled:cursor-wait disabled:opacity-70 ${
+          className={`flex h-18 w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#D7263D] hover:text-[#D7263D] disabled:cursor-wait disabled:opacity-70 ${
             fotoMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
           }`}>
           {compressingFoto ? (
@@ -894,7 +894,7 @@ function FormAbsen({
         ) : (
           <div className="flex flex-1 items-center justify-between gap-2">
             <span className="text-xs text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
-            <button type="button" onClick={onRetryLokasi} className="shrink-0 text-[11px] font-bold text-[#3E03B3] hover:underline">
+            <button type="button" onClick={onRetryLokasi} className="shrink-0 text-[11px] font-bold text-[#D7263D] hover:underline">
               Coba lagi
             </button>
           </div>
@@ -959,7 +959,7 @@ function FormAbsen({
           <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2}
             placeholder={isIzinSakit ? "Tulis alasan izin/sakit..." : "Tulis keterangan tambahan..."}
             className={`w-full resize-none rounded-xl border bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 dark:bg-slate-900/40 dark:text-slate-200 ${
-              catatanMissing ? "border-[#A1F919] focus:ring-[#A1F919] dark:border-[#48700B]" : "border-slate-200 focus:ring-[#3E03B3] dark:border-slate-600"
+              catatanMissing ? "border-[#A1F919] focus:ring-[#A1F919] dark:border-[#48700B]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
             }`} />
           {catatanMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Keterangan wajib diisi</p>}
         </div>
@@ -996,7 +996,7 @@ function RiwayatTabCard({ icon: Icon, label, accent, active, onClick }: {
   return (
     <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onClick}
       className="flex flex-col items-center gap-2 rounded-3xl p-4 text-center"
-      style={{ background: active ? accent : "#F0F4FF" }}>
+      style={{ background: active ? accent : "#F8FAFC" }}>
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white"
         style={active ? { ...glossy3d("#FFFFFF33"), boxShadow: "0 5px 10px -3px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.6), inset 0 -3px 4px rgba(0,0,0,0.18)" } : glossy3d(MOBILE_DEEP)}>
         <Icon size={20} />
@@ -1139,14 +1139,14 @@ function MobileFormAbsen({
                           <div className="relative mx-auto flex h-40 w-40 items-center justify-center">
                             <img src={fotoPreview} alt="Preview" className="h-40 w-40 rounded-2xl object-cover shadow-md" />
                             <button onClick={onFotoClear}
-                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#F2CB05] text-[#0B0940] shadow-md">
+                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#A1F919] text-[#000000] shadow-md">
                               <X size={14} />
                             </button>
                           </div>
                         ) : (
                           <button onClick={() => fileInputRef.current?.click()} disabled={compressingFoto}
-                            className={`mx-auto flex h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#056CF2] hover:text-[#056CF2] disabled:cursor-wait disabled:opacity-70 ${
-                              fotoMissing ? "border-[#2A6AFF] dark:border-[#0D1240]" : "border-slate-200 dark:border-slate-600"
+                            className={`mx-auto flex h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#D7263D] hover:text-[#D7263D] disabled:cursor-wait disabled:opacity-70 ${
+                              fotoMissing ? "border-[#F0566A] dark:border-[#000000]" : "border-slate-200 dark:border-slate-600"
                             }`}>
                             {compressingFoto ? (
                               <>
@@ -1174,7 +1174,7 @@ function MobileFormAbsen({
                       <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Pastikan GPS aktif agar lokasi terdeteksi akurat</p>
                       <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border p-6 text-center"
                         style={{
-                          borderColor: lokasiMissing ? "#2A6AFF" : "#e2e8f0",
+                          borderColor: lokasiMissing ? "#F0566A" : "#e2e8f0",
                           backgroundColor: lokasi ? `${MOBILE_DEEP}26` : `${MOBILE_PRIMARY}18`,
                         }}>
                         <span className="flex h-12 w-12 items-center justify-center rounded-full"
@@ -1187,16 +1187,16 @@ function MobileFormAbsen({
                           <span className="font-mono text-xs text-slate-600 dark:text-slate-300">{lokasi}</span>
                         ) : (
                           <>
-                            <span className="text-xs font-semibold text-[#04198C]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
+                            <span className="text-xs font-semibold text-[#A61B2E]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
                             <button type="button" onClick={onRetryLokasi}
-                              className="rounded-full bg-[#04198C] px-4 py-1.5 text-[11px] font-bold text-white">
+                              className="rounded-full bg-[#A61B2E] px-4 py-1.5 text-[11px] font-bold text-white">
                               Coba lagi
                             </button>
                           </>
                         )}
                       </div>
                       {lokasiMissing && !lokasiLoading && (
-                        <p className="mt-2 text-center text-[11px] font-semibold text-[#04198C]">Lokasi (GPS) wajib diisi</p>
+                        <p className="mt-2 text-center text-[11px] font-semibold text-[#A61B2E]">Lokasi (GPS) wajib diisi</p>
                       )}
                     </div>
                   )}
@@ -1241,25 +1241,25 @@ function MobileFormAbsen({
                         <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
                           <MessageSquareText size={12} />
                           {isIzinSakit
-                            ? <>Keterangan / Alasan <span className="text-[#056CF2] normal-case">*wajib</span></>
+                            ? <>Keterangan / Alasan <span className="text-[#D7263D] normal-case">*wajib</span></>
                             : "Keterangan (opsional)"}
                         </p>
                         <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={3}
                           placeholder={isIzinSakit ? "Tulis alasan izin/sakit..." : "Tulis keterangan tambahan..."}
                           className={`w-full resize-none rounded-xl border bg-slate-50 px-3 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 dark:bg-slate-900/40 dark:text-slate-200 ${
-                            catatanMissing ? "border-[#2A6AFF] focus:ring-[#2A6AFF] dark:border-[#0D1240]" : "border-slate-200 focus:ring-[#056CF2] dark:border-slate-600"
+                            catatanMissing ? "border-[#F0566A] focus:ring-[#F0566A] dark:border-[#000000]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
                           }`} />
-                        {catatanMissing && <p className="mt-1 text-[11px] font-semibold text-[#04198C]">Keterangan wajib diisi</p>}
+                        {catatanMissing && <p className="mt-1 text-[11px] font-semibold text-[#A61B2E]">Keterangan wajib diisi</p>}
                       </div>
 
                       <div>
                         <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                          <FileSignature size={12} /> Tanda Tangan <span className="text-[#056CF2] normal-case">*wajib</span>
+                          <FileSignature size={12} /> Tanda Tangan <span className="text-[#D7263D] normal-case">*wajib</span>
                         </p>
-                        <div className={ttdMissing ? "rounded-xl ring-2 ring-[#2A6AFF]" : ""}>
+                        <div className={ttdMissing ? "rounded-xl ring-2 ring-[#F0566A]" : ""}>
                           <SignaturePad onChange={setTtd} />
                         </div>
-                        {ttdMissing && <p className="mt-1 text-[11px] font-semibold text-[#04198C]">Tanda tangan wajib diisi</p>}
+                        {ttdMissing && <p className="mt-1 text-[11px] font-semibold text-[#A61B2E]">Tanda tangan wajib diisi</p>}
                       </div>
                     </div>
                   )}

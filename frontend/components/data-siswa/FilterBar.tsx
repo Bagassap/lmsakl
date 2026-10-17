@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Search, X, Users, Mars, Venus, Filter, Sparkles, School, ChevronDown } from "lucide-react";
 import { kelasShort, type SiswaCardData, type KelasRef } from "./shared";
 
-const REF_PRIMARY = "#3E03B3";
-const REF_MALE = "#3E03B3";
+const REF_PRIMARY = "#D7263D";
+const REF_MALE = "#D7263D";
 const REF_FEMALE = "#5D900F";
 
 const GENDER_PILLS = [
@@ -64,7 +64,7 @@ export function FilterBar({
               <select
                 value={selectedKelasId}
                 onChange={(e) => onSelectKelas(e.target.value)}
-                className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#3E03B3] focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#D7263D] focus:outline-none focus:ring-2 focus:ring-[#D7263D]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 {kelasList.map((k) => <option key={k.id} value={k.id}>{kelasShort(k.nama)}</option>)}
               </select>
@@ -84,7 +84,7 @@ export function FilterBar({
                 value={search}
                 onChange={(e) => onSearch(e.target.value)}
                 placeholder="Cari nama atau NIS…"
-                className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#3E03B3] focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
+                className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#D7263D] focus:outline-none focus:ring-2 focus:ring-[#D7263D]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
               />
               <AnimatePresence>
                 {search && (

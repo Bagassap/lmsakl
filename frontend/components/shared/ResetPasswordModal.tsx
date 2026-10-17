@@ -21,7 +21,7 @@ function printSlip(opts: { nama: string; loginId?: string; password: string }) {
     <style>
       body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:24px;color:#000000;}
       .card{border:2px dashed #cbd5e1;border-radius:16px;padding:20px;max-width:340px;margin:0 auto;}
-      h1{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#3E03B3;margin:0 0 4px;}
+      h1{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#D7263D;margin:0 0 4px;}
       .nama{font-size:18px;font-weight:800;margin:0 0 16px;}
       .row{margin-bottom:12px;}
       .label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:700;}

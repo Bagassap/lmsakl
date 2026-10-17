@@ -30,15 +30,15 @@ function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", {
 function statusInfo(s: "TERKIRIM"|"DITERIMA"|"REVISI") {
   if (s === "DITERIMA") return { bg:"#F6FEE8", color:"#5D900F", label:"Diterima",      icon: <CheckCircle size={10}/> };
   if (s === "REVISI")   return { bg:"#FFFFFF", color:"#5D900F", label:"Perlu Revisi",  icon: <AlertCircle size={10}/> };
-  return                       { bg:"#F1EDFA", color:"#3E03B3", label:"Menunggu Review", icon: <Clock size={10}/> };
+  return                       { bg:"#FDECEE", color:"#D7263D", label:"Menunggu Review", icon: <Clock size={10}/> };
 }
 
 const ROW_PALETTES = [
-  { bg:"#F1EDFA", text:"#3E03B3",  bar:"#3E03B3",  gradient:"#3E03B3" },
+  { bg:"#FDECEE", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
   { bg:"#F6FEE8", text:"#A1F919",  bar:"#A1F919",  gradient:"#A1F919" },
   { bg:"#F6FEE8", text:"#A1F919",  bar:"#A1F919",  gradient:"#A1F919" },
   { bg:"#FFFFFF", text:"#A1F919",  bar:"#A1F919",  gradient:"#A1F919" },
-  { bg:"#F1EDFA", text:"#00AAFA",  bar:"#00AAFA",  gradient:"#3E03B3" },
+  { bg:"#FDECEE", text:"#00AAFA",  bar:"#00AAFA",  gradient:"#D7263D" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -103,13 +103,13 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
               </div>
             </div>
             <form onSubmit={submit} className="p-6 space-y-4">
-              <div className="flex items-start gap-3 bg-[#F1EDFA] dark:bg-[#000000]/20 rounded-xl p-3.5">
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{background:"#3E03B3"}}>
+              <div className="flex items-start gap-3 bg-[#FDECEE] dark:bg-[#000000]/20 rounded-xl p-3.5">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{background:"#D7263D"}}>
                   <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white"><path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/></svg>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#2D0281] dark:text-[#8F6DD3]">Pastikan file sudah dishare</p>
-                  <p className="text-[11px] text-[#00AAFA] dark:text-[#8F6DD3] mt-0.5">Set sharing Google Drive ke "Anyone with the link can view" sebelum kirim link.</p>
+                  <p className="text-xs font-bold text-[#A61B2E] dark:text-[#F07A8A]">Pastikan file sudah dishare</p>
+                  <p className="text-[11px] text-[#00AAFA] dark:text-[#F07A8A] mt-0.5">Set sharing Google Drive ke "Anyone with the link can view" sebelum kirim link.</p>
                 </div>
               </div>
 
@@ -249,8 +249,8 @@ export default function SiswaJadwalSoalPage() {
 
           <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-                style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
                 <FileText size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden"/>
                 <FileText size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block"/>
               </div>
@@ -261,7 +261,7 @@ export default function SiswaJadwalSoalPage() {
             </div>
           </div>
 
-          <div className="relative -m-4 lg:hidden" style={{ background: "#3E03B3" }}>
+          <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
             <div className="relative flex items-center px-4 pb-4 pt-4">
               <button type="button" onClick={() => router.push("/siswa/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -284,7 +284,7 @@ export default function SiswaJadwalSoalPage() {
                     className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
                     style={{maxHeight:"92vh"}}>
                     <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background:"#3E03B3"}}>
+                      style={{background:"#D7263D"}}>
                       <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                       <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                         <CalendarDays size={22} className="text-white"/>
@@ -332,7 +332,7 @@ export default function SiswaJadwalSoalPage() {
                     className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
                     style={{maxHeight:"92vh"}}>
                     <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background:"#3E03B3"}}>
+                      style={{background:"#D7263D"}}>
                       <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                       <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                         <FileText size={22} className="text-white"/>
@@ -357,7 +357,7 @@ export default function SiswaJadwalSoalPage() {
                     </div>
                     {curSoal ? <SoalPdfViewer soal={curSoal} onClose={()=>setOpenSoalModal(false)}/> : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#3E03B3]"/>
+                        <FileText size={30} className="text-[#D7263D]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>
                       </div>
                     )}
@@ -373,7 +373,7 @@ export default function SiswaJadwalSoalPage() {
                 <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:gap-4">
               <button type="button" onClick={()=>{ setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
                 className="relative flex h-24 flex-col justify-between overflow-hidden rounded-xl px-3 py-3 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99] sm:rounded-2xl lg:h-40 lg:px-5 lg:py-5"
-                style={{ background: "#3E03B3", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#D7263D", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10 lg:-right-6 lg:-top-6 lg:h-28 lg:w-28" />
                 <div className="pointer-events-none absolute -bottom-4 right-12 hidden h-20 w-20 rounded-full bg-white/8 lg:block" />
 
@@ -458,9 +458,9 @@ export default function SiswaJadwalSoalPage() {
               <div className="hidden flex-col gap-6 lg:flex">
 
           <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
-              <div className="px-5 pt-5 pb-0" style={{background:"rgba(62,3,179,0.05)"}}>
+              <div className="px-5 pt-5 pb-0" style={{background:"rgba(215,38,61,0.05)"}}>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#3E03B3"}}>
+                  <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
                     <BookOpen size={14} className="text-white"/>
                   </div>
                   <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
@@ -469,7 +469,7 @@ export default function SiswaJadwalSoalPage() {
                   <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
                   <input value={taskSearch} onChange={(e) => setTaskSearch(e.target.value)}
                     placeholder="Cari nama task..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#8F6DD3] focus:ring-2 focus:ring-[#F1EDFA] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#F07A8A] focus:ring-2 focus:ring-[#FDECEE] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
                 </div>
                 <div className="flex gap-5 border-b border-slate-100 dark:border-slate-700">
                   <button onClick={()=>setTab("all")}
@@ -479,9 +479,9 @@ export default function SiswaJadwalSoalPage() {
                     {tab==="all" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#64748B"}}>{tahapanList.length}</span>}
                   </button>
                   <button onClick={()=>setTab("active")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active"?"border-[#00AAFA] text-[#3E03B3] dark:text-[#8F6DD3]":"text-slate-400 border-transparent hover:text-slate-600"}`}>
+                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active"?"border-[#00AAFA] text-[#D7263D] dark:text-[#F07A8A]":"text-slate-400 border-transparent hover:text-slate-600"}`}>
                     Active Task
-                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#3E03B3"}}>{active.length}</span>}
+                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
                   </button>
                   <button onClick={()=>setTab("completed")}
                     className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed"?"border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]":"text-slate-400 border-transparent hover:text-slate-600"}`}>
@@ -526,7 +526,7 @@ export default function SiswaJadwalSoalPage() {
                           : isRevisi
                           ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg:"#F2F2F2", clr:"#000000", border:"#000000", onClick:()=>setRevisiModal(myS!) }
                           : isTerkirim
-                          ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#F1EDFA", clr:"#3E03B3", border:"#3E03B3", onClick:()=>setDetailTarget(myS!) }
+                          ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#FDECEE", clr:"#D7263D", border:"#D7263D", onClick:()=>setDetailTarget(myS!) }
                           : { label:"Kirim", icon:<Send size={11}/>, bg:"#F6FEE8", clr:"#5D900F", border:"#A1F919", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                         return (
@@ -567,7 +567,7 @@ export default function SiswaJadwalSoalPage() {
             </div>
           </div>
 
-          <div className="relative isolate -mx-4 -mt-4 lg:hidden" style={{ background: "#3E03B3" }}>
+          <div className="relative isolate -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
             <div className="h-6" />
             <div className="space-y-3 rounded-t-[28px] bg-[#FFFFFF] px-4 py-3 dark:bg-[#1E293B]">
             <div className="space-y-3 rounded-3xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
@@ -575,7 +575,7 @@ export default function SiswaJadwalSoalPage() {
                 <Search size={15} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
                 <input value={taskSearch} onChange={(e) => setTaskSearch(e.target.value)}
                   placeholder="Cari nama task..."
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none focus:border-[#3E03B3] focus:ring-2 focus:ring-[#3E03B3]/15 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200" />
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none focus:border-[#D7263D] focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-900/40 dark:text-slate-200" />
               </div>
               <div className="flex items-center gap-4 border-b border-slate-200 px-1 dark:border-slate-700">
                 <button type="button" onClick={()=>setTab("all")}
@@ -588,11 +588,11 @@ export default function SiswaJadwalSoalPage() {
                   </span>
                 </button>
                 <button type="button" onClick={()=>setTab("active")}
-                  className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab==="active"?"text-[#3E03B3] dark:text-[#8F6DD3]":"text-[#94a3b8]"}`}
-                  style={{ borderColor: tab==="active"?"#3E03B3":"transparent" }}>
+                  className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab==="active"?"text-[#D7263D] dark:text-[#F07A8A]":"text-[#94a3b8]"}`}
+                  style={{ borderColor: tab==="active"?"#D7263D":"transparent" }}>
                   Aktif
-                  <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab==="active"?"text-[#3E03B3] dark:text-[#8F6DD3]":"text-[#94a3b8]"}`}
-                    style={{ background: tab==="active"?"#3E03B318":"#E2E8F0" }}>
+                  <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab==="active"?"text-[#D7263D] dark:text-[#F07A8A]":"text-[#94a3b8]"}`}
+                    style={{ background: tab==="active"?"#D7263D18":"#E2E8F0" }}>
                     {active.length}
                   </span>
                 </button>
@@ -615,8 +615,8 @@ export default function SiswaJadwalSoalPage() {
             )}
             {!loading && shown.length === 0 && (
               <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B318" }}>
-                  <CalendarDays size={24} style={{ color: "#3E03B3" }} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D18" }}>
+                  <CalendarDays size={24} style={{ color: "#D7263D" }} />
                 </div>
                 <p className="mt-4 text-sm text-slate-400">{taskSearch.trim() ? `Tidak ada task dengan nama "${taskSearch.trim()}"` : tab==="active" ? "Tidak ada task aktif" : tab==="completed" ? "Tidak ada task selesai" : "Belum ada task tersedia"}</p>
               </div>
@@ -631,14 +631,14 @@ export default function SiswaJadwalSoalPage() {
                   const isRevisi   = myS?.status === "REVISI";
                   const isTerkirim = myS?.status === "TERKIRIM";
                   const pct        = myS ? 100 : 0;
-                  const barColor   = isDiterima ? "#A1F919" : isRevisi ? "#000000" : "#3E03B3";
+                  const barColor   = isDiterima ? "#A1F919" : isRevisi ? "#000000" : "#D7263D";
 
                   const btn = isDiterima
                     ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#F6FEE8", clr: accent ? "#fff" : "#5D900F", onClick:()=>setDetailTarget(myS!) }
                     : isRevisi
                     ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#F2F2F2", clr: accent ? "#fff" : "#000000", onClick:()=>setRevisiModal(myS!) }
                     : isTerkirim
-                    ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#F1EDFA", clr: accent ? "#fff" : "#3E03B3", onClick:()=>setDetailTarget(myS!) }
+                    ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#FDECEE", clr: accent ? "#fff" : "#D7263D", onClick:()=>setDetailTarget(myS!) }
                     : { label:"Kirim", icon:<Send size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#F6FEE8", clr: accent ? "#fff" : "#5D900F", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                   return (
@@ -646,11 +646,11 @@ export default function SiswaJadwalSoalPage() {
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: idx * 0.03 }}
                       className={`relative overflow-hidden rounded-[22px] p-4 shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] ${accent ? "" : "bg-white dark:bg-[#1E293B]"}`}
-                      style={accent ? { backgroundColor: "#3E03B3" } : undefined}>
+                      style={accent ? { backgroundColor: "#D7263D" } : undefined}>
                       {accent && <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/10" />}
                       <div className="relative flex items-center gap-3">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold"
-                          style={{ backgroundColor: accent ? "rgba(255,255,255,0.2)" : "#3E03B318", color: accent ? "#fff" : "#3E03B3" }}>
+                          style={{ backgroundColor: accent ? "rgba(255,255,255,0.2)" : "#D7263D18", color: accent ? "#fff" : "#D7263D" }}>
                           {idx + 1}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -700,7 +700,7 @@ export default function SiswaJadwalSoalPage() {
               className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
               onClick={e=>e.stopPropagation()}>
               <div className="relative px-6 py-5 overflow-hidden"
-                style={{background: detailTarget.status==="DITERIMA" ? "#A1F919" : "#3E03B3"}}>
+                style={{background: detailTarget.status==="DITERIMA" ? "#A1F919" : "#D7263D"}}>
                 <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"/>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -730,8 +730,8 @@ export default function SiswaJadwalSoalPage() {
                   <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-700">
                     <span className="text-xs text-slate-500">Status</span>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
-                      style={{backgroundColor: detailTarget.status==="DITERIMA"?"#F6FEE8":"#F1EDFA",
-                              color: detailTarget.status==="DITERIMA"?"#A1F919":"#3E03B3"}}>
+                      style={{backgroundColor: detailTarget.status==="DITERIMA"?"#F6FEE8":"#FDECEE",
+                              color: detailTarget.status==="DITERIMA"?"#A1F919":"#D7263D"}}>
                       {detailTarget.status==="DITERIMA" ? "Diterima" : "Menunggu Review"}
                     </span>
                   </div>
@@ -750,7 +750,7 @@ export default function SiswaJadwalSoalPage() {
                 </div>
                 <a href={detailTarget.fileUrl} target="_blank" rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{background:"#3E03B3"}}>
+                  style={{background:"#D7263D"}}>
                   <ExternalLink size={14}/> Buka Google Drive
                 </a>
               </div>
@@ -802,7 +802,7 @@ export default function SiswaJadwalSoalPage() {
                 <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-700">
                   <span className="text-xs text-slate-500">Pengiriman sebelumnya</span>
                   <a href={revisiModal.fileUrl} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs font-semibold text-[#3E03B3] dark:text-[#8F6DD3]">
+                    className="flex items-center gap-1 text-xs font-semibold text-[#D7263D] dark:text-[#F07A8A]">
                     <ExternalLink size={11}/> Lihat GDrive Lama
                   </a>
                 </div>

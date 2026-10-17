@@ -6,7 +6,7 @@ import type { ComponentType } from "react";
 type Tone = "blue" | "navy" | "green" | "lime" | "red" | "ink";
 
 const TONE_HEX: Record<Tone, string> = {
-  blue: "#3E03B3",
+  blue: "#D7263D",
   navy: "#00AAFA",
   green: "#A1F919",
   lime: "#A1F919",

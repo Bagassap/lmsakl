@@ -26,11 +26,11 @@ export function PwaInstallScreen({ onDone }: { onDone: () => void }) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
       className="fixed inset-0 z-999 flex flex-col items-center justify-center overflow-hidden px-6"
-      style={{ backgroundColor: "#3E03B3" }}
+      style={{ backgroundColor: "#D7263D" }}
     >
       <motion.div
         className="pointer-events-none absolute left-[8%] top-[10%] h-80 w-80 rounded-full blur-[100px]"
-        style={{ background: "rgba(62,3,179,0.25)" }}
+        style={{ background: "rgba(215,38,61,0.25)" }}
         animate={{ x: [0, 32, 0], y: [0, 18, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -49,16 +49,16 @@ export function PwaInstallScreen({ onDone }: { onDone: () => void }) {
       >
         <div className="w-full rounded-3xl bg-white p-6 text-center shadow-2xl">
           <Image
-            src="/PPLG.png"
-            alt="Logo PPLG"
+            src="/AKL.png"
+            alt="Logo AKL"
             width={676}
             height={904}
             priority
             className="mx-auto mb-4 h-24 w-auto sm:h-28"
-            style={{ filter: "drop-shadow(0 6px 16px rgba(62,3,179,0.35))" }}
+            style={{ filter: "drop-shadow(0 6px 16px rgba(215,38,61,0.35))" }}
           />
           <h2 className="text-lg font-bold text-black">
-            Pasang LMS PPLG di HP Anda
+            Pasang LMS AKL di HP Anda
           </h2>
           <p className="mt-1.5 text-sm text-black/60">
             Buka lebih cepat dari layar utama,

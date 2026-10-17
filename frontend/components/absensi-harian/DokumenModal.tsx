@@ -36,7 +36,7 @@ function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenIm
         <div className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800/60 shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 px-4 py-3">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={iconSoft("#F2CB05")}>
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={iconSoft("#A1F919")}>
                 <PenTool size={13} />
               </div>
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tanda Tangan Digital</span>
@@ -58,20 +58,20 @@ function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenIm
         <div className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800/60 shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 px-4 py-3">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#3E03B318" }}>
-                <MapPin size={13} style={{ color: "#3E03B3" }} />
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#D7263D18" }}>
+                <MapPin size={13} style={{ color: "#D7263D" }} />
               </div>
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Lokasi Absensi</span>
             </div>
             <a href={`https://maps.google.com/maps?q=${lokasi.lat},${lokasi.lng}`} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-bold hover:opacity-80 bg-[#F1EDFA] dark:bg-[#3E03B3]/30 text-[#3E03B3] dark:text-[#C4B5FD]">
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-bold hover:opacity-80 bg-[#FDECEE] dark:bg-[#D7263D]/30 text-[#D7263D] dark:text-[#F5A3AE]">
               <ExternalLink size={10} /> Maps
             </a>
           </div>
           <iframe src={`https://maps.google.com/maps?q=${lokasi.lat},${lokasi.lng}&output=embed`}
             className="h-32 w-full border-0" loading="lazy" title="Lokasi" />
           <div className="flex items-center gap-2 px-4 py-2">
-            <MapPin size={11} className="shrink-0 text-[#00AAFA] dark:text-[#8F6DD3]" />
+            <MapPin size={11} className="shrink-0 text-[#00AAFA] dark:text-[#F07A8A]" />
             <span className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">{lokasi.lat}, {lokasi.lng}</span>
           </div>
         </div>

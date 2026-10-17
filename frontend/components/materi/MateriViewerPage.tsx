@@ -66,13 +66,13 @@ export function MateriViewerPage({ materiId, backHref }: { materiId: string; bac
   }, [proxyUrl, pdf]);
 
   const TopBar = materi ? (
-    <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-4 py-3 sm:px-6 sm:py-4" style={{ background: app ? "#FFE9E2" : "#3E03B3" }}>
+    <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-4 py-3 sm:px-6 sm:py-4" style={{ background: app ? "#FDECEE" : "#D7263D" }}>
       <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
       <button onClick={() => router.push(backHref)}
         className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${app ? "bg-white text-slate-700" : "bg-white/15 text-white hover:bg-white/25"}`}>
         <ArrowLeft size={17} />
       </button>
-      <div className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${app ? "bg-white text-[#F26A3D]" : "bg-white/15 text-white"}`}>
+      <div className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${app ? "bg-white text-[#D7263D]" : "bg-white/15 text-white"}`}>
         <BookOpen size={18} />
       </div>
       <div className="relative min-w-0 flex-1">
@@ -82,13 +82,13 @@ export function MateriViewerPage({ materiId, backHref }: { materiId: string; bac
       {fileUrl && (
         <a href={fileUrl} target="_blank" rel="noopener noreferrer"
           className={`relative flex shrink-0 items-center gap-2 px-3 py-2 text-sm font-bold text-white transition-colors sm:px-4 ${app ? "rounded-full" : "rounded-xl bg-white/15 hover:bg-white/25"}`}
-          style={app ? { background: "#F26A3D" } : undefined}>
+          style={app ? { background: "#D7263D" } : undefined}>
           <Download size={14} /> <span className="hidden sm:inline">Unduh</span>
         </a>
       )}
     </div>
   ) : (
-    <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-4 py-3 sm:px-6 sm:py-4" style={{ background: app ? "#FFE9E2" : "#3E03B3" }}>
+    <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-4 py-3 sm:px-6 sm:py-4" style={{ background: app ? "#FDECEE" : "#D7263D" }}>
       <button onClick={() => router.push(backHref)}
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${app ? "bg-white text-slate-700" : "bg-white/15 text-white hover:bg-white/25"}`}>
         <ArrowLeft size={17} />
@@ -132,7 +132,7 @@ export function MateriViewerPage({ materiId, backHref }: { materiId: string; bac
           </div>
         ) : !pdf ? (
           <div className="flex min-h-full flex-col items-center justify-center gap-4 p-14 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F1EDFA] dark:bg-[#000000]/20">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FDECEE] dark:bg-[#000000]/20">
               <FileText size={28} className="text-[#00AAFA]" />
             </div>
             <div>
@@ -140,7 +140,7 @@ export function MateriViewerPage({ materiId, backHref }: { materiId: string; bac
               <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">File ini bukan PDF, jadi tidak bisa ditampilkan di sini</p>
             </div>
             <a href={fileUrl} target="_blank" rel="noopener noreferrer"
-              className={`flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white shadow-md ${app ? "rounded-full" : "rounded-xl"}`} style={{ background: app ? "#F26A3D" : "#3E03B3" }}>
+              className={`flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white shadow-md ${app ? "rounded-full" : "rounded-xl"}`} style={{ background: app ? "#D7263D" : "#D7263D" }}>
               <Download size={14} /> Unduh File
             </a>
           </div>

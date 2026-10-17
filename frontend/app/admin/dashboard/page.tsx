@@ -19,9 +19,9 @@ import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
-const P = "#3E03B3";   
+const P = "#D7263D";   
 const R = "#5D900F";   
-const B = "#3E03B3";   
+const B = "#D7263D";   
 const G = "#5D900F";   
 
 
@@ -163,7 +163,7 @@ export default function AdminDashboardPage() {
       suffix: " hadir",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#0064E0",
+      gradient: "#00AAFA",
       onLime: false,
       icon: Calendar,
     },
@@ -175,7 +175,7 @@ export default function AdminDashboardPage() {
       suffix: " item",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#EF4444",
+      gradient: "#D7263D",
       onLime: true,
       icon: Megaphone,
     },
@@ -187,7 +187,7 @@ export default function AdminDashboardPage() {
       suffix: " siswa",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#C3F84A",
+      gradient: "#A1F919",
       onLime: false,
       icon: Briefcase,
     },
@@ -199,7 +199,7 @@ export default function AdminDashboardPage() {
       suffix: " kelas",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#0082FB",
+      gradient: "#00AAFA",
       onLime: false,
       icon: FileText,
     },
@@ -336,7 +336,7 @@ export default function AdminDashboardPage() {
 
       <div className="relative z-10 space-y-5 p-4">
 
-      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(62,3,179,0.35)] dark:bg-[#1E293B]">
+      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(215,38,61,0.35)] dark:bg-[#1E293B]">
         <Link
           href="/admin/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
@@ -365,11 +365,11 @@ export default function AdminDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/admin/materi", label: "Materi", icon: BookOpen, tone: "indigo" as const },
-            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, tone: "emerald" as const },
-            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, tone: "amber" as const },
-            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "violet" as const },
-            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "sky" as const, badge: data.pengumuman.length },
+            { href: "/admin/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
+            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, tone: "indigo" as const },
+            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, tone: "emerald" as const },
+            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "amber" as const },
+            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -452,7 +452,7 @@ export default function AdminDashboardPage() {
                   {kelasData.map((row) => (
                     <li key={row.kelas} className="flex items-center gap-3 px-5 py-3.5">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                        style={{ background: "#3E03B3" }}>
+                        style={{ background: "#D7263D" }}>
                         {row.kelas.charAt(0)}
                       </div>
                       <div className="min-w-0 flex-1">

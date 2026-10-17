@@ -179,7 +179,7 @@ export function AbsensiMagangTable({
                   <div className="min-w-0">
                     {lokasiParsed ? (
                       <button onClick={openDokumen} title="Lihat lokasi absen"
-                        className="block max-w-full truncate text-left text-[11px] text-[#3E03B3] hover:underline">
+                        className="block max-w-full truncate text-left text-[11px] text-[#D7263D] hover:underline">
                         {lokasiParsed.lat.slice(0, 8)}…
                       </button>
                     ) : (
@@ -197,8 +197,8 @@ export function AbsensiMagangTable({
                   <div className="flex justify-center">
                     {ttdRaw ? (
                       <button onClick={openDokumen} title="Lihat tanda tangan"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#3E03B3] dark:hover:bg-[#00AAFA]/20">
-                        <PenTool size={13} className="text-[#3E03B3]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#D7263D] dark:hover:bg-[#00AAFA]/20">
+                        <PenTool size={13} className="text-[#D7263D]" />
                       </button>
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
@@ -213,7 +213,7 @@ export function AbsensiMagangTable({
                     {hasDok && (
                       <button onClick={openDokumen}
                         className="group flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:shadow-md hover:scale-105 active:scale-95"
-                        style={{ background: "#3E03B3" }}>
+                        style={{ background: "#D7263D" }}>
                         <Eye size={11} /> Lihat
                       </button>
                     )}
@@ -247,7 +247,7 @@ export function AbsensiMagangTable({
                       <button onClick={() => setTablePage(i)}
                         className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                           i === tablePage
-                            ? "bg-[#3E03B3] text-white shadow-sm"
+                            ? "bg-[#D7263D] text-white shadow-sm"
                             : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                         }`}>
                         {i + 1}

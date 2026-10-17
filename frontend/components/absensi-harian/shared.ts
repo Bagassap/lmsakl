@@ -5,54 +5,39 @@ import type { Tone3D } from "@/components/shared/Icon3D";
 export const STATUS_CFG: Record<StatusAbsensi, {
   label: string; bg: string; clr: string; darkBg: string; icon: React.ElementType;
 }> = {
-  HADIR: { label: "Hadir", bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: CheckCircle2 },
-  IZIN:  { label: "Izin",  bg: "#E6F7FF", clr: "#00AAFA", darkBg: "#00AAFA20", icon: AlertCircle  },
-  SAKIT: { label: "Sakit", bg: "#E6F7FF", clr: "#00AAFA", darkBg: "#00AAFA20", icon: Thermometer  },
-  ALPA:  { label: "Alpa",  bg: "#F2F2F2", clr: "#000000", darkBg: "#00000020", icon: MinusCircle  },
+  // Tata letak warna status AKL berbeda dari PPLG: Hadir/Pulang sky, Izin lime, Sakit hitam, Alpa merah
+  HADIR: { label: "Hadir", bg: "#E6F7FF", clr: "#0284C7", darkBg: "#00AAFA20", icon: CheckCircle2 },
+  IZIN:  { label: "Izin",  bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: AlertCircle  },
+  SAKIT: { label: "Sakit", bg: "#F2F2F2", clr: "#000000", darkBg: "#00000020", icon: Thermometer  },
+  ALPA:  { label: "Alpa",  bg: "#FDECEE", clr: "#D7263D", darkBg: "#D7263D20", icon: MinusCircle  },
 };
 
 export const PULANG_CFG = {
-  label: "Pulang", bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: LogOut,
+  label: "Pulang", bg: "#E6F7FF", clr: "#0284C7", darkBg: "#00AAFA20", icon: LogOut,
 };
 
 export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
-  HADIR: "#A1F919",
-  IZIN:  "#00AAFA",
-  SAKIT: "#00AAFA",
-  ALPA:  "#000000",
+  HADIR: "#00AAFA",
+  IZIN:  "#A1F919",
+  SAKIT: "#000000",
+  ALPA:  "#D7263D",
 };
-export const PULANG_GRADIENT = "#3E03B3";
+export const PULANG_GRADIENT = "#00AAFA";
 
-export const BRAND_GRADIENT = "#3E03B3";
+export const BRAND_GRADIENT = "#D7263D";
 
-export const CARD_GRADIENTS = [
-  "#3E03B3",
-  "#A1F919",
-  "#A1F919",
-  "#A1F919",
-  "#00AAFA",
-  "#000000",
-];
+export const CARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
 
-export const CARD_ACCENT = ["#3E03B3", "#A1F919", "#A1F919", "#A1F919", "#00AAFA", "#000000"];
+export const CARD_ACCENT = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
 
-export const DASHBOARD_GRADIENTS = [
-  "#00AAFA",
-  "#A1F919",
-  "#A1F919",
-  "#3E03B3",
-];
-export const DASHBOARD_ACCENT = ["#00AAFA", "#A1F919", "#A1F919", "#3E03B3"];
-export const DASHBOARD_PASTEL = ["#F1EDFA", "#F6FEE8", "#F6FEE8", "#F1EDFA"];
+export const DASHBOARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
+export const DASHBOARD_ACCENT = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
+export const DASHBOARD_PASTEL = ["#FDECEE", "#E6F7FF", "#F6FEE8", "#F2F2F2"];
 
-export const WALLET_ON_TEXT = ["#FFFFFF", "#000000", "#000000", "#FFFFFF"];
+export const WALLET_ON_TEXT = ["#FFFFFF", "#FFFFFF", "#000000", "#FFFFFF"];
 
-export const WALLET_GRADIENTS = [
-  "#00AAFA",
-  "#A1F919",
-  "#A1F919",
-  "#3E03B3",
-];
+// Urutan warna kartu AKL: merah, sky, lime, hitam (berbeda dari PPLG)
+export const WALLET_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
 
 export const WALLET_WAVE_PATTERN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cpath d='M0 30 Q15 10 30 30 T60 30 T90 30 T120 30' stroke='white' stroke-opacity='0.35' stroke-width='2' fill='none'/%3E%3Cpath d='M0 45 Q15 25 30 45 T60 45 T90 45 T120 45' stroke='white' stroke-opacity='0.22' stroke-width='2' fill='none'/%3E%3C/svg%3E\")";
@@ -61,9 +46,9 @@ export const WALLET_DOT_PATTERN = "radial-gradient(circle, rgba(255,255,255,0.55
 export const WALLET_DOT_SIZE = "18px 18px";
 
 export const RANGE_MODE_CARDS: { key: "harian" | "mingguan" | "bulanan"; label: string; caption: string; icon: React.ElementType; tone: Tone3D }[] = [
-  { key: "harian", label: "Harian", caption: "Rekap hari ini", icon: CalendarDays, tone: "sky" },
-  { key: "mingguan", label: "Mingguan", caption: "Rekap minggu ini", icon: CalendarRange, tone: "emerald" },
-  { key: "bulanan", label: "Bulanan", caption: "Rekap bulan ini", icon: CalendarCheck2, tone: "violet" },
+  { key: "harian", label: "Harian", caption: "Rekap hari ini", icon: CalendarDays, tone: "red" },
+  { key: "mingguan", label: "Mingguan", caption: "Rekap minggu ini", icon: CalendarRange, tone: "sky" },
+  { key: "bulanan", label: "Bulanan", caption: "Rekap bulan ini", icon: CalendarCheck2, tone: "emerald" },
 ];
 
 export function reportCardFg(gradient: string): string {
@@ -122,7 +107,7 @@ export function getInitials(name: string) {
 }
 
 export function avatarColor(_name: string) {
-  return "#3E03B3";
+  return "#D7263D";
 }
 
 export function parseLokasi(raw: string | null | undefined) {

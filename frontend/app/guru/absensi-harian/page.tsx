@@ -77,7 +77,7 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: "#EF4444" }}>
+        style={{ background: "#D7263D" }}>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/20">
           {sent ? <Check size={18} className="text-white" /> : <Bell size={18} className="text-white" />}
         </span>
@@ -134,7 +134,7 @@ function RingkasanKehadiranCard({
   return (
     <div className="flex w-full flex-col">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
           <PieChart size={18} />
         </span>
         <div className="min-w-0">
@@ -168,16 +168,16 @@ function RingkasanKehadiranCard({
                 <button type="button" key={k.id} onClick={() => onSelectKelas(k.id)}
                   className={`flex h-full w-full items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-left transition-all ${
                     isSelected
-                      ? "border-[#3E03B3] bg-[#F1EDFA] dark:border-[#8F6DD3] dark:bg-[#000000]/20"
+                      ? "border-[#D7263D] bg-[#FDECEE] dark:border-[#F07A8A] dark:bg-[#000000]/20"
                       : "border-transparent bg-slate-50 hover:border-slate-200 dark:bg-slate-700/40 dark:hover:border-slate-600"
                   }`}>
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                    isSelected ? "bg-[#3E03B3] text-white" : "bg-white text-slate-400 dark:bg-slate-800 dark:text-slate-500"
+                    isSelected ? "bg-[#D7263D] text-white" : "bg-white text-slate-400 dark:bg-slate-800 dark:text-slate-500"
                   }`}>
                     <BookOpen size={14} />
                   </span>
                   <div className="min-w-0">
-                    <p className={`truncate text-sm font-bold ${isSelected ? "text-[#3E03B3] dark:text-[#8F6DD3]" : "text-slate-700 dark:text-slate-200"}`}>
+                    <p className={`truncate text-sm font-bold ${isSelected ? "text-[#D7263D] dark:text-[#F07A8A]" : "text-slate-700 dark:text-slate-200"}`}>
                       {k.nama}
                     </p>
                     <p className="truncate text-[10px] font-semibold text-slate-400 dark:text-slate-500">
@@ -230,7 +230,7 @@ function RingkasanKehadiranCard({
 
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-[11px] dark:border-slate-700">
         <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-          <Users size={12} className="text-[#3E03B3]" />
+          <Users size={12} className="text-[#D7263D]" />
           Total {total} siswa
         </span>
       </div>
@@ -244,8 +244,8 @@ function KehadiranSlimCard({ hadirPct, sudahAbsen, total, onOpen }: { hadirPct: 
       className="flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow-sm dark:bg-slate-800">
       <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
         <svg viewBox="0 0 44 44" className="h-14 w-14 -rotate-90">
-          <circle cx="22" cy="22" r="18" stroke="#F0F4FF" strokeWidth="5" fill="none" />
-          <circle cx="22" cy="22" r="18" stroke="#0540F2" strokeWidth="5" fill="none" strokeLinecap="round"
+          <circle cx="22" cy="22" r="18" stroke="#F8FAFC" strokeWidth="5" fill="none" />
+          <circle cx="22" cy="22" r="18" stroke="#D7263D" strokeWidth="5" fill="none" strokeLinecap="round"
             strokeDasharray={`${2 * Math.PI * 18}`} strokeDashoffset={`${2 * Math.PI * 18 * (1 - hadirPct / 100)}`} />
         </svg>
         <span className="absolute text-xs font-extrabold text-slate-800 dark:text-white">{hadirPct}%</span>
@@ -360,7 +360,7 @@ function MobileSiswaCard({
       {hasDok && (
         <button type="button" onClick={onOpenDokumen}
           className="flex items-center justify-center gap-1.5 rounded-xl border-t border-slate-100 pt-2.5 text-[11px] font-bold dark:border-slate-700"
-          style={{ color: "#0540F2" }}>
+          style={{ color: "#D7263D" }}>
           <Eye size={13} /> Lihat Dokumen
         </button>
       )}
@@ -478,8 +478,8 @@ export default function GuruAbsensiHarianPage() {
         <div className="hidden space-y-5 p-1 lg:block">
           <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-                style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
                 <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
                 <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
               </div>
@@ -524,8 +524,8 @@ export default function GuruAbsensiHarianPage() {
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-                style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
                 <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
                 <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
               </div>
@@ -584,15 +584,15 @@ export default function GuruAbsensiHarianPage() {
 
               <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-[11px] dark:border-slate-700">
                 <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                  <Users size={12} className="text-[#0540F2]" />
+                  <Users size={12} className="text-[#D7263D]" />
                   Total {total} siswa
                 </span>
                 <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                  <TrendingUp size={12} className="text-[#0540F2]" />
+                  <TrendingUp size={12} className="text-[#D7263D]" />
                   Kehadiran {hadirPct}%
                 </span>
                 <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                  <LogOut size={12} className="text-[#0540F2]" />
+                  <LogOut size={12} className="text-[#D7263D]" />
                   Sudah pulang {pulangCount} siswa
                 </span>
               </div>
@@ -623,7 +623,7 @@ export default function GuruAbsensiHarianPage() {
           <div className="flex h-full flex-col gap-4">
             <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
                   <FileText size={18} />
                 </span>
                 <div>
@@ -641,17 +641,17 @@ export default function GuruAbsensiHarianPage() {
               {exportRange.rangeMode === "mingguan" && (
                 <input type="date" value={exportRange.weekAnchor} onChange={(e) => exportRange.setWeekAnchor(e.target.value)}
                   title={`Minggu: ${formatTgl(exportRange.weekRange.start)} – ${formatTgl(exportRange.weekRange.end)}`}
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
+                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
               )}
 
               {exportRange.rangeMode === "bulanan" && (
                 <div className="mt-2 flex items-center gap-1.5">
                   <select value={exportRange.bulan} onChange={(e) => exportRange.setBulan(Number(e.target.value))}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
                     {MONTH_NAMES.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
                   </select>
                   <select value={exportRange.tahun} onChange={(e) => exportRange.setTahun(Number(e.target.value))}
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
                     {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map((y) => <option key={y} value={y}>{y}</option>)}
                   </select>
                 </div>
@@ -661,7 +661,7 @@ export default function GuruAbsensiHarianPage() {
                 <ExportButtons kelasId={selectedId} kelasNama={selectedKelas?.nama ?? "Kelas"} range={exportRange.range} siswaList={siswaList} />
               </div>
               <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-                <Download size={11} className="shrink-0 text-[#3E03B3]" />
+                <Download size={11} className="shrink-0 text-[#D7263D]" />
                 Pilih rentang waktu, lalu klik salah satu tombol ekspor
               </p>
             </div>
@@ -671,7 +671,7 @@ export default function GuruAbsensiHarianPage() {
         </div>
       </div>
 
-      <div className="relative -m-4 lg:hidden" style={{ background: "#0082FB" }}>
+      <div className="relative -m-4 lg:hidden" style={{ background: "#00AAFA" }}>
         <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => router.push("/guru/dashboard")}
@@ -687,7 +687,7 @@ export default function GuruAbsensiHarianPage() {
           <KehadiranSlimCard hadirPct={hadirPct} sudahAbsen={sudahAbsen} total={total} onOpen={() => { setActiveFilter(null); setStatusPageOpen(true); }} />
 
           <div className="grid grid-cols-2 gap-3">
-            <FlatStatTile icon={ClipboardCheck} value={`${sudahAbsen}/${total}`} label={`Progres Absen · ${total > 0 ? Math.round((sudahAbsen / total) * 100) : 0}%`} bg="#04198C" />
+            <FlatStatTile icon={ClipboardCheck} value={`${sudahAbsen}/${total}`} label={`Progres Absen · ${total > 0 ? Math.round((sudahAbsen / total) * 100) : 0}%`} bg="#A61B2E" />
             <KirimPengingatCard kelasId={selectedId} tanggal={tanggal} siswaList={siswaList} bold />
           </div>
 
@@ -724,7 +724,7 @@ export default function GuruAbsensiHarianPage() {
                 </div>
                 <button type="button" onClick={() => setLaporanOpen(true)}
                   className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white"
-                  style={{ background: "#0D1240" }}>
+                  style={{ background: "#000000" }}>
                   <Download size={13} /> Unduh
                 </button>
               </div>

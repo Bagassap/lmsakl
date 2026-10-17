@@ -95,7 +95,7 @@ export function Sidebar({
                     "relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl shadow-lg shadow-primary/30",
                     collapsed ? "h-11 w-11" : "h-11 w-11",
                   ].join(" ")}
-                  style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-brand-dark, #04198C))" }}
+                  style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-brand-dark, #A61B2E))" }}
                 >
                   <span className="pointer-events-none absolute -right-2 -top-3 h-8 w-8 rounded-full bg-white/15" />
                   <span className="pointer-events-none absolute -bottom-3 -left-2 h-7 w-7 rounded-full bg-black/10" />
@@ -279,7 +279,7 @@ export function Sidebar({
                     <motion.span
                       animate={{ opacity: [1, 0.4, 1] }}
                       transition={{ duration: 1.6, repeat: Infinity }}
-                      className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#6B93FF] ring-2 ring-white dark:ring-slate-800"
+                      className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F07A8A] ring-2 ring-white dark:ring-slate-800"
                     />
                   </span>
                   {!collapsed && (

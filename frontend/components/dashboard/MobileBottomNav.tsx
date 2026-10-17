@@ -62,7 +62,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
       <nav
         className={
           appMode
-            ? "fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-stretch rounded-[28px] border border-slate-100 bg-white/95 shadow-[0_12px_32px_-8px_rgba(62,3,179,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-[#1E293B]/95 lg:hidden"
+            ? "fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-stretch rounded-[28px] border border-slate-100 bg-white/95 shadow-[0_12px_32px_-8px_rgba(215,38,61,0.35)] backdrop-blur-xl dark:border-white/10 dark:bg-[#1E293B]/95 lg:hidden"
             : "fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-100 bg-white pb-[env(safe-area-inset-bottom)] dark:border-white/6 dark:bg-[#1E293B] lg:hidden"
         }
       >
@@ -84,7 +84,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
 
         {dashboardItem && (
           <Link href={dashboardItem.href ?? "#"} className="relative flex flex-1 flex-col items-center">
-            <span className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_24px_-6px_rgba(5,64,242,0.55)] ring-4 ring-white dark:ring-[#1c2434]">
+            <span className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_24px_-6px_rgba(215,38,61,0.55)] ring-4 ring-white dark:ring-[#1c2434]">
               <dashboardItem.icon size={22} />
             </span>
             <span className={`mt-8 text-[10px] font-semibold ${dashboardActive ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
@@ -117,7 +117,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
           {pendingResetCount > 0 && (
             <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#A1F919]" />
           )}
-          <span className={`text-[10px] font-semibold ${moreActive ? "text-[#3E03B3]" : "text-slate-400 dark:text-slate-500"}`}>
+          <span className={`text-[10px] font-semibold ${moreActive ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
             Lainnya
           </span>
         </button>

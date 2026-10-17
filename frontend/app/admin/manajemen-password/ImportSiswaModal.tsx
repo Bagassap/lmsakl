@@ -86,7 +86,7 @@ export function ImportSiswaModal({
           <motion.div initial={{ opacity: 0, scale: 0.94, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: "spring", damping: 26, stiffness: 300 }}
             className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-900 sm:rounded-3xl">
-            <div className="flex shrink-0 items-center justify-between gap-3 bg-[#3E03B3] px-5 py-4">
+            <div className="flex shrink-0 items-center justify-between gap-3 bg-[#D7263D] px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15">
                   <FileSpreadsheet size={18} className="text-white" />
@@ -106,12 +106,12 @@ export function ImportSiswaModal({
               </ol>
 
               <button type="button" onClick={() => downloadTemplate(toast)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 px-4 py-3 text-sm font-bold text-slate-600 transition-colors hover:border-[#8F6DD3] hover:bg-[#F1EDFA] dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800">
+                className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-200 px-4 py-3 text-sm font-bold text-slate-600 transition-colors hover:border-[#F07A8A] hover:bg-[#FDECEE] dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800">
                 <Download size={15} /> Unduh Template Excel
               </button>
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#3E03B3]/40 hover:bg-[#3E03B3]/5 dark:border-slate-600 dark:bg-slate-700/40">
-                <Upload size={16} className="shrink-0 text-[#3E03B3]" />
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#D7263D]/40 hover:bg-[#D7263D]/5 dark:border-slate-600 dark:bg-slate-700/40">
+                <Upload size={16} className="shrink-0 text-[#D7263D]" />
                 <div className="min-w-0 flex-1">
                   {file ? (
                     <p className="truncate text-sm font-semibold text-gray-800 dark:text-slate-200">{file.name}</p>
@@ -124,7 +124,7 @@ export function ImportSiswaModal({
               </label>
 
               <button onClick={submit} disabled={!file || uploading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3E03B3] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D7263D] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
                 {uploading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
                 {uploading ? "Memproses…" : "Proses Impor"}
               </button>

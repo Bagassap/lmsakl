@@ -9,7 +9,7 @@ import { DataSiswaExportButtons } from "./DataSiswaExportButtons";
 type Scope = "semua" | "kelas";
 
 const SCOPE_CARDS: { key: Scope; label: string; caption: string; icon: React.ElementType; tone: Tone3D }[] = [
-  { key: "semua", label: "Semua Siswa", caption: "Seluruh data", icon: Users, tone: "emerald" },
+  { key: "semua", label: "Semua Siswa", caption: "Seluruh data", icon: Users, tone: "red" },
   { key: "kelas", label: "Kelas Ini", caption: "Kelas terpilih", icon: School, tone: "sky" },
 ];
 
@@ -29,7 +29,7 @@ export function UnduhDataSiswaCard({
   return (
     <div className="flex flex-1 flex-col">
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
           <FileText size={18} />
         </span>
         <div>
@@ -58,7 +58,7 @@ export function UnduhDataSiswaCard({
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 truncate text-[11px] font-semibold text-slate-500 dark:text-slate-300">
-        <School size={12} className="shrink-0 text-[#3E03B3]" />
+        <School size={12} className="shrink-0 text-[#D7263D]" />
         {caption}
       </p>
 
@@ -70,7 +70,7 @@ export function UnduhDataSiswaCard({
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-        <Download size={11} className="shrink-0 text-[#3E03B3]" />
+        <Download size={11} className="shrink-0 text-[#D7263D]" />
         Pilih cakupan, lalu klik salah satu tombol ekspor
       </p>
     </div>

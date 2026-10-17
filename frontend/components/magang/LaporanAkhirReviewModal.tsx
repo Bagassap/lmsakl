@@ -51,7 +51,7 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
             transition={{ type: "spring", damping: 24, stiffness: 320 }}
             className="relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
 
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-5" style={{ background: "#3E03B3" }}>
+            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-5" style={{ background: "#D7263D" }}>
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
               <Avatar src={row.siswa.fotoProfil} nama={nama} sizePx={40} fallbackBg={avatarColorFor(nama)} textClassName="text-sm font-extrabold" />
               <div className="min-w-0 flex-1">
@@ -67,12 +67,12 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
             <div className="flex-1 space-y-4 overflow-y-auto p-6">
               <div className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700/50">
                 <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2.5 dark:border-slate-700/50 dark:bg-slate-700/40">
-                  <FileText size={13} className="text-[#3E03B3]" />
+                  <FileText size={13} className="text-[#D7263D]" />
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Berkas Laporan Akhir</span>
                 </div>
                 <a href={`/api/uploads${laporan.fileUrl}`} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/30">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1EDFA] text-[#00AAFA] dark:bg-[#000000]/30 dark:text-[#8F6DD3]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FDECEE] text-[#00AAFA] dark:bg-[#000000]/30 dark:text-[#F07A8A]">
                     <Download size={15} />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{laporan.fileName}</span>
@@ -109,7 +109,7 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
                   <label className="mb-1.5 block text-xs font-bold text-slate-500 dark:text-slate-400">Pesan Revisi <span className="text-[#5D900F] dark:text-[#A1F919]">*</span></label>
                   <textarea value={pesanRevisi} onChange={(e) => setPesanRevisi(e.target.value)} rows={3} autoFocus
                     placeholder="Tuliskan catatan revisi untuk siswa…"
-                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#3E03B3] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                    className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                 </div>
               )}
             </div>

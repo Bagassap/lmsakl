@@ -34,7 +34,7 @@ interface DashboardData {
 }
 
 
-const P = "#3E03B3";
+const P = "#D7263D";
 const R = "#5D900F";
 const G = "#5D900F";
 
@@ -43,7 +43,7 @@ function Skeleton({ className = "" }: { className?: string }) {
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
-  UMUM: P, AKADEMIK: "#3E03B3", EKSKUL: G, DARURAT: R,
+  UMUM: P, AKADEMIK: "#D7263D", EKSKUL: G, DARURAT: R,
 };
 const kColor = (k: string) => KATEGORI_COLOR[k] ?? P;
 
@@ -173,7 +173,7 @@ export default function GuruDashboardPage() {
       suffix: " kelas",
       validThru: "2026/2027",
       holder: user.nama,
-      gradient: "#3E03B3",
+      gradient: "#D7263D",
       icon: GraduationCap,
     },
     {
@@ -264,7 +264,7 @@ export default function GuruDashboardPage() {
                   transition={{ delay: 0.5 + i * 0.06 }}
                   className="flex items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/30">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                    style={{ background: "#3E03B3" }}>
+                    style={{ background: "#D7263D" }}>
                     {k.nama.charAt(0)}
                   </div>
                   <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{k.nama}</p>
@@ -322,11 +322,11 @@ export default function GuruDashboardPage() {
     </div>
 
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
-      <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px]" style={{ background: "#3E03B3" }} />
+      <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px]" style={{ background: "#D7263D" }} />
 
       <div className="relative z-10 space-y-5 p-4">
 
-      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(62,3,179,0.35)] dark:bg-[#1E293B]">
+      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(215,38,61,0.35)] dark:bg-[#1E293B]">
         <Link
           href="/guru/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
@@ -355,11 +355,11 @@ export default function GuruDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/guru/materi", label: "Materi", icon: BookOpen, tone: "indigo" as const },
-            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, tone: "emerald" as const },
-            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, tone: "amber" as const },
-            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "violet" as const },
-            { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "sky" as const, badge: data.pengumuman.length },
+            { href: "/guru/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
+            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, tone: "indigo" as const },
+            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, tone: "emerald" as const },
+            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "amber" as const },
+            { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -430,7 +430,7 @@ export default function GuruDashboardPage() {
             {kelasWali.map((k) => (
               <li key={k.id} className="flex items-center gap-3 px-5 py-3.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                  style={{ background: "#3E03B3" }}>
+                  style={{ background: "#D7263D" }}>
                   {k.nama.charAt(0)}
                 </div>
                 <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{k.nama}</p>

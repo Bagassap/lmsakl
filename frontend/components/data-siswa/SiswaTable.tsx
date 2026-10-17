@@ -66,7 +66,7 @@ function PaginationBar({ page, pageCount, start, end, total, onPage, pageSize, o
                   <button onClick={() => onPage(i)}
                     className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       i === page
-                        ? "bg-[#3E03B3] text-white shadow-sm"
+                        ? "bg-[#D7263D] text-white shadow-sm"
                         : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                     }`}>
                     {i + 1}

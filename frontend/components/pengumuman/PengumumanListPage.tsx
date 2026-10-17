@@ -18,9 +18,9 @@ import { Avatar } from "@/components/shared/Avatar";
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 const KATEGORI_GRADIENT: Record<string, string> = {
-  Umum:     "#3E03B3",
+  Umum:     "#D7263D",
   Akademik: "#00AAFA",
-  Magang:   "#3E03B3",
+  Magang:   "#D7263D",
   Ujian:    "#A1F919",
   Lainnya:  "#A1F919",
 };
@@ -64,7 +64,7 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
     return announcementDates.has(key);
   }
 
-  const CALENDAR_GRADIENT = "#3E03B3";
+  const CALENDAR_GRADIENT = "#D7263D";
   const DOT_COLOR = "#00AAFA";
   function dotColor(_d: number) { return DOT_COLOR; }
 
@@ -96,7 +96,7 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
         <div className="grid grid-cols-7 mb-2">
           {DAY_ID.map((d, i) => (
             <div key={d} className="text-center text-[10px] font-bold"
-              style={{ color: i >= 5 ? "#3E03B3" : "#94a3b8" }}>{d}</div>
+              style={{ color: i >= 5 ? "#D7263D" : "#94a3b8" }}>{d}</div>
           ))}
         </div>
 
@@ -109,7 +109,7 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
             return (
               <div key={i} className="flex flex-col items-center py-0.5">
                 <div className={`relative w-7 h-7 flex items-center justify-center rounded-full text-[12px] font-medium transition-all
-                  ${todayFlag ? "text-white font-bold shadow-md" : weekend ? "text-[#3E03B3] dark:text-[#3E03B3]" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"}`}
+                  ${todayFlag ? "text-white font-bold shadow-md" : weekend ? "text-[#D7263D] dark:text-[#D7263D]" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"}`}
                   style={todayFlag ? { background: CALENDAR_GRADIENT } : {}}>
                   {d}
                   {hasAnn && !todayFlag && (
@@ -305,7 +305,7 @@ function AccordionCard({
                             : "text-slate-400 hover:bg-[#FFFFFF] hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:hover:bg-[#000000]/20"
                         }`}><Pin size={13} /></button>
                       <button onClick={onEdit} title="Edit"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F1EDFA] hover:text-[#00AAFA] dark:hover:bg-[#000000]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#FDECEE] hover:text-[#00AAFA] dark:hover:bg-[#000000]/20">
                         <BookOpen size={13} /></button>
                       <button onClick={onDelete} title="Hapus"
                         className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:hover:bg-[#48700B]/20">
@@ -323,23 +323,23 @@ function AccordionCard({
             <div className="relative overflow-hidden">
               <div
                 className="absolute inset-0 opacity-[0.07] dark:opacity-[0.12]"
-                style={{ background: "#3E03B3" }}
+                style={{ background: "#D7263D" }}
               />
-              <div className="relative flex items-center gap-3 border-y border-[#3E03B3]/10 px-6 py-3 dark:border-[#3E03B3]/20">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#3E03B3]/12 dark:bg-[#3E03B3]/20">
-                  <MessageCircle size={13} className="text-[#3E03B3] dark:text-[#3E03B3]" />
+              <div className="relative flex items-center gap-3 border-y border-[#D7263D]/10 px-6 py-3 dark:border-[#D7263D]/20">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D7263D]/12 dark:bg-[#D7263D]/20">
+                  <MessageCircle size={13} className="text-[#D7263D] dark:text-[#D7263D]" />
                 </div>
                 <span className="text-[13px] font-extrabold tracking-tight text-slate-800 dark:text-white">
                   Ruang Diskusi
                 </span>
                 {detail && (
-                  <span className="rounded-lg bg-[#3E03B3]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#3E03B3] dark:bg-[#00AAFA]/30 dark:text-[#3E03B3]">
+                  <span className="rounded-lg bg-[#D7263D]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#D7263D] dark:bg-[#00AAFA]/30 dark:text-[#D7263D]">
                     {detail.komentar.reduce((s, k) => s + 1 + (k.replies?.length ?? 0), 0)} pesan
                   </span>
                 )}
                 <div className="ml-auto flex items-center gap-1 opacity-30">
                   {[0,1,2].map(i => (
-                    <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#3E03B3]" style={{ opacity: 1 - i * 0.25 }} />
+                    <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#D7263D]" style={{ opacity: 1 - i * 0.25 }} />
                   ))}
                 </div>
               </div>
@@ -349,8 +349,8 @@ function AccordionCard({
               {detailLoading ? (
                 <div className="flex flex-col items-center justify-center gap-3 py-10">
                   <div className="relative">
-                    <div className="h-10 w-10 rounded-full bg-[#3E03B3]/10" />
-                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#3E03B3]" />
+                    <div className="h-10 w-10 rounded-full bg-[#D7263D]/10" />
+                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#D7263D]" />
                   </div>
                   <span className="text-[12px] text-slate-400">Memuat diskusi...</span>
                 </div>
@@ -485,8 +485,8 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
 
       <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-            style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+            style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
             <Megaphone size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden"/>
             <Megaphone size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block"/>
           </div>
@@ -505,7 +505,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
             onClick={() => { setEditItem(null); setModalOpen(true); }}
             whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
             className="flex w-full items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-bold text-white shadow-md shrink-0"
-            style={{ background: "#3E03B3" }}>
+            style={{ background: "#D7263D" }}>
             <Plus size={15}/> Buat Pengumuman
           </motion.button>
         )}
@@ -576,7 +576,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
 
       </div>
 
-      <div className="relative isolate -m-4 lg:hidden" style={{ background: "#3E03B3" }}>
+      <div className="relative isolate -m-4 lg:hidden" style={{ background: "#D7263D" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push(dashboardHref)}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -591,7 +591,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
             onClick={() => { setEditItem(null); setModalOpen(true); }}
             whileTap={{ scale: 0.97 }}
             className="flex w-full items-center justify-center gap-1.5 rounded-2xl py-3 text-sm font-bold text-white shadow-md"
-            style={{ background: "#3E03B3" }}>
+            style={{ background: "#D7263D" }}>
             <Plus size={16} /> Buat Pengumuman
           </motion.button>
         )}
@@ -614,8 +614,8 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
           </div>
         ) : sorted.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl bg-white px-6 py-16 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
-            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B318" }}>
-              <Bell size={24} style={{ color: "#3E03B3" }} />
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D18" }}>
+              <Bell size={24} style={{ color: "#D7263D" }} />
             </div>
             <p className="font-bold text-slate-600 dark:text-slate-300">Belum ada pengumuman</p>
             <p className="mt-1 text-sm text-slate-400 dark:text-slate-500">Pengumuman akan muncul di sini</p>
@@ -624,7 +624,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
                 onClick={() => { setEditItem(null); setModalOpen(true); }}
                 whileTap={{ scale: 0.97 }}
                 className="mt-5 flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold text-white"
-                style={{ background: "#3E03B3" }}>
+                style={{ background: "#D7263D" }}>
                 <Plus size={14} /> Buat Pertama
               </motion.button>
             )}

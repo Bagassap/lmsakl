@@ -66,7 +66,7 @@ export function PermintaanPasswordCard({
   return (
     <div className="flex flex-1 flex-col p-5">
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
           <Inbox size={18} />
         </span>
         <div>
@@ -77,7 +77,7 @@ export function PermintaanPasswordCard({
 
       <div className="grid grid-cols-2 gap-2.5">
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B31A", color: "#3E03B3" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D1A", color: "#D7263D" }}>
             <Clock size={15} />
           </span>
           <div className="min-w-0">
@@ -99,7 +99,7 @@ export function PermintaanPasswordCard({
       <div className="mt-3 flex-1 space-y-2 overflow-y-auto border-t border-slate-100 pt-3 dark:border-slate-700/50" style={{ maxHeight: 280 }}>
         {loading ? (
           <div className="flex items-center justify-center py-6">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#3E03B3] border-t-violet-500" />
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#D7263D] border-t-violet-500" />
           </div>
         ) : pending.length === 0 ? (
           <div className="flex flex-col items-center gap-1.5 py-6 text-center">
@@ -114,7 +114,7 @@ export function PermintaanPasswordCard({
                   src={r.user?.fotoProfil}
                   nama={r.namaPengaju}
                   sizePx={30}
-                  fallbackBg={r.user ? (r.user.role === "SISWA" ? "#3E03B3" : "#3E03B3") : "#94a3b8"}
+                  fallbackBg={r.user ? (r.user.role === "SISWA" ? "#D7263D" : "#D7263D") : "#94a3b8"}
                   textClassName="text-[10px] font-bold"
                 />
                 <div className="min-w-0 flex-1">

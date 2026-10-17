@@ -78,7 +78,7 @@ export function LaporDiriTable({ loading, rows, showPembimbing = false, mobileNa
                         {r.laporDiri ? (
                           <a href={`/api/uploads${r.laporDiri.fileUrl}`} target="_blank" rel="noopener noreferrer"
                             className="flex w-fit items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:brightness-105"
-                            style={{ background: "#3E03B3" }}>
+                            style={{ background: "#D7263D" }}>
                             <Download size={11} /> {r.laporDiri.fileName.length > 20 ? `${r.laporDiri.fileName.slice(0, 20)}…` : r.laporDiri.fileName}
                           </a>
                         ) : (
@@ -123,7 +123,7 @@ export function LaporDiriTable({ loading, rows, showPembimbing = false, mobileNa
                     {r.laporDiri ? (
                       <a href={`/api/uploads${r.laporDiri.fileUrl}`} target="_blank" rel="noopener noreferrer"
                         className="ml-[50px] flex w-fit items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm"
-                        style={{ background: "#3E03B3" }}>
+                        style={{ background: "#D7263D" }}>
                         <Download size={11} /> {r.laporDiri.fileName.length > 24 ? `${r.laporDiri.fileName.slice(0, 24)}…` : r.laporDiri.fileName}
                       </a>
                     ) : (

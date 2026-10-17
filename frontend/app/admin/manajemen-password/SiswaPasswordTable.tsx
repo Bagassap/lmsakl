@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, KeyRound, CheckCircle2, XCircle, Users } fro
 import { Avatar } from "@/components/shared/Avatar";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 
-const REF_PRIMARY = "#3E03B3";
+const REF_PRIMARY = "#D7263D";
 const REF_SUCCESS = "#5D900F";
 const GRID_COLS = "28px 40px 2.2fr 1.8fr 1.6fr";
 
@@ -90,7 +90,7 @@ export function SiswaPasswordTable({
                   className="grid items-center gap-3 px-5 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/20"
                   style={{ gridTemplateColumns: GRID_COLS }}>
                   <span className="text-center text-[11px] font-bold text-slate-300 dark:text-slate-600">{start + idx}</span>
-                  <Avatar src={s.user?.fotoProfil} nama={displayNama} sizePx={36} fallbackBg="#3E03B3" textClassName="text-[10px] font-extrabold" />
+                  <Avatar src={s.user?.fotoProfil} nama={displayNama} sizePx={36} fallbackBg="#D7263D" textClassName="text-[10px] font-extrabold" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{displayNama}</p>
                     <p className="truncate text-xs font-mono text-slate-400 dark:text-slate-500">{s.nis}</p>
@@ -136,7 +136,7 @@ export function SiswaPasswordTable({
             const mustChange = s.user?.mustChangePassword ?? null;
             return (
               <div key={s.id} className="flex items-center gap-3 p-3">
-                <Avatar src={s.user?.fotoProfil} nama={displayNama} sizePx={38} fallbackBg="#3E03B3" textClassName="text-[10px] font-extrabold" />
+                <Avatar src={s.user?.fotoProfil} nama={displayNama} sizePx={38} fallbackBg="#D7263D" textClassName="text-[10px] font-extrabold" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{displayNama}</p>
                   <p className="truncate font-mono text-[11px] text-slate-400 dark:text-slate-500">{s.nis}</p>
@@ -185,7 +185,7 @@ export function SiswaPasswordTable({
                     <button onClick={() => setPage(i)}
                       className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                         i === page
-                          ? "bg-[#3E03B3] text-white shadow-sm"
+                          ? "bg-[#D7263D] text-white shadow-sm"
                           : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                       }`}>
                       {i + 1}

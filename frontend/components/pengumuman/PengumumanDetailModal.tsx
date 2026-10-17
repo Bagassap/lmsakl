@@ -17,8 +17,8 @@ type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 const KATEGORI_WARNA: Record<string, string> = {
   Umum:     "#00AAFA",
-  Akademik: "#3E03B3",
-  Magang:   "#3E03B3",
+  Akademik: "#D7263D",
+  Magang:   "#D7263D",
   Ujian:    "#A1F919",
   Lainnya:  "#A1F919",
 };

@@ -47,7 +47,7 @@ function todayJakartaStr(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
 }
 
-const INPUT = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 transition-all focus:border-[#3E03B3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3E03B3] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200";
+const INPUT = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 transition-all focus:border-[#D7263D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200";
 const LABEL = "mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500";
 
 export function JadwalAbsenCard() {
@@ -135,7 +135,7 @@ export function JadwalAbsenCard() {
     <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
             <CalendarClock size={18} />
           </span>
           <div>
@@ -146,7 +146,7 @@ export function JadwalAbsenCard() {
         <motion.button
           type="button" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
           onClick={() => openForm()}
-          className="flex items-center gap-1 rounded-lg bg-[#3E03B3] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#3E03B3]"
+          className="flex items-center gap-1 rounded-lg bg-[#D7263D] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#D7263D]"
         >
           <Plus size={13} /> Atur Jadwal
         </motion.button>
@@ -232,8 +232,8 @@ export function JadwalAbsenCard() {
                   <input type="date" required value={form.tanggal} onChange={(e) => setForm((f) => ({ ...f, tanggal: e.target.value }))} className={INPUT} />
                 </div>
 
-                <div className="rounded-2xl border border-[#E8EEFF] bg-[#EEF1FF]/50 p-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
-                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#04198C] dark:text-[#6B93FF]">
+                <div className="rounded-2xl border border-[#FDECEE] bg-[#FDECEE]/50 p-3 dark:border-[#A61B2E]/30 dark:bg-[#A61B2E]/10">
+                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#A61B2E] dark:text-[#F07A8A]">
                     <LogIn size={12} /> Absen Datang
                   </p>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -248,8 +248,8 @@ export function JadwalAbsenCard() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[#E8EEFF] bg-[#EEF1FF]/50 p-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
-                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#04198C] dark:text-[#6B93FF]">
+                <div className="rounded-2xl border border-[#FDECEE] bg-[#FDECEE]/50 p-3 dark:border-[#A61B2E]/30 dark:bg-[#A61B2E]/10">
+                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#A61B2E] dark:text-[#F07A8A]">
                     <LogOut size={12} /> Absen Pulang
                   </p>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -275,7 +275,7 @@ export function JadwalAbsenCard() {
                     Batal
                   </button>
                   <button type="submit" disabled={saving}
-                    className="flex items-center gap-1.5 rounded-xl bg-[#3E03B3] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#3E03B3] disabled:opacity-60">
+                    className="flex items-center gap-1.5 rounded-xl bg-[#D7263D] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#D7263D] disabled:opacity-60">
                     {saving && <Loader2 size={14} className="animate-spin" />}
                     {saving ? "Menyimpan..." : "Simpan Jadwal"}
                   </button>

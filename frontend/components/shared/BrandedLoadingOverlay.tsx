@@ -18,11 +18,11 @@ export function BrandedLoadingOverlay({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
       className="fixed inset-0 z-[999] flex flex-col items-center justify-center overflow-hidden px-6"
-      style={{ backgroundColor: "#3E03B3" }}
+      style={{ backgroundColor: "#D7263D" }}
     >
       <motion.div
         className="pointer-events-none absolute left-[8%] top-[10%] h-80 w-80 rounded-full blur-[100px]"
-        style={{ background: "rgba(62,3,179,0.25)" }}
+        style={{ background: "rgba(215,38,61,0.25)" }}
         animate={{ x: [0, 32, 0], y: [0, 18, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -45,21 +45,21 @@ export function BrandedLoadingOverlay({
             style={{
               width: 180,
               height: 180,
-              background: "radial-gradient(circle, rgba(62,3,179,0.55), rgba(62,3,179,0.3) 55%, transparent 80%)",
+              background: "radial-gradient(circle, rgba(215,38,61,0.55), rgba(215,38,61,0.3) 55%, transparent 80%)",
               filter: "blur(36px)",
             }}
             animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />
           <Image
-            src="/PPLG.png"
-            alt="Logo PPLG"
+            src="/AKL.png"
+            alt="Logo AKL"
             width={676}
             height={904}
             priority
             className="relative h-24 w-auto sm:h-28"
             style={{
-              filter: "drop-shadow(0 0 32px rgba(62,3,179,0.75)) drop-shadow(0 8px 24px rgba(0,0,0,0.55))",
+              filter: "drop-shadow(0 0 32px rgba(215,38,61,0.75)) drop-shadow(0 8px 24px rgba(0,0,0,0.55))",
             }}
           />
         </div>

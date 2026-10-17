@@ -119,7 +119,7 @@ export function PengaturanClient() {
             />
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-2xl border border-[#F1EDFA] bg-[#F1EDFA]/60 px-4 py-3.5 text-xs leading-relaxed text-[#2D0281] dark:border-[#000000]/40 dark:bg-[#000000]/10 dark:text-[#8F6DD3]">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-[#FDECEE] bg-[#FDECEE]/60 px-4 py-3.5 text-xs leading-relaxed text-[#A61B2E] dark:border-[#000000]/40 dark:bg-[#000000]/10 dark:text-[#F07A8A]">
             <Info size={15} className="mt-0.5 shrink-0" />
             <p>
               Periode PKL dan UKK berbeda-beda tiap tahun ajaran, jadi tidak diaktifkan otomatis berdasarkan tanggal —

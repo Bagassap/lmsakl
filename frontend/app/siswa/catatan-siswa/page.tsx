@@ -46,7 +46,7 @@ export default function SiswaCatatanSayaPage() {
 
       <div className="hidden lg:grid lg:grid-cols-2 lg:gap-3">
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-white p-3 dark:border-slate-700/50 dark:bg-slate-800">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: "#3E03B31a", color: "#3E03B3" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: "#D7263D1a", color: "#D7263D" }}>
             <NotebookPen size={16} />
           </span>
           <div className="leading-tight">
@@ -94,7 +94,7 @@ export default function SiswaCatatanSayaPage() {
         )}
       </div>
 
-      <div className="relative -m-4 lg:hidden" style={{ background: "#3E03B3" }}>
+      <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/siswa/dashboard")}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -105,7 +105,7 @@ export default function SiswaCatatanSayaPage() {
         <div className="rounded-t-[28px] bg-[#FFFFFF] p-4 dark:bg-[#1E293B]">
         <div className="space-y-3 rounded-[28px] bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
           <div className="grid grid-cols-2 gap-3">
-            <div className="flex items-center gap-2.5 rounded-2xl p-4" style={{ background: "#3E03B3" }}>
+            <div className="flex items-center gap-2.5 rounded-2xl p-4" style={{ background: "#D7263D" }}>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
                 <NotebookPen size={18} className="text-white" />
               </span>
@@ -131,8 +131,8 @@ export default function SiswaCatatanSayaPage() {
             )}
             {!loading && (!data || data.catatan.length === 0) && (
               <div className="flex flex-col items-center px-6 py-14 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#3E03B318" }}>
-                  <NotebookPen size={24} style={{ color: "#3E03B3" }} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D18" }}>
+                  <NotebookPen size={24} style={{ color: "#D7263D" }} />
                 </div>
                 <p className="mt-4 text-sm text-slate-400">Belum ada catatan untukmu. Pertahankan!</p>
               </div>
@@ -140,7 +140,7 @@ export default function SiswaCatatanSayaPage() {
             {!loading && data && data.catatan.length > 0 && (
               <div className="divide-y divide-white dark:divide-slate-700/40">
                 {data.catatan.map((c) => {
-                  const accent = c.poin != null ? "#5D900F" : "#3E03B3";
+                  const accent = c.poin != null ? "#5D900F" : "#D7263D";
                   return (
                     <div key={c.id} className="relative p-4 pl-5">
                       <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: accent }} />

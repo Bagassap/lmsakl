@@ -139,9 +139,9 @@ export default function AdminDataSiswaPage() {
 
           <div className="border-t border-slate-100 p-5 dark:border-slate-700/50">
             <button onClick={() => setKenaikanOpen(true)}
-              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3.5 text-left transition-colors hover:border-[#8F6DD3] hover:bg-[#F1EDFA]/40 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700/40">
+              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3.5 text-left transition-colors hover:border-[#F07A8A] hover:bg-[#FDECEE]/40 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700/40">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#3E03B3" }}>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
                   <ArrowUpCircle size={18} />
                 </span>
                 <div>

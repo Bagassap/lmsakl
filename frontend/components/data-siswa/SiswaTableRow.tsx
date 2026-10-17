@@ -11,7 +11,7 @@ import { useToast } from "@/components/shared/ToastSystem";
 import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
 
-const REF_PRIMARY = "#3E03B3";
+const REF_PRIMARY = "#D7263D";
 const REF_DANGER = "#A1F919";
 
 function DownloadSiswaAction({ siswaId, siswaNama }: { siswaId: string; siswaNama: string }) {

@@ -36,7 +36,7 @@ function emptySoal(): SoalDraft {
   return { pertanyaan: "", pilihanA: "", pilihanB: "", pilihanC: "", pilihanD: "", jawabanBenar: "" };
 }
 
-const INPUT_CLS = "w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition-all focus:border-[#3E03B3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3E03B3]/15 dark:border-slate-600 dark:bg-slate-700/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00AAFA] dark:focus:bg-slate-700";
+const INPUT_CLS = "w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition-all focus:border-[#D7263D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-700/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00AAFA] dark:focus:bg-slate-700";
 
 function toLocalInputValue(iso?: string | null) {
   const d = iso ? new Date(iso) : new Date(Date.now() + 24 * 3600 * 1000);
@@ -55,10 +55,10 @@ function wibInputToIso(value: string) {
 }
 
 const TIPE_OPTIONS: { value: TugasTipe; label: string; icon: typeof Send; gradient: string; onLight?: boolean; desc: string }[] = [
-  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#0082FB", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
-  { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#F2CB05", onLight: true, desc: "Siswa memilih jawaban A–D untuk tiap soal." },
-  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#0064E0", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
-  { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#F2CB05", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
+  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#00AAFA", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
+  { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#A1F919", onLight: true, desc: "Siswa memilih jawaban A–D untuk tiap soal." },
+  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#00AAFA", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
+  { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#A1F919", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
 ];
 
 export function TugasFormModal({
@@ -303,7 +303,7 @@ export function TugasFormModal({
             transition={{ type: "spring", damping: 22, stiffness: 320 }}
             className={`relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl ${tipe === "SPREADSHEET" ? "max-w-5xl" : isSoalBased ? "max-w-3xl" : "max-w-lg"}`}
           >
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#3E03B3] px-6 py-5">
+            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#D7263D] px-6 py-5">
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
                 <ClipboardList size={18} className="text-white" />
@@ -321,7 +321,7 @@ export function TugasFormModal({
             <form onSubmit={handleSubmit} className="flex-1 space-y-4 overflow-y-auto p-6">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  Mata Pelajaran <span className="text-[#04198C]">*</span>
+                  Mata Pelajaran <span className="text-[#A61B2E]">*</span>
                 </label>
                 {mapelOptions ? (
                   <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_CLS}>
@@ -442,8 +442,8 @@ export function TugasFormModal({
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
                   File Soal / Lampiran <span className="font-normal text-gray-400">(opsional)</span>
                 </label>
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#3E03B3]/40 hover:bg-[#3E03B3]/5 dark:border-slate-600 dark:bg-slate-700/40">
-                  <Upload size={16} className="shrink-0 text-[#3E03B3]" />
+                <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#D7263D]/40 hover:bg-[#D7263D]/5 dark:border-slate-600 dark:bg-slate-700/40">
+                  <Upload size={16} className="shrink-0 text-[#D7263D]" />
                   <div className="min-w-0 flex-1">
                     {file ? (
                       <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-gray-800 dark:text-slate-200">
@@ -469,13 +469,13 @@ export function TugasFormModal({
                   <div className="mb-3 flex gap-1.5">
                     <button type="button" onClick={() => setSpreadsheetMode("SAMA")}
                       className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                        spreadsheetMode === "SAMA" ? "bg-[#F2CB05] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
+                        spreadsheetMode === "SAMA" ? "bg-[#A1F919] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
                       }`}>
                       Sama untuk Semua
                     </button>
                     <button type="button" onClick={() => setSpreadsheetMode("PER_SISWA")}
                       className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                        spreadsheetMode === "PER_SISWA" ? "bg-[#F2CB05] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
+                        spreadsheetMode === "PER_SISWA" ? "bg-[#A1F919] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
                       }`}>
                       Beda per Siswa
                     </button>
@@ -488,12 +488,12 @@ export function TugasFormModal({
                           placeholder="Tempel link Google Sheets (harus dibagikan: Siapa saja yang memiliki link)"
                           className={INPUT_CLS + " sm:flex-1"} />
                         <button type="button" onClick={handleImportLink} disabled={importing || !importLinkUrl.trim()}
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#F2CB05] px-4 py-2.5 text-xs font-bold text-[#0B0940] shadow-sm disabled:opacity-60">
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#A1F919] px-4 py-2.5 text-xs font-bold text-[#000000] shadow-sm disabled:opacity-60">
                           {importing ? <Loader2 size={14} className="animate-spin" /> : <Sheet size={14} />}
                           {importing ? "Mengimpor..." : "Impor dari Link"}
                         </button>
                       </div>
-                      {importError && <p className="mb-2 text-[11px] font-semibold text-[#04198C]">{importError}</p>}
+                      {importError && <p className="mb-2 text-[11px] font-semibold text-[#A61B2E]">{importError}</p>}
                       <div className="h-[420px]">
                         <UniverSpreadsheet key={spreadsheetKey} ref={spreadsheetRef} initialSnapshot={starterSpreadsheet} />
                       </div>
@@ -572,7 +572,7 @@ export function TugasFormModal({
                                     <input value={s[`pilihan${huruf}` as keyof SoalDraft]}
                                       onChange={(e) => updateSoal(idx, { [`pilihan${huruf}`]: e.target.value } as Partial<SoalDraft>)}
                                       placeholder={`Pilihan ${huruf}`}
-                                      className={`w-full rounded-lg border bg-white px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#3E03B3] dark:bg-slate-800 dark:text-slate-100 ${
+                                      className={`w-full rounded-lg border bg-white px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#D7263D] dark:bg-slate-800 dark:text-slate-100 ${
                                         isKey ? "border-[#A1F919] dark:border-[#48700B]" : "border-gray-200 dark:border-slate-600"
                                       }`} />
                                     {isKey && <span className="shrink-0 text-[10px] font-bold text-[#5D900F] dark:text-[#A1F919]">Jawaban Benar</span>}

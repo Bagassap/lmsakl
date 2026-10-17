@@ -19,7 +19,7 @@ type MeResponse = {
 };
 
 const ROLE_LABEL: Record<string, string> = { ADMIN: "Administrator", GURU: "Guru", SISWA: "Siswa" };
-const GRADIENT = "#3E03B3";
+const GRADIENT = "#D7263D";
 
 export function ProfilSayaModal({ onClose }: { onClose: () => void }) {
   const [me, setMe] = useState<MeResponse | null>(null);
@@ -107,7 +107,7 @@ export function ProfilSayaModal({ onClose }: { onClose: () => void }) {
             <div className="space-y-3 px-6 py-5">
               {me.email && (
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1EDFA] dark:bg-[#000000]/20">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FDECEE] dark:bg-[#000000]/20">
                     <Mail size={15} className="text-[#00AAFA]" />
                   </div>
                   <div className="min-w-0">
@@ -118,8 +118,8 @@ export function ProfilSayaModal({ onClose }: { onClose: () => void }) {
               )}
               {me.loginId && (
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#3E03B3] dark:bg-[#00AAFA]/20">
-                    <IdCard size={15} className="text-[#3E03B3]" />
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D7263D] dark:bg-[#00AAFA]/20">
+                    <IdCard size={15} className="text-[#D7263D]" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Login ID</p>
@@ -208,7 +208,7 @@ export function ProfilSayaModal({ onClose }: { onClose: () => void }) {
             <div className="mx-auto max-w-md space-y-3 px-6">
               {me.email && (
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F1EDFA] dark:bg-[#000000]/20">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FDECEE] dark:bg-[#000000]/20">
                     <Mail size={15} className="text-[#00AAFA]" />
                   </div>
                   <div className="min-w-0">
@@ -219,8 +219,8 @@ export function ProfilSayaModal({ onClose }: { onClose: () => void }) {
               )}
               {me.loginId && (
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#3E03B3] dark:bg-[#00AAFA]/20">
-                    <IdCard size={15} className="text-[#3E03B3]" />
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D7263D] dark:bg-[#00AAFA]/20">
+                    <IdCard size={15} className="text-[#D7263D]" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Login ID</p>

@@ -166,7 +166,7 @@ interface AreaLineItem {
 
 export function AreaLineChart({
   data,
-  color = "#3E03B3",
+  color = "#D7263D",
   height = 300,
   showValueLabels = false,
 }: {

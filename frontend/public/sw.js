@@ -2,7 +2,7 @@
 // menampilkan halaman offline saat tidak ada koneksi.
 // SENGAJA tidak meng-cache halaman/API: konten LMS berbeda per user (cookie
 // login) dan harus selalu segar, jadi hanya halaman offline yang disimpan.
-const CACHE = "lms-pplg-offline-v1";
+const CACHE = "lms-akl-offline-v1";
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {

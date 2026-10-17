@@ -37,9 +37,9 @@ export function UnduhLaporanDropdown({ kelasId, kelasNama }: { kelasId?: string;
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10.5 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-700 transition-all hover:border-[#3E03B3] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="flex h-10.5 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-bold text-slate-700 transition-all hover:border-[#D7263D] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
       >
-        <Download size={15} className="text-[#3E03B3] dark:text-[#8F6DD3]" />
+        <Download size={15} className="text-[#D7263D] dark:text-[#F07A8A]" />
         Unduh Laporan
       </button>
       {open && (

@@ -17,8 +17,8 @@ const GRID_COLS = "36px 40px 2fr 1.4fr 80px 1.2fr";
 
 const RANK_STYLE = [
   { bg: "#F6FEE8", clr: "#5D900F" },
-  { bg: "#F1EDFA", clr: "#00AAFA" },
-  { bg: "#F1EDFA", clr: "#000000" },
+  { bg: "#FDECEE", clr: "#00AAFA" },
+  { bg: "#FDECEE", clr: "#000000" },
 ];
 
 function RankBadge({ index }: { index: number }) {
@@ -40,7 +40,7 @@ function RankBadge({ index }: { index: number }) {
 function severityColor(pct: number) {
   if (pct < 50) return "#5D900F";
   if (pct < 75) return "#5D900F";
-  return "#3E03B3";
+  return "#D7263D";
 }
 
 function StatPill({
@@ -129,7 +129,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
         {siswaList && (
           <>
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0B0940]" style={{ background: "#F2CB05" }}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#000000]" style={{ background: "#A1F919" }}>
                 <ClipboardList size={18} />
               </span>
               <div>
@@ -242,7 +242,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
                       <button key={opt.key} type="button" onClick={() => setPeriode(opt.key)}
                         className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
                           periode === opt.key
-                            ? "bg-[#3E03B3] text-white shadow-sm"
+                            ? "bg-[#D7263D] text-white shadow-sm"
                             : "text-slate-500 dark:text-slate-400"
                         }`}>
                         {opt.label}
@@ -259,7 +259,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
               <div className="flex shrink-0 flex-wrap gap-2 px-5 py-3">
                 <StatPill icon={AlertTriangle} gradient={CARD_GRADIENTS[1]} iconColor="#5D900F" textColor="#000000" value={String(totalBermasalah)} label="Bermasalah" />
                 <StatPill icon={Flame} gradient={CARD_GRADIENTS[2]} iconColor="#5D900F" textColor="#000000" value={`${alpaTertinggi}x`} label="Alpa Terbanyak" />
-                <StatPill icon={Gauge} gradient={CARD_GRADIENTS[0]} iconColor="#3E03B3" value={`${rataKehadiran}%`} label="Rata Hadir" />
+                <StatPill icon={Gauge} gradient={CARD_GRADIENTS[0]} iconColor="#D7263D" value={`${rataKehadiran}%`} label="Rata Hadir" />
               </div>
 
               {loading ? (

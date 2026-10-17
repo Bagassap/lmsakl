@@ -119,7 +119,7 @@ const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
 };
 
 const NOTIF_STYLE: Record<NotifType, { bg: string; color: string }> = {
-  info:    { bg: "#F1EDFA", color: "#3E03B3" },
+  info:    { bg: "#FDECEE", color: "#D7263D" },
   success: { bg: "#F6FEE8", color: "#5D900F" },
   warning: { bg: "#F6FEE8", color: "#5D900F" },
   error:   { bg: "#F6FEE8", color: "#5D900F" },
@@ -350,7 +350,7 @@ export function Topbar({ user }: { user: UserPayload }) {
     <>
       <header
         className={`sticky top-0 z-30 flex items-center gap-3 px-4 py-4 transition-colors duration-200 lg:bg-white lg:px-5 lg:py-5 lg:shadow-[0_1px_4px_rgba(0,0,0,0.08)] lg:dark:bg-[#1E293B] 2xl:px-10 ${
-          purpleMobile ? "bg-[#3E03B3]" : "bg-surface dark:bg-[#0F172A]"
+          purpleMobile ? "bg-[#D7263D]" : "bg-surface dark:bg-[#0F172A]"
         }`}
       >
         {appHome && (
@@ -364,7 +364,7 @@ export function Topbar({ user }: { user: UserPayload }) {
               src={user.fotoProfil}
               nama={user.nama}
               sizePx={44}
-              fallbackBg="#3E03B3"
+              fallbackBg="#D7263D"
               textClassName="text-sm font-bold"
               ring="0 0 0 2px #fff, 0 2px 8px rgba(0,0,0,0.12)"
             />
@@ -519,7 +519,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                           key={n.id}
                           onClick={() => handleNotifClick(n)}
                           className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-gray-50 dark:hover:bg-slate-700/50 ${
-                            !n.isRead ? "bg-[#F1EDFA]/40 dark:bg-[#000000]/10" : ""
+                            !n.isRead ? "bg-[#FDECEE]/40 dark:bg-[#000000]/10" : ""
                           }`}
                         >
                           <div
@@ -564,7 +564,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                 src={user.fotoProfil}
                 nama={user.nama}
                 sizePx={28}
-                fallbackBg="#3E03B3"
+                fallbackBg="#D7263D"
                 textClassName="text-[11px] font-bold"
               />
               <span className={`hidden text-sm font-medium sm:block lg:text-gray-700 lg:dark:text-slate-200 ${purpleMobile ? "text-white" : "text-gray-700 dark:text-slate-200"}`}>
@@ -703,7 +703,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                         onClick={() => { setSearchOpen(false); router.push(item.href); }}
                         onMouseEnter={() => setSelectedIdx(i)}
                         className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-slate-700/50"
-                        style={isSelected ? { backgroundColor: "rgba(62,3,179,0.1)" } : {}}
+                        style={isSelected ? { backgroundColor: "rgba(215,38,61,0.1)" } : {}}
                       >
                         <div
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
@@ -717,7 +717,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                         <div className="min-w-0 flex-1">
                           <p
                             className="text-sm font-medium"
-                            style={{ color: isSelected ? "#3E03B3" : undefined }}
+                            style={{ color: isSelected ? "#D7263D" : undefined }}
                           >
                             {item.label}
                           </p>

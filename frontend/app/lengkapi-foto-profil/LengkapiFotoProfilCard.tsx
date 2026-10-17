@@ -31,11 +31,11 @@ export function LengkapiFotoProfilCard() {
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="relative z-10 flex w-full max-w-3xl flex-col gap-3 rounded-[36px] bg-white p-4 shadow-[0_0_0_1px_rgba(62,3,179,0.18),0_4px_16px_rgba(0,0,0,0.06),0_20px_56px_rgba(0,170,250,0.12),0_40px_100px_rgba(62,3,179,0.07)] sm:flex-row-reverse sm:gap-4 sm:p-5"
+      className="relative z-10 flex w-full max-w-3xl flex-col gap-3 rounded-[36px] bg-white p-4 shadow-[0_0_0_1px_rgba(215,38,61,0.18),0_4px_16px_rgba(0,0,0,0.06),0_20px_56px_rgba(0,170,250,0.12),0_40px_100px_rgba(215,38,61,0.07)] sm:flex-row-reverse sm:gap-4 sm:p-5"
     >
       <div
         className="relative overflow-hidden rounded-3xl px-6 py-5 sm:w-[280px] sm:shrink-0 sm:px-8 sm:py-12"
-        style={{ backgroundColor: "#3E03B3" }}
+        style={{ backgroundColor: "#D7263D" }}
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.15]"
@@ -48,7 +48,7 @@ export function LengkapiFotoProfilCard() {
 
         <div className="relative z-10 flex items-center gap-3.5">
           <motion.div variants={logoVariants} className="relative shrink-0">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/40 bg-white/95 p-1.5 shadow-[0_0_20px_rgba(5,64,242,0.55)] sm:h-14 sm:w-14">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/40 bg-white/95 p-1.5 shadow-[0_0_20px_rgba(215,38,61,0.55)] sm:h-14 sm:w-14">
               <Image
                 src="/AKL.png"
                 alt="Logo AKL"
@@ -61,7 +61,7 @@ export function LengkapiFotoProfilCard() {
           </motion.div>
 
           <div className="min-w-0 flex-1">
-            <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#E0E8FF]/70">
+            <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#FDECEE]/70">
               Satu Langkah Terakhir
             </p>
             <h1 className="mt-0.5 truncate text-lg font-bold text-white sm:text-xl">

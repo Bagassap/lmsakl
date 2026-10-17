@@ -12,9 +12,9 @@ import type { TugasItem, TugasSubmisiItem } from "./types";
 import { iconColor, iconFg, iconSoft } from "@/lib/iconPalette";
 
 const TIPE_BADGE: Record<string, { icon: typeof ListChecks; cls: string }> = {
-  PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#F2CB05] text-[#0B0940]" },
-  ESSAY: { icon: PenLine, cls: "bg-[#E0E8FF] text-[#0540F2] dark:bg-[#0540F2]/20 dark:text-[#E0E8FF]" },
-  SPREADSHEET: { icon: Sheet, cls: "bg-[#F2CB05] text-[#0B0940]" },
+  PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#A1F919] text-[#000000]" },
+  ESSAY: { icon: PenLine, cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-[#D7263D]/20 dark:text-[#FDECEE]" },
+  SPREADSHEET: { icon: Sheet, cls: "bg-[#A1F919] text-[#000000]" },
 };
 
 function chunkOf4<T>(items: T[]): T[][] {
@@ -24,8 +24,8 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 const ROW_PALETTES = [
-  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
-  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
+  { bg: "#FDECEE", text: "#D7263D", bar: "#D7263D", gradient: "#D7263D" },
+  { bg: "#F6FEE8", text: "#000000", bar: "#000000", gradient: "#A1F919" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -92,9 +92,9 @@ export function TugasListCard({
         </div>
         <div className="flex gap-6 border-b border-slate-100 dark:border-slate-700">
           <button onClick={() => setTab("active")}
-            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "active" ? "border-[#00AAFA] text-[#3E03B3] dark:text-[#8F6DD3]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
+            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "active" ? "border-[#00AAFA] text-[#D7263D] dark:text-[#F07A8A]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
             Aktif
-            {tab === "active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#3E03B3" }}>{active.length}</span>}
+            {tab === "active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#D7263D" }}>{active.length}</span>}
           </button>
           <button onClick={() => setTab("completed")}
             className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
@@ -205,11 +205,11 @@ export function TugasListCard({
         <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-1 dark:border-slate-700">
           <div className="flex items-center gap-5">
             <button type="button" onClick={() => setTab("active")}
-              className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab === "active" ? "text-[#3E03B3] dark:text-[#8F6DD3]" : "text-[#94a3b8]"}`}
-              style={{ borderColor: tab === "active" ? "#3E03B3" : "transparent" }}>
+              className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab === "active" ? "text-[#D7263D] dark:text-[#F07A8A]" : "text-[#94a3b8]"}`}
+              style={{ borderColor: tab === "active" ? "#D7263D" : "transparent" }}>
               Aktif
-              <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab === "active" ? "text-[#3E03B3] dark:text-[#8F6DD3]" : "text-[#94a3b8]"}`}
-                style={{ background: tab === "active" ? "#3E03B318" : "#E2E8F0" }}>
+              <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab === "active" ? "text-[#D7263D] dark:text-[#F07A8A]" : "text-[#94a3b8]"}`}
+                style={{ background: tab === "active" ? "#D7263D18" : "#E2E8F0" }}>
                 {active.length}
               </span>
             </button>
@@ -227,10 +227,10 @@ export function TugasListCard({
           <div className="flex items-center gap-1.5">
             {uniqueMapel.length > 1 && (
               <button type="button" onClick={() => setShowFilterSheet(true)}
-                className={`relative -mb-px mb-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${mapelFilter ? "text-[#3E03B3] dark:text-[#8F6DD3]" : "text-[#94a3b8]"}`}
-                style={{ background: mapelFilter ? "#3E03B318" : "#FFFFFF" }}>
+                className={`relative -mb-px mb-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${mapelFilter ? "text-[#D7263D] dark:text-[#F07A8A]" : "text-[#94a3b8]"}`}
+                style={{ background: mapelFilter ? "#D7263D18" : "#FFFFFF" }}>
                 <SlidersHorizontal size={14} />
-                {mapelFilter && <span className="absolute right-0 top-0 h-2 w-2 rounded-full border-2 border-white" style={{ background: "#3E03B3" }} />}
+                {mapelFilter && <span className="absolute right-0 top-0 h-2 w-2 rounded-full border-2 border-white" style={{ background: "#D7263D" }} />}
               </button>
             )}
             {canCreate && (
@@ -262,7 +262,7 @@ export function TugasListCard({
               <motion.div key={gi}
                 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: gi * 0.05 }}
-                className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-[#1C2B33]">
+                className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-[#1E293B]">
                 {group.map((t, ti) => {
                   const cnt = submisiList.filter((s) => s.tugasId === t.id).length;
                   return (
@@ -283,7 +283,7 @@ export function TugasListCard({
                         </div>
                       </div>
                       {cnt > 0 && (
-                        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full px-1.5 text-[10px] font-bold text-white" style={{ backgroundColor: "#3E03B3" }}>
+                        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full px-1.5 text-[10px] font-bold text-white" style={{ backgroundColor: "#D7263D" }}>
                           {cnt}
                         </span>
                       )}
@@ -302,7 +302,7 @@ export function TugasListCard({
       {detailItem && (() => {
         const cnt = submisiList.filter((s) => s.tugasId === detailItem.id).length;
         return (
-          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#3E03B3">
+          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#D7263D">
             <div className="relative px-6 pb-6 pt-10 text-center">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/8" />
@@ -336,7 +336,7 @@ export function TugasListCard({
 
             <div className="relative flex flex-col gap-2 px-6 pb-6 pt-4">
               <button type="button" onClick={() => { setDetailItem(null); onLihatSubmisi(detailItem); }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-extrabold text-[#3E03B3] shadow-lg">
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-extrabold text-[#D7263D] shadow-lg">
                 <Send size={16} /> Lihat Submisi{cnt > 0 ? ` (${cnt})` : ""}
               </button>
               {canEdit(detailItem) && (
@@ -381,17 +381,17 @@ export function TugasListCard({
             </div>
             <div className="max-h-[60vh] space-y-1.5 overflow-y-auto px-5 py-5">
               <button type="button" onClick={() => { setMapelFilter(null); setShowFilterSheet(false); }}
-                className={`flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-colors ${mapelFilter === null ? "text-[#3E03B3] dark:text-[#8F6DD3]" : "text-[#334155] dark:text-slate-300"}`}
-                style={{ borderColor: mapelFilter === null ? "#3E03B3" : "#FFFFFF", background: mapelFilter === null ? "#3E03B318" : "transparent" }}>
+                className={`flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-colors ${mapelFilter === null ? "text-[#D7263D] dark:text-[#F07A8A]" : "text-[#334155] dark:text-slate-300"}`}
+                style={{ borderColor: mapelFilter === null ? "#D7263D" : "#FFFFFF", background: mapelFilter === null ? "#D7263D18" : "transparent" }}>
                 Semua Mapel
-                {mapelFilter === null && <CheckCircle size={16} className="text-[#3E03B3] dark:text-[#8F6DD3]" />}
+                {mapelFilter === null && <CheckCircle size={16} className="text-[#D7263D] dark:text-[#F07A8A]" />}
               </button>
               {uniqueMapel.map((mp) => (
                 <button key={mp} type="button" onClick={() => { setMapelFilter(mp); setShowFilterSheet(false); }}
-                  className={`flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-colors ${mapelFilter === mp ? "text-[#3E03B3] dark:text-[#8F6DD3]" : "text-[#334155] dark:text-slate-300"}`}
-                  style={{ borderColor: mapelFilter === mp ? "#3E03B3" : "#FFFFFF", background: mapelFilter === mp ? "#3E03B318" : "transparent" }}>
+                  className={`flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-colors ${mapelFilter === mp ? "text-[#D7263D] dark:text-[#F07A8A]" : "text-[#334155] dark:text-slate-300"}`}
+                  style={{ borderColor: mapelFilter === mp ? "#D7263D" : "#FFFFFF", background: mapelFilter === mp ? "#D7263D18" : "transparent" }}>
                   {mp}
-                  {mapelFilter === mp && <CheckCircle size={16} className="text-[#3E03B3] dark:text-[#8F6DD3]" />}
+                  {mapelFilter === mp && <CheckCircle size={16} className="text-[#D7263D] dark:text-[#F07A8A]" />}
                 </button>
               ))}
             </div>

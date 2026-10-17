@@ -25,11 +25,7 @@ export type SiswaCardData = {
   user: { id: string; nama: string; email: string | null; mustChangePassword?: boolean; fotoProfil?: string | null } | null;
 };
 
-export const JURUSAN_OPTIONS = [
-  "Pengembangan Perangkat Lunak dan Gim",
-  "Pengembangan Gim",
-  "Rekayasa Perangkat Lunak",
-];
+export const JURUSAN_OPTIONS = ["Akuntansi dan Keuangan Lembaga"];
 
 export function getNama(s: SiswaCardData): string {
   return s.nama ?? s.user?.nama ?? "—";
@@ -51,10 +47,7 @@ export function toTitleCase(str: string): string {
 }
 
 export function kelasShort(kelas: string): string {
-  return kelas
-    .replace("Pengembangan Perangkat Lunak dan Gim", "PPLG")
-    .replace("Pengembangan Gim", "Gim")
-    .replace("Rekayasa Perangkat Lunak", "RPL");
+  return kelas.replace("Akuntansi dan Keuangan Lembaga", "AKL");
 }
 
 export function formatTglShort(iso: string | null): string {
@@ -98,7 +91,7 @@ export function formatAlamatLengkap(s: AlamatFields): string {
 }
 
 export function avatarColorFor(_seed: string): string {
-  return "#3E03B3";
+  return "#D7263D";
 }
 
 export function hasGenderData(list: { jenisKelamin: string | null }[]): boolean {

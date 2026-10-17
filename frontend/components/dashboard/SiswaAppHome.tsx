@@ -11,8 +11,8 @@ import { icon3dStyle, MENU_TONE, TONE_ORDER } from "@/components/shared/Icon3D";
 import { LOCKDOWN_TIPE, formatTgl, isTugasActive, type TugasItem } from "@/components/tugas/types";
 import type { MateriItem } from "@/components/materi/MateriFormModal";
 
-const ACCENT = "#F26A3D";
-const PURPLE = "#3E03B3";
+const ACCENT = "#D7263D";
+const PURPLE = "#D7263D";
 const MAX_ITEMS = 5;
 
 type Tab = "materi" | "tugas";
@@ -33,12 +33,12 @@ function Rocket() {
           <stop offset="1" stopColor="#E4E7EC" />
         </linearGradient>
         <linearGradient id="rk-red" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF8A4C" />
-          <stop offset="1" stopColor="#E8512A" />
+          <stop offset="0" stopColor="#F0566A" />
+          <stop offset="1" stopColor="#A61B2E" />
         </linearGradient>
         <linearGradient id="rk-flame" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFD84D" />
-          <stop offset="1" stopColor="#FF7A1A" />
+          <stop offset="0" stopColor="#A1F919" />
+          <stop offset="1" stopColor="#5D900F" />
         </linearGradient>
       </defs>
       <g transform="rotate(40 60 60)">
@@ -121,7 +121,7 @@ export function SiswaAppHome() {
         <Link
           href="/siswa/absensi-harian"
           className="relative flex items-center overflow-hidden rounded-3xl px-5 py-6"
-          style={{ background: "#FFE9E2" }}
+          style={{ background: "#FDECEE" }}
         >
           <div className="relative z-10 flex-1">
             <svg viewBox="0 0 28 22" className="absolute -left-1 -top-3 h-5 w-6" fill="none" stroke={ACCENT} strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -268,7 +268,7 @@ export function SiswaAppHome() {
           )}
 
           {!loading && (tab === "materi" ? materiList : tugasList).length > MAX_ITEMS && (
-            <Link href="/siswa/materi" className="mt-6 block rounded-2xl py-3 text-center text-sm font-bold" style={{ background: "#FFE9E2", color: ACCENT }}>
+            <Link href="/siswa/materi" className="mt-6 block rounded-2xl py-3 text-center text-sm font-bold" style={{ background: "#FDECEE", color: ACCENT }}>
               Lihat Semua
             </Link>
           )}

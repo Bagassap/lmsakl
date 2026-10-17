@@ -27,9 +27,9 @@ type Phase = "loading" | "error" | "intro" | "locked" | "diterima" | "active" | 
 type JawabanState = Record<string, string>;
 
 const TIPE_STYLE: Record<string, { warna: string; text: string; icon: typeof ListChecks }> = {
-  PILIHAN_GANDA: { warna: "#F2CB05", text: "#0B0940", icon: ListChecks },
-  ESSAY: { warna: "#0540F2", text: "#FFFFFF", icon: PenLine },
-  SPREADSHEET: { warna: "#F2CB05", text: "#0B0940", icon: Sheet },
+  PILIHAN_GANDA: { warna: "#A1F919", text: "#000000", icon: ListChecks },
+  ESSAY: { warna: "#D7263D", text: "#FFFFFF", icon: PenLine },
+  SPREADSHEET: { warna: "#A1F919", text: "#000000", icon: Sheet },
 };
 
 function formatSisaWaktu(ms: number) {
@@ -291,7 +291,7 @@ export default function KerjakanTugasPage() {
   if (phase === "submitted") {
     return (
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white p-6 text-center dark:bg-slate-900">
-        <CheckCircle2 size={40} className="text-[#0540F2]" />
+        <CheckCircle2 size={40} className="text-[#D7263D]" />
         <p className="text-base font-bold text-slate-700 dark:text-slate-200">Jawaban berhasil dikumpulkan!</p>
         <p className="text-xs text-slate-400">Guru/Admin akan mereview tugasmu.</p>
         <button onClick={() => router.replace("/siswa/materi?tab=tugas")}
@@ -391,7 +391,7 @@ export default function KerjakanTugasPage() {
         </div>
         {sisaMs != null && (
           <span className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black tabular-nums ${habisSebentarLagi ? "animate-pulse" : ""}`}
-            style={{ backgroundColor: habisSebentarLagi ? "#EF4444" : (isPg ? "#00000026" : "#FFFFFF26"), color: habisSebentarLagi ? "#FFFFFF" : textOnWarna }}>
+            style={{ backgroundColor: habisSebentarLagi ? "#D7263D" : (isPg ? "#00000026" : "#FFFFFF26"), color: habisSebentarLagi ? "#FFFFFF" : textOnWarna }}>
             <Timer size={12} /> {formatSisaWaktu(sisaMs)}
           </span>
         )}
@@ -433,10 +433,10 @@ export default function KerjakanTugasPage() {
                           <button key={huruf} type="button"
                             onClick={() => setJawaban((prev) => ({ ...prev, [s.id]: huruf }))}
                             className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm transition-all ${
-                              active ? "border-[#F2CB05] bg-[#F8FCEA] dark:bg-[#F2CB05]/10" : "border-slate-200 hover:border-slate-300 dark:border-slate-600"
+                              active ? "border-[#A1F919] bg-[#F8FCEA] dark:bg-[#A1F919]/10" : "border-slate-200 hover:border-slate-300 dark:border-slate-600"
                             }`}>
                             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                              active ? "bg-[#F2CB05] text-black" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
+                              active ? "bg-[#A1F919] text-black" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
                             }`}>{huruf}</span>
                             <span className="text-slate-700 dark:text-slate-200">{teks}</span>
                           </button>
@@ -447,7 +447,7 @@ export default function KerjakanTugasPage() {
                     <textarea rows={4} value={jawaban[s.id] ?? ""}
                       onChange={(e) => setJawaban((prev) => ({ ...prev, [s.id]: e.target.value }))}
                       placeholder="Tulis jawabanmu..."
-                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#3E03B3] focus:bg-white dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition-colors focus:border-[#D7263D] focus:bg-white dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                   )}
                 </div>
               ))}

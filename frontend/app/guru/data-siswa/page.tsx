@@ -71,8 +71,8 @@ export default function GuruDataSiswaPage() {
                 href={KARTU_PELAJAR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10.5 items-center gap-2 rounded-lg px-3.5 text-sm font-bold text-white transition-colors hover:bg-[#2D0281]"
-                style={{ background: "#3E03B3" }}
+                className="flex h-10.5 items-center gap-2 rounded-lg px-3.5 text-sm font-bold text-white transition-colors hover:bg-[#A61B2E]"
+                style={{ background: "#D7263D" }}
               >
                 <CreditCard size={15} />
                 Kartu Pelajar

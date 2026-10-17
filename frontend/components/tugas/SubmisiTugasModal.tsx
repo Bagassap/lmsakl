@@ -93,10 +93,10 @@ export function SubmisiTugasModal({
 
               <div className="hidden shrink-0 border-b border-slate-100 dark:border-slate-700 lg:grid lg:grid-cols-5">
                 {[
-                  { label: "Total", val: rows.length, color: "#3E03B3" },
+                  { label: "Total", val: rows.length, color: "#D7263D" },
                   { label: "Diterima", val: cntDiterima, color: "#5D900F" },
                   { label: "Revisi", val: cntRevisi, color: "#5D900F" },
-                  { label: "Menunggu", val: cntMenunggu, color: "#3E03B3" },
+                  { label: "Menunggu", val: cntMenunggu, color: "#D7263D" },
                   { label: "Belum Kumpul", val: belumLoading ? "…" : belumList.length, color: "#5D900F" },
                 ].map((st, i) => (
                   <div key={i} className="border-r border-slate-100 p-4 text-center last:border-r-0 dark:border-slate-700">
@@ -159,7 +159,7 @@ export function SubmisiTugasModal({
                   const nama = s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
                   const isDone = s.status === "DITERIMA";
                   const lihatBtn = isSpreadsheet
-                    ? { icon: <Sheet size={12} />, label: "Lihat Spreadsheet", cls: "text-[#0540F2] bg-[#F2CB05]/10", onClick: () => setViewSpreadsheetTarget(s) }
+                    ? { icon: <Sheet size={12} />, label: "Lihat Spreadsheet", cls: "text-[#D7263D] bg-[#A1F919]/10", onClick: () => setViewSpreadsheetTarget(s) }
                     : isSoalBased
                     ? { icon: tugas.tipe === "PILIHAN_GANDA" ? <ListChecks size={12} /> : <PenLine size={12} />, label: "Lihat Jawaban", cls: "text-primary bg-primary/10", onClick: () => setViewJawabanTarget(s) }
                     : s.fileUrl
@@ -168,7 +168,7 @@ export function SubmisiTugasModal({
                   const badges = (
                     <>
                       {(tugas.tipe === "PILIHAN_GANDA" || tugas.tipe === "ESSAY" || tugas.tipe === "SPREADSHEET") && s.nilai !== null && (
-                        <span className="shrink-0 rounded-lg bg-[#FCF0F1] px-2.5 py-1 text-[11px] font-bold text-[#C22540] dark:bg-[#5C1420]/20 dark:text-[#2A6AFF]">
+                        <span className="shrink-0 rounded-lg bg-[#FDECEE] px-2.5 py-1 text-[11px] font-bold text-[#A61B2E] dark:bg-[#A61B2E]/20 dark:text-[#F0566A]">
                           Nilai {s.nilai}
                         </span>
                       )}
@@ -180,7 +180,7 @@ export function SubmisiTugasModal({
                         </span>
                       )}
                       {s.dipaksaKeluar && (
-                        <span className="flex shrink-0 items-center gap-1 rounded-lg bg-[#E8EEFF] px-2 py-1 text-[10px] font-bold text-[#04198C] dark:bg-[#04198C]/20">
+                        <span className="flex shrink-0 items-center gap-1 rounded-lg bg-[#FDECEE] px-2 py-1 text-[10px] font-bold text-[#A61B2E] dark:bg-[#A61B2E]/20">
                           <LogOut size={10} /> Dipaksa keluar
                         </span>
                       )}
@@ -225,17 +225,17 @@ export function SubmisiTugasModal({
                           </button>
                         )}
                         {isDone ? (
-                          <span className="text-xs font-bold text-[#A16207] dark:text-[#F2CB05] shrink-0">Selesai ✓</span>
+                          <span className="text-xs font-bold text-[#5D900F] dark:text-[#A1F919] shrink-0">Selesai ✓</span>
                         ) : (
                           <div className="flex gap-2 shrink-0">
                             <button onClick={() => onTerima(s.id)}
                               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-black shadow-sm transition-transform hover:scale-105"
-                              style={{ background: "#F2CB05" }}>
+                              style={{ background: "#A1F919" }}>
                               <CheckCircle size={12} /> Terima
                             </button>
                             <button onClick={() => onRevisi(s)}
                               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-white shadow-sm transition-transform hover:scale-105"
-                              style={{ background: "#0540F2" }}>
+                              style={{ background: "#D7263D" }}>
                               <AlertCircle size={12} /> Revisi
                             </button>
                           </div>
@@ -273,17 +273,17 @@ export function SubmisiTugasModal({
                         )}
 
                         {isDone ? (
-                          <p className="text-center text-xs font-bold text-[#A16207] dark:text-[#F2CB05]">Selesai ✓</p>
+                          <p className="text-center text-xs font-bold text-[#5D900F] dark:text-[#A1F919]">Selesai ✓</p>
                         ) : (
                           <div className="flex gap-2">
                             <button onClick={() => onTerima(s.id)}
                               className="flex flex-1 items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl text-black shadow-sm"
-                              style={{ background: "#F2CB05" }}>
+                              style={{ background: "#A1F919" }}>
                               <CheckCircle size={12} /> Terima
                             </button>
                             <button onClick={() => onRevisi(s)}
                               className="flex flex-1 items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl text-white shadow-sm"
-                              style={{ background: "#0540F2" }}>
+                              style={{ background: "#D7263D" }}>
                               <AlertCircle size={12} /> Revisi
                             </button>
                           </div>
@@ -296,8 +296,8 @@ export function SubmisiTugasModal({
 
               <div className="px-6 py-4 shrink-0 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/60">
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  <span className="font-semibold text-[#0540F2]">Revisi</span> → siswa kirim ulang ·{" "}
-                  <span className="font-semibold text-[#A16207] dark:text-[#F2CB05]">Terima</span> → tugas selesai
+                  <span className="font-semibold text-[#D7263D]">Revisi</span> → siswa kirim ulang ·{" "}
+                  <span className="font-semibold text-[#5D900F] dark:text-[#A1F919]">Terima</span> → tugas selesai
                 </p>
                 <button onClick={onClose}
                   className="px-5 py-2 text-sm font-semibold rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 shrink-0 transition-colors">

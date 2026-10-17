@@ -34,9 +34,9 @@ type SiswaProfil = {
   user: { id: string; nama: string; email: string | null; fotoProfil?: string | null } | null;
 };
 
-const ACCENT_VIOLET = "#3E03B3";
+const ACCENT_VIOLET = "#D7263D";
 const ACCENT_ORANGE = "#A1F919";
-const PROFILE_CARD_GRADIENT = "#3E03B3";
+const PROFILE_CARD_GRADIENT = "#D7263D";
 
 // Ikon info profil bergiliran dari 4 warna utama; di grid 2 kolom urutan ini juga beda secara vertikal
 function infoIconProps(k: number) {
@@ -149,7 +149,7 @@ function EditProfilModal({
             </button>
           </div>
           <div className="max-h-[60vh] space-y-4 overflow-y-auto px-6 py-5">
-            <p className="rounded-xl bg-[#F1EDFA] px-3.5 py-2.5 text-xs text-[#3E03B3] dark:bg-[#000000]/20 dark:text-[#8F6DD3]">
+            <p className="rounded-xl bg-[#FDECEE] px-3.5 py-2.5 text-xs text-[#D7263D] dark:bg-[#000000]/20 dark:text-[#F07A8A]">
               Lengkapi data diri kamu di bawah ini.
             </p>
             <div className="flex flex-col gap-1.5">
@@ -330,7 +330,7 @@ export default function SiswaProfilPage() {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#3E03B3] border-t-violet-600" />
+        <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#D7263D] border-t-violet-600" />
       </div>
     );
   }
@@ -350,7 +350,7 @@ export default function SiswaProfilPage() {
   const isP = profil.jenisKelamin === "Perempuan";
   const kelasGrad = PROFILE_CARD_GRADIENT;
   const avatarGrad = isP
-    ? "#3E03B3"
+    ? "#D7263D"
     : kelasGrad;
   const tglLahir = [profil.tempatLahir, formatTanggal(profil.tanggalLahir)].filter(Boolean).join(", ") || "—";
   const jurusanShort = (profil.jurusan ?? "—").replace(
@@ -366,8 +366,8 @@ export default function SiswaProfilPage() {
       >
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(62,3,179,0.35)] sm:h-14 sm:w-14"
-              style={{ background: "linear-gradient(145deg, #00AAFA 0%, #3E03B3 55%, #2D0281 100%)" }}>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
+              style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
               <User size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
               <User size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
             </div>
@@ -417,9 +417,9 @@ export default function SiswaProfilPage() {
             </div>
 
             <h2 className="text-center text-lg font-extrabold text-slate-800 dark:text-white">{nama}</h2>
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#3E03B3]/10 px-3.5 py-1.5 dark:bg-[#8F6DD3]/15">
-              <IdCard size={14} className="text-[#3E03B3] dark:text-[#8F6DD3]" />
-              <span className="font-mono text-sm font-extrabold tracking-wide text-[#3E03B3] dark:text-[#8F6DD3]">
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#D7263D]/10 px-3.5 py-1.5 dark:bg-[#F07A8A]/15">
+              <IdCard size={14} className="text-[#D7263D] dark:text-[#F07A8A]" />
+              <span className="font-mono text-sm font-extrabold tracking-wide text-[#D7263D] dark:text-[#F07A8A]">
                 NIS {profil.nis}
               </span>
             </div>
@@ -433,8 +433,8 @@ export default function SiswaProfilPage() {
             {profil.jenisKelamin && (
               <span className={`mt-3 rounded-lg px-3.5 py-1.5 text-[11px] font-bold ${
                 isP
-                  ? "bg-[#3E03B3] text-[#3E03B3] dark:bg-[#00AAFA]/20 dark:text-[#3E03B3]"
-                  : "bg-[#3E03B3] text-[#3E03B3] dark:bg-[#00AAFA]/20 dark:text-[#3E03B3]"
+                  ? "bg-[#D7263D] text-[#D7263D] dark:bg-[#00AAFA]/20 dark:text-[#D7263D]"
+                  : "bg-[#D7263D] text-[#D7263D] dark:bg-[#00AAFA]/20 dark:text-[#D7263D]"
               }`}>
                 {profil.jenisKelamin}
               </span>

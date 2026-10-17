@@ -151,7 +151,7 @@ export function TugasJawabanViewerModal({
                 <input type="number" min={0} max={100} step={1} value={nilaiInput}
                   onChange={(e) => setNilaiInput(e.target.value)}
                   placeholder="0-100"
-                  className="w-24 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#6B93FF] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                  className="w-24 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#F07A8A] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                 <button onClick={handleSaveNilai} disabled={saving || nilaiInput === ""}
                   className="flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm disabled:opacity-60">
                   <Save size={13} /> {saving ? "Menyimpan…" : "Simpan Nilai"}
