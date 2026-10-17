@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { FileText, Download, Users, School } from "lucide-react";
 import { kelasShort } from "./shared";
 import { DataSiswaExportButtons } from "./DataSiswaExportButtons";
+import { iconSoft } from "@/lib/iconPalette";
 
 type Scope = "semua" | "kelas";
 
 const SCOPE_CARDS: { key: Scope; label: string; caption: string; icon: React.ElementType; gradient: string }[] = [
   { key: "semua", label: "Semua Siswa", caption: "Seluruh data", icon: Users, gradient: "#0540F2" },
-  { key: "kelas", label: "Kelas Ini", caption: "Kelas terpilih", icon: School, gradient: "#DC2626" },
+  { key: "kelas", label: "Kelas Ini", caption: "Kelas terpilih", icon: School, gradient: "#F2CB05" },
 ];
 
 export function UnduhDataSiswaCard({
@@ -28,10 +29,10 @@ export function UnduhDataSiswaCard({
   return (
     <div className="flex flex-1 flex-col">
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0B0940]"
           style={{
-            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #7C3AED",
-            boxShadow: "0 5px 10px -3px #7C3AED80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #F2CB05",
+            boxShadow: "0 5px 10px -3px #F2CB0580, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
           }}>
           <FileText size={18} />
         </span>
@@ -57,7 +58,7 @@ export function UnduhDataSiswaCard({
               }`}
               style={active ? { borderColor: opt.gradient, backgroundColor: `${opt.gradient}14` } : undefined}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${opt.gradient}1A`, color: opt.gradient }}>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(opt.gradient)}>
                 <opt.icon size={16} />
               </span>
               <div className="min-w-0">
@@ -70,7 +71,7 @@ export function UnduhDataSiswaCard({
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 truncate text-[11px] font-semibold text-slate-500 dark:text-slate-300">
-        <School size={12} className="shrink-0 text-[#7C3AED]" />
+        <School size={12} className="shrink-0 text-[#0540F2]" />
         {caption}
       </p>
 
@@ -82,7 +83,7 @@ export function UnduhDataSiswaCard({
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-        <Download size={11} className="shrink-0 text-[#7C3AED]" />
+        <Download size={11} className="shrink-0 text-[#0540F2]" />
         Pilih cakupan, lalu klik salah satu tombol ekspor
       </p>
     </div>

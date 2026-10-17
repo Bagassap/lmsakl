@@ -17,9 +17,9 @@ type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 const KATEGORI_GRADIENT: Record<string, string> = {
   Umum:     "#0540F2",
-  Akademik: "#7C3AED",
-  Magang:   "#7C3AED",
-  Ujian:    "#DC2626",
+  Akademik: "#0540F2",
+  Magang:   "#0540F2",
+  Ujian:    "#0540F2",
   Lainnya:  "#0540F2",
 };
 
@@ -268,7 +268,7 @@ export default function PengumumanDetailModal({
 
               <div className="border-b border-gray-100 dark:border-slate-700">
                 <div className="flex items-center gap-2 border-b border-gray-100 px-5 py-3 dark:border-slate-700">
-                  <RotateCcw size={12} className="text-[#7C3AED]" />
+                  <RotateCcw size={12} className="text-[#0540F2]" />
                   <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">Isi Pengumuman</span>
                   <span className="ml-auto text-[10px] font-normal text-gray-400 dark:text-slate-500">{formatDate(pengumuman.createdAt)}</span>
                 </div>

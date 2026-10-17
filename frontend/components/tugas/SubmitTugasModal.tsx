@@ -11,7 +11,7 @@ function LampiranGuru({ tugas }: { tugas: TugasItem }) {
   return (
     <a href={tugas.fileUrl} target="_blank" rel="noopener noreferrer"
       className="mb-4 flex shrink-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-[#93B4FF] hover:bg-[#EEF1FF] dark:border-slate-600 dark:bg-slate-700/40 dark:text-slate-200 dark:hover:bg-slate-700">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF1FF] text-[#0540F2] dark:bg-[#7C3AED]/30 dark:text-[#0540F2]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF1FF] text-[#0540F2] dark:bg-[#F2CB05]/30 dark:text-[#0540F2]">
         <Download size={14} />
       </span>
       <span className="min-w-0 flex-1 truncate">

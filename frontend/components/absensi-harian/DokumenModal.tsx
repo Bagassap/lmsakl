@@ -10,6 +10,7 @@ import type { SiswaAbsensi, StatusAbsensi } from "./types";
 import { STATUS_CFG, PULANG_CFG, BRAND_GRADIENT, formatTgl, avatarColor, parseLokasi, resolveMediaSrc } from "./shared";
 import { Avatar } from "@/components/shared/Avatar";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
+import { iconSoft } from "@/lib/iconPalette";
 
 function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenImg }: {
   fotoSrc: string | null; fotoLabel: string; ttdSrc: string | null;
@@ -35,8 +36,8 @@ function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenIm
         <div className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800/60 shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 px-4 py-3">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#7C3AED18" }}>
-                <PenTool size={13} style={{ color: "#7C3AED" }} />
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={iconSoft("#F2CB05")}>
+                <PenTool size={13} />
               </div>
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tanda Tangan Digital</span>
             </div>

@@ -159,7 +159,7 @@ export function SubmisiTugasModal({
                   const nama = s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
                   const isDone = s.status === "DITERIMA";
                   const lihatBtn = isSpreadsheet
-                    ? { icon: <Sheet size={12} />, label: "Lihat Spreadsheet", cls: "text-[#7C3AED] bg-[#7C3AED]/10", onClick: () => setViewSpreadsheetTarget(s) }
+                    ? { icon: <Sheet size={12} />, label: "Lihat Spreadsheet", cls: "text-[#0540F2] bg-[#F2CB05]/10", onClick: () => setViewSpreadsheetTarget(s) }
                     : isSoalBased
                     ? { icon: tugas.tipe === "PILIHAN_GANDA" ? <ListChecks size={12} /> : <PenLine size={12} />, label: "Lihat Jawaban", cls: "text-primary bg-primary/10", onClick: () => setViewJawabanTarget(s) }
                     : s.fileUrl

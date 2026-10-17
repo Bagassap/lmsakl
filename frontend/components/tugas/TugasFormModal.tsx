@@ -57,8 +57,8 @@ function wibInputToIso(value: string) {
 const TIPE_OPTIONS: { value: TugasTipe; label: string; icon: typeof Send; gradient: string; onLight?: boolean; desc: string }[] = [
   { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#0540F2", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
   { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#F2CB05", onLight: true, desc: "Siswa memilih jawaban A–D untuk tiap soal." },
-  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#DC2626", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
-  { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#7C3AED", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
+  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#0540F2", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
+  { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#F2CB05", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
 ];
 
 export function TugasFormModal({
@@ -469,13 +469,13 @@ export function TugasFormModal({
                   <div className="mb-3 flex gap-1.5">
                     <button type="button" onClick={() => setSpreadsheetMode("SAMA")}
                       className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                        spreadsheetMode === "SAMA" ? "bg-[#7C3AED] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
+                        spreadsheetMode === "SAMA" ? "bg-[#F2CB05] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
                       }`}>
                       Sama untuk Semua
                     </button>
                     <button type="button" onClick={() => setSpreadsheetMode("PER_SISWA")}
                       className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                        spreadsheetMode === "PER_SISWA" ? "bg-[#7C3AED] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
+                        spreadsheetMode === "PER_SISWA" ? "bg-[#F2CB05] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
                       }`}>
                       Beda per Siswa
                     </button>
@@ -488,7 +488,7 @@ export function TugasFormModal({
                           placeholder="Tempel link Google Sheets (harus dibagikan: Siapa saja yang memiliki link)"
                           className={INPUT_CLS + " sm:flex-1"} />
                         <button type="button" onClick={handleImportLink} disabled={importing || !importLinkUrl.trim()}
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2.5 text-xs font-bold text-white shadow-sm disabled:opacity-60">
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#F2CB05] px-4 py-2.5 text-xs font-bold text-[#0B0940] shadow-sm disabled:opacity-60">
                           {importing ? <Loader2 size={14} className="animate-spin" /> : <Sheet size={14} />}
                           {importing ? "Mengimpor..." : "Impor dari Link"}
                         </button>
@@ -544,7 +544,7 @@ export function TugasFormModal({
                           <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400">Soal {idx + 1}</span>
                           {soalList.length > 1 && (
                             <button type="button" onClick={() => removeSoal(idx)}
-                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#0540F2] hover:bg-[#F0F4FF] dark:hover:bg-[#7C3AED]/20">
+                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#0540F2] hover:bg-[#F0F4FF] dark:hover:bg-[#F2CB05]/20">
                               <Trash2 size={13} />
                             </button>
                           )}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, NotebookPen, Calendar, User as UserIcon, ClipboardList } from "lucide-react";
 import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
+import { iconSoft } from "@/lib/iconPalette";
 
 type CatatanItem = {
   id: string;
@@ -146,13 +147,13 @@ export default function SiswaCatatanSayaPage() {
                       <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: accent }} />
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${accent}18`, color: accent }}>
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl" style={iconSoft(accent)}>
                             <ClipboardList size={15} />
                           </span>
                           <p className="truncate text-sm font-bold text-slate-800 dark:text-white">{c.judul}</p>
                         </div>
                         {c.poin != null && (
-                          <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ backgroundColor: `${accent}18`, color: accent }}>
+                          <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold" style={iconSoft(accent)}>
                             {c.poin} poin
                           </span>
                         )}

@@ -106,6 +106,8 @@ type ApiNotification = {
   createdAt: string;
 };
 
+const DESKTOP_MQ = "(min-width: 1024px)";
+
 const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
   PENGUMUMAN: "info",
   ABSENSI:    "success",
@@ -118,7 +120,7 @@ const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
 const NOTIF_STYLE: Record<NotifType, { bg: string; color: string }> = {
   info:    { bg: "#E0E8FF", color: "#0540F2" },
   success: { bg: "#F2CB05", color: "#0B0940" },
-  warning: { bg: "#EDE9FE", color: "#7C3AED" },
+  warning: { bg: "#F2CB05", color: "#0B0940" },
   error:   { bg: "#FEE2E2", color: "#DC2626" },
 };
 
@@ -140,20 +142,28 @@ export function Topbar({ user }: { user: UserPayload }) {
 
   const [isDark, setIsDark] = useState(false);
   const [darkMounted, setDarkMounted] = useState(false);
+  const darkRef = useRef(false);
 
+  // Dark mode hanya berlaku di desktop; tampilan mobile selalu terang
   useEffect(() => {
     const saved       = localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const dark        = saved === "dark" || (!saved && prefersDark);
+    darkRef.current = dark;
     setIsDark(dark);
     setDarkMounted(true);
-    document.documentElement.classList.toggle("dark", dark);
+    const desktop = window.matchMedia(DESKTOP_MQ);
+    const apply = () => document.documentElement.classList.toggle("dark", darkRef.current && desktop.matches);
+    apply();
+    desktop.addEventListener("change", apply);
+    return () => desktop.removeEventListener("change", apply);
   }, []);
 
   function toggleDark() {
     const next = !isDark;
+    darkRef.current = next;
     setIsDark(next);
-    document.documentElement.classList.toggle("dark", next);
+    document.documentElement.classList.toggle("dark", next && window.matchMedia(DESKTOP_MQ).matches);
     localStorage.setItem("theme", next ? "dark" : "light");
   }
 

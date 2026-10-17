@@ -94,7 +94,7 @@ export function TugasJawabanViewerModal({
                         <div className="mb-3 flex items-start justify-between gap-2">
                           <p className="text-sm font-bold text-slate-800 dark:text-white">{idx + 1}. {soal?.pertanyaan}</p>
                           {isPg && soal?.jawabanBenar && (
-                            isCorrect ? <CheckCircle size={16} className="shrink-0 text-[#0540F2]" /> : <XCircle size={16} className="shrink-0 text-[#7C3AED]" />
+                            isCorrect ? <CheckCircle size={16} className="shrink-0 text-[#0540F2]" /> : <XCircle size={16} className="shrink-0 text-[#0540F2]" />
                           )}
                         </div>
                         {isPg ? (

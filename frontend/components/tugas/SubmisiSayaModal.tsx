@@ -65,8 +65,8 @@ export function SubmisiSayaModal({
                 </div>
               )}
               {isDiterima && (
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F7FEE7] dark:bg-[#F2CB05]/10 border border-[#FEF3C7] dark:border-[#F2CB05]/20">
-                  <CheckCircle size={18} className="text-[#F2CB05] shrink-0" />
+                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#FEF3C7] dark:bg-[#F2CB05]/10 border border-[#FEF3C7] dark:border-[#F2CB05]/20">
+                  <CheckCircle size={18} className="text-[#0B0940] shrink-0" />
                   <p className="text-sm font-bold text-[#A16207] dark:text-[#BEF264]">Tugas kamu telah diterima!</p>
                 </div>
               )}
@@ -98,7 +98,7 @@ export function SubmisiSayaModal({
               {isSpreadsheet ? (
                 <button onClick={() => setViewSpreadsheet(true)}
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "#7C3AED" }}>
+                  style={{ background: "#F2CB05" }}>
                   <Sheet size={14} /> Lihat Spreadsheet Terkirim
                 </button>
               ) : isSoalBased ? (

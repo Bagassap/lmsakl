@@ -6,7 +6,7 @@ import { avatarColorFor, toTitleCase } from "@/components/data-siswa/shared";
 import type { LaporanAkhirRow } from "./laporan-akhir-types";
 
 const STATUS_CFG: Record<string, { label: string; bg: string; clr: string; icon: typeof Clock }> = {
-  TERKIRIM: { label: "Menunggu Review", bg: "#EDE9FE", clr: "#7C3AED", icon: Clock },
+  TERKIRIM: { label: "Menunggu Review", bg: "#F2CB05", clr: "#0B0940", icon: Clock },
   DITERIMA: { label: "Diterima", bg: "#E0E8FF", clr: "#0540F2", icon: CheckCircle2 },
   REVISI: { label: "Perlu Revisi", bg: "#FEE2E2", clr: "#DC2626", icon: AlertTriangle },
 };

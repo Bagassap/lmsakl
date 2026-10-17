@@ -136,7 +136,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
           variants={item}
           className="flex items-start gap-2.5 rounded-xl border border-[#056CF2]/20 bg-[#056CF2]/5 px-3.5 py-3"
         >
-          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#7C3AED]" />
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
           <p className="text-xs leading-relaxed text-black/65">
             Identitas Anda sudah diverifikasi oleh admin — langsung buat password baru di bawah ini.
           </p>

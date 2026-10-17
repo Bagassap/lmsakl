@@ -18,7 +18,7 @@ const GRID_COLS = "36px 40px 2fr 1.4fr 80px 1.2fr";
 const RANK_STYLE = [
   { bg: "#E0E8FF", clr: "#0540F2" },
   { bg: "#F2CB05", clr: "#0B0940" },
-  { bg: "#FEE2E2", clr: "#DC2626" },
+  { bg: "#E0E8FF", clr: "#0540F2" },
 ];
 
 function RankBadge({ index }: { index: number }) {
@@ -112,7 +112,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
       ) : compact ? (
         <button type="button" onClick={() => setShowModal(true)}
           className="flex w-full items-center gap-3 rounded-2xl p-3 text-left" style={{ backgroundColor: "#F0F4FF" }}>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ backgroundColor: "#DC2626" }}>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ backgroundColor: "#0540F2" }}>
             <TrendingDown size={14} />
           </span>
           <div className="min-w-0 flex-1">
@@ -121,14 +121,14 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
               {loading ? "Memuat..." : totalBermasalah > 0 ? `${totalBermasalah} siswa jarang absen · alpa tertinggi ${alpaTertinggi}x` : "Tidak ada catatan alpa"}
             </p>
           </div>
-          <ArrowRight size={14} className="shrink-0" style={{ color: "#7C3AED" }} />
+          <ArrowRight size={14} className="shrink-0" style={{ color: "#0540F2" }} />
         </button>
       ) : (
       <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         {siswaList && (
           <>
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#7C3AED" }}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0B0940]" style={{ background: "#F2CB05" }}>
                 <ClipboardList size={18} />
               </span>
               <div>
@@ -143,7 +143,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#DC2626" }}>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#0540F2" }}>
               <TrendingDown size={18} />
             </span>
             <div>

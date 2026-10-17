@@ -205,7 +205,7 @@ export function PengumumanFormModal({
                   onChange={(e) => setIsPinned(e.target.checked)}
                   className="h-4 w-4 accent-[#0D1240]"
                 />
-                <Pin size={14} className="text-[#7C3AED]" />
+                <Pin size={14} className="text-[#0540F2]" />
                 <div>
                   <p className="text-sm font-semibold text-gray-800 dark:text-slate-200">Sematkan pengumuman ini</p>
                   <p className="text-xs text-gray-400 dark:text-slate-500">Akan tampil di paling atas dengan penanda khusus</p>

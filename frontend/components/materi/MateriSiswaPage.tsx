@@ -23,8 +23,6 @@ function formatDate(iso: string): string {
 const ROW_PALETTES = [
   { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
   { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
-  { bg: "#FEE2E2", text: "#DC2626", bar: "#DC2626", gradient: "#DC2626" },
-  { bg: "#EDE9FE", text: "#7C3AED", bar: "#7C3AED", gradient: "#7C3AED" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -88,8 +86,8 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
       <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
         <div className="px-5 pt-5 pb-0 bg-primary-light/40">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#7C3AED]">
-              <BookOpen size={14} className="text-white" />
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#F2CB05]">
+              <BookOpen size={14} className="text-[#0B0940]" />
             </div>
             <p className="text-base font-bold text-slate-800 dark:text-slate-100">Daftar Materi</p>
             <span className="ml-1 rounded-lg bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">{filtered.length} materi</span>

@@ -17,7 +17,7 @@ import { Avatar } from "@/components/shared/Avatar";
 
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
-const CARD_HEADER_COLORS = ["#0540F2", "#DC2626", "#7C3AED"];
+const CARD_HEADER_COLORS = ["#0540F2", "#F2CB05"];
 
 
 const MONTH_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -280,10 +280,10 @@ function AccordionCard({
                             : "text-slate-400 hover:bg-[#FEE2E2] hover:text-[#0540F2] dark:hover:bg-[#DC2626]/20"
                         }`}><Pin size={13} /></button>
                       <button onClick={onEdit} title="Edit"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#0540F2] dark:hover:bg-[#7C3AED]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#0540F2] dark:hover:bg-[#F2CB05]/20">
                         <BookOpen size={13} /></button>
                       <button onClick={onDelete} title="Hapus"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#7C3AED] dark:hover:bg-[#7C3AED]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#0540F2] dark:hover:bg-[#F2CB05]/20">
                         <AlertCircle size={13} /></button>
                     </div>
                   )}
@@ -301,8 +301,8 @@ function AccordionCard({
                 style={{ background: "#0D1240" }}
               />
               <div className="relative flex items-center gap-3 border-y border-[#0D1240]/10 px-6 py-3 dark:border-[#0D1240]/20">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED]/12 dark:bg-[#7C3AED]/20">
-                  <MessageCircle size={13} className="text-[#7C3AED] dark:text-[#0540F2]" />
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F2CB05]/12 dark:bg-[#F2CB05]/20">
+                  <MessageCircle size={13} className="text-[#0540F2] dark:text-[#0540F2]" />
                 </div>
                 <span className="text-[13px] font-extrabold tracking-tight text-slate-800 dark:text-white">
                   Ruang Diskusi
@@ -325,7 +325,7 @@ function AccordionCard({
                 <div className="flex flex-col items-center justify-center gap-3 py-10">
                   <div className="relative">
                     <div className="h-10 w-10 rounded-full bg-[#0D1240]/10" />
-                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#7C3AED]" />
+                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#0540F2]" />
                   </div>
                   <span className="text-[12px] text-slate-400">Memuat diskusi...</span>
                 </div>

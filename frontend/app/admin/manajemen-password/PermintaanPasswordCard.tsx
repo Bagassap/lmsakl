@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import { Avatar } from "@/components/shared/Avatar";
+import { iconSoft } from "@/lib/iconPalette";
 
 export type PasswordResetRequest = {
   id: string;
@@ -81,7 +82,7 @@ export function PermintaanPasswordCard({
 
       <div className="grid grid-cols-2 gap-2.5">
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#7C3AED1A", color: "#7C3AED" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={iconSoft("#F2CB05")}>
             <Clock size={15} />
           </span>
           <div className="min-w-0">
@@ -90,7 +91,7 @@ export function PermintaanPasswordCard({
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#F2CB051A", color: "#F2CB05" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={iconSoft("#0540F2")}>
             <CheckCircle2 size={15} />
           </span>
           <div className="min-w-0">

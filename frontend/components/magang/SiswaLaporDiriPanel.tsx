@@ -105,7 +105,7 @@ export function SiswaLaporDiriPanel() {
           <div className="relative px-6 py-8 text-center">
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", damping: 10, delay: 0.1 }}
               className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/25 shadow-lg">
-              <CheckCircle2 size={30} className="text-white" />
+              <CheckCircle2 size={30} className="text-[#0B0940]" />
             </motion.div>
             <h2 className="mt-4 text-lg font-extrabold text-white">Sudah Lapor Diri Bulan Ini</h2>
             <p className="mt-1 text-sm text-white/80">Periode {periodeLabel(status.periode)}</p>

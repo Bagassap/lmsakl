@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, KeyRound, CheckCircle2, XCircle, Users } from "lucide-react";
 import { Avatar } from "@/components/shared/Avatar";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
+import { iconSoft } from "@/lib/iconPalette";
 
 const REF_PRIMARY = "#0540F2";
 const REF_SUCCESS = "#056cf2";
@@ -106,7 +107,7 @@ export function SiswaPasswordTable({
                         <span className="text-[10px] text-slate-400 dark:text-slate-500">{belumGantiLabel(s.user!.updatedAt)}</span>
                       </div>
                     ) : (
-                      <span className="inline-flex w-fit items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium" style={{ backgroundColor: `${REF_SUCCESS}26`, color: REF_SUCCESS }}>
+                      <span className="inline-flex w-fit items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium" style={iconSoft(REF_SUCCESS)}>
                         <CheckCircle2 size={12} /> Sudah Ganti
                       </span>
                     )}
@@ -147,7 +148,7 @@ export function SiswaPasswordTable({
                       <XCircle size={9} /> Belum Ganti
                     </span>
                   ) : (
-                    <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-medium" style={{ backgroundColor: `${REF_SUCCESS}26`, color: REF_SUCCESS }}>
+                    <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-lg px-2 py-0.5 text-[10px] font-medium" style={iconSoft(REF_SUCCESS)}>
                       <CheckCircle2 size={9} /> Sudah Ganti
                     </span>
                   )}

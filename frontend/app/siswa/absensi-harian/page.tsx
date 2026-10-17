@@ -17,10 +17,11 @@ import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { compressImage, readAsDataUrl, describePhotoError } from "@/lib/compressImage";
 import { iconFg } from "@/lib/iconPalette";
 
-// Aksen mobile mengikuti 4 warna utama ikon Lungo: biru primary + ungu untuk elemen netral
+// Kombinasi menu absensi: biru (primary) + kuning (aksen). Teks/glyph di atas kuning memakai navy.
 const MOBILE_PRIMARY = "#0540F2";
-const MOBILE_DEEP = "#7C3AED";
-// Datang & Pulang sama-sama primary; ungu untuk elemen netral (judul riwayat, tab tidak aktif)
+const MOBILE_DEEP = "#F2CB05";
+const MOBILE_INK = "#0B0940";
+// Datang & Pulang sama-sama primary; kuning untuk elemen netral (judul riwayat, tab tidak aktif)
 const MOBILE_DATANG = MOBILE_PRIMARY;
 const MOBILE_PULANG = MOBILE_PRIMARY;
 const MOBILE_HEADER_BG = BRAND_GRADIENT;
@@ -33,6 +34,7 @@ const MOBILE_STATUS_CLR: Record<StatusAbsensi, string> = {
 const glossy3d = (clr: string): React.CSSProperties => ({
   background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${clr}`,
   boxShadow: `0 5px 10px -3px ${clr}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
+  color: iconFg(clr),
 });
 
 type StatusSaya = {
@@ -422,9 +424,9 @@ export default function SiswaAbsensiHarianPage() {
                   ) : (
                     <motion.div key="pulang-closed" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-12 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
-                      <div className={`flex h-16 w-16 items-center justify-center rounded-full ${window_ === "HADIR" ? "" : "bg-[#F0F4FF] dark:bg-[#7C3AED]/20"}`}
+                      <div className={`flex h-16 w-16 items-center justify-center rounded-full ${window_ === "HADIR" ? "" : "bg-[#F0F4FF] dark:bg-[#F2CB05]/20"}`}
                         style={window_ === "HADIR" ? { background: "#E8EEFF" } : undefined}>
-                        {window_ === "HADIR" ? <Clock size={26} style={{ color: "#0540F2" }} /> : <AlertCircle size={26} className="text-[#7C3AED]" />}
+                        {window_ === "HADIR" ? <Clock size={26} style={{ color: "#0540F2" }} /> : <AlertCircle size={26} className="text-[#0540F2]" />}
                       </div>
                       <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">
                         {window_ === "HADIR" ? "Belum Waktunya" : "Waktu Sudah Berakhir"}
@@ -469,7 +471,7 @@ export default function SiswaAbsensiHarianPage() {
               <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">{formatTgl(today)}</p>
               <p className="mt-1 font-mono text-4xl font-black tabular-nums text-slate-800 dark:text-white">{jam}</p>
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-800"
-                style={{ color: data?.sudahAbsen && data?.sudahPulang ? MOBILE_DEEP : data?.sudahAbsen ? MOBILE_PRIMARY : MOBILE_DEEP }}>
+                style={{ color: data?.sudahAbsen && data?.sudahPulang ? MOBILE_PRIMARY : data?.sudahAbsen ? MOBILE_INK : MOBILE_INK }}>
                 <Clock size={12} />
                 {data?.sudahAbsen && data?.sudahPulang
                   ? "Absensi hari ini lengkap"
@@ -589,7 +591,7 @@ export default function SiswaAbsensiHarianPage() {
                       onReload={() => {}}
                       showMap
                       onWhite
-                      accentColor={riwayatDetail.row.status ? MOBILE_STATUS_CLR[riwayatDetail.row.status] : MOBILE_DEEP}
+                      accentColor={riwayatDetail.row.status ? MOBILE_STATUS_CLR[riwayatDetail.row.status] : MOBILE_PRIMARY}
                     />
                   ) : (
                     <RingkasanAbsen
@@ -974,7 +976,7 @@ function RiwayatTabCard({ icon: Icon, label, accent, active, onClick }: {
         style={active ? { ...glossy3d("#FFFFFF33"), boxShadow: "0 5px 10px -3px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.6), inset 0 -3px 4px rgba(0,0,0,0.18)" } : glossy3d(MOBILE_DEEP)}>
         <Icon size={20} />
       </span>
-      <p className="text-[11px] font-bold" style={{ color: active ? "#fff" : MOBILE_DEEP }}>{label}</p>
+      <p className="text-[11px] font-bold" style={{ color: active ? "#fff" : MOBILE_INK }}>{label}</p>
     </motion.button>
   );
 }
@@ -1112,7 +1114,7 @@ function MobileFormAbsen({
                           <div className="relative mx-auto flex h-40 w-40 items-center justify-center">
                             <img src={fotoPreview} alt="Preview" className="h-40 w-40 rounded-2xl object-cover shadow-md" />
                             <button onClick={onFotoClear}
-                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#7C3AED] text-white shadow-md">
+                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#F2CB05] text-[#0B0940] shadow-md">
                               <X size={14} />
                             </button>
                           </div>
@@ -1148,11 +1150,11 @@ function MobileFormAbsen({
                       <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border p-6 text-center"
                         style={{
                           borderColor: lokasiMissing ? "#2A6AFF" : "#e2e8f0",
-                          backgroundColor: lokasi ? `${MOBILE_DEEP}18` : `${MOBILE_PRIMARY}18`,
+                          backgroundColor: lokasi ? `${MOBILE_DEEP}26` : `${MOBILE_PRIMARY}18`,
                         }}>
                         <span className="flex h-12 w-12 items-center justify-center rounded-full"
-                          style={{ backgroundColor: lokasi ? `${MOBILE_DEEP}33` : `${MOBILE_PRIMARY}33` }}>
-                          <MapPin size={22} style={{ color: lokasi ? MOBILE_DEEP : MOBILE_PRIMARY }} />
+                          style={{ backgroundColor: lokasi ? MOBILE_DEEP : `${MOBILE_PRIMARY}33` }}>
+                          <MapPin size={22} style={{ color: lokasi ? MOBILE_INK : MOBILE_PRIMARY }} />
                         </span>
                         {lokasiLoading ? (
                           <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>

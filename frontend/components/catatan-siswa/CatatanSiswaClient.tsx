@@ -13,6 +13,7 @@ import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 import { Avatar } from "@/components/shared/Avatar";
 import { avatarColorFor } from "@/components/data-siswa/shared";
+import { iconSoft } from "@/lib/iconPalette";
 import {
   downloadCatatanPdfKelas, downloadCatatanPdfSiswa, downloadCatatanExcelKelas, downloadCatatanExcelSiswa,
 } from "./downloadCatatanPdf";
@@ -183,14 +184,14 @@ export function CatatanSiswaClient() {
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { icon: UserIcon, val: inKelas.length, label: "Total Siswa", color: "#056CF2" },
-                  { icon: NotebookPen, val: kelasTercatat, label: "Siswa Tercatat", color: "#A16207" },
-                  { icon: FileText, val: loading ? "—" : kelasTotalCatatan, label: "Total Catatan", color: "#0540F2" },
-                  { icon: AlertTriangle, val: kelasTotalPoin, label: "Total Poin", color: "#7C3AED" },
+                  { icon: UserIcon, val: inKelas.length, label: "Total Siswa", color: "#0540F2" },
+                  { icon: NotebookPen, val: kelasTercatat, label: "Siswa Tercatat", color: "#F2CB05" },
+                  { icon: FileText, val: loading ? "—" : kelasTotalCatatan, label: "Total Catatan", color: "#F2CB05" },
+                  { icon: AlertTriangle, val: kelasTotalPoin, label: "Total Poin", color: "#0540F2" },
                 ].map((st, i) => (
                   <div key={i} className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                      style={{ backgroundColor: `${st.color}1A`, color: st.color }}>
+                      style={iconSoft(st.color)}>
                       <st.icon size={15} />
                     </span>
                     <div className="min-w-0">
@@ -206,10 +207,10 @@ export function CatatanSiswaClient() {
           {!isGuru && (
             <div className={`border-t border-slate-100 p-4 sm:p-5 dark:border-slate-700 ${isAdmin ? "hidden lg:block" : ""}`}>
               <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0B0940]"
                   style={{
-                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #7C3AED",
-                    boxShadow: "0 5px 10px -3px #7C3AED80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #F2CB05",
+                    boxShadow: "0 5px 10px -3px #F2CB0580, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
                   }}>
                   <Download size={18} />
                 </span>

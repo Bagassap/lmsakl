@@ -397,7 +397,7 @@ function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: bo
 
           <div className="relative flex items-center justify-center">
             {dots.map((d, i) => (
-              <FloatingDot key={i} color="#7C3AED" x={d.x} y={d.y} delay={d.delay} size={d.size} />
+              <FloatingDot key={i} color="#0540F2" x={d.x} y={d.y} delay={d.delay} size={d.size} />
             ))}
 
             <motion.div

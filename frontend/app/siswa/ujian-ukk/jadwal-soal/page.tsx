@@ -30,14 +30,12 @@ function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", {
 function statusInfo(s: "TERKIRIM"|"DITERIMA"|"REVISI") {
   if (s === "DITERIMA") return { bg:"#E0E8FF", color:"#0540F2", label:"Diterima",      icon: <CheckCircle size={10}/> };
   if (s === "REVISI")   return { bg:"#FEE2E2", color:"#DC2626", label:"Perlu Revisi",  icon: <AlertCircle size={10}/> };
-  return                       { bg:"#EDE9FE", color:"#7C3AED", label:"Menunggu Review", icon: <Clock size={10}/> };
+  return                       { bg:"#F2CB05", color:"#0B0940", label:"Menunggu Review", icon: <Clock size={10}/> };
 }
 
 const ROW_PALETTES = [
   { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
   { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
-  { bg: "#FEE2E2", text: "#DC2626", bar: "#DC2626", gradient: "#DC2626" },
-  { bg: "#EDE9FE", text: "#7C3AED", bar: "#7C3AED", gradient: "#7C3AED" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -122,7 +120,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                     className="flex-1 text-sm bg-transparent text-slate-700 dark:text-slate-200 outline-none placeholder:text-slate-400"
                   />
                   {driveUrl && isValidDriveUrl(driveUrl) && (
-                    <CheckCircle size={15} className="text-[#7C3AED] shrink-0"/>
+                    <CheckCircle size={15} className="text-[#0540F2] shrink-0"/>
                   )}
                 </div>
                 {urlError && <p className="mt-1 text-[11px] text-[#04198C]">{urlError}</p>}
@@ -296,7 +294,7 @@ export default function SiswaJadwalSoalPage() {
                     </div>
                     {curSoal ? <SoalPdfViewer soal={curSoal} onClose={()=>setOpenJadwalModal(false)}/> : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#DC2626]"/>
+                        <FileText size={30} className="text-[#0540F2]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada file jadwal</p>
                       </div>
                     )}
@@ -514,7 +512,7 @@ export default function SiswaJadwalSoalPage() {
                           : isRevisi
                           ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg:"#FEE2E2", clr:"#DC2626", border:"#DC2626", onClick:()=>setRevisiModal(myS!) }
                           : isTerkirim
-                          ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#EDE9FE", clr:"#7C3AED", border:"#7C3AED", onClick:()=>setDetailTarget(myS!) }
+                          ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#F2CB05", clr:"#0B0940", border: "#F2CB05", onClick:()=>setDetailTarget(myS!) }
                           : { label:"Kirim", icon:<Send size={11}/>, bg:"#F2CB05", clr:"#0B0940", border:"#F2CB05", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                         return (
@@ -619,14 +617,14 @@ export default function SiswaJadwalSoalPage() {
                   const isRevisi   = myS?.status === "REVISI";
                   const isTerkirim = myS?.status === "TERKIRIM";
                   const pct        = myS ? 100 : 0;
-                  const barColor   = isDiterima ? "#0540F2" : isRevisi ? "#DC2626" : "#7C3AED";
+                  const barColor   = isDiterima ? "#0540F2" : isRevisi ? "#DC2626" : "#F2CB05";
 
                   const btn = isDiterima
                     ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#E0E8FF", clr: accent ? "#fff" : "#0540F2", onClick:()=>setDetailTarget(myS!) }
                     : isRevisi
                     ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#FEE2E2", clr: accent ? "#fff" : "#DC2626", onClick:()=>setRevisiModal(myS!) }
                     : isTerkirim
-                    ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#EDE9FE", clr: accent ? "#fff" : "#7C3AED", onClick:()=>setDetailTarget(myS!) }
+                    ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#FEF3C7", clr: accent ? "#fff" : "#0B0940", onClick:()=>setDetailTarget(myS!) }
                     : { label:"Kirim", icon:<Send size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#F2CB05", clr: accent ? "#fff" : "#0B0940", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                   return (
@@ -711,7 +709,7 @@ export default function SiswaJadwalSoalPage() {
               <div className="p-6 space-y-4">
                 {detailTarget.status==="DITERIMA" && (
                   <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#FEF3C7] dark:bg-[#A16207]/10 border border-[#F2CB05]/50 dark:border-[#A16207]/30">
-                    <CheckCircle size={18} className="text-[#F2CB05] shrink-0"/>
+                    <CheckCircle size={18} className="text-[#0B0940] shrink-0"/>
                     <p className="text-sm font-bold text-[#A16207] dark:text-[#F2CB05]">Project kamu telah diterima! UKK selesai.</p>
                   </div>
                 )}

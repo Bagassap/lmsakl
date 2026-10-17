@@ -16,7 +16,7 @@ import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-import { ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconColor, iconSoft } from "@/lib/iconPalette";
+import { ICON_BLUE, ICON_YELLOW, ICON_RED, iconColor, iconSoft } from "@/lib/iconPalette";
 
 
 interface Pengumuman {
@@ -43,7 +43,7 @@ function Skeleton({ className = "" }: { className?: string }) {
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
-  UMUM: P, AKADEMIK: ICON_PURPLE, EKSKUL: G, DARURAT: R,
+  UMUM: P, AKADEMIK: G, EKSKUL: G, DARURAT: R,
 };
 const kColor = (k: string) => KATEGORI_COLOR[k] ?? P;
 
@@ -65,8 +65,8 @@ function SectionCard({
         <div className="flex items-center gap-2.5">
           {Icon && (
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-              style={{ background: `${iconColor}18` }}>
-              <Icon size={14} style={{ color: iconColor }} />
+              style={iconSoft(iconColor)}>
+              <Icon size={14} />
             </div>
           )}
           <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{title}</span>
@@ -175,7 +175,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#7C3AED",
+      gradient: "#F2CB05",
       onLime: false,
       icon: Megaphone,
     },
@@ -232,8 +232,8 @@ export default function SiswaDashboardPage() {
             {[
               { href: "/siswa/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
               { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_YELLOW, dark: true, badge: data.pengumuman.length },
-              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, color: ICON_RED },
-              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, color: ICON_PURPLE },
+              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, color: ICON_BLUE },
+              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, color: ICON_YELLOW, dark: true },
               { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, color: ICON_BLUE },
             ].map((s, i) => (
               <motion.div key={s.href}
@@ -373,7 +373,7 @@ export default function SiswaDashboardPage() {
               <div className="flex items-center gap-2">
                 {data.pengumuman.length > 0 &&
                   <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
-                    style={{ background: `${P}18`, color: P }}>{data.pengumuman.length}</span>
+                    style={iconSoft(P)}>{data.pengumuman.length}</span>
                 }
                 <ViewAll href="/siswa/pengumuman" />
               </div>

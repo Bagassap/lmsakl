@@ -16,7 +16,7 @@ import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
 import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-import { ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconColor, iconSoft } from "@/lib/iconPalette";
+import { ICON_BLUE, ICON_YELLOW, ICON_RED, iconColor, iconSoft } from "@/lib/iconPalette";
 
 
 interface Pengumuman {
@@ -44,7 +44,7 @@ function Skeleton({ className = "" }: { className?: string }) {
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
-  UMUM: P, AKADEMIK: ICON_PURPLE, EKSKUL: G, DARURAT: R,
+  UMUM: P, AKADEMIK: G, EKSKUL: G, DARURAT: R,
 };
 const kColor = (k: string) => KATEGORI_COLOR[k] ?? P;
 
@@ -66,8 +66,8 @@ function SectionCard({
         <div className="flex items-center gap-2.5">
           {Icon && (
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-              style={{ background: `${iconColor}18` }}>
-              <Icon size={14} style={{ color: iconColor }} />
+              style={iconSoft(iconColor)}>
+              <Icon size={14} />
             </div>
           )}
           <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{title}</span>
@@ -179,7 +179,7 @@ export default function GuruDashboardPage() {
       validThru: "2024/2025",
       holder: user.nama,
       footerRightLabel: "Guru",
-      gradient: "#7C3AED",
+      gradient: "#F2CB05",
       onLime: false,
       icon: GraduationCap,
     },
@@ -281,12 +281,12 @@ export default function GuruDashboardPage() {
           )}
         </SectionCard>
 
-        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={R}
+        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={G}
           action={
             <div className="flex items-center gap-2">
               {data.pengumuman.length > 0 &&
                 <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
-                  style={{ background: `${R}18`, color: R }}>{data.pengumuman.length}</span>
+                  style={iconSoft(G)}>{data.pengumuman.length}</span>
               }
               <ViewAll href="/guru/pengumuman" />
             </div>
@@ -364,8 +364,8 @@ export default function GuruDashboardPage() {
           {[
             { href: "/guru/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
             { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, color: ICON_YELLOW, dark: true },
-            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, color: ICON_RED },
-            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_PURPLE },
+            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, color: ICON_BLUE },
+            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_YELLOW, dark: true },
             { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_BLUE, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}

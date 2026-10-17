@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
+import { iconSoft } from "@/lib/iconPalette";
 
 export function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -83,7 +84,7 @@ export default function ActivityList({
               {item.badge && (
                 <span
                   className="mt-1 inline-block rounded px-1.5 py-0.5 text-[9px] font-bold"
-                  style={{ backgroundColor: item.stripColor + "22", color: item.stripColor }}
+                  style={iconSoft(item.stripColor)}
                 >
                   {item.badge}
                 </span>

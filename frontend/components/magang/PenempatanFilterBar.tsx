@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X, Filter, Users, Clock, CheckCircle2, XCircle, Building2, Plus } from "lucide-react";
 import type { StatusPenempatan } from "./types";
+import { iconSoft } from "@/lib/iconPalette";
 
 const REF_PRIMARY = "#0540F2";
 
@@ -37,7 +38,7 @@ export function PenempatanFilterBar({
       <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-white">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: `${REF_PRIMARY}1a`, color: REF_PRIMARY }}>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={iconSoft(REF_PRIMARY)}>
               <Filter size={13} />
             </span>
             Daftar Penempatan <span className="font-medium text-slate-400 dark:text-slate-500">({displayedCount})</span>

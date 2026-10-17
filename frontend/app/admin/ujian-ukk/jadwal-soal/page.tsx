@@ -22,11 +22,8 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), { ssr: false, loa
 const PRIMARY = "#0540F2";
 
 const PALETTE = [
-  { bg: "#E0E8FF", text: "#0540F2",  bar: "#0540F2",  gradient: "#0540F2" }, // merah (brand)
-  { bg: "#E8EEFF", text: "#056CF2",  bar: "#056CF2",  gradient: "#056CF2" }, // biru — dulu dark red, diganti karena rotasi kebanyakan merah
-  { bg: "#EDE9FE", text: "#7C3AED",  bar: "#7C3AED",  gradient: "#7C3AED" }, // oren — dulu tomato red, diganti karena kembar dengan brand yg sekarang merah
-  { bg: "#FEF3C7", text: "#A16207",  bar: "#A16207",  gradient: "#F2CB05" }, // lime — text/bar dipakaikan varian gelap supaya kontras
-  { bg: "#E8EEFF", text: "#04198C",  bar: "#04198C",  gradient: "#04198C" },
+  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
+  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
 ];
 function rowPalette(idx: number) { return PALETTE[idx % PALETTE.length]; }
 
@@ -43,7 +40,7 @@ function isValidDriveUrl(url: string) {
 function statusBadge(s: StatusSubmisi) {
   if (s === "DITERIMA") return { bg: "#E0E8FF", text: "#0540F2", icon: <CheckCircle size={10} /> };
   if (s === "REVISI")   return { bg: "#FEE2E2", text: "#DC2626", icon: <AlertCircle size={10} /> };
-  return { bg: "#EDE9FE", text: "#7C3AED", icon: <Clock size={10} /> };
+  return { bg: "#F2CB05", text: "#0B0940", icon: <Clock size={10} /> };
 }
 function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#04198C", GURU: "#0540F2", SISWA: "#A16207" }; return m[role] ?? "#64748b"; }
 
@@ -790,7 +787,7 @@ export default function AdminJadwalSoalPage() {
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
                             <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{background:"#F2CB0522"}}>
-                              <FileText size={30} className="text-[#F2CB05]"/>
+                              <FileText size={30} className="text-[#0B0940]"/>
                             </div>
                             <div>
                               <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>

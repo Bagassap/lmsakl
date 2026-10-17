@@ -1,19 +1,19 @@
 import { CheckCircle2, MinusCircle, AlertCircle, Thermometer, LogOut, CalendarDays, CalendarRange, CalendarCheck2 } from "lucide-react";
 import type { StatusAbsensi } from "./types";
-import { ICON_COLORS, ICON_TINTS, ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconFg } from "@/lib/iconPalette";
+import { ICON_COLORS, ICON_TINTS, ICON_TINT_BLUE, ICON_TINT_YELLOW, ICON_TINT_RED, ICON_TINT_PURPLE, ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconFg } from "@/lib/iconPalette";
 
 export const STATUS_CFG: Record<StatusAbsensi, {
   label: string; bg: string; clr: string; text: string; darkBg: string; icon: React.ElementType;
 }> = {
   // clr = warna ikon (salah satu dari 4 warna utama); text = warna teks yang tetap terbaca di atas bg
-  HADIR: { label: "Hadir", bg: ICON_TINTS[0], clr: ICON_BLUE,   text: ICON_BLUE,   darkBg: `${ICON_BLUE}20`,   icon: CheckCircle2 },
-  IZIN:  { label: "Izin",  bg: ICON_TINTS[1], clr: ICON_YELLOW, text: "#0B0940",   darkBg: `${ICON_YELLOW}20`, icon: AlertCircle  },
-  SAKIT: { label: "Sakit", bg: ICON_TINTS[3], clr: ICON_PURPLE, text: ICON_PURPLE, darkBg: `${ICON_PURPLE}20`, icon: Thermometer  },
-  ALPA:  { label: "Alpa",  bg: ICON_TINTS[2], clr: ICON_RED,    text: ICON_RED,    darkBg: `${ICON_RED}20`,    icon: MinusCircle  },
+  HADIR: { label: "Hadir", bg: ICON_TINT_BLUE,   clr: ICON_BLUE,   text: ICON_BLUE,   darkBg: `${ICON_BLUE}20`,   icon: CheckCircle2 },
+  IZIN:  { label: "Izin",  bg: ICON_TINT_YELLOW, clr: ICON_YELLOW, text: "#0B0940",   darkBg: `${ICON_YELLOW}20`, icon: AlertCircle  },
+  SAKIT: { label: "Sakit", bg: ICON_TINT_PURPLE, clr: ICON_PURPLE, text: ICON_PURPLE, darkBg: `${ICON_PURPLE}20`, icon: Thermometer  },
+  ALPA:  { label: "Alpa",  bg: ICON_TINT_RED,    clr: ICON_RED,    text: ICON_RED,    darkBg: `${ICON_RED}20`,    icon: MinusCircle  },
 };
 
 export const PULANG_CFG = {
-  label: "Pulang", bg: ICON_TINTS[0], clr: ICON_BLUE, text: ICON_BLUE, darkBg: `${ICON_BLUE}20`, icon: LogOut,
+  label: "Pulang", bg: ICON_TINT_BLUE, clr: ICON_BLUE, text: ICON_BLUE, darkBg: `${ICON_BLUE}20`, icon: LogOut,
 };
 
 export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
@@ -51,7 +51,7 @@ export const WALLET_DOT_SIZE = "18px 18px";
 export const RANGE_MODE_CARDS: { key: "harian" | "mingguan" | "bulanan"; label: string; caption: string; icon: React.ElementType; gradient: string; onLime?: boolean }[] = [
   { key: "harian", label: "Harian", caption: "Rekap hari ini", icon: CalendarDays, gradient: ICON_BLUE },
   { key: "mingguan", label: "Mingguan", caption: "Rekap minggu ini", icon: CalendarRange, gradient: ICON_YELLOW, onLime: true },
-  { key: "bulanan", label: "Bulanan", caption: "Rekap bulan ini", icon: CalendarCheck2, gradient: ICON_PURPLE },
+  { key: "bulanan", label: "Bulanan", caption: "Rekap bulan ini", icon: CalendarCheck2, gradient: ICON_BLUE },
 ];
 
 export function todayJakarta(): string {
@@ -105,8 +105,8 @@ export function getInitials(name: string) {
   return name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 }
 
-// Avatar berisi inisial putih, jadi kuning tidak dipakai di sini
-const AVATAR_COLORS = [ICON_BLUE, ICON_RED, ICON_PURPLE];
+// Avatar berisi inisial putih, jadi kuning tidak dipakai; cukup biru agar tidak ada kombinasi biru-ungu
+const AVATAR_COLORS = [ICON_BLUE];
 export function avatarColor(name: string) {
   let h = 0;
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) & 0x7fffffff;

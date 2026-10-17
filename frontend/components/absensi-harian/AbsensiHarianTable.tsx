@@ -9,6 +9,7 @@ import { useToast } from "@/components/shared/ToastSystem";
 import { StatusBadge } from "./StatusBadge";
 import { STATUS_CFG, PULANG_CFG, avatarColor, parseLokasi } from "./shared";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi } from "./types";
+import { iconSoft } from "@/lib/iconPalette";
 
 const GRID_COLS = "28px 40px 2.2fr 1.3fr 1fr 1fr 1.3fr 60px 60px 116px";
 
@@ -192,16 +193,16 @@ export function AbsensiHarianTable({
                   <div className="flex justify-center">
                     {fotoRaw ? (
                       <button onClick={openDokumen} title="Lihat foto selfie"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#EEF1FF] dark:hover:bg-[#7C3AED]/20">
-                        <Camera size={13} className="text-[#0540F2]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg" style={iconSoft("#0540F2")}>
+                        <Camera size={13} />
                       </button>
                     ) : <Camera size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
                   <div className="flex justify-center">
                     {ttdRaw ? (
                       <button onClick={openDokumen} title="Lihat tanda tangan"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#F0F4FF] dark:hover:bg-[#7C3AED]/20">
-                        <PenTool size={13} className="text-[#7C3AED]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg" style={iconSoft("#F2CB05")}>
+                        <PenTool size={13} />
                       </button>
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>

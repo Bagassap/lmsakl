@@ -34,7 +34,7 @@ type SiswaProfil = {
   user: { id: string; nama: string; email: string | null; fotoProfil?: string | null } | null;
 };
 
-const ACCENT_VIOLET = "#7C3AED";
+const ACCENT_VIOLET = "#0540F2";
 const ACCENT_ORANGE = "#0540F2";
 const PROFILE_CARD_GRADIENT = "#0B0940";
 
@@ -411,7 +411,7 @@ export default function SiswaProfilPage() {
 
             <h2 className="text-center text-lg font-extrabold text-slate-800 dark:text-white">{nama}</h2>
             <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#04198C]/10 px-3.5 py-1.5 dark:bg-[#6B93FF]/15">
-              <IdCard size={14} className="text-[#7C3AED] dark:text-[#0540F2]" />
+              <IdCard size={14} className="text-[#0540F2] dark:text-[#0540F2]" />
               <span className="font-mono text-sm font-extrabold tracking-wide text-[#04198C] dark:text-[#93B4FF]">
                 NIS {profil.nis}
               </span>

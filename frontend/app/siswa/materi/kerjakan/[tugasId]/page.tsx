@@ -28,8 +28,8 @@ type JawabanState = Record<string, string>;
 
 const TIPE_STYLE: Record<string, { warna: string; text: string; icon: typeof ListChecks }> = {
   PILIHAN_GANDA: { warna: "#F2CB05", text: "#0B0940", icon: ListChecks },
-  ESSAY: { warna: "#DC2626", text: "#FFFFFF", icon: PenLine },
-  SPREADSHEET: { warna: "#7C3AED", text: "#FFFFFF", icon: Sheet },
+  ESSAY: { warna: "#0540F2", text: "#FFFFFF", icon: PenLine },
+  SPREADSHEET: { warna: "#F2CB05", text: "#0B0940", icon: Sheet },
 };
 
 function formatSisaWaktu(ms: number) {
@@ -278,7 +278,7 @@ export default function KerjakanTugasPage() {
   if (phase === "diterima") {
     return (
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white p-6 text-center dark:bg-slate-900">
-        <CheckCircle2 size={40} className="text-[#F2CB05]" />
+        <CheckCircle2 size={40} className="text-[#0540F2]" />
         <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">Tugas ini sudah diterima, tidak perlu dikerjakan lagi.</p>
         <button onClick={() => router.replace("/siswa/materi?tab=tugas")}
           className="rounded-xl px-5 py-2.5 text-sm font-bold text-white bg-primary">
@@ -291,7 +291,7 @@ export default function KerjakanTugasPage() {
   if (phase === "submitted") {
     return (
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white p-6 text-center dark:bg-slate-900">
-        <CheckCircle2 size={40} className="text-[#F2CB05]" />
+        <CheckCircle2 size={40} className="text-[#0540F2]" />
         <p className="text-base font-bold text-slate-700 dark:text-slate-200">Jawaban berhasil dikumpulkan!</p>
         <p className="text-xs text-slate-400">Guru/Admin akan mereview tugasmu.</p>
         <button onClick={() => router.replace("/siswa/materi?tab=tugas")}

@@ -18,10 +18,10 @@ import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-import { ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconColor, iconSoft } from "@/lib/iconPalette";
+import { ICON_BLUE, ICON_YELLOW, ICON_RED, iconColor, iconSoft } from "@/lib/iconPalette";
 const P = ICON_BLUE;
 const R = ICON_RED;
-const B = ICON_PURPLE;
+const B = ICON_YELLOW;
 const G = ICON_YELLOW;
 
 
@@ -73,8 +73,8 @@ function SectionCard({
         <div className="flex items-center gap-2.5">
           {Icon && (
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-              style={{ background: `linear-gradient(135deg, ${iconColor}30, ${iconColor}12)` }}>
-              <Icon size={14} style={{ color: iconColor }} />
+              style={iconSoft(iconColor)}>
+              <Icon size={14} />
             </div>
           )}
           <span className="text-sm font-semibold text-slate-800 dark:text-white">{title}</span>
@@ -187,7 +187,7 @@ export default function AdminDashboardPage() {
       suffix: " siswa",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#7C3AED",
+      gradient: "#F2CB05",
       onLime: false,
       icon: Briefcase,
     },
@@ -269,12 +269,12 @@ export default function AdminDashboardPage() {
 
       <div className="grid grid-cols-12 gap-4 md:gap-5">
 
-        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={R}
+        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={G}
           action={
             <div className="flex items-center gap-2">
               {data.pengumuman.length > 0 &&
                 <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
-                  style={{ background: R + "18", color: R }}>{data.pengumuman.length}</span>
+                  style={iconSoft(G)}>{data.pengumuman.length}</span>
               }
               <ViewAll href="/admin/pengumuman" />
             </div>
@@ -367,8 +367,8 @@ export default function AdminDashboardPage() {
           {[
             { href: "/admin/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
             { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, color: ICON_YELLOW, dark: true },
-            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: ICON_RED },
-            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_PURPLE },
+            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: ICON_BLUE },
+            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_YELLOW, dark: true },
             { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_BLUE, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}

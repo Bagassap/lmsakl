@@ -135,7 +135,7 @@ export function JadwalAbsenCard() {
     <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#7C3AED" }}>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0B0940]" style={{ background: "#F2CB05" }}>
             <CalendarClock size={18} />
           </span>
           <div>
@@ -200,7 +200,7 @@ export function JadwalAbsenCard() {
                 </p>
               </div>
               <button type="button" onClick={() => handleDelete(o.tanggal)}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#0540F2] hover:bg-[#F0F4FF] hover:text-[#7C3AED] dark:hover:bg-[#7C3AED]/20">
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#0540F2] hover:bg-[#F0F4FF] hover:text-[#0540F2] dark:hover:bg-[#F2CB05]/20">
                 <Trash2 size={13} />
               </button>
             </div>

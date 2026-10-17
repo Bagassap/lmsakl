@@ -7,6 +7,7 @@ import {
 } from "./shared";
 import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
+import { iconSoft } from "@/lib/iconPalette";
 
 const REF_PRIMARY = "#0540F2";
 const REF_DANGER = "#0d1240";
@@ -88,7 +89,7 @@ export function SiswaTableRow({
           onClick={() => onViewDetail(siswa)}
           title="Lihat data lengkap"
           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-colors hover:brightness-95"
-          style={{ backgroundColor: `${REF_PRIMARY}1a`, color: REF_PRIMARY }}
+          style={iconSoft(REF_PRIMARY)}
         >
           <Eye size={13} />
         </button>

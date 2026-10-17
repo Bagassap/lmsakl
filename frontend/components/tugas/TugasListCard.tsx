@@ -13,8 +13,8 @@ import { iconColor, iconFg, iconSoft } from "@/lib/iconPalette";
 
 const TIPE_BADGE: Record<string, { icon: typeof ListChecks; cls: string }> = {
   PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#F2CB05] text-[#0B0940]" },
-  ESSAY: { icon: PenLine, cls: "bg-[#FEE2E2] text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]" },
-  SPREADSHEET: { icon: Sheet, cls: "bg-[#EDE9FE] text-[#7C3AED] dark:bg-[#7C3AED]/20 dark:text-[#A78BFA]" },
+  ESSAY: { icon: PenLine, cls: "bg-[#E0E8FF] text-[#0540F2] dark:bg-[#0540F2]/20 dark:text-[#E0E8FF]" },
+  SPREADSHEET: { icon: Sheet, cls: "bg-[#F2CB05] text-[#0B0940]" },
 };
 
 function chunkOf4<T>(items: T[]): T[][] {
@@ -26,8 +26,6 @@ function chunkOf4<T>(items: T[]): T[][] {
 const ROW_PALETTES = [
   { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
   { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
-  { bg: "#FEE2E2", text: "#DC2626", bar: "#DC2626", gradient: "#DC2626" },
-  { bg: "#EDE9FE", text: "#7C3AED", bar: "#7C3AED", gradient: "#7C3AED" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -255,7 +253,7 @@ export function TugasListCard({
         {!loading && shown.length === 0 && (
           <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1c2434]">
             <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#F2CB0530" }}>
-              <ClipboardList size={24} style={{ color: "#F2CB05" }} />
+              <ClipboardList size={24} style={{ color: "#0B0940" }} />
             </div>
             <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada tugas dengan nama "${search.trim()}"` : tab === "active" ? "Tidak ada tugas aktif" : "Tidak ada tugas selesai"}</p>
           </div>

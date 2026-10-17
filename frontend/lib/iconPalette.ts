@@ -7,8 +7,15 @@ export const ICON_YELLOW = "#F2CB05";
 export const ICON_RED = "#DC2626";
 export const ICON_PURPLE = "#7C3AED";
 
-export const ICON_COLORS = [ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE] as const;
-export const ICON_TINTS = ["#E0E8FF", "#FEF3C7", "#FEE2E2", "#EDE9FE"] as const;
+export const ICON_TINT_BLUE = "#E0E8FF";
+export const ICON_TINT_YELLOW = "#FEF3C7";
+export const ICON_TINT_RED = "#FEE2E2";
+export const ICON_TINT_PURPLE = "#EDE9FE";
+
+// Kombinasi warna menu: biru + kuning bergiliran. Merah & ungu hanya untuk status bermakna (Alpa, Sakit, Revisi, dll).
+// Panjang tetap 4 karena ada pemakaian index tetap seperti [2] / [3].
+export const ICON_COLORS = [ICON_BLUE, ICON_YELLOW, ICON_BLUE, ICON_YELLOW] as const;
+export const ICON_TINTS = [ICON_TINT_BLUE, ICON_TINT_YELLOW, ICON_TINT_BLUE, ICON_TINT_YELLOW] as const;
 
 export function iconColor(i: number): string {
   return ICON_COLORS[((i % ICON_COLORS.length) + ICON_COLORS.length) % ICON_COLORS.length];

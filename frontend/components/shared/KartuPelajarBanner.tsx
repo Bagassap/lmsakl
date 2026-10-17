@@ -23,10 +23,10 @@ export function KartuPelajarBanner({
         className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm transition-colors hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700/40"
       >
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#0B0940] shadow-sm"
             style={{
-              background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #7C3AED",
-              boxShadow: "0 5px 10px -3px #7C3AED80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+              background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #F2CB05",
+              boxShadow: "0 5px 10px -3px #F2CB0580, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
             }}>
             <CreditCard size={16} />
           </div>
@@ -44,24 +44,24 @@ export function KartuPelajarBanner({
       rel="noopener noreferrer"
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.995 }}
-      className="group flex flex-col items-start gap-3 rounded-2xl border-2 border-[#7C3AED] bg-[#EDE9FE] p-4 shadow-sm transition-colors hover:bg-[#EDE9FE]/70 sm:flex-row sm:items-center sm:justify-between dark:border-[#7C3AED]/30 dark:bg-[#7C3AED]/10 dark:hover:bg-[#7C3AED]/15"
+      className="group flex flex-col items-start gap-3 rounded-2xl border-2 border-[#F2CB05] bg-[#FEF3C7] p-4 shadow-sm transition-colors hover:bg-[#FEF3C7]/70 sm:flex-row sm:items-center sm:justify-between dark:border-[#F2CB05]/30 dark:bg-[#F2CB05]/10 dark:hover:bg-[#F2CB05]/15"
     >
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm animate-pulse [animation-duration:2.5s]"
-          style={{ background: "#7C3AED" }}>
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[#0B0940] shadow-sm animate-pulse [animation-duration:2.5s]"
+          style={{ background: "#F2CB05" }}>
           <CreditCard size={20} />
         </div>
         <div>
           <div className="mb-0.5 flex items-center gap-2">
-            <p className="text-sm font-extrabold text-[#7C3AED] dark:text-[#7C3AED]">Kartu Pelajar Digital</p>
-            <span className="rounded-lg bg-[#7C3AED] px-2 py-0.5 text-[9px] font-bold text-white">Baru</span>
+            <p className="text-sm font-extrabold text-[#0540F2] dark:text-[#0540F2]">Kartu Pelajar Digital</p>
+            <span className="rounded-lg bg-[#F2CB05] px-2 py-0.5 text-[9px] font-bold text-[#0B0940]">Baru</span>
           </div>
-          <p className="text-xs text-[#8A4218]/80 dark:text-[#7C3AED]/70">{description}</p>
+          <p className="text-xs text-[#8A4218]/80 dark:text-[#0540F2]/70">{description}</p>
         </div>
       </div>
 
-      <span className="flex shrink-0 items-center gap-1.5 self-start rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition-transform group-hover:translate-x-0.5 sm:self-auto"
-        style={{ background: "#7C3AED" }}>
+      <span className="flex shrink-0 items-center gap-1.5 self-start rounded-xl px-4 py-2 text-xs font-bold text-[#0B0940] shadow-sm transition-transform group-hover:translate-x-0.5 sm:self-auto"
+        style={{ background: "#F2CB05" }}>
         Buka e-Kartu
         <ArrowUpRight size={14} />
       </span>

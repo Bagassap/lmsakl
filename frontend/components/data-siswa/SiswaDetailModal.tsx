@@ -13,6 +13,7 @@ import {
 import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
+import { iconSoft } from "@/lib/iconPalette";
 
 function MobileRow({ icon: Icon, label, value, href }: {
   icon: React.ElementType; label: string; value: string | null | undefined; href?: string | null;
@@ -173,7 +174,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                   {sudahGanti === null ? (
                     <span className="text-xs text-slate-400 dark:text-slate-500">Belum ada akun</span>
                   ) : sudahGanti ? (
-                    <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium" style={{ backgroundColor: `${REF_SUCCESS}26`, color: REF_SUCCESS }}>
+                    <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium" style={iconSoft(REF_SUCCESS)}>
                       <CheckCircle2 size={12} />
                       Sudah Ganti
                     </span>
