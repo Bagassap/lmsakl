@@ -21,8 +21,8 @@ function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenIm
       {fotoSrc && (
         <div className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800/60 shadow-sm">
           <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-700/50 px-4 py-2.5 sm:py-3">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#0B094018" }}>
-              <Camera size={13} style={{ color: "#0B0940" }} />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#0540F218" }}>
+              <Camera size={13} style={{ color: "#0540F2" }} />
             </div>
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{fotoLabel}</span>
           </div>
@@ -35,8 +35,8 @@ function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenIm
         <div className="overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800/60 shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-700/50 px-4 py-3">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#0D124018" }}>
-                <PenTool size={13} style={{ color: "#0D1240" }} />
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ background: "#7C3AED18" }}>
+                <PenTool size={13} style={{ color: "#7C3AED" }} />
               </div>
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tanda Tangan Digital</span>
             </div>
@@ -70,7 +70,7 @@ function DocumentCards({ fotoSrc, fotoLabel, ttdSrc, lokasi, rawLokasi, onOpenIm
           <iframe src={`https://maps.google.com/maps?q=${lokasi.lat},${lokasi.lng}&output=embed`}
             className="h-24 w-full border-0 sm:h-40" loading="lazy" title="Lokasi" />
           <div className="flex items-center gap-2 px-4 py-2 sm:py-2.5">
-            <MapPin size={11} className="shrink-0" style={{ color: "#056CF2" }} />
+            <MapPin size={11} className="shrink-0" style={{ color: "#0540F2" }} />
             <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{lokasi.lat}, {lokasi.lng}</span>
           </div>
         </div>

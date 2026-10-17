@@ -21,6 +21,7 @@ import { MobileDatePicker } from "@/components/shared/MobileDatePicker";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 import { STATUS_CFG, PULANG_CFG, MONTH_NAMES, RANGE_MODE_CARDS, reportCardFg, todayJakarta, formatTgl, formatTglSlash, avatarColor } from "@/components/absensi-harian/shared";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi, RekapTempat, TempatMagang } from "@/components/absensi-magang/types";
+import { iconFg } from "@/lib/iconPalette";
 
 function MiniStat({ icon: Icon, value, label }: { icon: React.ElementType; value: string | number; label: string }) {
   return (
@@ -72,7 +73,7 @@ function KirimPengingatCard({ tempatMagangId, tanggal, siswaList, bold }: { temp
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
         style={{ background: "#04198C" }}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#04198C]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C3AED]">
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
@@ -88,7 +89,7 @@ function KirimPengingatCard({ tempatMagangId, tanggal, siswaList, bold }: { temp
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
       className="flex h-full w-full items-center gap-2 rounded-2xl border-2 border-transparent bg-red-50 px-3 py-2.5 text-left transition-all hover:border-red-200 disabled:cursor-default disabled:opacity-50 dark:bg-red-900/15 dark:hover:border-red-800/60">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#04198C] text-white">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#7C3AED] text-white">
         {sent ? <Check size={14} /> : <Bell size={14} />}
       </span>
       <div className="min-w-0">
@@ -349,7 +350,7 @@ function MobileSiswaCard({
                   className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all disabled:cursor-wait disabled:opacity-50"
                   style={{
                     backgroundColor: active ? cfg.bg : "transparent",
-                    color: active ? cfg.clr : "#94a3b8",
+                    color: active ? cfg.text : "#94a3b8",
                     borderColor: active ? cfg.clr + "60" : "#e2e8f040",
                   }}>
                   {cfg.label}
@@ -449,7 +450,7 @@ export default function GuruMagangAbsensiPage() {
   }
 
   const filterOptions: { key: FilterAbsensi | null; label: string; icon: React.ElementType; count: number; color: string }[] = [
-    { key: null, label: "Semua", icon: Users, count: total, color: "#334155" },
+    { key: null, label: "Semua", icon: Users, count: total, color: "#7C3AED" },
     { key: "HADIR", label: "Hadir", icon: STATUS_CFG.HADIR.icon, count: rekap.HADIR, color: STATUS_CFG.HADIR.clr },
     { key: "IZIN", label: "Izin", icon: STATUS_CFG.IZIN.icon, count: rekap.IZIN, color: STATUS_CFG.IZIN.clr },
     { key: "SAKIT", label: "Sakit", icon: STATUS_CFG.SAKIT.icon, count: rekap.SAKIT, color: STATUS_CFG.SAKIT.clr },
@@ -570,8 +571,8 @@ export default function GuruMagangAbsensiPage() {
                   <button key={String(opt.key)} type="button"
                     onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                     className="rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
-                    style={active ? { backgroundColor: opt.color, color: "#fff" } : {}}>
-                    <span className={`flex items-center gap-2 ${active ? "text-white" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
+                    style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : {}}>
+                    <span className={`flex items-center gap-2 ${active ? "" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
                       <opt.icon size={16} />
                       {opt.label}
                       <span className={`rounded-md px-2 py-0.5 text-xs ${active ? "bg-white/20" : "bg-slate-100 dark:bg-slate-700"}`}>
@@ -745,9 +746,9 @@ export default function GuruMagangAbsensiPage() {
                       <button key={String(opt.key)} type="button"
                         onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                         className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors"
-                        style={active ? { backgroundColor: opt.color, color: "#fff" } : { backgroundColor: "#fff" }}>
-                        <opt.icon size={13} className={active ? "text-white" : "text-slate-400"} />
-                        <span className={active ? "text-white" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
+                        style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : { backgroundColor: "#fff" }}>
+                        <opt.icon size={13} className={active ? "" : "text-slate-400"} />
+                        <span className={active ? "" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
                         <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold dark:bg-slate-700"
                           style={active ? { color: opt.color } : undefined}>
                           {opt.count}

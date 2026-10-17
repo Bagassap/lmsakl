@@ -17,13 +17,8 @@ import { Avatar } from "@/components/shared/Avatar";
 
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
-const KATEGORI_GRADIENT: Record<string, string> = {
-  Umum:     "#0B0940",
-  Akademik: "#04198C",
-  Magang:   "#0540F2",
-  Ujian:    "#D97706",
-  Lainnya:  "#2A6AFF",
-};
+const CARD_HEADER_COLORS = ["#0540F2", "#DC2626", "#7C3AED"];
+
 
 const MONTH_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const DAY_ID   = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
@@ -129,6 +124,7 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
 
 function AccordionCard({
   p,
+  index,
   isOpen,
   detail,
   detailLoading,
@@ -140,6 +136,7 @@ function AccordionCard({
   onPin,
 }: {
   p: PengumumanItem;
+  index: number;
   isOpen: boolean;
   detail: PengumumanDetail | null;
   detailLoading: boolean;
@@ -150,9 +147,8 @@ function AccordionCard({
   onDelete: () => void;
   onPin: () => void;
 }) {
-  const gradient = p.isPinned
-    ? "#0540F2"
-    : (KATEGORI_GRADIENT[p.kategori] ?? KATEGORI_GRADIENT.Lainnya);
+  // Header kartu bertulisan putih, jadi bergiliran biru/merah/ungu sesuai urutan agar kartu berdampingan beda warna
+  const gradient = CARD_HEADER_COLORS[index % CARD_HEADER_COLORS.length];
 
   function timeAgo(iso: string): string {
     const diff = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -280,14 +276,14 @@ function AccordionCard({
                       <button onClick={onPin} title={p.isPinned ? "Lepas sematkan" : "Sematkan"}
                         className={`flex h-7 w-7 items-center justify-center rounded-lg transition-all ${
                           p.isPinned
-                            ? "bg-[#FCF0F1] text-[#0540F2] dark:bg-[#5C1420]/20"
-                            : "text-slate-400 hover:bg-[#FCF0F1] hover:text-[#0540F2] dark:hover:bg-[#5C1420]/20"
+                            ? "bg-[#FEE2E2] text-[#0540F2] dark:bg-[#DC2626]/20"
+                            : "text-slate-400 hover:bg-[#FEE2E2] hover:text-[#0540F2] dark:hover:bg-[#DC2626]/20"
                         }`}><Pin size={13} /></button>
                       <button onClick={onEdit} title="Edit"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#056CF2] dark:hover:bg-[#04198C]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#0540F2] dark:hover:bg-[#7C3AED]/20">
                         <BookOpen size={13} /></button>
                       <button onClick={onDelete} title="Hapus"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#04198C] dark:hover:bg-[#0B0940]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#7C3AED] dark:hover:bg-[#7C3AED]/20">
                         <AlertCircle size={13} /></button>
                     </div>
                   )}
@@ -305,8 +301,8 @@ function AccordionCard({
                 style={{ background: "#0D1240" }}
               />
               <div className="relative flex items-center gap-3 border-y border-[#0D1240]/10 px-6 py-3 dark:border-[#0D1240]/20">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0D1240]/12 dark:bg-[#0D1240]/20">
-                  <MessageCircle size={13} className="text-[#0D1240] dark:text-[#056CF2]" />
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED]/12 dark:bg-[#7C3AED]/20">
+                  <MessageCircle size={13} className="text-[#7C3AED] dark:text-[#0540F2]" />
                 </div>
                 <span className="text-[13px] font-extrabold tracking-tight text-slate-800 dark:text-white">
                   Ruang Diskusi
@@ -329,7 +325,7 @@ function AccordionCard({
                 <div className="flex flex-col items-center justify-center gap-3 py-10">
                   <div className="relative">
                     <div className="h-10 w-10 rounded-full bg-[#0D1240]/10" />
-                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#0D1240]" />
+                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#7C3AED]" />
                   </div>
                   <span className="text-[12px] text-slate-400">Memuat diskusi...</span>
                 </div>
@@ -527,6 +523,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
               >
                 <AccordionCard
                   p={p}
+                  index={idx}
                   isOpen={openSlug === p.slug}
                   detail={detailCache[p.slug] ?? null}
                   detailLoading={loadingSlug === p.slug}
@@ -607,6 +604,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
               >
                 <AccordionCard
                   p={p}
+                  index={idx}
                   isOpen={openSlug === p.slug}
                   detail={detailCache[p.slug] ?? null}
                   detailLoading={loadingSlug === p.slug}

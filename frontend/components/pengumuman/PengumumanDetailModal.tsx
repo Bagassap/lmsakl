@@ -16,11 +16,11 @@ import { Avatar } from "@/components/shared/Avatar";
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 const KATEGORI_GRADIENT: Record<string, string> = {
-  Umum:     "#0B0940",
-  Akademik: "#04198C",
-  Magang:   "#0540F2",
-  Ujian:    "#D97706",
-  Lainnya:  "#2A6AFF",
+  Umum:     "#0540F2",
+  Akademik: "#7C3AED",
+  Magang:   "#7C3AED",
+  Ujian:    "#DC2626",
+  Lainnya:  "#0540F2",
 };
 
 const PRIORITAS_BADGE: Record<string, { cls: string; label: string }> = {
@@ -268,7 +268,7 @@ export default function PengumumanDetailModal({
 
               <div className="border-b border-gray-100 dark:border-slate-700">
                 <div className="flex items-center gap-2 border-b border-gray-100 px-5 py-3 dark:border-slate-700">
-                  <RotateCcw size={12} className="text-[#04198c]" />
+                  <RotateCcw size={12} className="text-[#7C3AED]" />
                   <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">Isi Pengumuman</span>
                   <span className="ml-auto text-[10px] font-normal text-gray-400 dark:text-slate-500">{formatDate(pengumuman.createdAt)}</span>
                 </div>

@@ -14,6 +14,7 @@ import type { UserPayload } from "@/lib/auth";
 import { SUPER_ADMIN_LOGIN_ID } from "@/lib/constants";
 import { Avatar } from "@/components/shared/Avatar";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
+import { ICON_BLUE, iconColor, iconSoft } from "@/lib/iconPalette";
 
 const ROLE_LABEL: Record<string, string> = {
   ADMIN: "Administrator",
@@ -123,7 +124,7 @@ export function Sidebar({
             </div>
 
             <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden">
-              {items.map((item) => {
+              {items.map((item, idx) => {
                 const active = isItemActive(item);
                 const isExp  = expanded.has(item.key);
 
@@ -145,8 +146,9 @@ export function Sidebar({
                       <span
                         className={[
                           "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200",
-                          active ? "text-white" : "text-slate-400 group-hover:bg-primary/10 group-hover:text-primary dark:text-slate-500",
+                          active ? "text-white" : "",
                         ].join(" ")}
+                        style={active ? undefined : iconSoft(iconColor(idx))}
                       >
                         <item.icon size={17} />
                       </span>
@@ -195,7 +197,7 @@ export function Sidebar({
                               className="overflow-hidden"
                             >
                               <div className="ml-[27px] mb-1 mt-0.5 space-y-0.5 border-l border-slate-100 pl-4 dark:border-slate-700">
-                                {item.submenu.map((sub) => {
+                                {item.submenu.map((sub, si) => {
                                   const subActive = pathname === sub.href || pathname.startsWith(sub.href + "/");
                                   return (
                                     <Link
@@ -207,7 +209,7 @@ export function Sidebar({
                                         subActive ? "font-semibold text-primary" : "font-normal text-slate-500 hover:text-primary dark:text-slate-400",
                                       ].join(" ")}
                                     >
-                                      <sub.icon size={12} className={subActive ? "text-primary" : "text-slate-400 dark:text-slate-500"} />
+                                      <sub.icon size={12} style={{ color: subActive ? ICON_BLUE : iconColor(idx + si + 1) }} />
                                       <span>{sub.label}</span>
                                     </Link>
                                   );
@@ -242,8 +244,9 @@ export function Sidebar({
                     <span
                       className={[
                         "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200",
-                        active ? "text-white" : "text-slate-400 group-hover:bg-primary/10 group-hover:text-primary dark:text-slate-500",
+                        active ? "text-white" : "",
                       ].join(" ")}
+                      style={active ? undefined : iconSoft(iconColor(idx))}
                     >
                       <item.icon size={17} />
                     </span>

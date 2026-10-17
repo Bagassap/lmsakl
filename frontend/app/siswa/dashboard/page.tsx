@@ -16,6 +16,7 @@ import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
+import { ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconColor, iconSoft } from "@/lib/iconPalette";
 
 
 interface Pengumuman {
@@ -33,16 +34,16 @@ interface DashboardData {
 }
 
 
-const P = "#0540F2";
-const R = "#0B0940";
-const G = "#056CF2";
+const P = ICON_BLUE;
+const R = ICON_RED;
+const G = ICON_YELLOW;
 
 function Skeleton({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700/60 ${className}`} />;
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
-  UMUM: P, AKADEMIK: "#0D1240", EKSKUL: G, DARURAT: R,
+  UMUM: P, AKADEMIK: ICON_PURPLE, EKSKUL: G, DARURAT: R,
 };
 const kColor = (k: string) => KATEGORI_COLOR[k] ?? P;
 
@@ -124,7 +125,7 @@ export default function SiswaDashboardPage() {
 
   if (error) return (
     <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-      <AlertCircle size={40} className="text-[#056CF2]" />
+      <AlertCircle size={40} className="text-[#0540F2]" />
       <p className="text-sm text-slate-500 dark:text-slate-400">{error}</p>
       <button onClick={load} className="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white"
         style={{ backgroundColor: P }}>
@@ -229,11 +230,11 @@ export default function SiswaDashboardPage() {
 
           <div className="grid grid-cols-5 gap-1.5 pt-4">
             {[
-              { href: "/siswa/materi", label: "Materi", icon: BookOpen, color: "#0540F2" },
-              { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, color: "#7C3AED", badge: data.pengumuman.length },
-              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, color: "#056CF2" },
-              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, color: "#F2CB05", dark: true },
-              { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, color: "#0D1240" },
+              { href: "/siswa/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
+              { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_YELLOW, dark: true, badge: data.pengumuman.length },
+              { href: "/siswa/magang", label: "PKL", icon: GraduationCap, color: ICON_RED },
+              { href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, color: ICON_PURPLE },
+              { href: "/siswa/catatan-siswa", label: "Catatan", icon: NotebookPen, color: ICON_BLUE },
             ].map((s, i) => (
               <motion.div key={s.href}
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -246,7 +247,7 @@ export default function SiswaDashboardPage() {
                       background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${s.color}`,
                       boxShadow: `0 5px 10px -3px ${s.color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
                     }}>
-                    <s.icon size={19} style={{ color: s.dark ? "#1c2434" : "#fff" }} />
+                    <s.icon size={19} style={{ color: s.dark ? "#0B0940" : "#fff" }} />
                     {!!s.badge && (
                       <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
                         {s.badge}
@@ -311,12 +312,12 @@ export default function SiswaDashboardPage() {
             <p className="px-5 py-8 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada pengumuman</p>
           ) : (
             <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-700/40">
-              {data.pengumuman.slice(0, 3).map((p) => (
+              {data.pengumuman.slice(0, 3).map((p, i) => (
                 <li key={p.id}
                   onClick={() => setSelectedSlug(p.slug)}
                   className="flex cursor-pointer items-center gap-3 px-5 py-3.5 active:bg-slate-50 dark:active:bg-slate-700/20">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${kColor(p.kategori)}18` }}>
-                    <Bell size={14} style={{ color: kColor(p.kategori) }} />
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(iconColor(i))}>
+                    <Bell size={14} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>
@@ -390,8 +391,8 @@ export default function SiswaDashboardPage() {
                     className="group relative flex cursor-pointer items-center gap-3 overflow-hidden px-6 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-700/20">
                     <div className="absolute inset-y-0 left-0 w-0.5 rounded-r" style={{ backgroundColor: kColor(p.kategori) }} />
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                      style={{ background: `${kColor(p.kategori)}18` }}>
-                      <Bell size={14} style={{ color: kColor(p.kategori) }} />
+                      style={iconSoft(iconColor(i))}>
+                      <Bell size={14} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1">
@@ -404,7 +405,7 @@ export default function SiswaDashboardPage() {
                       </div>
                     </div>
                     <span className="shrink-0 rounded-lg px-2 py-0.5 text-[9px] font-bold"
-                      style={{ background: `${kColor(p.kategori)}18`, color: kColor(p.kategori) }}>{p.kategori}</span>
+                      style={iconSoft(kColor(p.kategori))}>{p.kategori}</span>
                   </motion.li>
                 ))}
               </ul>

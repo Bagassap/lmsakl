@@ -122,14 +122,14 @@ export function MateriViewerPage({ materiId, backHref }: { materiId: string; bac
       <div className="min-h-0 flex-1 overflow-y-auto">
         {!fileUrl ? (
           <div className="flex min-h-full flex-col items-center justify-center gap-4 p-14 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCF0F1] dark:bg-[#5C1420]/20">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEE2E2] dark:bg-[#DC2626]/20">
               <AlertCircle size={28} className="text-primary" />
             </div>
             <p className="font-bold text-gray-700 dark:text-slate-200">Materi ini belum punya file</p>
           </div>
         ) : !pdf ? (
           <div className="flex min-h-full flex-col items-center justify-center gap-4 p-14 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCF0F1] dark:bg-[#5C1420]/20">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEE2E2] dark:bg-[#DC2626]/20">
               <FileText size={28} className="text-primary" />
             </div>
             <div>
@@ -143,7 +143,7 @@ export function MateriViewerPage({ materiId, backHref }: { materiId: string; bac
           </div>
         ) : pdfError ? (
           <div className="flex min-h-full flex-col items-center justify-center gap-4 p-14 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCF0F1] dark:bg-[#5C1420]/20">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEE2E2] dark:bg-[#DC2626]/20">
               <AlertCircle size={28} className="text-primary" />
             </div>
             <div>

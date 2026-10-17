@@ -11,6 +11,7 @@ import { useToast } from "@/components/shared/ToastSystem";
 import { formatAlamatLengkap } from "@/components/data-siswa/shared";
 import { Avatar } from "@/components/shared/Avatar";
 import { ChangeFotoProfilModal } from "@/components/shared/ChangeFotoProfilModal";
+import { iconColor, iconSoft } from "@/lib/iconPalette";
 
 type SiswaProfil = {
   id: string;
@@ -33,9 +34,15 @@ type SiswaProfil = {
   user: { id: string; nama: string; email: string | null; fotoProfil?: string | null } | null;
 };
 
-const ACCENT_VIOLET = "#0D1240";
+const ACCENT_VIOLET = "#7C3AED";
 const ACCENT_ORANGE = "#0540F2";
 const PROFILE_CARD_GRADIENT = "#0B0940";
+
+// Ikon info profil bergiliran dari 4 warna utama; di grid 2 kolom urutan ini juga beda secara vertikal
+function infoIconProps(k: number) {
+  const soft = iconSoft(iconColor(k));
+  return { iconBg: String(soft.background), iconColor: String(soft.color) };
+}
 
 function getNama(s: SiswaProfil): string { return s.nama ?? s.user?.nama ?? "—"; }
 function toTitleCase(str: string): string {
@@ -404,7 +411,7 @@ export default function SiswaProfilPage() {
 
             <h2 className="text-center text-lg font-extrabold text-slate-800 dark:text-white">{nama}</h2>
             <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#04198C]/10 px-3.5 py-1.5 dark:bg-[#6B93FF]/15">
-              <IdCard size={14} className="text-[#04198C] dark:text-[#93B4FF]" />
+              <IdCard size={14} className="text-[#7C3AED] dark:text-[#0540F2]" />
               <span className="font-mono text-sm font-extrabold tracking-wide text-[#04198C] dark:text-[#93B4FF]">
                 NIS {profil.nis}
               </span>
@@ -456,17 +463,17 @@ export default function SiswaProfilPage() {
           >
             <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <InfoField icon={Users} label="Jenis Kelamin" value={profil.jenisKelamin}
-                iconBg={isP ? "#DDE6FF" : "#e8eeff"} iconColor={isP ? "#0B0940" : "#04198c"} />
+                {...infoIconProps(0)} />
               <InfoField icon={Calendar} label="Tempat, Tgl Lahir" value={tglLahir}
-                iconBg="#0540F2" iconColor="#0540F2" />
+                {...infoIconProps(1)} />
               <InfoField icon={GraduationCap} label="Kelas" value={profil.kelas.nama}
-                iconBg="#DDE6FF" iconColor="#0B0940" />
+                {...infoIconProps(2)} />
               <InfoField icon={BookOpen} label="Jurusan" value={profil.jurusan}
-                iconBg="#DDE6FF" iconColor="#0D1240" />
+                {...infoIconProps(3)} />
               <InfoField icon={Users} label="Nama Orang Tua" value={profil.namaOrtu}
-                iconBg="#e8eeff" iconColor="#04198c" />
+                {...infoIconProps(4)} />
               <InfoField icon={Hash} label="NIS" value={profil.nis}
-                iconBg="#E8EEFF" iconColor="#04198C" />
+                {...infoIconProps(5)} />
             </div>
           </SectionCard>
 
@@ -486,9 +493,9 @@ export default function SiswaProfilPage() {
           >
             <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <InfoField icon={Phone} label="No. HP" value={profil.noHp}
-                iconBg="#e8eeff" iconColor="#04198c" />
+                {...infoIconProps(0)} />
               <InfoField icon={MapPin} label="Alamat Lengkap" value={formatAlamatLengkap(profil)}
-                iconBg="#0540F2" iconColor="#0540F2" />
+                {...infoIconProps(1)} />
             </div>
           </SectionCard>
         </div>

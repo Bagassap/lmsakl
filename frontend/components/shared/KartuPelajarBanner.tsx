@@ -44,7 +44,7 @@ export function KartuPelajarBanner({
       rel="noopener noreferrer"
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.995 }}
-      className="group flex flex-col items-start gap-3 rounded-2xl border-2 border-[#7C3AED] bg-[#FFF1EA] p-4 shadow-sm transition-colors hover:bg-[#FFF1EA]/70 sm:flex-row sm:items-center sm:justify-between dark:border-[#7C3AED]/30 dark:bg-[#7C3AED]/10 dark:hover:bg-[#7C3AED]/15"
+      className="group flex flex-col items-start gap-3 rounded-2xl border-2 border-[#7C3AED] bg-[#EDE9FE] p-4 shadow-sm transition-colors hover:bg-[#EDE9FE]/70 sm:flex-row sm:items-center sm:justify-between dark:border-[#7C3AED]/30 dark:bg-[#7C3AED]/10 dark:hover:bg-[#7C3AED]/15"
     >
       <div className="flex items-center gap-3.5">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm animate-pulse [animation-duration:2.5s]"

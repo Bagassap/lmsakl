@@ -10,6 +10,7 @@ import {
 import { useToast } from "@/components/shared/ToastSystem";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
 import { MateriFormModal, type MateriItem } from "./MateriFormModal";
+import { iconColor, iconFg, iconSoft } from "@/lib/iconPalette";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
@@ -22,11 +23,10 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 const ROW_PALETTES = [
-  { gradient: "#056CF2" },
-  { gradient: "#D97706" },
-  { gradient: "#0540F2" },
-  { gradient: "#A16207" },
-  { gradient: "#2A6AFF" },
+  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
+  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
+  { bg: "#FEE2E2", text: "#DC2626", bar: "#DC2626", gradient: "#DC2626" },
+  { bg: "#EDE9FE", text: "#7C3AED", bar: "#7C3AED", gradient: "#7C3AED" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -123,7 +123,7 @@ export function MateriListPage({
         <div className="px-5 pt-5 pb-0 bg-primary-light/40">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-primary">
+              <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-[#7C3AED]">
                 <BookOpen size={14} className="text-white" />
               </div>
               <p className="text-base font-bold text-slate-800 dark:text-slate-100">Daftar Materi</p>
@@ -196,8 +196,8 @@ export function MateriListPage({
                     <tr key={m.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                            <FileText size={13} className="text-white" />
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient, color: iconFg(rp.gradient) }}>
+                            <FileText size={13} />
                           </div>
                           <p className="max-w-[220px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
                         </div>
@@ -243,7 +243,7 @@ export function MateriListPage({
                                 <Pencil size={14} />
                               </button>
                               <button onClick={() => handleDelete(m)} title="Hapus"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#04198C] dark:hover:bg-[#0B0940]/20">
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#7C3AED] dark:hover:bg-[#7C3AED]/20">
                                 <Trash2 size={14} />
                               </button>
                             </>
@@ -334,11 +334,11 @@ export function MateriListPage({
                   initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: gi * 0.05 }}
                   className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-[#1c2434]">
-                  {group.map((m) => (
+                  {group.map((m, mi) => (
                     <button key={m.id} type="button" onClick={() => setDetailItem(m)}
                       className="flex w-full items-center gap-3 p-4 text-left">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10">
-                        <FileText size={18} className="text-primary" />
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={iconSoft(iconColor(gi * 4 + mi))}>
+                        <FileText size={18} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-bold text-slate-800 dark:text-white">{m.judul}</p>
@@ -351,7 +351,7 @@ export function MateriListPage({
                           </span>
                         </div>
                       </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500">
                         <ChevronRight size={15} />
                       </span>
                     </button>

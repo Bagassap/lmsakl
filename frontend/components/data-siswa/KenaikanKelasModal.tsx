@@ -87,7 +87,7 @@ function NaikkanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone:
       )}
 
       <button onClick={submit} disabled={!dariKelasId || !keKelasId || !jumlah || saving}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#056CF2] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0540F2] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
         {saving ? <Loader2 size={15} className="animate-spin" /> : <ArrowUpCircle size={15} />}
         {saving ? "Memproses…" : "Naikkan Semua Siswa"}
       </button>
@@ -152,7 +152,7 @@ function LuluskanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone
       )}
 
       <button onClick={submit} disabled={!kelasId || !jumlah || saving}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#056CF2] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0540F2] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
         {saving ? <Loader2 size={15} className="animate-spin" /> : <GraduationCap size={15} />}
         {saving ? "Memproses…" : "Luluskan Kelas Ini"}
       </button>

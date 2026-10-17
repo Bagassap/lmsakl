@@ -136,7 +136,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
           variants={item}
           className="flex items-start gap-2.5 rounded-xl border border-[#056CF2]/20 bg-[#056CF2]/5 px-3.5 py-3"
         >
-          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#04198C]" />
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#7C3AED]" />
           <p className="text-xs leading-relaxed text-black/65">
             Identitas Anda sudah diverifikasi oleh admin — langsung buat password baru di bawah ini.
           </p>
@@ -147,7 +147,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
             variants={item}
             className="flex items-start gap-2.5 rounded-xl border border-[#0540F2]/20 bg-[#0540F2]/5 px-3.5 py-3"
           >
-            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#C22540]" />
+            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#DC2626]" />
             <p className="text-xs leading-relaxed text-black/65">
               Untuk keamanan, konfirmasi identitas Anda sebelum membuat password baru —
               ini mencegah orang lain mengganti password akun Anda dengan NIS yang bukan miliknya.
@@ -189,7 +189,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
               animate={{ opacity: 1, y: 0 }}
               className="flex items-start gap-2.5 rounded-xl border border-[#04198C]/20 bg-[#04198C]/5 px-3.5 py-3"
             >
-              <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#750000]" />
+              <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#DC2626]" />
               <p className="text-xs leading-relaxed text-black/70">
                 Sudah gagal beberapa kali? Kemungkinan {profileCompleted ? "tanggal lahir" : "nama"} yang tersimpan
                 di sistem sekolah berbeda dari yang Anda ingat — bukan berarti Anda salah ketik.

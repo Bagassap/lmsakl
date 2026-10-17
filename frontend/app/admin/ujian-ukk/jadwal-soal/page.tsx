@@ -41,9 +41,9 @@ function isValidDriveUrl(url: string) {
   return url.startsWith("https://drive.google.com/") || url.startsWith("https://docs.google.com/");
 }
 function statusBadge(s: StatusSubmisi) {
-  if (s === "DITERIMA") return { bg: "#FEF3C7", text: "#A16207", icon: <CheckCircle size={10} /> };
-  if (s === "REVISI")   return { bg: "#E0E8FF", text: "#0540F2", icon: <AlertCircle size={10} /> };
-  return { bg: "#E8EEFF", text: "#04198C", icon: <Clock size={10} /> };
+  if (s === "DITERIMA") return { bg: "#E0E8FF", text: "#0540F2", icon: <CheckCircle size={10} /> };
+  if (s === "REVISI")   return { bg: "#FEE2E2", text: "#DC2626", icon: <AlertCircle size={10} /> };
+  return { bg: "#EDE9FE", text: "#7C3AED", icon: <Clock size={10} /> };
 }
 function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#04198C", GURU: "#0540F2", SISWA: "#A16207" }; return m[role] ?? "#64748b"; }
 
@@ -710,7 +710,7 @@ export default function AdminJadwalSoalPage() {
                   ) : (
                     <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
                       <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{background:"#0540F222"}}>
-                        <FileText size={30} className="text-[#2A6AFF]"/>
+                        <FileText size={30} className="text-[#0540F2]"/>
                       </div>
                       <div>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada file jadwal</p>
@@ -790,7 +790,7 @@ export default function AdminJadwalSoalPage() {
                         ) : (
                           <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
                             <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{background:"#F2CB0522"}}>
-                              <FileText size={30} className="text-[#A16207]"/>
+                              <FileText size={30} className="text-[#F2CB05]"/>
                             </div>
                             <div>
                               <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>

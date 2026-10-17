@@ -6,9 +6,9 @@ import { avatarColorFor, toTitleCase } from "@/components/data-siswa/shared";
 import type { LaporanAkhirRow } from "./laporan-akhir-types";
 
 const STATUS_CFG: Record<string, { label: string; bg: string; clr: string; icon: typeof Clock }> = {
-  TERKIRIM: { label: "Menunggu Review", bg: "#E8EEFF", clr: "#04198C", icon: Clock },
-  DITERIMA: { label: "Diterima", bg: "#FEF3C7", clr: "#A16207", icon: CheckCircle2 },
-  REVISI: { label: "Perlu Revisi", bg: "#E0E8FF", clr: "#04198C", icon: AlertTriangle },
+  TERKIRIM: { label: "Menunggu Review", bg: "#EDE9FE", clr: "#7C3AED", icon: Clock },
+  DITERIMA: { label: "Diterima", bg: "#E0E8FF", clr: "#0540F2", icon: CheckCircle2 },
+  REVISI: { label: "Perlu Revisi", bg: "#FEE2E2", clr: "#DC2626", icon: AlertTriangle },
 };
 
 export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpen, mobileNative = false }: {

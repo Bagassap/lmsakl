@@ -66,7 +66,7 @@ export function SubmisiSayaModal({
               )}
               {isDiterima && (
                 <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F7FEE7] dark:bg-[#F2CB05]/10 border border-[#FEF3C7] dark:border-[#F2CB05]/20">
-                  <CheckCircle size={18} className="text-[#A16207] shrink-0" />
+                  <CheckCircle size={18} className="text-[#F2CB05] shrink-0" />
                   <p className="text-sm font-bold text-[#A16207] dark:text-[#BEF264]">Tugas kamu telah diterima!</p>
                 </div>
               )}

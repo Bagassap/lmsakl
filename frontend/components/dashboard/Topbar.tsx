@@ -16,6 +16,7 @@ import { Avatar } from "@/components/shared/Avatar";
 import { ProfilSayaModal } from "@/components/shared/ProfilSayaModal";
 import { LiveClock } from "@/components/shared/LiveClock";
 import { KARTU_PELAJAR_URL } from "@/components/shared/KartuPelajarBanner";
+import { iconColor, iconSoft } from "@/lib/iconPalette";
 
 
 const PAGE_TITLES: Record<string, [string, string]> = {
@@ -115,10 +116,10 @@ const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
 };
 
 const NOTIF_STYLE: Record<NotifType, { bg: string; color: string }> = {
-  info:    { bg: "#E8EEFF", color: "#04198C" },
-  success: { bg: "#FEF3C7", color: "#D97706" },
-  warning: { bg: "#E0E8FF", color: "#0540F2" },
-  error:   { bg: "#DDE6FF", color: "#0B0940" },
+  info:    { bg: "#E0E8FF", color: "#0540F2" },
+  success: { bg: "#F2CB05", color: "#0B0940" },
+  warning: { bg: "#EDE9FE", color: "#7C3AED" },
+  error:   { bg: "#FEE2E2", color: "#DC2626" },
 };
 
 const NOTIF_ICON: Record<NotifType, React.ComponentType<{ size?: number; style?: React.CSSProperties }>> = {
@@ -651,13 +652,11 @@ export function Topbar({ user }: { user: UserPayload }) {
                       >
                         <div
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                            isSelected ? "bg-primary" : "bg-slate-100 dark:bg-slate-700"
+                            isSelected ? "bg-primary text-white" : ""
                           }`}
+                          style={isSelected ? undefined : iconSoft(iconColor(i))}
                         >
-                          <item.icon
-                            size={15}
-                            className={isSelected ? "text-white" : "text-slate-400 dark:text-slate-300"}
-                          />
+                          <item.icon size={15} />
                         </div>
 
                         <div className="min-w-0 flex-1">

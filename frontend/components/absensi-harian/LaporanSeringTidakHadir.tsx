@@ -9,6 +9,7 @@ import { avatarColorFor } from "@/components/data-siswa/shared";
 import { formatTgl, CARD_GRADIENTS, DASHBOARD_ACCENT, DASHBOARD_PASTEL } from "./shared";
 import { BelumAbsenPanel } from "./BelumAbsenPanel";
 import type { LaporanSeringTidakHadir as LaporanData, PeriodeLaporan, SiswaAbsensi } from "./types";
+import { iconFg } from "@/lib/iconPalette";
 
 const INLINE_LIMIT = 5;
 
@@ -16,8 +17,8 @@ const GRID_COLS = "36px 40px 2fr 1.4fr 80px 1.2fr";
 
 const RANK_STYLE = [
   { bg: "#E0E8FF", clr: "#0540F2" },
-  { bg: "#DDE6FF", clr: "#04198C" },
-  { bg: "#FEF3C7", clr: "#D97706" },
+  { bg: "#F2CB05", clr: "#0B0940" },
+  { bg: "#FEE2E2", clr: "#DC2626" },
 ];
 
 function RankBadge({ index }: { index: number }) {
@@ -54,11 +55,11 @@ function StatPill({
   return (
     <div className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-1.5 shadow-sm" style={{ background: gradient }}>
       <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white">
-        <Icon size={14} style={{ color: iconColor }} />
+        <Icon size={14} style={{ color: gradient.toUpperCase() === "#F2CB05" ? iconColor : gradient }} />
       </div>
-      <div className="leading-tight">
-        <p className="text-sm font-black text-white">{value}</p>
-        <p className="whitespace-nowrap text-[9px] font-bold text-white">{label}</p>
+      <div className="leading-tight" style={{ color: iconFg(gradient) }}>
+        <p className="text-sm font-black">{value}</p>
+        <p className="whitespace-nowrap text-[9px] font-bold">{label}</p>
       </div>
     </div>
   );
@@ -111,7 +112,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
       ) : compact ? (
         <button type="button" onClick={() => setShowModal(true)}
           className="flex w-full items-center gap-3 rounded-2xl p-3 text-left" style={{ backgroundColor: "#F0F4FF" }}>
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ backgroundColor: "#0B0940" }}>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ backgroundColor: "#DC2626" }}>
             <TrendingDown size={14} />
           </span>
           <div className="min-w-0 flex-1">
@@ -120,14 +121,14 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
               {loading ? "Memuat..." : totalBermasalah > 0 ? `${totalBermasalah} siswa jarang absen · alpa tertinggi ${alpaTertinggi}x` : "Tidak ada catatan alpa"}
             </p>
           </div>
-          <ArrowRight size={14} className="shrink-0" style={{ color: "#0B0940" }} />
+          <ArrowRight size={14} className="shrink-0" style={{ color: "#7C3AED" }} />
         </button>
       ) : (
       <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         {siswaList && (
           <>
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#04198C" }}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#7C3AED" }}>
                 <ClipboardList size={18} />
               </span>
               <div>
@@ -142,7 +143,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#0B0940" }}>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#DC2626" }}>
               <TrendingDown size={18} />
             </span>
             <div>
@@ -173,7 +174,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
           </div>
         ) : inlineRows.length === 0 ? (
           <div className="mt-4 flex flex-col items-center gap-2 py-6 text-center">
-            <ShieldCheck size={22} className="text-[#056CF2]" />
+            <ShieldCheck size={22} className="text-[#0540F2]" />
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Tidak ada siswa dengan catatan alpa pada periode ini
             </p>
@@ -256,15 +257,15 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
 
               <div className="flex shrink-0 flex-wrap gap-2 px-5 py-3">
                 <StatPill icon={AlertTriangle} gradient={CARD_GRADIENTS[1]} iconColor="#0B0940" value={String(totalBermasalah)} label="Bermasalah" />
-                <StatPill icon={Flame} gradient={CARD_GRADIENTS[2]} iconColor="#04198C" value={`${alpaTertinggi}x`} label="Alpa Terbanyak" />
-                <StatPill icon={Gauge} gradient={CARD_GRADIENTS[0]} iconColor="#04198C" value={`${rataKehadiran}%`} label="Rata Hadir" />
+                <StatPill icon={Flame} gradient={CARD_GRADIENTS[2]} iconColor="#0B0940" value={`${alpaTertinggi}x`} label="Alpa Terbanyak" />
+                <StatPill icon={Gauge} gradient={CARD_GRADIENTS[0]} iconColor="#0B0940" value={`${rataKehadiran}%`} label="Rata Hadir" />
               </div>
 
               {loading ? (
                 <div className="flex-1 py-10 text-center text-xs font-semibold text-slate-400">Memuat data...</div>
               ) : rows.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center">
-                  <ShieldCheck size={22} className="text-[#056CF2]" />
+                  <ShieldCheck size={22} className="text-[#0540F2]" />
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     Tidak ada siswa dengan catatan alpa pada periode ini
                   </p>

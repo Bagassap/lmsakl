@@ -21,6 +21,7 @@ import { MobileDatePicker } from "@/components/shared/MobileDatePicker";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 import { STATUS_CFG, PULANG_CFG, WALLET_GRADIENTS, WALLET_ON_LIME, WALLET_ON_TEXT, MONTH_NAMES, RANGE_MODE_CARDS, reportCardFg, todayJakarta, formatTgl, formatTglSlash, avatarColor } from "@/components/absensi-harian/shared";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi, RekapTempat, TempatMagang } from "@/components/absensi-magang/types";
+import { iconFg } from "@/lib/iconPalette";
 
 function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
   const toast = useToast();
@@ -58,7 +59,7 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
         style={{ background: "#04198C" }}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#04198C]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7C3AED]">
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
@@ -215,7 +216,7 @@ function MobileSiswaCard({
                   className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all disabled:cursor-wait disabled:opacity-50"
                   style={{
                     backgroundColor: active ? cfg.bg : "transparent",
-                    color: active ? cfg.clr : "#94a3b8",
+                    color: active ? cfg.text : "#94a3b8",
                     borderColor: active ? cfg.clr + "60" : "#e2e8f040",
                   }}>
                   {cfg.label}
@@ -336,7 +337,7 @@ export default function AdminMagangAbsensiPage() {
 
   const hadirPct = total > 0 ? Math.round((rekap.HADIR / total) * 100) : 0;
   const filterOptions: { key: FilterAbsensi | null; label: string; icon: React.ElementType; count: number; color: string }[] = [
-    { key: null, label: "Semua", icon: Users, count: total, color: "#334155" },
+    { key: null, label: "Semua", icon: Users, count: total, color: "#7C3AED" },
     { key: "HADIR", label: "Hadir", icon: STATUS_CFG.HADIR.icon, count: rekap.HADIR, color: STATUS_CFG.HADIR.clr },
     { key: "IZIN", label: "Izin", icon: STATUS_CFG.IZIN.icon, count: rekap.IZIN, color: STATUS_CFG.IZIN.clr },
     { key: "SAKIT", label: "Sakit", icon: STATUS_CFG.SAKIT.icon, count: rekap.SAKIT, color: STATUS_CFG.SAKIT.clr },
@@ -475,8 +476,8 @@ export default function AdminMagangAbsensiPage() {
                   <button key={String(opt.key)} type="button"
                     onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                     className="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-5 sm:py-2.5 sm:text-sm"
-                    style={active ? { backgroundColor: opt.color, color: "#fff" } : {}}>
-                    <span className={`flex items-center gap-1 sm:gap-2 ${active ? "text-white" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
+                    style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : {}}>
+                    <span className={`flex items-center gap-1 sm:gap-2 ${active ? "" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
                       <opt.icon size={13} className="sm:hidden" />
                       <opt.icon size={16} className="hidden sm:block" />
                       {opt.label}
@@ -709,9 +710,9 @@ export default function AdminMagangAbsensiPage() {
                       <button key={String(opt.key)} type="button"
                         onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                         className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors"
-                        style={active ? { backgroundColor: opt.color, color: "#fff" } : { backgroundColor: "#fff" }}>
-                        <opt.icon size={13} className={active ? "text-white" : "text-slate-400"} />
-                        <span className={active ? "text-white" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
+                        style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : { backgroundColor: "#fff" }}>
+                        <opt.icon size={13} className={active ? "" : "text-slate-400"} />
+                        <span className={active ? "" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
                         <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold dark:bg-slate-700"
                           style={active ? { color: opt.color } : undefined}>
                           {opt.count}

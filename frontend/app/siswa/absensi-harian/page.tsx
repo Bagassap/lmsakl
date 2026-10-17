@@ -15,11 +15,12 @@ import { STATUS_CFG, PULANG_CFG, BRAND_GRADIENT, formatTgl, resolveMediaSrc, tod
 import type { StatusAbsensi, AbsenWindow } from "@/components/absensi-harian/types";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { compressImage, readAsDataUrl, describePhotoError } from "@/lib/compressImage";
+import { iconFg } from "@/lib/iconPalette";
 
-// Aksen mobile mengikuti palet admin Lungo: biru primary + navy gelap
+// Aksen mobile mengikuti 4 warna utama ikon Lungo: biru primary + ungu untuk elemen netral
 const MOBILE_PRIMARY = "#0540F2";
-const MOBILE_DEEP = "#0D1240";
-// Datang & Pulang sama-sama primary; navy gelap untuk elemen netral (judul riwayat, tab tidak aktif)
+const MOBILE_DEEP = "#7C3AED";
+// Datang & Pulang sama-sama primary; ungu untuk elemen netral (judul riwayat, tab tidak aktif)
 const MOBILE_DATANG = MOBILE_PRIMARY;
 const MOBILE_PULANG = MOBILE_PRIMARY;
 const MOBILE_HEADER_BG = BRAND_GRADIENT;
@@ -318,7 +319,7 @@ export default function SiswaAbsensiHarianPage() {
 
       {loading ? (
         <div className="flex items-center justify-center rounded-2xl border border-slate-100 bg-white py-20 dark:border-slate-700 dark:bg-slate-800">
-          <Loader2 size={24} className="animate-spin text-[#056CF2]" />
+          <Loader2 size={24} className="animate-spin text-[#0540F2]" />
         </div>
       ) : (
         <>
@@ -421,9 +422,9 @@ export default function SiswaAbsensiHarianPage() {
                   ) : (
                     <motion.div key="pulang-closed" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-12 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
-                      <div className={`flex h-16 w-16 items-center justify-center rounded-full ${window_ === "HADIR" ? "" : "bg-[#F0F4FF] dark:bg-[#0B0940]/20"}`}
+                      <div className={`flex h-16 w-16 items-center justify-center rounded-full ${window_ === "HADIR" ? "" : "bg-[#F0F4FF] dark:bg-[#7C3AED]/20"}`}
                         style={window_ === "HADIR" ? { background: "#E8EEFF" } : undefined}>
-                        {window_ === "HADIR" ? <Clock size={26} style={{ color: "#0540F2" }} /> : <AlertCircle size={26} className="text-[#04198C]" />}
+                        {window_ === "HADIR" ? <Clock size={26} style={{ color: "#0540F2" }} /> : <AlertCircle size={26} className="text-[#7C3AED]" />}
                       </div>
                       <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">
                         {window_ === "HADIR" ? "Belum Waktunya" : "Waktu Sudah Berakhir"}
@@ -858,7 +859,7 @@ function FormAbsen({
       <div className={`flex h-18 items-center gap-2 rounded-xl border bg-slate-50 px-3 py-2.5 dark:bg-slate-900/40 ${
         lokasiMissing ? "border-[#2A6AFF] dark:border-[#0D1240]" : "border-slate-100 dark:border-slate-700"
       }`}>
-        <MapPin size={15} className={lokasi ? "text-[#056CF2]" : "text-[#056CF2]"} />
+        <MapPin size={15} className={lokasi ? "text-[#0540F2]" : "text-[#0540F2]"} />
         {lokasiLoading ? (
           <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
         ) : lokasi ? (
@@ -906,7 +907,7 @@ function FormAbsen({
               <button key={s} type="button" onClick={() => setStatusPilihan(s)}
                 className="flex-1 rounded-xl border-2 px-3 py-2 text-xs font-bold transition-colors"
                 style={active
-                  ? { borderColor: c.clr, background: c.bg, color: c.clr }
+                  ? { borderColor: c.clr, background: c.bg, color: c.text }
                   : { borderColor: "transparent", background: "transparent", color: "#94a3b8" }}>
                 {c.label}
               </button>
@@ -1111,7 +1112,7 @@ function MobileFormAbsen({
                           <div className="relative mx-auto flex h-40 w-40 items-center justify-center">
                             <img src={fotoPreview} alt="Preview" className="h-40 w-40 rounded-2xl object-cover shadow-md" />
                             <button onClick={onFotoClear}
-                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#04198C] text-white shadow-md">
+                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#7C3AED] text-white shadow-md">
                               <X size={14} />
                             </button>
                           </div>
@@ -1189,10 +1190,10 @@ function MobileFormAbsen({
                                 ? { borderColor: c.clr, background: c.bg }
                                 : { borderColor: "#e2e8f0", background: "transparent" }}>
                               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                                style={{ background: active ? c.clr : "#f1f5f9", color: active ? "#fff" : "#94a3b8" }}>
+                                style={{ background: active ? c.clr : "#f1f5f9", color: active ? iconFg(c.clr) : "#94a3b8" }}>
                                 <Icon size={16} />
                               </span>
-                              <span className="text-sm font-bold" style={{ color: active ? c.clr : "#64748b" }}>{c.label}</span>
+                              <span className="text-sm font-bold" style={{ color: active ? c.text : "#64748b" }}>{c.label}</span>
                             </button>
                           );
                         })}

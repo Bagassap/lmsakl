@@ -56,8 +56,8 @@ function wibInputToIso(value: string) {
 
 const TIPE_OPTIONS: { value: TugasTipe; label: string; icon: typeof Send; gradient: string; onLight?: boolean; desc: string }[] = [
   { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#0540F2", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
-  { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#0B0940", desc: "Siswa memilih jawaban A–D untuk tiap soal." },
-  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#D97706", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
+  { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#F2CB05", onLight: true, desc: "Siswa memilih jawaban A–D untuk tiap soal." },
+  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#DC2626", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
   { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#7C3AED", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
 ];
 
@@ -416,7 +416,7 @@ export function TugasFormModal({
               {tipe !== "SUBMIT" && (
                 <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 dark:border-blue-900/40 dark:bg-blue-900/10">
                   <div className="mb-2 flex items-start gap-2">
-                    <ShieldAlert size={14} className="mt-0.5 shrink-0 text-blue-500" />
+                    <ShieldAlert size={14} className="mt-0.5 shrink-0 text-[#0540F2]" />
                     <p className="text-[11px] leading-relaxed text-blue-700 dark:text-blue-400">
                       Tugas jenis ini dikerjakan siswa di <strong>lembar pengerjaan terkunci</strong> (halaman penuh, anti salin-tempel, siswa otomatis keluar &amp; jawaban tersimpan bila meninggalkan halaman) — maksimal 2 percobaan.
                     </p>
@@ -544,7 +544,7 @@ export function TugasFormModal({
                           <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400">Soal {idx + 1}</span>
                           {soalList.length > 1 && (
                             <button type="button" onClick={() => removeSoal(idx)}
-                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#056CF2] hover:bg-[#F0F4FF] dark:hover:bg-[#0B0940]/20">
+                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#0540F2] hover:bg-[#F0F4FF] dark:hover:bg-[#7C3AED]/20">
                               <Trash2 size={13} />
                             </button>
                           )}
@@ -565,7 +565,7 @@ export function TugasFormModal({
                                     <button type="button" onClick={() => updateSoal(idx, { jawabanBenar: huruf })}
                                       title="Tandai sebagai jawaban benar"
                                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-all ${
-                                        isKey ? "border-[#056CF2] bg-[#056CF2] text-white" : "border-gray-300 bg-white text-gray-400 hover:border-[#6B93FF] dark:bg-slate-700 dark:border-slate-600"
+                                        isKey ? "border-[#0540F2] bg-[#0540F2] text-white" : "border-gray-300 bg-white text-gray-400 hover:border-[#0540F2] dark:bg-slate-700 dark:border-slate-600"
                                       }`}>
                                       {isKey ? <CheckCircle2 size={15} /> : huruf}
                                     </button>

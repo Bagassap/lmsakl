@@ -208,8 +208,8 @@ export function CatatanSiswaClient() {
               <div className="mb-3 flex items-center gap-2.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
                   style={{
-                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0D1240",
-                    boxShadow: "0 5px 10px -3px #0D124080, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #7C3AED",
+                    boxShadow: "0 5px 10px -3px #7C3AED80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
                   }}>
                   <Download size={18} />
                 </span>

@@ -28,11 +28,10 @@ interface Submisi { id: string; fileUrl: string; fileName: string; status: "TERK
 function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); }
 
 const ROW_PALETTES = [
-  { bg:"#E0E8FF", text:"#0540F2",  bar:"#0540F2",  gradient:"#0540F2" }, // merah (brand)
-  { bg:"#E8EEFF", text:"#056CF2",  bar:"#056CF2",  gradient:"#056CF2" }, // biru
-  { bg:"#EDE9FE", text:"#7C3AED",  bar:"#7C3AED",  gradient:"#7C3AED" }, // oren
-  { bg:"#FEF3C7", text:"#A16207",  bar:"#A16207",  gradient:"#F2CB05" }, // lime
-  { bg:"#E8EEFF", text:"#04198C",  bar:"#04198C",  gradient:"#04198C" }, // biru tua
+  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
+  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
+  { bg: "#FEE2E2", text: "#DC2626", bar: "#DC2626", gradient: "#DC2626" },
+  { bg: "#EDE9FE", text: "#7C3AED", bar: "#7C3AED", gradient: "#7C3AED" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -178,9 +177,9 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
 }
 
 const SUBMISI_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  DITERIMA: { label: "Diterima", color: "#A16207", bg: "#FEF3C7" },
-  REVISI: { label: "Revisi", color: "#0540F2", bg: "#E0E8FF" },
-  TERKIRIM: { label: "Menunggu", color: "#0D1240", bg: "#DDE6FF" },
+  DITERIMA: { label: "Diterima", color: "#0540F2", bg: "#E0E8FF" },
+  REVISI: { label: "Revisi", color: "#DC2626", bg: "#FEE2E2" },
+  TERKIRIM: { label: "Menunggu", color: "#7C3AED", bg: "#EDE9FE" },
 };
 
 function SubmisiList({ items }: { items: Submisi[] }) {
@@ -356,7 +355,7 @@ export default function GuruJadwalSoalPage() {
                       <SoalPdfViewer soal={curSoal} onClose={()=>setOpenJadwalModal(false)}/>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#E8828C]"/>
+                        <FileText size={30} className="text-[#DC2626]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada file jadwal</p>
                       </div>
                     )}
@@ -416,7 +415,7 @@ export default function GuruJadwalSoalPage() {
                       <SoalPdfViewer soal={curSoal} onClose={()=>setOpenSoalModal(false)}/>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#A16207]"/>
+                        <FileText size={30} className="text-[#F2CB05]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>
                       </div>
                     )}

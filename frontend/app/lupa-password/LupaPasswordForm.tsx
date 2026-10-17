@@ -69,7 +69,7 @@ export function LupaPasswordForm() {
         animate={{ opacity: 1, y: 0 }}
         className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-[#0540F2]/15 bg-[#0540F2]/[0.04] px-6 py-8 text-center"
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FCF0F1]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FEE2E2]">
           <Clock size={28} className="text-[#0540F2]" />
         </div>
         <p className="text-sm font-semibold text-black/80">
@@ -97,7 +97,7 @@ export function LupaPasswordForm() {
         className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-black/8 bg-black/[0.02] px-6 py-8 text-center"
       >
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF1FF]">
-          <CheckCircle2 size={28} className="text-[#056CF2]" />
+          <CheckCircle2 size={28} className="text-[#0540F2]" />
         </div>
         <p className="text-sm font-semibold text-black/80">
           Permintaan Anda telah dikirim ke Admin.

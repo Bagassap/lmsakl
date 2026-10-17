@@ -72,7 +72,7 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
                 </div>
                 <a href={`/api/uploads${laporan.fileUrl}`} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/30">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-500 dark:bg-blue-900/30 dark:text-blue-400">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E0E8FF] text-[#0540F2] dark:bg-[#0540F2]/20 dark:text-[#0540F2]">
                     <Download size={15} />
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{laporan.fileName}</span>
@@ -124,7 +124,7 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
                     </button>
                     <button type="button" onClick={handleKirimRevisi} disabled={!pesanRevisi.trim() || !!busy}
                       className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold disabled:opacity-50"
-                      style={{ background: "#F2CB05", color: "#000000" }}>
+                      style={{ background: "#DC2626", color: "#FFFFFF" }}>
                       {busy === "revisi" ? <Loader2 size={14} className="animate-spin" /> : <AlertTriangle size={14} />}
                       Kirim Revisi
                     </button>
@@ -133,12 +133,12 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
                   <>
                     <button type="button" onClick={() => setShowRevisiForm(true)} disabled={!!busy}
                       className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition-colors disabled:opacity-50"
-                      style={{ background: "#F1F5F8", color: "#A16207" }}>
+                      style={{ background: "#FEE2E2", color: "#DC2626" }}>
                       <AlertTriangle size={14} /> Revisi
                     </button>
                     <button type="button" onClick={handleTerima} disabled={!!busy}
                       className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold text-white shadow-md disabled:opacity-50"
-                      style={{ background: "#F2CB05" }}>
+                      style={{ background: "#0540F2" }}>
                       {busy === "terima" ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
                       Terima
                     </button>

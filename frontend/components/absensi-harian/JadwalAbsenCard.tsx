@@ -135,7 +135,7 @@ export function JadwalAbsenCard() {
     <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#0D1240" }}>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#7C3AED" }}>
             <CalendarClock size={18} />
           </span>
           <div>
@@ -158,7 +158,7 @@ export function JadwalAbsenCard() {
         <div className="grid grid-cols-2 gap-2.5">
           <div className="rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
             <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
-              <LogIn size={11} className="text-[#056CF2]" /> Absen Datang
+              <LogIn size={11} className="text-[#0540F2]" /> Absen Datang
             </p>
             <p className="mt-1 text-sm font-bold text-slate-800 dark:text-white">
               {hariIni.isWeekend ? "Libur" : `${fmtMinutes(hariIni.hadirStartMinutes)} - ${fmtMinutes(hariIni.hadirEndMinutes)}`}
@@ -166,7 +166,7 @@ export function JadwalAbsenCard() {
           </div>
           <div className="rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
             <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
-              <LogOut size={11} className="text-[#056CF2]" /> Absen Pulang
+              <LogOut size={11} className="text-[#0540F2]" /> Absen Pulang
             </p>
             <p className="mt-1 text-sm font-bold text-slate-800 dark:text-white">
               {hariIni.isWeekend ? "Libur" : `${fmtMinutes(hariIni.pulangStartMinutes)} - ${fmtMinutes(hariIni.pulangEndMinutes)}`}
@@ -200,7 +200,7 @@ export function JadwalAbsenCard() {
                 </p>
               </div>
               <button type="button" onClick={() => handleDelete(o.tanggal)}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#056CF2] hover:bg-[#F0F4FF] hover:text-[#04198C] dark:hover:bg-[#0B0940]/20">
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#0540F2] hover:bg-[#F0F4FF] hover:text-[#7C3AED] dark:hover:bg-[#7C3AED]/20">
                 <Trash2 size={13} />
               </button>
             </div>

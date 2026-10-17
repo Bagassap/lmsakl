@@ -81,7 +81,7 @@ export function PermintaanPasswordCard({
 
       <div className="grid grid-cols-2 gap-2.5">
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#04198C1A", color: "#04198C" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#7C3AED1A", color: "#7C3AED" }}>
             <Clock size={15} />
           </span>
           <div className="min-w-0">
@@ -90,7 +90,7 @@ export function PermintaanPasswordCard({
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#A162071A", color: "#A16207" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#F2CB051A", color: "#F2CB05" }}>
             <CheckCircle2 size={15} />
           </span>
           <div className="min-w-0">
@@ -107,7 +107,7 @@ export function PermintaanPasswordCard({
           </div>
         ) : pending.length === 0 ? (
           <div className="flex flex-col items-center gap-1.5 py-6 text-center">
-            <CheckCircle2 size={20} className="text-[#6B93FF]" />
+            <CheckCircle2 size={20} className="text-[#0540F2]" />
             <p className="text-xs font-medium text-slate-400 dark:text-slate-500">Tidak ada permintaan pending</p>
           </div>
         ) : (

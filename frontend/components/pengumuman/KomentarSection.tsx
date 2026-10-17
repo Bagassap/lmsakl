@@ -174,7 +174,7 @@ function KomentarBubble({
                     onClick={submitReply}
                     disabled={sending || !replyText.trim()}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-md transition-all disabled:opacity-40 hover:shadow-[0_4px_12px_rgba(37,99,235,0.4)]"
-                    style={{ background: "#0B0940" }}
+                    style={{ background: "#7C3AED" }}
                   >
                     {sending ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
                   </button>
@@ -334,8 +334,8 @@ export function KomentarSection({
 
       {komentar.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-100 bg-gradient-to-br from-slate-50 to-white py-10 text-center dark:border-slate-700/40 dark:from-slate-800/30 dark:to-[#1c2434]">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#04198c]/10 to-[#04198c]/10">
-            <Sparkles size={20} className="text-[#04198c] dark:text-[#6B93FF]" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED]/10 to-[#7C3AED]/10">
+            <Sparkles size={20} className="text-[#7C3AED] dark:text-[#0540F2]" />
           </div>
           <p className="text-[13px] font-bold text-slate-500 dark:text-slate-400">Belum ada komentar</p>
           <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">Jadilah yang pertama berkomentar!</p>
@@ -359,7 +359,7 @@ export function KomentarSection({
               className={`flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed py-2 text-[12px] font-bold transition-all ${
                 showAll
                   ? "border-slate-200 text-slate-400 hover:bg-slate-50 dark:border-slate-700/50 dark:hover:bg-slate-800/40"
-                  : "border-slate-200 text-[#04198c] hover:bg-[#EEF1FF] dark:border-slate-700/50 dark:hover:bg-[#04198C]/20"
+                  : "border-slate-200 text-[#7C3AED] hover:bg-[#EEF1FF] dark:border-slate-700/50 dark:hover:bg-[#7C3AED]/20"
               }`}
             >
               <ChevronDown size={13} className={showAll ? "rotate-180" : ""} />

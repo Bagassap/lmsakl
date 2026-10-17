@@ -3,12 +3,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X, Users, Mars, Venus, Filter, Sparkles, School, ChevronDown } from "lucide-react";
 import { kelasShort, type SiswaCardData, type KelasRef } from "./shared";
+import { iconFg } from "@/lib/iconPalette";
 
 const REF_PRIMARY = "#0540F2";
-const REF_FEMALE = "#0d1240";
+const REF_FEMALE = "#DC2626";
 
 const GENDER_PILLS = [
-  { value: "" as const, label: "Semua", icon: Users, color: "#64748B" },
+  { value: "" as const, label: "Semua", icon: Users, color: "#7C3AED" },
   { value: "Laki-laki" as const, label: "Laki-laki", icon: Mars, color: REF_PRIMARY },
   { value: "Perempuan" as const, label: "Perempuan", icon: Venus, color: REF_FEMALE },
 ];
@@ -108,7 +109,7 @@ export function FilterBar({
                       title={opt.label}
                       onClick={() => onFilterGender(opt.value)}
                       className="flex h-9 w-9 items-center justify-center rounded-md transition-colors"
-                      style={active ? { backgroundColor: opt.color, color: "#fff" } : { color: "#94a3b8" }}
+                      style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : { color: "#94a3b8" }}
                     >
                       <OptIcon size={15} />
                     </button>

@@ -9,6 +9,7 @@ import {
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
 import { formatTgl, isTugasActive, tipeLabel, LOCKDOWN_TIPE, maksimalPercobaanEfektif } from "./types";
 import type { TugasItem, TugasSubmisiItem } from "./types";
+import { iconColor, iconFg, iconSoft } from "@/lib/iconPalette";
 
 function chunkOf4<T>(items: T[]): T[][] {
   const out: T[][] = [];
@@ -17,17 +18,16 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 const TIPE_BADGE: Record<string, { icon: typeof ListChecks; cls: string }> = {
-  PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#E0E8FF] text-[#04198C] dark:bg-[#5C1420]/40 dark:text-[#2A6AFF]" },
-  ESSAY: { icon: PenLine, cls: "bg-[#E8EEFF] text-[#04198C] dark:bg-[#04198C]/40 dark:text-[#6B93FF]" },
-  SPREADSHEET: { icon: Sheet, cls: "bg-[#FFE0D6] text-[#B53D1A] dark:bg-[#7C3AED]/20 dark:text-[#FF8A5C]" },
+  PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#F2CB05] text-[#0B0940]" },
+  ESSAY: { icon: PenLine, cls: "bg-[#FEE2E2] text-[#DC2626] dark:bg-[#DC2626]/20 dark:text-[#F87171]" },
+  SPREADSHEET: { icon: Sheet, cls: "bg-[#EDE9FE] text-[#7C3AED] dark:bg-[#7C3AED]/20 dark:text-[#A78BFA]" },
 };
 
 const ROW_PALETTES = [
-  { bar: "#056CF2", gradient: "#056CF2" },
-  { bar: "#056CF2", gradient: "#056CF2" },
-  { bar: "#0B0940", gradient: "#0B0940" },
-  { bar: "#0540F2", gradient: "#0540F2" },
-  { bar: "#04198C", gradient: "#04198C" },
+  { bg: "#E0E8FF", text: "#0540F2", bar: "#0540F2", gradient: "#0540F2" },
+  { bg: "#FEF3C7", text: "#0B0940", bar: "#0B0940", gradient: "#F2CB05" },
+  { bg: "#FEE2E2", text: "#DC2626", bar: "#DC2626", gradient: "#DC2626" },
+  { bg: "#EDE9FE", text: "#7C3AED", bar: "#7C3AED", gradient: "#7C3AED" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -44,16 +44,16 @@ function rowStatus(t: TugasItem, onKumpulkan: (t: TugasItem) => void, onLihatDet
   const btn = isTerkunci
     ? { label: "Percobaan Habis", icon: <Lock size={11} />, bg: "#F1F5F9", clr: "#94a3b8", border: "#e2e8f0", disabled: true, onClick: () => {} }
     : isDiterima
-    ? { label: "Diterima", icon: <CheckCircle size={11} />, bg: "#FEF3C7", clr: "#A16207", border: "#F2CB05", onClick: () => onLihatDetail(mySubmisi!, t) }
+    ? { label: "Diterima", icon: <CheckCircle size={11} />, bg: "#E0E8FF", clr: "#0540F2", border: "#0540F2", onClick: () => onLihatDetail(mySubmisi!, t) }
     : isRevisi
-    ? { label: isLockdown ? "Kerjakan Ulang" : "Revisi", icon: <AlertCircle size={11} />, bg: "#0540F2", clr: "#0540F2", border: "#0540F2", onClick: () => (isLockdown ? onKumpulkan(t) : onLihatDetail(mySubmisi!, t)) }
+    ? { label: isLockdown ? "Kerjakan Ulang" : "Revisi", icon: <AlertCircle size={11} />, bg: "#FEE2E2", clr: "#DC2626", border: "#DC2626", onClick: () => (isLockdown ? onKumpulkan(t) : onLihatDetail(mySubmisi!, t)) }
     : bisaCobaLagi
-    ? { label: "Kerjakan Lagi", icon: <Send size={11} />, bg: "#FFE0D6", clr: "#7C3AED", border: "#7C3AED", onClick: () => onKumpulkan(t) }
+    ? { label: "Kerjakan Lagi", icon: <Send size={11} />, bg: "#EDE9FE", clr: "#7C3AED", border: "#7C3AED", onClick: () => onKumpulkan(t) }
     : isTerkirim
-    ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#E8EEFF", clr: "#04198C", border: "#04198C", onClick: () => onLihatDetail(mySubmisi!, t) }
+    ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#EDE9FE", clr: "#7C3AED", border: "#7C3AED", onClick: () => onLihatDetail(mySubmisi!, t) }
     : overdue
-    ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#DDE6FF", clr: "#0B0940", border: "#0B0940", onClick: () => onKumpulkan(t) }
-    : { label: t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY" ? "Kerjakan" : t.tipe === "SPREADSHEET" ? "Buka Spreadsheet" : "Kumpulkan", icon: <Send size={11} />, bg: "#E8EEFF", clr: "#056CF2", border: "#056CF2", onClick: () => onKumpulkan(t) };
+    ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#FEE2E2", clr: "#DC2626", border: "#DC2626", onClick: () => onKumpulkan(t) }
+    : { label: t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY" ? "Kerjakan" : t.tipe === "SPREADSHEET" ? "Buka Spreadsheet" : "Kumpulkan", icon: <Send size={11} />, bg: "#F2CB05", clr: "#0B0940", border: "#F2CB05", onClick: () => onKumpulkan(t) };
 
   return { mySubmisi, isLockdown, isDiterima, btn };
 }
@@ -142,8 +142,8 @@ export function TugasListCardSiswa({
                   <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                          <span className="text-xs font-bold text-white">{idx + 1}</span>
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient, color: iconFg(rp.gradient) }}>
+                          <span className="text-xs font-bold">{idx + 1}</span>
                         </div>
                         <p className="max-w-[180px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
                       </div>
@@ -238,7 +238,7 @@ export function TugasListCardSiswa({
       {!loading && shown.length === 0 && (
         <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1c2434]">
           <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#F2CB0530" }}>
-            <ClipboardList size={24} style={{ color: "#8A9E1F" }} />
+            <ClipboardList size={24} style={{ color: "#F2CB05" }} />
           </div>
           <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada tugas dengan nama "${search.trim()}"` : "Belum ada tugas tersedia"}</p>
         </div>
@@ -250,12 +250,12 @@ export function TugasListCardSiswa({
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: gi * 0.05 }}
               className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-[#1c2434]">
-              {group.map((t) => {
+              {group.map((t, ti) => {
                 const d = rowStatus(t, onKumpulkan, onLihatDetail);
                 return (
                   <button key={t.id} type="button" onClick={() => setDetailItem(t)}
                     className="flex w-full items-center gap-3 p-4 text-left">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={iconSoft(iconColor(gi * 4 + ti))}>
                       {(() => { const Icon = TIPE_BADGE[t.tipe]?.icon ?? ClipboardList; return <Icon size={18} />; })()}
                     </span>
                     <div className="min-w-0 flex-1">

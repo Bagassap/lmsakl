@@ -12,6 +12,7 @@ import { SiswaPasswordTable, type SiswaPasswordItem } from "./SiswaPasswordTable
 import { CreateAccountModal } from "./CreateAccountModal";
 import { ImportSiswaModal } from "./ImportSiswaModal";
 import { KelolaGuruModal } from "./KelolaGuruModal";
+import { glossyIcon, iconColor } from "@/lib/iconPalette";
 
 type KelasWithWali = {
   id: string;
@@ -214,10 +215,7 @@ export default function ManajemenPasswordClient() {
               title="Kelola Guru"
               className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-2 py-3 transition-all hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-700/40 dark:hover:bg-slate-700/60">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={{
-                  background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2",
-                  boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
-                }}>
+                style={glossyIcon(iconColor(0))}>
                 <GraduationCap size={16} />
               </span>
               <span className="text-[10px] font-bold leading-tight text-slate-700 dark:text-slate-200">Kelola Guru</span>
@@ -228,10 +226,7 @@ export default function ManajemenPasswordClient() {
               title="Impor Massal"
               className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-2 py-3 transition-all hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-700/40 dark:hover:bg-slate-700/60">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={{
-                  background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2",
-                  boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
-                }}>
+                style={glossyIcon(iconColor(1))}>
                 <FileSpreadsheet size={16} />
               </span>
               <span className="text-[10px] font-bold leading-tight text-slate-700 dark:text-slate-200">Impor Massal</span>
@@ -242,10 +237,7 @@ export default function ManajemenPasswordClient() {
               title="Buat Akun"
               className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-100 bg-slate-50 px-2 py-3 transition-all hover:border-primary/30 hover:bg-primary-light/20 dark:border-slate-700 dark:bg-slate-700/40 dark:hover:bg-slate-700/60">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                style={{
-                  background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2",
-                  boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
-                }}>
+                style={glossyIcon(iconColor(2))}>
                 <UserPlus size={16} />
               </span>
               <span className="text-[10px] font-bold leading-tight text-slate-700 dark:text-slate-200">Buat Akun</span>

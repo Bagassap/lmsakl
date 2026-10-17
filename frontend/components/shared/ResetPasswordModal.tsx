@@ -134,7 +134,7 @@ export function ResetPasswordModal({
               </div>
               <div className="space-y-4 px-5 py-5">
                 <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
-                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#04198C]" />
+                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#7C3AED]" />
                   <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                     Ini satu-satunya kesempatan melihat password ini di layar — setelah ditutup, sistem hanya
                     menyimpan hash-nya dan tidak bisa ditampilkan ulang. Salin atau catat sekarang.
@@ -157,7 +157,7 @@ export function ResetPasswordModal({
                 <div className="flex gap-2">
                   <button type="button" onClick={handleCopy}
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
-                    {copied ? <CheckCheck size={15} className="text-[#A16207]" /> : <Copy size={15} />}
+                    {copied ? <CheckCheck size={15} className="text-[#F2CB05]" /> : <Copy size={15} />}
                     {copied ? "Tersalin" : "Salin"}
                   </button>
                   <button type="button" onClick={() => printSlip({ nama: userName, loginId: effectiveLoginId, password: successPassword })}
@@ -200,7 +200,7 @@ export function ResetPasswordModal({
             {resetToNis && (
               alreadyChanged ? (
                 <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#056CF2]" />
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
                   <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                     <strong>Siswa ini sudah mengganti password sendiri.</strong>
                   </p>
@@ -319,7 +319,7 @@ export function ResetPasswordModal({
             <div className="relative -mt-4 rounded-t-3xl bg-white pb-6 pt-6 dark:bg-slate-900">
               <div className="mx-auto max-w-md space-y-4 px-6">
                 <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
-                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#04198C]" />
+                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#7C3AED]" />
                   <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                     Ini satu-satunya kesempatan melihat password ini di layar — setelah ditutup, sistem hanya
                     menyimpan hash-nya dan tidak bisa ditampilkan ulang. Salin atau catat sekarang.
@@ -342,7 +342,7 @@ export function ResetPasswordModal({
                 <div className="flex gap-2">
                   <button type="button" onClick={handleCopy}
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
-                    {copied ? <CheckCheck size={15} className="text-[#A16207]" /> : <Copy size={15} />}
+                    {copied ? <CheckCheck size={15} className="text-[#F2CB05]" /> : <Copy size={15} />}
                     {copied ? "Tersalin" : "Salin"}
                   </button>
                   <button type="button" onClick={() => printSlip({ nama: userName, loginId: effectiveLoginId, password: successPassword })}
@@ -375,7 +375,7 @@ export function ResetPasswordModal({
                 {resetToNis && (
                   alreadyChanged ? (
                     <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
-                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#056CF2]" />
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
                       <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                         <strong>Siswa ini sudah mengganti password sendiri.</strong>
                       </p>

@@ -18,10 +18,11 @@ import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-const P = "#0540F2";   
-const R = "#0B0940";   
-const B = "#0D1240";   
-const G = "#056CF2";   
+import { ICON_BLUE, ICON_YELLOW, ICON_RED, ICON_PURPLE, iconColor, iconSoft } from "@/lib/iconPalette";
+const P = ICON_BLUE;
+const R = ICON_RED;
+const B = ICON_PURPLE;
+const G = ICON_YELLOW;
 
 
 interface Pengumuman {
@@ -290,8 +291,8 @@ export default function AdminDashboardPage() {
                   onClick={() => setSelectedSlug(p.slug)}
                   className="group flex cursor-pointer items-center gap-3 px-5 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-700/30">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={{ background: kColor(p.kategori) + "18" }}>
-                    <Bell size={14} style={{ color: kColor(p.kategori) }} />
+                    style={iconSoft(iconColor(i))}>
+                    <Bell size={14} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
@@ -304,7 +305,7 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
                   <span className="shrink-0 rounded-lg px-2 py-0.5 text-[9px] font-bold"
-                    style={{ background: kColor(p.kategori) + "18", color: kColor(p.kategori) }}>{p.kategori}</span>
+                    style={iconSoft(kColor(p.kategori))}>{p.kategori}</span>
                 </motion.li>
               ))}
             </ul>
@@ -364,11 +365,11 @@ export default function AdminDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/admin/materi", label: "Materi", icon: BookOpen, color: "#0540F2" },
-            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, color: "#04198C" },
-            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: "#056CF2" },
-            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: "#F2CB05", dark: true },
-            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, color: "#0D1240", badge: data.pengumuman.length },
+            { href: "/admin/materi", label: "Materi", icon: BookOpen, color: ICON_BLUE },
+            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, color: ICON_YELLOW, dark: true },
+            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: ICON_RED },
+            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: ICON_PURPLE },
+            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, color: ICON_BLUE, badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -381,7 +382,7 @@ export default function AdminDashboardPage() {
                     background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${s.color}`,
                     boxShadow: `0 5px 10px -3px ${s.color}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
                   }}>
-                  <s.icon size={19} style={{ color: s.dark ? "#1c2434" : "#fff" }} />
+                  <s.icon size={19} style={{ color: s.dark ? "#0B0940" : "#fff" }} />
                   {!!s.badge && (
                     <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
                       {s.badge}
@@ -488,12 +489,12 @@ export default function AdminDashboardPage() {
           <p className="px-5 py-8 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada pengumuman</p>
         ) : (
           <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-700/40">
-            {data.pengumuman.slice(0, 3).map((p) => (
+            {data.pengumuman.slice(0, 3).map((p, i) => (
               <li key={p.id}
                 onClick={() => setSelectedSlug(p.slug)}
                 className="flex cursor-pointer items-center gap-3 px-5 py-3.5 active:bg-slate-50 dark:active:bg-slate-700/20">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${kColor(p.kategori)}18` }}>
-                  <Bell size={14} style={{ color: kColor(p.kategori) }} />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(iconColor(i))}>
+                  <Bell size={14} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>

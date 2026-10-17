@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LayoutGrid, X, Lock, ChevronRight } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
+import { iconColor, iconSoft } from "@/lib/iconPalette";
 
 const SIDE_KEYS = ["absensi-harian", "materi", "pengumuman"];
 const PINNED_LABELS: Record<string, string> = {
@@ -33,6 +34,12 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const leftPinned = side.slice(0, 2);
   const rightPinned = side.slice(2);
   const rest = items.filter((i) => i.key !== "dashboard" && !SIDE_KEYS.includes(i.key));
+  // Ikon menu diwarnai bergiliran berurutan (termasuk submenu) agar ikon yang berdampingan tidak pernah sama
+  const colorStarts = rest.reduce<number[]>((acc, item, i) => {
+    const prev = i === 0 ? 0 : acc[i - 1] + (rest[i - 1].submenu && !rest[i - 1].locked ? rest[i - 1].submenu!.length : 1);
+    acc.push(prev);
+    return acc;
+  }, []);
   const moreActive = rest.some((i) => isItemActive(i, pathname));
   const dashboardActive = dashboardItem ? isItemActive(dashboardItem, pathname) : false;
 
@@ -120,10 +127,11 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
                 </button>
               </div>
               <div className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
-                {rest.map((item) => (
+                {rest.map((item, i) => (
                   <MoreMenuItem
                     key={item.key}
                     item={item}
+                    colorStart={colorStarts[i]}
                     pendingResetCount={pendingResetCount}
                     onNavigate={() => setMoreOpen(false)}
                   />
@@ -137,8 +145,8 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   );
 }
 
-function MoreMenuItem({ item, pendingResetCount, onNavigate }: {
-  item: MenuItem; pendingResetCount: number; onNavigate: () => void;
+function MoreMenuItem({ item, colorStart, pendingResetCount, onNavigate }: {
+  item: MenuItem; colorStart: number; pendingResetCount: number; onNavigate: () => void;
 }) {
   if (item.submenu && !item.locked) {
     return (
@@ -147,15 +155,15 @@ function MoreMenuItem({ item, pendingResetCount, onNavigate }: {
           <item.icon size={13} /> {item.label}
         </p>
         <div className="space-y-0.5">
-          {item.submenu.map((sub) => (
+          {item.submenu.map((sub, si) => (
             <Link
               key={sub.href}
               href={sub.href}
               onClick={onNavigate}
               className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700/40"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700/50">
-                <sub.icon size={14} className="text-slate-500 dark:text-slate-300" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={iconSoft(iconColor(colorStart + si))}>
+                <sub.icon size={14} />
               </span>
               {sub.label}
             </Link>
@@ -171,12 +179,12 @@ function MoreMenuItem({ item, pendingResetCount, onNavigate }: {
       onClick={onNavigate}
       className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/40"
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-700/50">
-        <item.icon size={16} className="text-slate-500 dark:text-slate-300" />
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(iconColor(colorStart))}>
+        <item.icon size={16} />
       </span>
       <span className="flex-1">{item.label}</span>
       {item.key === "manajemen-password" && pendingResetCount > 0 && (
-        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#04198C] px-1.5 text-[10px] font-bold text-white">
+        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#DC2626] px-1.5 text-[10px] font-bold text-white">
           {pendingResetCount > 99 ? "99+" : pendingResetCount}
         </span>
       )}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
+import { iconColor, ICON_YELLOW } from "@/lib/iconPalette";
 
 export type QuickAccessCardData = {
   href: string;
@@ -24,9 +25,13 @@ export type QuickAccessCardData = {
 export function QuickAccessGrid({ cards }: { cards: readonly QuickAccessCardData[] }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-      {cards.map((card, i) => (
-        <QuickAccessCard key={`${card.href}-${card.label}`} card={card} index={i} />
-      ))}
+      {cards.map((card, i) => {
+        // Warna kartu bergiliran dari 4 warna utama agar kartu yang berdampingan selalu berbeda
+        const gradient = iconColor(i);
+        return (
+          <QuickAccessCard key={`${card.href}-${card.label}`} card={{ ...card, gradient, onLime: gradient === ICON_YELLOW }} index={i} />
+        );
+      })}
     </div>
   );
 }

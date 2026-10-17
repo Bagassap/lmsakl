@@ -658,7 +658,7 @@ function FormAbsen({
       <div className={`flex h-18 items-center gap-2 rounded-xl border bg-slate-50 px-3 py-2.5 dark:bg-slate-900/40 ${
         lokasiMissing ? "border-red-300 dark:border-red-800" : "border-slate-100 dark:border-slate-700"
       }`}>
-        <MapPin size={15} className={lokasi ? "text-emerald-500" : "text-red-400"} />
+        <MapPin size={15} className={lokasi ? "text-[#0540F2]" : "text-red-400"} />
         {lokasiLoading ? (
           <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
         ) : lokasi ? (
@@ -706,7 +706,7 @@ function FormAbsen({
               <button key={s} type="button" onClick={() => setStatusPilihan(s)}
                 className="flex-1 rounded-xl border-2 px-3 py-2 text-xs font-bold transition-colors"
                 style={active
-                  ? { borderColor: c.clr, background: c.bg, color: c.clr }
+                  ? { borderColor: c.clr, background: c.bg, color: c.text }
                   : { borderColor: "transparent", background: "transparent", color: "#94a3b8" }}>
                 {c.label}
               </button>
@@ -921,8 +921,8 @@ function MobileFormAbsen({
                         <div className={`flex items-center gap-2.5 rounded-2xl border bg-slate-50 px-3.5 py-4 dark:bg-slate-900/40 ${
                           lokasiMissing ? "border-red-300 dark:border-red-800" : "border-slate-100 dark:border-slate-700"
                         }`}>
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: lokasi ? "#10B98118" : "#F8717118" }}>
-                            <MapPin size={16} className={lokasi ? "text-emerald-500" : "text-red-400"} />
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: lokasi ? "#0540F218" : "#DC262618" }}>
+                            <MapPin size={16} className={lokasi ? "text-[#0540F2]" : "text-red-400"} />
                           </span>
                           {lokasiLoading ? (
                             <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
@@ -964,7 +964,7 @@ function MobileFormAbsen({
                                 <Icon size={18} style={{ color: c.clr }} />
                               </span>
                               <div className="min-w-0 flex-1">
-                                <p className="text-sm font-bold" style={{ color: active ? c.clr : "#334155" }}>{c.label}</p>
+                                <p className="text-sm font-bold" style={{ color: active ? c.text : "#334155" }}>{c.label}</p>
                                 <p className="text-[11px] text-slate-400">{desc}</p>
                               </div>
                               {active && <CheckCircle2 size={18} className="shrink-0" style={{ color: c.clr }} />}

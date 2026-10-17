@@ -45,7 +45,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
       <div ref={containerRef} className="relative flex-1 overflow-y-auto bg-gray-100 dark:bg-slate-800" style={{ minHeight: 340 }}>
         {pdfError ? (
           <div className="flex flex-col items-center justify-center gap-4 p-10 text-center" style={{ minHeight: 340 }}>
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FCF0F1]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FEE2E2]">
               <AlertCircle size={28} className="text-[#0540F2]" />
             </div>
             <div>

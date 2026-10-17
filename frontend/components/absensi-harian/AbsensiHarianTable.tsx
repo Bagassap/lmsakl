@@ -163,7 +163,7 @@ export function AbsensiHarianTable({
                             className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all hover:scale-105 disabled:cursor-wait disabled:opacity-50"
                             style={{
                               backgroundColor: active ? cfg.bg : "transparent",
-                              color: active ? cfg.clr : "#94a3b8",
+                              color: active ? cfg.text : "#94a3b8",
                               borderColor: active ? cfg.clr + "60" : "#e2e8f040",
                             }}>
                             {cfg.label}
@@ -192,16 +192,16 @@ export function AbsensiHarianTable({
                   <div className="flex justify-center">
                     {fotoRaw ? (
                       <button onClick={openDokumen} title="Lihat foto selfie"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#EEF1FF] dark:hover:bg-[#04198C]/20">
-                        <Camera size={13} className="text-[#056CF2]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#EEF1FF] dark:hover:bg-[#7C3AED]/20">
+                        <Camera size={13} className="text-[#0540F2]" />
                       </button>
                     ) : <Camera size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
                   <div className="flex justify-center">
                     {ttdRaw ? (
                       <button onClick={openDokumen} title="Lihat tanda tangan"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#F0F4FF] dark:hover:bg-[#0B0940]/20">
-                        <PenTool size={13} className="text-[#04198C]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#F0F4FF] dark:hover:bg-[#7C3AED]/20">
+                        <PenTool size={13} className="text-[#7C3AED]" />
                       </button>
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
