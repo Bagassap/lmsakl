@@ -114,8 +114,8 @@ export function ExportButtons({ tempatMagangId, tempatNama, range, siswaList }: 
     }
   }
 
-  const PDF_STYLE = { backgroundColor: "#FCF0F1", color: "#D32F2F", borderColor: "#D32F2F30" };
-  const EXCEL_STYLE = { backgroundColor: "#ECFCCB", color: "#4D7C0F", borderColor: "#C3F84A30" };
+  const PDF_STYLE = { backgroundColor: "#FCF0F1", color: "#056CF2", borderColor: "#056CF230" };
+  const EXCEL_STYLE = { backgroundColor: "#FEF3C7", color: "#A16207", borderColor: "#F2CB0530" };
 
   return (
     <>
@@ -151,7 +151,7 @@ export function ExportButtons({ tempatMagangId, tempatNama, range, siswaList }: 
           <SiswaPickerModal
             siswaList={siswaList}
             title={picker === "pdf" ? "Pilih Siswa — Export PDF" : "Pilih Siswa — Export Excel"}
-            accent={picker === "pdf" ? "#D32F2F" : "#C3F84A"}
+            accent={picker === "pdf" ? "#056CF2" : "#F2CB05"}
             onPick={(s) => runSiswaExport(picker === "pdf" ? "pdf-siswa" : "excel-siswa", s)}
             onClose={() => setPicker(null)}
           />

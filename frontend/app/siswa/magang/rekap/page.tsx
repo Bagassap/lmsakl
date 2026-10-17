@@ -43,7 +43,7 @@ export default function SiswaMagangRekapPage() {
     <div className="space-y-6">
       <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
             <FileBarChart size={22} className="text-white sm:hidden" />
             <FileBarChart size={26} className="hidden text-white sm:block" />
           </div>
@@ -62,8 +62,8 @@ export default function SiswaMagangRekapPage() {
               <button type="button" onClick={() => setCategory("lapor-diri")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl bg-primary px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "lapor-diri" ? "2px solid #D7263D" : "none",
+                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(5,64,242,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "lapor-diri" ? "2px solid #0540F2" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
@@ -81,10 +81,10 @@ export default function SiswaMagangRekapPage() {
               <button type="button" onClick={() => setCategory("laporan")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  background: "#C3F84A",
+                  background: "#F2CB05",
                   color: "#000000",
                   boxShadow: category === "laporan" ? "0 8px 24px rgba(195,248,74,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "laporan" ? "2px solid #C3F84A" : "none",
+                  outline: category === "laporan" ? "2px solid #F2CB05" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-black/10" />
@@ -99,7 +99,7 @@ export default function SiswaMagangRekapPage() {
             </div>
           </div>
 
-          <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
+          <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#0540F2" }}>
             <div className="relative flex items-center px-4 pb-3 pt-4">
               <button type="button" onClick={() => router.push("/siswa/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -123,7 +123,7 @@ export default function SiswaMagangRekapPage() {
                 style={{ color: category === "laporan" ? "#000" : "#94a3b8" }}>
                 {category === "laporan" && (
                   <motion.span layoutId="rekapPklTabPill" className="absolute inset-0 rounded-xl"
-                    style={{ background: "#C3F84A" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                    style={{ background: "#F2CB05" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
                 )}
                 <span className="relative z-10 flex items-center gap-1.5"><BarChart3 size={15} /> Laporan</span>
               </button>

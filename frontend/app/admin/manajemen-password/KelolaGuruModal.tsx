@@ -179,7 +179,7 @@ export function KelolaGuruModal({
                             ? "border-slate-100 dark:border-slate-700/50"
                             : "border-red-100 bg-red-50/30 dark:border-red-900/30 dark:bg-red-900/5"
                         }`}>
-                        <div className={`absolute inset-y-0 left-0 w-1 ${g.isActive ? "bg-[#2962FF]" : "bg-red-400"}`} />
+                        <div className={`absolute inset-y-0 left-0 w-1 ${g.isActive ? "bg-[#056CF2]" : "bg-red-400"}`} />
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex min-w-0 items-center gap-2.5">
                             <Avatar src={g.fotoProfil} nama={nama} sizePx={36} fallbackBg={avatarColor(nama)} textClassName="text-[11px] font-extrabold" />

@@ -57,7 +57,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
 
         {dashboardItem && (
           <Link href={dashboardItem.href ?? "#"} className="relative flex flex-1 flex-col items-center">
-            <span className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_24px_-6px_rgba(215,38,61,0.55)] ring-4 ring-white dark:ring-[#1c2434]">
+            <span className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_24px_-6px_rgba(5,64,242,0.55)] ring-4 ring-white dark:ring-[#1c2434]">
               <dashboardItem.icon size={22} />
             </span>
             <span className={`mt-8 text-[10px] font-semibold ${dashboardActive ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
@@ -88,7 +88,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
         >
           <LayoutGrid size={20} className={moreActive ? "text-primary" : "text-slate-400 dark:text-slate-500"} />
           {pendingResetCount > 0 && (
-            <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#8B0000]" />
+            <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#04198C]" />
           )}
           <span className={`text-[10px] font-semibold ${moreActive ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
             Lainnya
@@ -176,7 +176,7 @@ function MoreMenuItem({ item, pendingResetCount, onNavigate }: {
       </span>
       <span className="flex-1">{item.label}</span>
       {item.key === "manajemen-password" && pendingResetCount > 0 && (
-        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#8B0000] px-1.5 text-[10px] font-bold text-white">
+        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#04198C] px-1.5 text-[10px] font-bold text-white">
           {pendingResetCount > 99 ? "99+" : pendingResetCount}
         </span>
       )}

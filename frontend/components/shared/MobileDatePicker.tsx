@@ -108,7 +108,7 @@ export function MobileDatePicker({ value, onChange, light, flat }: { value: stri
                         className={`flex aspect-square items-center justify-center rounded-xl text-sm font-semibold transition-colors ${
                           isSelected || isToday ? "" : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-700"
                         }`}
-                        style={isSelected ? { background: "#D7263D", color: "#fff" } : isToday ? { background: "#D7263D1A", color: "#D7263D" } : undefined}>
+                        style={isSelected ? { background: "#0540F2", color: "#fff" } : isToday ? { background: "#0540F21A", color: "#0540F2" } : undefined}>
                         {day}
                       </button>
                     );

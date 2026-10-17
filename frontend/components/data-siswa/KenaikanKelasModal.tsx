@@ -80,14 +80,14 @@ function NaikkanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone:
       </div>
 
       {dariKelasId && (
-        <div className="flex items-center gap-2 rounded-xl bg-[#E3ECFF] px-4 py-2.5 text-sm font-semibold text-[#2962FF] dark:bg-[#2962FF]/15">
+        <div className="flex items-center gap-2 rounded-xl bg-[#E8EEFF] px-4 py-2.5 text-sm font-semibold text-[#056CF2] dark:bg-[#056CF2]/15">
           <Users size={14} />
           {jumlah === null ? "Menghitung…" : jumlah === 0 ? "Tidak ada siswa aktif di kelas ini" : `${jumlah} siswa aktif akan dipindahkan`}
         </div>
       )}
 
       <button onClick={submit} disabled={!dariKelasId || !keKelasId || !jumlah || saving}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2962FF] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#056CF2] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
         {saving ? <Loader2 size={15} className="animate-spin" /> : <ArrowUpCircle size={15} />}
         {saving ? "Memproses…" : "Naikkan Semua Siswa"}
       </button>
@@ -132,7 +132,7 @@ function LuluskanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2 rounded-xl bg-[#E3ECFF] px-4 py-3 text-xs text-[#1745B0] dark:bg-[#1745B0]/20">
+      <div className="flex items-start gap-2 rounded-xl bg-[#E8EEFF] px-4 py-3 text-xs text-[#04198C] dark:bg-[#04198C]/20">
         <AlertTriangle size={14} className="mt-0.5 shrink-0" />
         <span>Aksi ini menghapus PERMANEN seluruh data (absensi, tugas, PKL, UKK) dan akun login semua siswa di kelas terpilih — tidak bisa dibatalkan. Pastikan ini benar-benar kelas yang sudah menyelesaikan sekolah (biasanya kelas XII).</span>
       </div>
@@ -145,14 +145,14 @@ function LuluskanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone
       </div>
 
       {kelasId && (
-        <div className="flex items-center gap-2 rounded-xl bg-[#ECFCCB] px-4 py-2.5 text-sm font-semibold text-[#4D7C0F] dark:bg-[#4D7C0F]/15">
+        <div className="flex items-center gap-2 rounded-xl bg-[#FEF3C7] px-4 py-2.5 text-sm font-semibold text-[#A16207] dark:bg-[#A16207]/15">
           <Users size={14} />
           {jumlah === null ? "Menghitung…" : jumlah === 0 ? "Tidak ada siswa aktif di kelas ini" : `${jumlah} siswa aktif akan diluluskan`}
         </div>
       )}
 
       <button onClick={submit} disabled={!kelasId || !jumlah || saving}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D32F2F] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#056CF2] px-5 py-3 text-sm font-bold text-white shadow-sm disabled:opacity-50">
         {saving ? <Loader2 size={15} className="animate-spin" /> : <GraduationCap size={15} />}
         {saving ? "Memproses…" : "Luluskan Kelas Ini"}
       </button>
@@ -193,11 +193,11 @@ export function KenaikanKelasModal({
 
             <div className="flex shrink-0 gap-1 border-b border-slate-100 px-5 pt-3 dark:border-slate-700">
               <button onClick={() => setTab("naik")}
-                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "naik" ? "bg-[#E3ECFF] text-[#2962FF] dark:bg-[#2962FF]/15" : "text-slate-400 hover:text-slate-600"}`}>
+                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "naik" ? "bg-[#E8EEFF] text-[#056CF2] dark:bg-[#056CF2]/15" : "text-slate-400 hover:text-slate-600"}`}>
                 <ArrowUpCircle size={13} /> Naikkan Kelas
               </button>
               <button onClick={() => setTab("lulus")}
-                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "lulus" ? "bg-[#FCF0F1] text-[#D32F2F] dark:bg-[#D32F2F]/15" : "text-slate-400 hover:text-slate-600"}`}>
+                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "lulus" ? "bg-[#FCF0F1] text-[#056CF2] dark:bg-[#056CF2]/15" : "text-slate-400 hover:text-slate-600"}`}>
                 <GraduationCap size={13} /> Luluskan Kelas
               </button>
             </div>

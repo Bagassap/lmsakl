@@ -16,16 +16,16 @@ import { Avatar } from "@/components/shared/Avatar";
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 const KATEGORI_GRADIENT: Record<string, string> = {
-  Umum:     "#300000",
-  Akademik: "#1745B0",
-  Magang:   "#D7263D",
-  Ujian:    "#B8B84A",
-  Lainnya:  "#E8677A",
+  Umum:     "#0B0940",
+  Akademik: "#04198C",
+  Magang:   "#0540F2",
+  Ujian:    "#D97706",
+  Lainnya:  "#2A6AFF",
 };
 
 const PRIORITAS_BADGE: Record<string, { cls: string; label: string }> = {
-  PENTING:  { cls: "bg-[#F8D6DA] text-[#D7263D] dark:bg-[#D7263D]/30 dark:text-[#E8828C]", label: "Penting"  },
-  MENDESAK: { cls: "bg-[#EBC4C4] text-[#300000] dark:bg-[#5E0000]/40 dark:text-[#C25858]",  label: "Mendesak" },
+  PENTING:  { cls: "bg-[#E0E8FF] text-[#0540F2] dark:bg-[#0540F2]/30 dark:text-[#E8828C]", label: "Penting"  },
+  MENDESAK: { cls: "bg-[#DDE6FF] text-[#0B0940] dark:bg-[#0D1240]/40 dark:text-[#2A6AFF]",  label: "Mendesak" },
 };
 
 function formatDate(iso: string) {
@@ -246,7 +246,7 @@ export default function PengumumanDetailModal({
                         disabled={pinning}
                         whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
                         className={`flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-colors ${
-                          pengumuman.isPinned ? "bg-[#E8677A]/30 hover:bg-[#E8677A]/40" : "bg-white/15 hover:bg-white/25"
+                          pengumuman.isPinned ? "bg-[#2A6AFF]/30 hover:bg-[#2A6AFF]/40" : "bg-white/15 hover:bg-white/25"
                         }`}
                       >
                         {pinning ? <Loader2 size={12} className="animate-spin" /> : <Pin size={12} />}
@@ -256,7 +256,7 @@ export default function PengumumanDetailModal({
                         onClick={handleDelete}
                         disabled={deleting}
                         whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
-                        className="flex items-center gap-2 rounded-xl bg-[#8B0000]/25 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-[#8B0000]/40"
+                        className="flex items-center gap-2 rounded-xl bg-[#04198C]/25 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-[#04198C]/40"
                       >
                         {deleting ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
                         Hapus
@@ -268,7 +268,7 @@ export default function PengumumanDetailModal({
 
               <div className="border-b border-gray-100 dark:border-slate-700">
                 <div className="flex items-center gap-2 border-b border-gray-100 px-5 py-3 dark:border-slate-700">
-                  <RotateCcw size={12} className="text-[#1745b0]" />
+                  <RotateCcw size={12} className="text-[#04198c]" />
                   <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">Isi Pengumuman</span>
                   <span className="ml-auto text-[10px] font-normal text-gray-400 dark:text-slate-500">{formatDate(pengumuman.createdAt)}</span>
                 </div>

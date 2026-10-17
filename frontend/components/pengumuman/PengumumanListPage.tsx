@@ -18,11 +18,11 @@ import { Avatar } from "@/components/shared/Avatar";
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 const KATEGORI_GRADIENT: Record<string, string> = {
-  Umum:     "#300000",
-  Akademik: "#1745B0",
-  Magang:   "#D7263D",
-  Ujian:    "#B8B84A",
-  Lainnya:  "#E8677A",
+  Umum:     "#0B0940",
+  Akademik: "#04198C",
+  Magang:   "#0540F2",
+  Ujian:    "#D97706",
+  Lainnya:  "#2A6AFF",
 };
 
 const MONTH_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -51,8 +51,8 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
     return announcementDates.has(key);
   }
 
-  const CALENDAR_GRADIENT = "#300000";
-  const DOT_COLOR = "#1745b0";
+  const CALENDAR_GRADIENT = "#0B0940";
+  const DOT_COLOR = "#04198c";
   function dotColor(_d: number) { return DOT_COLOR; }
 
   return (
@@ -83,7 +83,7 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
         <div className="grid grid-cols-7 mb-2">
           {DAY_ID.map((d, i) => (
             <div key={d} className="text-center text-[10px] font-bold"
-              style={{ color: i >= 5 ? "#1745b0" : "#94a3b8" }}>{d}</div>
+              style={{ color: i >= 5 ? "#04198c" : "#94a3b8" }}>{d}</div>
           ))}
         </div>
 
@@ -96,7 +96,7 @@ function MiniCalendar({ announcementDates }: { announcementDates: Set<string> })
             return (
               <div key={i} className="flex flex-col items-center py-0.5">
                 <div className={`relative w-7 h-7 flex items-center justify-center rounded-full text-[12px] font-medium transition-all
-                  ${todayFlag ? "text-white font-bold shadow-md" : weekend ? "text-[#2962FF] dark:text-[#6B93FF]" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"}`}
+                  ${todayFlag ? "text-white font-bold shadow-md" : weekend ? "text-[#056CF2] dark:text-[#6B93FF]" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"}`}
                   style={todayFlag ? { background: CALENDAR_GRADIENT } : {}}>
                   {d}
                   {hasAnn && !todayFlag && (
@@ -151,7 +151,7 @@ function AccordionCard({
   onPin: () => void;
 }) {
   const gradient = p.isPinned
-    ? "#D7263D"
+    ? "#0540F2"
     : (KATEGORI_GRADIENT[p.kategori] ?? KATEGORI_GRADIENT.Lainnya);
 
   function timeAgo(iso: string): string {
@@ -204,7 +204,7 @@ function AccordionCard({
               <span className="rounded-lg bg-white/20 px-2 py-0.5 text-[10px] font-semibold text-white">Penting</span>
             )}
             {p.prioritas === "MENDESAK" && (
-              <span className="animate-pulse rounded-lg bg-[#8B0000]/30 px-2 py-0.5 text-[10px] font-bold text-white">Mendesak</span>
+              <span className="animate-pulse rounded-lg bg-[#04198C]/30 px-2 py-0.5 text-[10px] font-bold text-white">Mendesak</span>
             )}
           </div>
         </div>
@@ -280,14 +280,14 @@ function AccordionCard({
                       <button onClick={onPin} title={p.isPinned ? "Lepas sematkan" : "Sematkan"}
                         className={`flex h-7 w-7 items-center justify-center rounded-lg transition-all ${
                           p.isPinned
-                            ? "bg-[#FCF0F1] text-[#D7263D] dark:bg-[#5C1420]/20"
-                            : "text-slate-400 hover:bg-[#FCF0F1] hover:text-[#D7263D] dark:hover:bg-[#5C1420]/20"
+                            ? "bg-[#FCF0F1] text-[#0540F2] dark:bg-[#5C1420]/20"
+                            : "text-slate-400 hover:bg-[#FCF0F1] hover:text-[#0540F2] dark:hover:bg-[#5C1420]/20"
                         }`}><Pin size={13} /></button>
                       <button onClick={onEdit} title="Edit"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF3FF] hover:text-[#2962FF] dark:hover:bg-[#1745B0]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#056CF2] dark:hover:bg-[#04198C]/20">
                         <BookOpen size={13} /></button>
                       <button onClick={onDelete} title="Hapus"
-                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F7E8E8] hover:text-[#8B0000] dark:hover:bg-[#300000]/20">
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#04198C] dark:hover:bg-[#0B0940]/20">
                         <AlertCircle size={13} /></button>
                     </div>
                   )}
@@ -302,23 +302,23 @@ function AccordionCard({
             <div className="relative overflow-hidden">
               <div
                 className="absolute inset-0 opacity-[0.07] dark:opacity-[0.12]"
-                style={{ background: "#5E0000" }}
+                style={{ background: "#0D1240" }}
               />
-              <div className="relative flex items-center gap-3 border-y border-[#5E0000]/10 px-6 py-3 dark:border-[#5E0000]/20">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5E0000]/12 dark:bg-[#5E0000]/20">
-                  <MessageCircle size={13} className="text-[#5E0000] dark:text-[#A62E2E]" />
+              <div className="relative flex items-center gap-3 border-y border-[#0D1240]/10 px-6 py-3 dark:border-[#0D1240]/20">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0D1240]/12 dark:bg-[#0D1240]/20">
+                  <MessageCircle size={13} className="text-[#0D1240] dark:text-[#056CF2]" />
                 </div>
                 <span className="text-[13px] font-extrabold tracking-tight text-slate-800 dark:text-white">
                   Ruang Diskusi
                 </span>
                 {detail && (
-                  <span className="rounded-lg bg-[#5E0000]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#5E0000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">
+                  <span className="rounded-lg bg-[#0D1240]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#0D1240] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">
                     {detail.komentar.reduce((s, k) => s + 1 + (k.replies?.length ?? 0), 0)} pesan
                   </span>
                 )}
                 <div className="ml-auto flex items-center gap-1 opacity-30">
                   {[0,1,2].map(i => (
-                    <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#5E0000]" style={{ opacity: 1 - i * 0.25 }} />
+                    <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#0D1240]" style={{ opacity: 1 - i * 0.25 }} />
                   ))}
                 </div>
               </div>
@@ -328,8 +328,8 @@ function AccordionCard({
               {detailLoading ? (
                 <div className="flex flex-col items-center justify-center gap-3 py-10">
                   <div className="relative">
-                    <div className="h-10 w-10 rounded-full bg-[#5E0000]/10" />
-                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#5E0000]" />
+                    <div className="h-10 w-10 rounded-full bg-[#0D1240]/10" />
+                    <Loader2 size={18} className="absolute inset-0 m-auto animate-spin text-[#0D1240]" />
                   </div>
                   <span className="text-[12px] text-slate-400">Memuat diskusi...</span>
                 </div>
@@ -464,7 +464,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
 
       <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
             <Megaphone size={22} className="text-white sm:hidden"/>
             <Megaphone size={26} className="hidden text-white sm:block"/>
           </div>
@@ -485,7 +485,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
         <AnimatePresence>
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mb-3 flex items-center gap-2 rounded-xl border border-[#EBC4C4] bg-[#F7E8E8] px-4 py-3 text-sm text-[#750000] dark:border-[#300000]/40 dark:bg-[#300000]/20 dark:text-[#A62E2E]"
+              className="mb-3 flex items-center gap-2 rounded-xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]"
             >
               <AlertCircle size={14} className="shrink-0" />{error}
             </motion.div>
@@ -545,7 +545,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
 
       </div>
 
-      <div className="relative isolate -m-4 lg:hidden" style={{ background: "#D7263D" }}>
+      <div className="relative isolate -m-4 lg:hidden" style={{ background: "#0540F2" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push(dashboardHref)}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -567,7 +567,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
         <AnimatePresence>
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="flex items-center gap-2 rounded-xl border border-[#EBC4C4] bg-[#F7E8E8] px-4 py-3 text-sm text-[#750000] dark:border-[#300000]/40 dark:bg-[#300000]/20 dark:text-[#A62E2E]">
+              className="flex items-center gap-2 rounded-xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
               <AlertCircle size={14} className="shrink-0" />{error}
             </motion.div>
           )}

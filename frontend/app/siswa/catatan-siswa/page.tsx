@@ -55,7 +55,7 @@ export default function SiswaCatatanSayaPage() {
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-white p-3 dark:border-slate-700/50 dark:bg-slate-800">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F7E8E8] text-sm font-black text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0F4FF] text-sm font-black text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">
             ±
           </span>
           <div className="leading-tight">
@@ -80,7 +80,7 @@ export default function SiswaCatatanSayaPage() {
                 <div className="mb-1.5 flex items-start justify-between gap-2">
                   <p className="text-sm font-bold text-slate-800 dark:text-white">{c.judul}</p>
                   {c.poin != null && (
-                    <span className="shrink-0 rounded-lg bg-[#F7E8E8] px-2.5 py-1 text-[11px] font-bold text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">{c.poin} poin</span>
+                    <span className="shrink-0 rounded-lg bg-[#F0F4FF] px-2.5 py-1 text-[11px] font-bold text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">{c.poin} poin</span>
                   )}
                 </div>
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-600 dark:text-slate-300">{c.catatan}</p>
@@ -94,7 +94,7 @@ export default function SiswaCatatanSayaPage() {
         )}
       </div>
 
-      <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
+      <div className="relative -m-4 lg:hidden" style={{ background: "#0540F2" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/siswa/dashboard")}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -140,7 +140,7 @@ export default function SiswaCatatanSayaPage() {
             {!loading && data && data.catatan.length > 0 && (
               <div className="divide-y divide-white dark:divide-slate-700/40">
                 {data.catatan.map((c) => {
-                  const accent = c.poin != null ? "#750000" : "#D7263D";
+                  const accent = c.poin != null ? "#750000" : "#0540F2";
                   return (
                     <div key={c.id} className="relative p-4 pl-5">
                       <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: accent }} />

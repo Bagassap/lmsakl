@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-const DOT_COLORS = ["#ffffff", "#C3F84A", "#ffffff"] as const;
+const DOT_COLORS = ["#ffffff", "#F2CB05", "#ffffff"] as const;
 
 export function BrandedLoadingOverlay({
   greeting,
@@ -18,11 +18,11 @@ export function BrandedLoadingOverlay({
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
       className="fixed inset-0 z-[999] flex flex-col items-center justify-center overflow-hidden px-6"
-      style={{ backgroundColor: "#D7263D" }}
+      style={{ backgroundColor: "#0540F2" }}
     >
       <motion.div
         className="pointer-events-none absolute left-[8%] top-[10%] h-80 w-80 rounded-full blur-[100px]"
-        style={{ background: "rgba(215,38,61,0.25)" }}
+        style={{ background: "rgba(5,64,242,0.25)" }}
         animate={{ x: [0, 32, 0], y: [0, 18, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -45,7 +45,7 @@ export function BrandedLoadingOverlay({
             style={{
               width: 180,
               height: 180,
-              background: "radial-gradient(circle, rgba(215,38,61,0.55), rgba(215,38,61,0.3) 55%, transparent 80%)",
+              background: "radial-gradient(circle, rgba(5,64,242,0.55), rgba(5,64,242,0.3) 55%, transparent 80%)",
               filter: "blur(36px)",
             }}
             animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
@@ -59,7 +59,7 @@ export function BrandedLoadingOverlay({
             priority
             className="relative h-24 w-auto sm:h-28"
             style={{
-              filter: "drop-shadow(0 0 32px rgba(215,38,61,0.75)) drop-shadow(0 8px 24px rgba(0,0,0,0.55))",
+              filter: "drop-shadow(0 0 32px rgba(5,64,242,0.75)) drop-shadow(0 8px 24px rgba(0,0,0,0.55))",
             }}
           />
         </div>

@@ -17,18 +17,18 @@ export type KomentarItem = {
 };
 
 const ROLE_BADGE: Record<string, { label: string; cls: string; dot: string }> = {
-  ADMIN: { label: "Admin",  cls: "bg-[#EBC4C4] text-[#5E0000] dark:bg-[#5E0000]/40 dark:text-[#C25858]", dot: "#5E0000" },
-  GURU:  { label: "Guru",   cls: "bg-[#F8D6DA] text-[#D7263D] dark:bg-[#D7263D]/30 dark:text-[#E8828C]",  dot: "#D7263D" },
-  SISWA: { label: "Siswa",  cls: "bg-[#E3ECFF] text-[#1745B0] dark:bg-[#1745B0]/30 dark:text-[#93B4FF]", dot: "#1745B0" },
+  ADMIN: { label: "Admin",  cls: "bg-[#DDE6FF] text-[#0D1240] dark:bg-[#0D1240]/40 dark:text-[#2A6AFF]", dot: "#0D1240" },
+  GURU:  { label: "Guru",   cls: "bg-[#E0E8FF] text-[#0540F2] dark:bg-[#0540F2]/30 dark:text-[#E8828C]",  dot: "#0540F2" },
+  SISWA: { label: "Siswa",  cls: "bg-[#E8EEFF] text-[#04198C] dark:bg-[#04198C]/30 dark:text-[#93B4FF]", dot: "#04198C" },
 };
 
 const AVATAR_PALETTE = [
-  "#5E0000",
-  "#300000",
-  "#D7263D",
-  "#9E1B2E",
-  "#1745B0",
-  "#2962FF",
+  "#0D1240",
+  "#0B0940",
+  "#0540F2",
+  "#04198C",
+  "#04198C",
+  "#056CF2",
 ];
 function avatarGradient(name: string) { return AVATAR_PALETTE[name.charCodeAt(0) % AVATAR_PALETTE.length]; }
 
@@ -137,7 +137,7 @@ function KomentarBubble({
               {!isReply && (
                 <button
                   onClick={() => setShowReplyForm((v) => !v)}
-                  className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-slate-400 transition-all hover:bg-[#EEF3FF] hover:text-[#1745b0] dark:hover:bg-[#1745B0]/20 dark:hover:text-[#6B93FF]"
+                  className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#04198c] dark:hover:bg-[#04198C]/20 dark:hover:text-[#6B93FF]"
                 >
                   <CornerDownRight size={11} /> Balas
                 </button>
@@ -145,7 +145,7 @@ function KomentarBubble({
               {canDelete && (
                 <button
                   onClick={() => onDelete(k.id)}
-                  className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-slate-300 transition-all hover:bg-[#F7E8E8] hover:text-[#8B0000] dark:text-slate-600 dark:hover:bg-[#300000]/20 dark:hover:text-[#A62E2E]"
+                  className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-slate-300 transition-all hover:bg-[#F0F4FF] hover:text-[#04198C] dark:text-slate-600 dark:hover:bg-[#0B0940]/20 dark:hover:text-[#056CF2]"
                 >
                   <Trash2 size={10} /> Hapus
                 </button>
@@ -161,7 +161,7 @@ function KomentarBubble({
                 exit={{ opacity: 0, height: 0 }}
                 className="mt-2 overflow-hidden"
               >
-                <div className="flex items-end gap-2 rounded-xl border border-[#1745b0]/25 bg-gradient-to-br from-[#EEF3FF] to-white p-3 dark:border-[#1745B0]/30 dark:from-[#1745B0]/10 dark:to-[#1c2434]">
+                <div className="flex items-end gap-2 rounded-xl border border-[#04198c]/25 bg-gradient-to-br from-[#EEF1FF] to-white p-3 dark:border-[#04198C]/30 dark:from-[#04198C]/10 dark:to-[#1c2434]">
                   <textarea
                     rows={2}
                     value={replyText}
@@ -174,7 +174,7 @@ function KomentarBubble({
                     onClick={submitReply}
                     disabled={sending || !replyText.trim()}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-md transition-all disabled:opacity-40 hover:shadow-[0_4px_12px_rgba(37,99,235,0.4)]"
-                    style={{ background: "#300000" }}
+                    style={{ background: "#0B0940" }}
                   >
                     {sending ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
                   </button>
@@ -189,7 +189,7 @@ function KomentarBubble({
         <div className="ml-12">
           <button
             onClick={() => setShowReplies((v) => !v)}
-            className="mb-2 flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-bold text-[#1745b0]/70 transition-all hover:bg-[#EEF3FF] hover:text-[#1745b0] dark:hover:bg-[#1745B0]/20"
+            className="mb-2 flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] font-bold text-[#04198c]/70 transition-all hover:bg-[#EEF1FF] hover:text-[#04198c] dark:hover:bg-[#04198C]/20"
           >
             <ChevronDown size={12} className={`transition-transform duration-200 ${showReplies ? "rotate-180" : ""}`} />
             {k.replies.length} balasan
@@ -200,7 +200,7 @@ function KomentarBubble({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="space-y-2 border-l-2 border-[#1745b0]/15 pl-3 dark:border-[#1745B0]/25"
+                className="space-y-2 border-l-2 border-[#04198c]/15 pl-3 dark:border-[#04198C]/25"
               >
                 {k.replies.map((r) => (
                   <KomentarBubble
@@ -299,11 +299,11 @@ export function KomentarSection({
 
       <div className={`relative overflow-hidden rounded-2xl border-2 bg-white transition-all duration-200 dark:bg-slate-800/50 ${
         focused
-          ? "border-[#1745b0]/40 shadow-[0_0_0_4px_rgba(37,99,235,0.08)]"
+          ? "border-[#04198c]/40 shadow-[0_0_0_4px_rgba(37,99,235,0.08)]"
           : "border-slate-100 shadow-sm dark:border-slate-700/50"
       }`}>
         <div className={`absolute left-0 right-0 top-0 h-0.5 transition-opacity duration-200 ${focused ? "opacity-100" : "opacity-0"}`}
-          style={{ background: "#300000" }} />
+          style={{ background: "#0B0940" }} />
 
         <textarea
           rows={3}
@@ -324,7 +324,7 @@ export function KomentarSection({
             onClick={submitKomentar}
             disabled={sending || !teks.trim()}
             className="flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-[12px] font-bold text-white shadow-md transition-all disabled:opacity-40 hover:shadow-[0_4px_14px_rgba(37,99,235,0.45)] active:scale-95"
-            style={{ background: "#300000" }}
+            style={{ background: "#0B0940" }}
           >
             {sending ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
             {sending ? "Mengirim…" : "Kirim"}
@@ -334,8 +334,8 @@ export function KomentarSection({
 
       {komentar.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-100 bg-gradient-to-br from-slate-50 to-white py-10 text-center dark:border-slate-700/40 dark:from-slate-800/30 dark:to-[#1c2434]">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1745b0]/10 to-[#1745b0]/10">
-            <Sparkles size={20} className="text-[#1745b0] dark:text-[#6B93FF]" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#04198c]/10 to-[#04198c]/10">
+            <Sparkles size={20} className="text-[#04198c] dark:text-[#6B93FF]" />
           </div>
           <p className="text-[13px] font-bold text-slate-500 dark:text-slate-400">Belum ada komentar</p>
           <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">Jadilah yang pertama berkomentar!</p>
@@ -359,7 +359,7 @@ export function KomentarSection({
               className={`flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed py-2 text-[12px] font-bold transition-all ${
                 showAll
                   ? "border-slate-200 text-slate-400 hover:bg-slate-50 dark:border-slate-700/50 dark:hover:bg-slate-800/40"
-                  : "border-slate-200 text-[#1745b0] hover:bg-[#EEF3FF] dark:border-slate-700/50 dark:hover:bg-[#1745B0]/20"
+                  : "border-slate-200 text-[#04198c] hover:bg-[#EEF1FF] dark:border-slate-700/50 dark:hover:bg-[#04198C]/20"
               }`}
             >
               <ChevronDown size={13} className={showAll ? "rotate-180" : ""} />

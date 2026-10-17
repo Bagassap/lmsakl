@@ -132,7 +132,7 @@ export function SiswaTable({
                       <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">NIS {s.nis}</p>
                     </div>
                     <span className="shrink-0 rounded-lg px-2 py-1 text-[10px] font-bold"
-                      style={pct === 100 ? { backgroundColor: "#E3ECFF", color: "#2962FF" } : { backgroundColor: "#F5F7FA", color: "#64748b" }}>
+                      style={pct === 100 ? { backgroundColor: "#E8EEFF", color: "#056CF2" } : { backgroundColor: "#F0F4FF", color: "#64748b" }}>
                       {pct}%
                     </span>
                     <ChevronRight size={15} className="shrink-0 text-slate-300 dark:text-slate-600" />

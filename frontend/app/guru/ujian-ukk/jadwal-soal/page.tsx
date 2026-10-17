@@ -16,7 +16,7 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), {
   ssr: false,
   loading: () => (
     <div className="flex-1 flex items-center justify-center py-20">
-      <Loader2 size={28} className="animate-spin text-[#D7263D]" />
+      <Loader2 size={28} className="animate-spin text-[#0540F2]" />
     </div>
   ),
 });
@@ -28,11 +28,11 @@ interface Submisi { id: string; fileUrl: string; fileName: string; status: "TERK
 function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); }
 
 const ROW_PALETTES = [
-  { bg:"#F8D6DA", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" }, // merah (brand)
-  { bg:"#E3ECFF", text:"#2962FF",  bar:"#2962FF",  gradient:"#2962FF" }, // biru
-  { bg:"#FFE3D2", text:"#FF5722",  bar:"#FF5722",  gradient:"#FF5722" }, // oren
-  { bg:"#ECFCCB", text:"#4D7C0F",  bar:"#4D7C0F",  gradient:"#C3F84A" }, // lime
-  { bg:"#E3ECFF", text:"#1745B0",  bar:"#1745B0",  gradient:"#1745B0" }, // biru tua
+  { bg:"#E0E8FF", text:"#0540F2",  bar:"#0540F2",  gradient:"#0540F2" }, // merah (brand)
+  { bg:"#E8EEFF", text:"#056CF2",  bar:"#056CF2",  gradient:"#056CF2" }, // biru
+  { bg:"#EDE9FE", text:"#7C3AED",  bar:"#7C3AED",  gradient:"#7C3AED" }, // oren
+  { bg:"#FEF3C7", text:"#A16207",  bar:"#A16207",  gradient:"#F2CB05" }, // lime
+  { bg:"#E8EEFF", text:"#04198C",  bar:"#04198C",  gradient:"#04198C" }, // biru tua
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -83,7 +83,7 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
             className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
             onClick={(e)=>e.stopPropagation()}>
 
-            <div className="relative px-6 py-5 overflow-hidden" style={{background: "#C3F84A"}}>
+            <div className="relative px-6 py-5 overflow-hidden" style={{background: "#F2CB05"}}>
               <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-black/5 pointer-events-none"/>
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-extrabold text-black">Tambah Soal</h2>
@@ -133,7 +133,7 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
                     onChange={(e)=>setFile(e.target.files?.[0]??null)}/>
                   {file ? (
                     <div className="flex items-center justify-center gap-2">
-                      <FileText size={16} className="text-[#D7263D]"/>
+                      <FileText size={16} className="text-[#0540F2]"/>
                       <span className="text-sm font-medium text-slate-700 dark:text-slate-200">{file.name}</span>
                     </div>
                   ) : (
@@ -153,7 +153,7 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
                       className="w-full bg-transparent text-sm text-slate-700 outline-none dark:text-slate-200"/>
                   </div>
                   {driveUrl.trim() !== "" && !linkValid && (
-                    <p className="mt-1 text-[11px] font-semibold text-[#D7263D]">Link harus dari Google Drive (drive.google.com atau docs.google.com)</p>
+                    <p className="mt-1 text-[11px] font-semibold text-[#0540F2]">Link harus dari Google Drive (drive.google.com atau docs.google.com)</p>
                   )}
                 </div>
               )}
@@ -165,7 +165,7 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
                 </button>
                 <button type="submit" disabled={saving || !canSubmit || !tahapanId}
                   className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-black disabled:opacity-60"
-                  style={{background: "#C3F84A"}}>
+                  style={{background: "#F2CB05"}}>
                   {saving ? "Mengupload..." : "Upload"}
                 </button>
               </div>
@@ -178,9 +178,9 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
 }
 
 const SUBMISI_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  DITERIMA: { label: "Diterima", color: "#4D7C0F", bg: "#ECFCCB" },
-  REVISI: { label: "Revisi", color: "#D7263D", bg: "#F8D6DA" },
-  TERKIRIM: { label: "Menunggu", color: "#5E0000", bg: "#EBC4C4" },
+  DITERIMA: { label: "Diterima", color: "#A16207", bg: "#FEF3C7" },
+  REVISI: { label: "Revisi", color: "#0540F2", bg: "#E0E8FF" },
+  TERKIRIM: { label: "Menunggu", color: "#0D1240", bg: "#DDE6FF" },
 };
 
 function SubmisiList({ items }: { items: Submisi[] }) {
@@ -194,7 +194,7 @@ function SubmisiList({ items }: { items: Submisi[] }) {
         return (
           <div key={s.id} className="flex items-center gap-3 px-4 py-3">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-              style={{ background: "#5E0000" }}>
+              style={{ background: "#0D1240" }}>
               {(s.siswa?.user?.nama || s.siswa?.nama)?.[0]?.toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
@@ -208,7 +208,7 @@ function SubmisiList({ items }: { items: Submisi[] }) {
             <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `http://localhost:3001${s.fileUrl}`}
               target="_blank" rel="noopener noreferrer"
               className="flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold"
-              style={{ color: "#4285F4", backgroundColor: "#E3ECFF" }}>
+              style={{ color: "#4285F4", backgroundColor: "#E8EEFF" }}>
               <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 fill-current"><path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/></svg>
               GDrive
             </a>
@@ -299,7 +299,7 @@ export default function GuruJadwalSoalPage() {
 
           <div className="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
                 <FileText size={22} className="text-white sm:hidden"/>
                 <FileText size={26} className="text-white hidden sm:block"/>
               </div>
@@ -323,7 +323,7 @@ export default function GuruJadwalSoalPage() {
                     className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
                     style={{maxHeight:"92vh"}}>
                     <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background:"#D7263D"}}>
+                      style={{background:"#0540F2"}}>
                       <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                       <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                         <CalendarDays size={22} className="text-white"/>
@@ -379,7 +379,7 @@ export default function GuruJadwalSoalPage() {
                     className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
                     style={{maxHeight:"92vh"}}>
                     <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background:"#C3F84A"}}>
+                      style={{background:"#F2CB05"}}>
                       <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-black/5 pointer-events-none"/>
                       <div className="w-12 h-12 rounded-xl bg-black/10 flex items-center justify-center shrink-0">
                         <FileText size={22} className="text-black"/>
@@ -416,7 +416,7 @@ export default function GuruJadwalSoalPage() {
                       <SoalPdfViewer soal={curSoal} onClose={()=>setOpenSoalModal(false)}/>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#4D7C0F]"/>
+                        <FileText size={30} className="text-[#A16207]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>
                       </div>
                     )}
@@ -434,7 +434,7 @@ export default function GuruJadwalSoalPage() {
                 <div className="flex flex-col gap-4">
               <button type="button" onClick={()=>{ setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#D7263D", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#0540F2", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
                 <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-white/20">
                   <CalendarDays size={16} />
@@ -447,7 +447,7 @@ export default function GuruJadwalSoalPage() {
 
               <button type="button" onClick={()=>{ setSoalSoalIdx(0); setOpenSoalModal(true); }}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left text-black transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#C3F84A", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#F2CB05", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-black/5" />
                 <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-black/10">
                   <FileText size={16} />
@@ -460,7 +460,7 @@ export default function GuruJadwalSoalPage() {
                 </div>
               </div>
 
-              <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
+              <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#0540F2" }}>
                 <div className="relative flex items-center px-4 pb-3 pt-4">
                   <button type="button" onClick={() => router.push("/guru/dashboard")}
                     className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -472,7 +472,7 @@ export default function GuruJadwalSoalPage() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
                       className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left text-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
-                      style={{ background: "#D7263D" }}>
+                      style={{ background: "#0540F2" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10" />
                       <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
                         <CalendarDays size={14} />
@@ -484,7 +484,7 @@ export default function GuruJadwalSoalPage() {
                     </button>
                     <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
                       className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left text-black shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
-                      style={{ background: "#C3F84A" }}>
+                      style={{ background: "#F2CB05" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-black/5" />
                       <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-black/10">
                         <FileText size={14} />
@@ -501,10 +501,10 @@ export default function GuruJadwalSoalPage() {
 
             <div className="flex flex-col gap-6">
             <div className="flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
-              <div className="px-5 pt-5 pb-0" style={{background:"rgba(215,38,61,0.05)"}}>
+              <div className="px-5 pt-5 pb-0" style={{background:"rgba(5,64,242,0.05)"}}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
+                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#0540F2"}}>
                       <BookOpen size={14} className="text-white"/>
                     </div>
                     <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
@@ -525,15 +525,15 @@ export default function GuruJadwalSoalPage() {
                   </button>
                   <button onClick={()=>setTab("active")}
                     className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active" ? "border-primary" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="active"?{color:"#D7263D"}:{}}>
+                    style={tab==="active"?{color:"#0540F2"}:{}}>
                     Aktif
-                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
+                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#0540F2"}}>{active.length}</span>}
                   </button>
                   <button onClick={()=>setTab("completed")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#4D7C0F]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="completed"?{color:"#4D7C0F"}:{}}>
+                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#A16207]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
+                    style={tab==="completed"?{color:"#A16207"}:{}}>
                     Selesai
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#4D7C0F"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#A16207"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>
@@ -567,7 +567,7 @@ export default function GuruJadwalSoalPage() {
                         const submisiTahapan = submisiList.filter(s => t.soal.some(so => so.id === s.soal?.id));
                         const sudahKumpul = submisiTahapan.length;
                         const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSoal,1))*100),100);
-                        const onLime = rp.gradient === "#C3F84A";
+                        const onLime = rp.gradient === "#F2CB05";
                         return (
                           <Fragment key={t.id}>
                             <tr className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
@@ -627,7 +627,7 @@ export default function GuruJadwalSoalPage() {
                       const submisiTahapan = submisiList.filter((s) => t.soal.some((so) => so.id === s.soal?.id));
                       const sudahKumpul = submisiTahapan.length;
                       const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSoal, 1)) * 100), 100);
-                      const onLime = rp.gradient === "#C3F84A";
+                      const onLime = rp.gradient === "#F2CB05";
                       return (
                         <div key={t.id}>
                           <button type="button" onClick={() => toggleExpand(t.id)} className="flex w-full items-center gap-3 p-3 text-left">

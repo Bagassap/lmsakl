@@ -57,8 +57,8 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: "#8B0000" }}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#8B0000]">
+        style={{ background: "#04198C" }}>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#04198C]">
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
@@ -73,13 +73,13 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
 
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
-      className="flex w-full items-center gap-2.5 rounded-2xl border-2 border-transparent bg-[#FCF0F1] px-4 py-3 text-left transition-all hover:border-[#F8D6DA] disabled:cursor-default disabled:opacity-50 dark:bg-[#5C1420]/15 dark:hover:border-[#5C1420]/60">
+      className="flex w-full items-center gap-2.5 rounded-2xl border-2 border-transparent bg-[#FCF0F1] px-4 py-3 text-left transition-all hover:border-[#E0E8FF] disabled:cursor-default disabled:opacity-50 dark:bg-[#5C1420]/15 dark:hover:border-[#5C1420]/60">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
         {sent ? <Check size={15} /> : <Bell size={15} />}
       </span>
       <div className="min-w-0">
-        <p className="truncate text-sm font-bold text-[#9E1B2E] dark:text-[#E8677A]">{sent ? "Terkirim!" : "Kirim Pengingat Absen PKL (Semua Tempat)"}</p>
-        <p className="truncate text-[11px] font-semibold text-[#C22540] dark:text-[#E8677A]/80">
+        <p className="truncate text-sm font-bold text-[#04198C] dark:text-[#2A6AFF]">{sent ? "Terkirim!" : "Kirim Pengingat Absen PKL (Semua Tempat)"}</p>
+        <p className="truncate text-[11px] font-semibold text-[#C22540] dark:text-[#2A6AFF]/80">
           {belum.length > 0 ? `${belum.length} siswa belum absen di seluruh tempat PKL` : "Semua siswa PKL sudah absen"}
         </p>
       </div>
@@ -123,7 +123,7 @@ function StatusRingRow({ label, icon: Icon, value, total, color, onClick }: {
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-2 text-left">
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
         <svg viewBox="0 0 36 36" className="h-10 w-10 -rotate-90">
-          <circle cx="18" cy="18" r={r} stroke="#F5F7FA" strokeWidth="4" fill="none" />
+          <circle cx="18" cy="18" r={r} stroke="#F0F4FF" strokeWidth="4" fill="none" />
           <circle cx="18" cy="18" r={r} stroke={color} strokeWidth="4" fill="none"
             strokeDasharray={`${dash} ${circumference - dash}`} strokeLinecap="round" />
         </svg>
@@ -349,7 +349,7 @@ export default function AdminMagangAbsensiPage() {
       <div className="hidden space-y-5 p-1 lg:block">
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
               <ClipboardCheck size={22} className="text-white sm:hidden" />
               <ClipboardCheck size={26} className="hidden text-white sm:block" />
             </div>
@@ -582,7 +582,7 @@ export default function AdminMagangAbsensiPage() {
         </div>
       </div>
 
-      <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
+      <div className="relative -m-4 lg:hidden" style={{ background: "#0540F2" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/admin/dashboard")}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -608,7 +608,7 @@ export default function AdminMagangAbsensiPage() {
 
           <div className="grid grid-cols-2 gap-2.5">
             <FlatStatTile icon={ClipboardCheck} value={`${sudahAbsen}/${total}`} label="Progres Absen"
-              bg="#9E1B2E" fg="#FFFFFF" />
+              bg="#04198C" fg="#FFFFFF" />
             <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} bold />
           </div>
 
@@ -657,14 +657,14 @@ export default function AdminMagangAbsensiPage() {
                       <button key={t.id} type="button"
                         onClick={() => { setSelectedId(t.id); setTempatPickerOpen(false); }}
                         className="flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left transition-colors"
-                        style={isSelected ? { background: "#F8D6DA" } : undefined}>
+                        style={isSelected ? { background: "#E0E8FF" } : undefined}>
                         <div className="min-w-0">
                           <p className={`truncate text-sm font-bold ${isSelected ? "" : "text-slate-800 dark:text-slate-100"}`}
-                            style={isSelected ? { color: "#D7263D" } : undefined}>{t.namaTempat}</p>
+                            style={isSelected ? { color: "#0540F2" } : undefined}>{t.namaTempat}</p>
                           <p className="truncate text-[11px] text-slate-400">{s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}</p>
                         </div>
                         <span className="shrink-0 rounded-lg px-2 py-1 text-xs font-bold"
-                          style={{ color: isSelected ? "#D7263D" : "#64748B", background: isSelected ? "#F8D6DA" : "#F1F5F9" }}>
+                          style={{ color: isSelected ? "#0540F2" : "#64748B", background: isSelected ? "#E0E8FF" : "#F1F5F9" }}>
                           {s.pct}%
                         </span>
                       </button>

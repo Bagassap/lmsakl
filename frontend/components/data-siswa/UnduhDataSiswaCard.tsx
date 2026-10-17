@@ -8,8 +8,8 @@ import { DataSiswaExportButtons } from "./DataSiswaExportButtons";
 type Scope = "semua" | "kelas";
 
 const SCOPE_CARDS: { key: Scope; label: string; caption: string; icon: React.ElementType; gradient: string }[] = [
-  { key: "semua", label: "Semua Siswa", caption: "Seluruh data", icon: Users, gradient: "#8B0000" },
-  { key: "kelas", label: "Kelas Ini", caption: "Kelas terpilih", icon: School, gradient: "#4D7C0F" },
+  { key: "semua", label: "Semua Siswa", caption: "Seluruh data", icon: Users, gradient: "#04198C" },
+  { key: "kelas", label: "Kelas Ini", caption: "Kelas terpilih", icon: School, gradient: "#A16207" },
 ];
 
 export function UnduhDataSiswaCard({
@@ -30,8 +30,8 @@ export function UnduhDataSiswaCard({
       <div className="mb-3 flex items-center gap-2.5">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
           style={{
-            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #5E0000",
-            boxShadow: "0 5px 10px -3px #5E000080, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0D1240",
+            boxShadow: "0 5px 10px -3px #0D124080, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
           }}>
           <FileText size={18} />
         </span>
@@ -70,7 +70,7 @@ export function UnduhDataSiswaCard({
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 truncate text-[11px] font-semibold text-slate-500 dark:text-slate-300">
-        <School size={12} className="shrink-0 text-[#8B0000]" />
+        <School size={12} className="shrink-0 text-[#04198C]" />
         {caption}
       </p>
 
@@ -82,7 +82,7 @@ export function UnduhDataSiswaCard({
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400 dark:text-slate-500">
-        <Download size={11} className="shrink-0 text-[#8B0000]" />
+        <Download size={11} className="shrink-0 text-[#04198C]" />
         Pilih cakupan, lalu klik salah satu tombol ekspor
       </p>
     </div>

@@ -18,10 +18,10 @@ import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { WALLET_GRADIENTS, WALLET_ON_LIME } from "@/components/absensi-harian/shared";
-const P = "#D7263D";   
-const R = "#300000";   
-const B = "#5E0000";   
-const G = "#2962FF";   
+const P = "#0540F2";   
+const R = "#0B0940";   
+const B = "#0D1240";   
+const G = "#056CF2";   
 
 
 interface Pengumuman {
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
       suffix: " hadir",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#D7263D",
+      gradient: "#0540F2",
       onLime: false,
       icon: Calendar,
     },
@@ -174,7 +174,7 @@ export default function AdminDashboardPage() {
       suffix: " item",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#C3F84A",
+      gradient: "#F2CB05",
       onLime: true,
       icon: Megaphone,
     },
@@ -186,7 +186,7 @@ export default function AdminDashboardPage() {
       suffix: " siswa",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#FF5722",
+      gradient: "#7C3AED",
       onLime: false,
       icon: Briefcase,
     },
@@ -198,7 +198,7 @@ export default function AdminDashboardPage() {
       suffix: " kelas",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#2962FF",
+      gradient: "#056CF2",
       onLime: false,
       icon: FileText,
     },
@@ -250,7 +250,7 @@ export default function AdminDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D7263D" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#0540F2" }} />Total
               </span>
             </div>
           </div>
@@ -335,11 +335,11 @@ export default function AdminDashboardPage() {
 
       <div className="relative z-10 space-y-5 p-4">
 
-      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(215,38,61,0.35)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(5,64,242,0.35)] dark:bg-[#1c2434]">
         <Link
           href="/admin/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-          style={{ background: `linear-gradient(135deg, ${P}, #9E1B2E)` }}
+          style={{ background: `linear-gradient(135deg, ${P}, #04198C)` }}
         >
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />
@@ -364,11 +364,11 @@ export default function AdminDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/admin/materi", label: "Materi", icon: BookOpen, color: "#D7263D" },
-            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, color: "#8B0000" },
-            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: "#2962FF" },
-            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: "#C3F84A", dark: true },
-            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, color: "#5E0000", badge: data.pengumuman.length },
+            { href: "/admin/materi", label: "Materi", icon: BookOpen, color: "#0540F2" },
+            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, color: "#04198C" },
+            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, color: "#056CF2" },
+            { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: "#F2CB05", dark: true },
+            { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, color: "#0D1240", badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -383,7 +383,7 @@ export default function AdminDashboardPage() {
                   }}>
                   <s.icon size={19} style={{ color: s.dark ? "#1c2434" : "#fff" }} />
                   {!!s.badge && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8B0000] px-1 text-[9px] font-bold text-white shadow-sm">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
                       {s.badge}
                     </span>
                   )}
@@ -459,7 +459,7 @@ export default function AdminDashboardPage() {
                   {kelasData.map((row) => (
                     <li key={row.kelas} className="flex items-center gap-3 px-5 py-3.5">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                        style={{ background: "#D7263D" }}>
+                        style={{ background: "#0540F2" }}>
                         {row.kelas.charAt(0)}
                       </div>
                       <div className="min-w-0 flex-1">

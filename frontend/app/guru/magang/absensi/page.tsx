@@ -71,8 +71,8 @@ function KirimPengingatCard({ tempatMagangId, tanggal, siswaList, bold }: { temp
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: "#8B0000" }}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#8B0000]">
+        style={{ background: "#04198C" }}>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#04198C]">
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
@@ -88,7 +88,7 @@ function KirimPengingatCard({ tempatMagangId, tanggal, siswaList, bold }: { temp
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
       className="flex h-full w-full items-center gap-2 rounded-2xl border-2 border-transparent bg-red-50 px-3 py-2.5 text-left transition-all hover:border-red-200 disabled:cursor-default disabled:opacity-50 dark:bg-red-900/15 dark:hover:border-red-800/60">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#8B0000] text-white">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#04198C] text-white">
         {sent ? <Check size={14} /> : <Bell size={14} />}
       </span>
       <div className="min-w-0">
@@ -257,7 +257,7 @@ function StatusRingRow({ label, icon: Icon, value, total, color, onClick }: {
     <button type="button" onClick={onClick} className="flex w-full items-center gap-3 py-2 text-left">
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
         <svg viewBox="0 0 36 36" className="h-10 w-10 -rotate-90">
-          <circle cx="18" cy="18" r={r} stroke="#F5F7FA" strokeWidth="4" fill="none" />
+          <circle cx="18" cy="18" r={r} stroke="#F0F4FF" strokeWidth="4" fill="none" />
           <circle cx="18" cy="18" r={r} stroke={color} strokeWidth="4" fill="none"
             strokeDasharray={`${dash} ${circumference - dash}`} strokeLinecap="round" />
         </svg>
@@ -463,7 +463,7 @@ export default function GuruMagangAbsensiPage() {
         <div className="hidden space-y-5 p-1 lg:block">
           <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
                 <ClipboardCheck size={22} className="text-white sm:hidden" />
                 <ClipboardCheck size={26} className="hidden text-white sm:block" />
               </div>
@@ -509,7 +509,7 @@ export default function GuruMagangAbsensiPage() {
       <div className="hidden space-y-5 p-1 lg:block">
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
               <ClipboardCheck size={22} className="text-white sm:hidden" />
               <ClipboardCheck size={26} className="hidden text-white sm:block" />
             </div>
@@ -691,7 +691,7 @@ export default function GuruMagangAbsensiPage() {
 
           <div className="grid grid-cols-2 gap-2.5">
             <FlatStatTile icon={ClipboardCheck} value={`${sudahAbsen}/${total}`} label="Progres Absen"
-              bg="#9E1B2E" fg="#FFFFFF" />
+              bg="#04198C" fg="#FFFFFF" />
             <KirimPengingatCard tempatMagangId={selectedId} tanggal={tanggal} siswaList={siswaList} bold />
           </div>
 

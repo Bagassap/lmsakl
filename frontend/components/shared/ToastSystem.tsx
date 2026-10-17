@@ -51,18 +51,18 @@ function useDarkMode() {
 
 const THEME = {
   success: {
-    headerFrom:  "#ECFCCB",
+    headerFrom:  "#FEF3C7",
     headerTo:    "#F7FEE7",
     blob1:       "rgba(195,248,74,0.28)",
     blob2:       "rgba(217,251,143,0.16)",
     ring1:       "rgba(195,248,74,0.22)",
     ring2:       "rgba(195,248,74,0.12)",
-    iconBg:      "#C3F84A",
+    iconBg:      "#F2CB05",
     iconShadow:  "0 16px 40px rgba(195,248,74,0.55)",
-    bar:         "#C3F84A",
-    btnBg:       "#C3F84A",
+    bar:         "#F2CB05",
+    btnBg:       "#F2CB05",
     btnShadow:   "0 8px 24px rgba(195,248,74,0.45)",
-    dotColor:    "#C3F84A",
+    dotColor:    "#F2CB05",
     fg:          "#000000",
     icon:        CheckCircle2,
     label:       "Berhasil",
@@ -74,46 +74,46 @@ const THEME = {
     blob2:       "rgba(252,165,165,0.14)",
     ring1:       "rgba(239,68,68,0.18)",
     ring2:       "rgba(239,68,68,0.10)",
-    iconBg:      "#D32F2F",
+    iconBg:      "#056CF2",
     iconShadow:  "0 16px 40px rgba(239,68,68,0.55)",
-    bar:         "#D32F2F",
-    btnBg:       "#D32F2F",
+    bar:         "#056CF2",
+    btnBg:       "#056CF2",
     btnShadow:   "0 8px 24px rgba(239,68,68,0.45)",
-    dotColor:    "#D32F2F",
+    dotColor:    "#056CF2",
     fg:          "#ffffff",
     icon:        XCircle,
     label:       "Gagal",
   },
   warning: {
-    headerFrom:  "#F8D6DA",
+    headerFrom:  "#E0E8FF",
     headerTo:    "#FFF6EF",
-    blob1:       "rgba(215,38,61,0.22)",
+    blob1:       "rgba(5,64,242,0.22)",
     blob2:       "rgba(255,138,84,0.14)",
-    ring1:       "rgba(215,38,61,0.18)",
-    ring2:       "rgba(215,38,61,0.10)",
-    iconBg:      "#9E1B2E",
-    iconShadow:  "0 16px 40px rgba(215,38,61,0.55)",
-    bar:         "#9E1B2E",
-    btnBg:       "#9E1B2E",
-    btnShadow:   "0 8px 24px rgba(215,38,61,0.45)",
-    dotColor:    "#D7263D",
+    ring1:       "rgba(5,64,242,0.18)",
+    ring2:       "rgba(5,64,242,0.10)",
+    iconBg:      "#04198C",
+    iconShadow:  "0 16px 40px rgba(5,64,242,0.55)",
+    bar:         "#04198C",
+    btnBg:       "#04198C",
+    btnShadow:   "0 8px 24px rgba(5,64,242,0.45)",
+    dotColor:    "#0540F2",
     fg:          "#ffffff",
     icon:        AlertTriangle,
     label:       "Perhatian",
   },
   info: {
-    headerFrom:  "#EBC4C4",
-    headerTo:    "#F7E8E8",
+    headerFrom:  "#DDE6FF",
+    headerTo:    "#F0F4FF",
     blob1:       "rgba(37,99,235,0.22)",
     blob2:       "rgba(147,197,253,0.14)",
     ring1:       "rgba(37,99,235,0.18)",
     ring2:       "rgba(37,99,235,0.10)",
-    iconBg:      "#8B0000",
+    iconBg:      "#04198C",
     iconShadow:  "0 16px 40px rgba(37,99,235,0.55)",
-    bar:         "#8B0000",
-    btnBg:       "#8B0000",
+    bar:         "#04198C",
+    btnBg:       "#04198C",
     btnShadow:   "0 8px 24px rgba(37,99,235,0.45)",
-    dotColor:    "#8B0000",
+    dotColor:    "#04198C",
     fg:          "#ffffff",
     icon:        Info,
     label:       "Informasi",
@@ -349,7 +349,7 @@ function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: bo
   const divider    = isDark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.06)";
   const cancelBg   = isDark ? "rgba(255,255,255,0.08)" : "#f1f5f9";
   const cancelText = isDark ? "#94a3b8" : "#64748b";
-  const headerBg   = isDark ? "rgba(255,255,255,0.03)" : "#EBC4C4";
+  const headerBg   = isDark ? "rgba(255,255,255,0.03)" : "#DDE6FF";
 
   const dots = [
     { x: -50, y: -46, delay: 0.1,  size: 7 },
@@ -397,7 +397,7 @@ function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: bo
 
           <div className="relative flex items-center justify-center">
             {dots.map((d, i) => (
-              <FloatingDot key={i} color="#300000" x={d.x} y={d.y} delay={d.delay} size={d.size} />
+              <FloatingDot key={i} color="#0B0940" x={d.x} y={d.y} delay={d.delay} size={d.size} />
             ))}
 
             <motion.div
@@ -419,7 +419,7 @@ function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: bo
               transition={{ type: "spring", damping: 13, stiffness: 260, delay: 0.1 }}
               className="relative z-10 flex h-17 w-17 items-center justify-center rounded-2xl text-white"
               style={{
-                background: "#300000",
+                background: "#0B0940",
                 boxShadow: "0 16px 40px rgba(239,68,68,0.55)",
               }}
             >
@@ -447,7 +447,7 @@ function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: bo
             className="mt-5 rounded-lg px-3 py-1 text-[10px] font-black tracking-[0.16em] uppercase"
             style={{
               background: isDark ? "rgba(255,255,255,0.08)" : "rgba(239,68,68,0.10)",
-              color: "#300000",
+              color: "#0B0940",
             }}
           >
             Konfirmasi
@@ -499,7 +499,7 @@ function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: bo
               onClick={() => onClose(true)}
               className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-sm font-bold text-white"
               style={{
-                background: "#D7263D",
+                background: "#0540F2",
                 boxShadow: "0 6px 20px rgba(239,68,68,0.40)",
               }}
             >

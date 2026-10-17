@@ -31,7 +31,7 @@ export default function SiswaMagangPenempatanPage() {
     <div className="space-y-5 lg:p-1">
       <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
             <Briefcase size={22} className="text-white sm:hidden" />
             <Briefcase size={26} className="hidden text-white sm:block" />
           </div>
@@ -133,7 +133,7 @@ export default function SiswaMagangPenempatanPage() {
         )}
       </div>
 
-      <div className="relative isolate -m-4 lg:hidden" style={{ background: "#D7263D" }}>
+      <div className="relative isolate -m-4 lg:hidden" style={{ background: "#0540F2" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/siswa/dashboard")}
             className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -153,7 +153,7 @@ export default function SiswaMagangPenempatanPage() {
             <p className="max-w-sm text-xs text-slate-400">Admin akan menempatkan kamu ke tempat magang begitu jadwal PKL dimulai.</p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-3xl bg-primary shadow-[0_4px_16px_-6px_rgba(215,38,61,0.35)]">
+          <div className="overflow-hidden rounded-3xl bg-primary shadow-[0_4px_16px_-6px_rgba(5,64,242,0.35)]">
             <div className="relative px-5 pb-5 pt-6">
               <div className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/10" />
               <div className="relative flex items-center justify-between gap-2">

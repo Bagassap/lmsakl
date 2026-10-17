@@ -67,10 +67,10 @@ export function LupaPasswordForm() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-[#D7263D]/15 bg-[#D7263D]/[0.04] px-6 py-8 text-center"
+        className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-[#0540F2]/15 bg-[#0540F2]/[0.04] px-6 py-8 text-center"
       >
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FCF0F1]">
-          <Clock size={28} className="text-[#D7263D]" />
+          <Clock size={28} className="text-[#0540F2]" />
         </div>
         <p className="text-sm font-semibold text-black/80">
           Tunggu Konfirmasi Admin
@@ -81,7 +81,7 @@ export function LupaPasswordForm() {
         </p>
         <Link
           href="/login"
-          className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-[#D7263D] transition-colors hover:text-[#D7263D]/70"
+          className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-[#0540F2] transition-colors hover:text-[#0540F2]/70"
         >
           <ArrowLeft size={15} /> Kembali ke halaman login
         </Link>
@@ -96,8 +96,8 @@ export function LupaPasswordForm() {
         animate={{ opacity: 1, y: 0 }}
         className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-black/8 bg-black/[0.02] px-6 py-8 text-center"
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF3FF]">
-          <CheckCircle2 size={28} className="text-[#2962FF]" />
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF1FF]">
+          <CheckCircle2 size={28} className="text-[#056CF2]" />
         </div>
         <p className="text-sm font-semibold text-black/80">
           Permintaan Anda telah dikirim ke Admin.
@@ -107,7 +107,7 @@ export function LupaPasswordForm() {
         </p>
         <Link
           href="/login"
-          className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-[#D7263D] transition-colors hover:text-[#D7263D]/70"
+          className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-[#0540F2] transition-colors hover:text-[#0540F2]/70"
         >
           <ArrowLeft size={15} /> Kembali ke halaman login
         </Link>
@@ -141,7 +141,7 @@ export function LupaPasswordForm() {
             value={loginIdDiajukan}
             onChange={(e) => setLoginIdDiajukan(e.target.value)}
             placeholder="NIS atau kode login Anda"
-            className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15"
+            className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#0540F2] focus:bg-white focus:ring-2 focus:ring-[#0540F2]/15"
           />
         </div>
       </motion.div>
@@ -164,7 +164,7 @@ export function LupaPasswordForm() {
             value={namaPengaju}
             onChange={(e) => setNamaPengaju(e.target.value)}
             placeholder="Nama lengkap Anda"
-            className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15"
+            className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#0540F2] focus:bg-white focus:ring-2 focus:ring-[#0540F2]/15"
           />
         </div>
       </motion.div>
@@ -185,7 +185,7 @@ export function LupaPasswordForm() {
             value={keterangan}
             onChange={(e) => setKeterangan(e.target.value)}
             placeholder="Alasan lupa password, atau info tambahan lain..."
-            className="h-14 w-full resize-none rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15 sm:h-auto"
+            className="h-14 w-full resize-none rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#0540F2] focus:bg-white focus:ring-2 focus:ring-[#0540F2]/15 sm:h-auto"
           />
         </div>
       </motion.div>
@@ -194,7 +194,7 @@ export function LupaPasswordForm() {
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border-l-4 border-l-[#D7263D] bg-[#D7263D] px-3 py-2 text-sm font-medium text-white"
+          className="rounded-lg border-l-4 border-l-[#0540F2] bg-[#0540F2] px-3 py-2 text-sm font-medium text-white"
         >
           {error}
         </motion.p>
@@ -206,8 +206,8 @@ export function LupaPasswordForm() {
         disabled={loading}
         whileHover={!loading ? { scale: 1.02 } : undefined}
         whileTap={!loading ? { scale: 0.98 } : undefined}
-        className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(215,38,61,0.55)] transition-all hover:shadow-[0_14px_40px_-8px_rgba(215,38,61,0.70)] hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-70"
-        style={{ background: "#D7263D" }}
+        className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(5,64,242,0.55)] transition-all hover:shadow-[0_14px_40px_-8px_rgba(5,64,242,0.70)] hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-70"
+        style={{ background: "#0540F2" }}
       >
         {loading ? (
           <>

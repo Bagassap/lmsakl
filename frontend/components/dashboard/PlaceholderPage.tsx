@@ -11,10 +11,10 @@ export function PlaceholderPage({
 }) {
   const badgeStyle =
     badgeVariant === "kelola"
-      ? "bg-[#D7263D]/15 text-[#D7263D]"
+      ? "bg-[#0540F2]/15 text-[#0540F2]"
       : badgeVariant === "lihat"
-        ? "bg-[#D7263D]/10 text-[#D7263D]"
-        : "bg-[#D7263D] text-[#D7263D]";
+        ? "bg-[#0540F2]/10 text-[#0540F2]"
+        : "bg-[#0540F2] text-[#0540F2]";
 
   return (
     <div>

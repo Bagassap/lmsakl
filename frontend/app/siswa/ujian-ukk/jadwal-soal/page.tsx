@@ -16,7 +16,7 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), {
   ssr: false,
   loading: () => (
     <div className="flex-1 flex items-center justify-center py-20">
-      <Loader2 size={28} className="animate-spin text-[#D7263D]" />
+      <Loader2 size={28} className="animate-spin text-[#0540F2]" />
     </div>
   ),
 });
@@ -28,17 +28,17 @@ interface MySubmisi { id: string; fileUrl: string; fileName: string; catatan?: s
 function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day:"numeric", month:"short", year:"numeric" }); }
 
 function statusInfo(s: "TERKIRIM"|"DITERIMA"|"REVISI") {
-  if (s === "DITERIMA") return { bg:"#ECFCCB", color:"#4D7C0F", label:"Diterima",      icon: <CheckCircle size={10}/> };
-  if (s === "REVISI")   return { bg:"#F8D6DA", color:"#D7263D", label:"Perlu Revisi",  icon: <AlertCircle size={10}/> };
-  return                       { bg:"#EBC4C4", color:"#5E0000", label:"Menunggu Review", icon: <Clock size={10}/> };
+  if (s === "DITERIMA") return { bg:"#FEF3C7", color:"#A16207", label:"Diterima",      icon: <CheckCircle size={10}/> };
+  if (s === "REVISI")   return { bg:"#E0E8FF", color:"#0540F2", label:"Perlu Revisi",  icon: <AlertCircle size={10}/> };
+  return                       { bg:"#DDE6FF", color:"#0D1240", label:"Menunggu Review", icon: <Clock size={10}/> };
 }
 
 const ROW_PALETTES = [
-  { bg:"#F8D6DA", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
-  { bg:"#E3ECFF", text:"#2962FF",  bar:"#2962FF",  gradient:"#2962FF" },
-  { bg:"#FFE3D2", text:"#FF5722",  bar:"#FF5722",  gradient:"#FF5722" },
-  { bg:"#ECFCCB", text:"#4D7C0F",  bar:"#4D7C0F",  gradient:"#C3F84A" },
-  { bg:"#E3ECFF", text:"#1745B0",  bar:"#1745B0",  gradient:"#1745B0" },
+  { bg:"#E0E8FF", text:"#0540F2",  bar:"#0540F2",  gradient:"#0540F2" },
+  { bg:"#E8EEFF", text:"#056CF2",  bar:"#056CF2",  gradient:"#056CF2" },
+  { bg:"#EDE9FE", text:"#7C3AED",  bar:"#7C3AED",  gradient:"#7C3AED" },
+  { bg:"#FEF3C7", text:"#A16207",  bar:"#A16207",  gradient:"#F2CB05" },
+  { bg:"#E8EEFF", text:"#04198C",  bar:"#04198C",  gradient:"#04198C" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -81,7 +81,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
             className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
             onClick={e=>e.stopPropagation()}>
             <div className="relative px-6 py-5 overflow-hidden"
-              style={{background:"#2962FF"}}>
+              style={{background:"#056CF2"}}>
               <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"/>
               <div className="relative flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -99,21 +99,21 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
               </div>
             </div>
             <form onSubmit={submit} className="p-6 space-y-4">
-              <div className="flex items-start gap-3 bg-[#EEF3FF] dark:bg-[#1745B0]/20 rounded-xl p-3.5">
+              <div className="flex items-start gap-3 bg-[#EEF1FF] dark:bg-[#04198C]/20 rounded-xl p-3.5">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{background:"#4285F4"}}>
                   <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white"><path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/></svg>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#1745B0] dark:text-[#93B4FF]">Pastikan file sudah dishare</p>
-                  <p className="text-[11px] text-[#1745b0] dark:text-[#6B93FF] mt-0.5">Set sharing Google Drive ke "Anyone with the link can view" sebelum kirim link.</p>
+                  <p className="text-xs font-bold text-[#04198C] dark:text-[#93B4FF]">Pastikan file sudah dishare</p>
+                  <p className="text-[11px] text-[#04198c] dark:text-[#6B93FF] mt-0.5">Set sharing Google Drive ke "Anyone with the link can view" sebelum kirim link.</p>
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5 block">
-                  Link Google Drive <span className="text-[#8B0000]">*</span>
+                  Link Google Drive <span className="text-[#04198C]">*</span>
                 </label>
-                <div className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 transition-colors ${urlError ? "border-[#A62E2E] bg-[#F7E8E8] dark:bg-[#300000]/10" : "border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 focus-within:border-[#6B93FF]"}`}>
+                <div className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 transition-colors ${urlError ? "border-[#056CF2] bg-[#F0F4FF] dark:bg-[#0B0940]/10" : "border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 focus-within:border-[#6B93FF]"}`}>
                   <Link2 size={15} className="text-slate-400 shrink-0"/>
                   <input
                     type="url"
@@ -123,15 +123,15 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                     className="flex-1 text-sm bg-transparent text-slate-700 dark:text-slate-200 outline-none placeholder:text-slate-400"
                   />
                   {driveUrl && isValidDriveUrl(driveUrl) && (
-                    <CheckCircle size={15} className="text-[#1745B0] shrink-0"/>
+                    <CheckCircle size={15} className="text-[#04198C] shrink-0"/>
                   )}
                 </div>
-                {urlError && <p className="mt-1 text-[11px] text-[#8B0000]">{urlError}</p>}
+                {urlError && <p className="mt-1 text-[11px] text-[#04198C]">{urlError}</p>}
               </div>
 
               {driveUrl && isValidDriveUrl(driveUrl) && (
                 <a href={driveUrl} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-semibold text-[#1745B0] hover:text-[#1745B0]">
+                  className="flex items-center gap-2 text-xs font-semibold text-[#04198C] hover:text-[#04198C]">
                   <ExternalLink size={12}/> Cek link (buka di tab baru)
                 </a>
               )}
@@ -150,7 +150,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                 </button>
                 <button type="submit" disabled={saving || !driveUrl.trim()}
                   className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60 flex items-center justify-center gap-2"
-                  style={{background:"#2962FF"}}>
+                  style={{background:"#056CF2"}}>
                   {saving ? <><Loader2 size={14} className="animate-spin"/> Mengirim...</> : <><Send size={14}/> Kirim Project</>}
                 </button>
               </div>
@@ -238,7 +238,7 @@ export default function SiswaJadwalSoalPage() {
 
           <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
             <div className="relative flex items-center gap-3 sm:gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
                 <FileText size={22} className="text-white sm:hidden"/>
                 <FileText size={26} className="text-white hidden sm:block"/>
               </div>
@@ -249,7 +249,7 @@ export default function SiswaJadwalSoalPage() {
             </div>
           </div>
 
-          <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
+          <div className="relative -m-4 lg:hidden" style={{ background: "#0540F2" }}>
             <div className="relative flex items-center px-4 pb-4 pt-4">
               <button type="button" onClick={() => router.push("/siswa/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -272,7 +272,7 @@ export default function SiswaJadwalSoalPage() {
                     className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
                     style={{maxHeight:"92vh"}}>
                     <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background:"#D7263D"}}>
+                      style={{background:"#0540F2"}}>
                       <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                       <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                         <CalendarDays size={22} className="text-white"/>
@@ -320,7 +320,7 @@ export default function SiswaJadwalSoalPage() {
                     className="w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
                     style={{maxHeight:"92vh"}}>
                     <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background:"#5E0000"}}>
+                      style={{background:"#0D1240"}}>
                       <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
                       <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                         <FileText size={22} className="text-white"/>
@@ -345,7 +345,7 @@ export default function SiswaJadwalSoalPage() {
                     </div>
                     {curSoal ? <SoalPdfViewer soal={curSoal} onClose={()=>setOpenSoalModal(false)}/> : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#C25858]"/>
+                        <FileText size={30} className="text-[#2A6AFF]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada soal</p>
                       </div>
                     )}
@@ -361,7 +361,7 @@ export default function SiswaJadwalSoalPage() {
               <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:gap-4">
                 <button type="button" onClick={()=>{ setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
                   className="relative flex h-24 flex-col justify-between overflow-hidden rounded-xl px-3 py-3 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99] sm:rounded-2xl lg:h-40 lg:px-5 lg:py-5"
-                  style={{ background: "#D7263D", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                  style={{ background: "#0540F2", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                   <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10 lg:-right-6 lg:-top-6 lg:h-28 lg:w-28" />
                   <div className="pointer-events-none absolute -bottom-4 right-12 hidden h-20 w-20 rounded-full bg-white/8 lg:block" />
 
@@ -402,7 +402,7 @@ export default function SiswaJadwalSoalPage() {
 
                 <button type="button" onClick={()=>{ setSoalSoalIdx(0); setOpenSoalModal(true); }}
                   className="relative flex h-24 flex-col justify-between overflow-hidden rounded-xl px-3 py-3 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99] sm:rounded-2xl lg:h-40 lg:px-5 lg:py-5"
-                  style={{ background: "#8B0000", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                  style={{ background: "#04198C", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                   <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10 lg:-right-6 lg:-top-6 lg:h-28 lg:w-28" />
                   <div className="pointer-events-none absolute -bottom-4 right-12 hidden h-20 w-20 rounded-full bg-white/8 lg:block" />
 
@@ -444,9 +444,9 @@ export default function SiswaJadwalSoalPage() {
             </div>
 
             <div className="hidden flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden lg:flex">
-              <div className="px-5 pt-5 pb-0" style={{background:"rgba(215,38,61,0.05)"}}>
+              <div className="px-5 pt-5 pb-0" style={{background:"rgba(5,64,242,0.05)"}}>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
+                  <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#0540F2"}}>
                     <BookOpen size={14} className="text-white"/>
                   </div>
                   <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
@@ -466,15 +466,15 @@ export default function SiswaJadwalSoalPage() {
                   </button>
                   <button onClick={()=>setTab("active")}
                     className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active"?"border-primary":"text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="active"?{color:"#D7263D"}:{}}>
+                    style={tab==="active"?{color:"#0540F2"}:{}}>
                     Active Task
-                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
+                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#0540F2"}}>{active.length}</span>}
                   </button>
                   <button onClick={()=>setTab("completed")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed"?"border-[#4D7C0F]":"text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="completed"?{color:"#4D7C0F"}:{}}>
+                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed"?"border-[#A16207]":"text-slate-400 border-transparent hover:text-slate-600"}`}
+                    style={tab==="completed"?{color:"#A16207"}:{}}>
                     Completed
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#4D7C0F"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#A16207"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>
@@ -508,15 +508,15 @@ export default function SiswaJadwalSoalPage() {
                         const isRevisi   = myS?.status === "REVISI";
                         const isTerkirim = myS?.status === "TERKIRIM";
                         const pct        = myS ? 100 : 0;
-                        const onLime     = rp.gradient === "#C3F84A";
+                        const onLime     = rp.gradient === "#F2CB05";
 
                         const btn = isDiterima
-                          ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg:"#ECFCCB", clr:"#4D7C0F", border:"#4D7C0F", onClick:()=>setDetailTarget(myS!) }
+                          ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg:"#FEF3C7", clr:"#A16207", border:"#A16207", onClick:()=>setDetailTarget(myS!) }
                           : isRevisi
-                          ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg:"#F8D6DA", clr:"#D7263D", border:"#D7263D", onClick:()=>setRevisiModal(myS!) }
+                          ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg:"#E0E8FF", clr:"#0540F2", border:"#0540F2", onClick:()=>setRevisiModal(myS!) }
                           : isTerkirim
-                          ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#EBC4C4", clr:"#5E0000", border:"#5E0000", onClick:()=>setDetailTarget(myS!) }
-                          : { label:"Kirim", icon:<Send size={11}/>, bg:"#E3ECFF", clr:"#1745B0", border:"#1745B0", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
+                          ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#DDE6FF", clr:"#0D1240", border:"#0D1240", onClick:()=>setDetailTarget(myS!) }
+                          : { label:"Kirim", icon:<Send size={11}/>, bg:"#E8EEFF", clr:"#04198C", border:"#04198C", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                         return (
                           <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
@@ -534,9 +534,9 @@ export default function SiswaJadwalSoalPage() {
                             <td className="whitespace-nowrap px-4 py-3">
                               <div className="flex items-center gap-2">
                                 <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
-                                  <div className="h-full rounded-full" style={{width:`${pct}%`, background: isDiterima?"#4D7C0F":isRevisi?"#D7263D":rp.gradient}}/>
+                                  <div className="h-full rounded-full" style={{width:`${pct}%`, background: isDiterima?"#A16207":isRevisi?"#0540F2":rp.gradient}}/>
                                 </div>
-                                <span className="text-xs font-bold" style={{color: isDiterima?"#4D7C0F":isRevisi?"#D7263D":rp.bar}}>{pct}%</span>
+                                <span className="text-xs font-bold" style={{color: isDiterima?"#A16207":isRevisi?"#0540F2":rp.bar}}>{pct}%</span>
                               </div>
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 text-right">
@@ -556,7 +556,7 @@ export default function SiswaJadwalSoalPage() {
             </div>
           </div>
 
-          <div className="relative isolate -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
+          <div className="relative isolate -mx-4 -mt-4 lg:hidden" style={{ background: "#0540F2" }}>
             <div className="h-6" />
             <div className="space-y-3 rounded-t-[28px] bg-surface px-4 py-3 dark:bg-[#1c2434]">
             <div className="space-y-3 rounded-3xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
@@ -578,19 +578,19 @@ export default function SiswaJadwalSoalPage() {
                 </button>
                 <button type="button" onClick={()=>setTab("active")}
                   className="-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors"
-                  style={tab==="active"?{borderColor:"#D7263D",color:"#D7263D"}:{borderColor:"transparent",color:"#94a3b8"}}>
+                  style={tab==="active"?{borderColor:"#0540F2",color:"#0540F2"}:{borderColor:"transparent",color:"#94a3b8"}}>
                   Aktif
                   <span className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-                    style={tab==="active"?{background:"#D7263D18",color:"#D7263D"}:{background:"#E2E8F0",color:"#94a3b8"}}>
+                    style={tab==="active"?{background:"#0540F218",color:"#0540F2"}:{background:"#E2E8F0",color:"#94a3b8"}}>
                     {active.length}
                   </span>
                 </button>
                 <button type="button" onClick={()=>setTab("completed")}
                   className="-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors"
-                  style={tab==="completed"?{borderColor:"#4D7C0F",color:"#4D7C0F"}:{borderColor:"transparent",color:"#94a3b8"}}>
+                  style={tab==="completed"?{borderColor:"#A16207",color:"#A16207"}:{borderColor:"transparent",color:"#94a3b8"}}>
                   Selesai
                   <span className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-                    style={tab==="completed"?{background:"#4D7C0F18",color:"#4D7C0F"}:{background:"#E2E8F0",color:"#94a3b8"}}>
+                    style={tab==="completed"?{background:"#A1620718",color:"#A16207"}:{background:"#E2E8F0",color:"#94a3b8"}}>
                     {completed.length}
                   </span>
                 </button>
@@ -604,8 +604,8 @@ export default function SiswaJadwalSoalPage() {
             )}
             {!loading && shown.length === 0 && (
               <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1c2434]">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D18" }}>
-                  <CalendarDays size={24} style={{ color: "#D7263D" }} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#0540F218" }}>
+                  <CalendarDays size={24} style={{ color: "#0540F2" }} />
                 </div>
                 <p className="mt-4 text-sm text-slate-400">{taskSearch.trim() ? `Tidak ada task dengan nama "${taskSearch.trim()}"` : tab==="active" ? "Tidak ada task aktif" : tab==="completed" ? "Tidak ada task selesai" : "Belum ada task tersedia"}</p>
               </div>
@@ -620,26 +620,26 @@ export default function SiswaJadwalSoalPage() {
                   const isRevisi   = myS?.status === "REVISI";
                   const isTerkirim = myS?.status === "TERKIRIM";
                   const pct        = myS ? 100 : 0;
-                  const barColor   = isDiterima ? "#4D7C0F" : isRevisi ? "#D7263D" : "#D7263D";
+                  const barColor   = isDiterima ? "#A16207" : isRevisi ? "#0540F2" : "#0540F2";
 
                   const btn = isDiterima
-                    ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#ECFCCB", clr: accent ? "#fff" : "#4D7C0F", onClick:()=>setDetailTarget(myS!) }
+                    ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#FEF3C7", clr: accent ? "#fff" : "#A16207", onClick:()=>setDetailTarget(myS!) }
                     : isRevisi
-                    ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#F8D6DA", clr: accent ? "#fff" : "#D7263D", onClick:()=>setRevisiModal(myS!) }
+                    ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#E0E8FF", clr: accent ? "#fff" : "#0540F2", onClick:()=>setRevisiModal(myS!) }
                     : isTerkirim
-                    ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#EBC4C4", clr: accent ? "#fff" : "#5E0000", onClick:()=>setDetailTarget(myS!) }
-                    : { label:"Kirim", icon:<Send size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#E3ECFF", clr: accent ? "#fff" : "#1745B0", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
+                    ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#DDE6FF", clr: accent ? "#fff" : "#0D1240", onClick:()=>setDetailTarget(myS!) }
+                    : { label:"Kirim", icon:<Send size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#E8EEFF", clr: accent ? "#fff" : "#04198C", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                   return (
                     <motion.div key={t.id}
                       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: idx * 0.03 }}
                       className={`relative overflow-hidden rounded-[22px] p-4 shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] ${accent ? "" : "bg-white dark:bg-[#1c2434]"}`}
-                      style={accent ? { backgroundColor: "#D7263D" } : undefined}>
+                      style={accent ? { backgroundColor: "#0540F2" } : undefined}>
                       {accent && <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/10" />}
                       <div className="relative flex items-center gap-3">
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-bold"
-                          style={{ backgroundColor: accent ? "rgba(255,255,255,0.2)" : "#D7263D18", color: accent ? "#fff" : "#D7263D" }}>
+                          style={{ backgroundColor: accent ? "rgba(255,255,255,0.2)" : "#0540F218", color: accent ? "#fff" : "#0540F2" }}>
                           {idx + 1}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -689,8 +689,8 @@ export default function SiswaJadwalSoalPage() {
               onClick={e=>e.stopPropagation()}>
               <div className="relative px-6 py-5 overflow-hidden"
                 style={{background: detailTarget.status==="DITERIMA"
-                  ? "#4D7C0F"
-                  : "#5E0000"}}>
+                  ? "#A16207"
+                  : "#0D1240"}}>
                 <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"/>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -711,17 +711,17 @@ export default function SiswaJadwalSoalPage() {
               </div>
               <div className="p-6 space-y-4">
                 {detailTarget.status==="DITERIMA" && (
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ECFCCB] dark:bg-[#4D7C0F]/10 border border-[#C3F84A]/50 dark:border-[#4D7C0F]/30">
-                    <CheckCircle size={18} className="text-[#4D7C0F] shrink-0"/>
-                    <p className="text-sm font-bold text-[#4D7C0F] dark:text-[#C3F84A]">Project kamu telah diterima! UKK selesai.</p>
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#FEF3C7] dark:bg-[#A16207]/10 border border-[#F2CB05]/50 dark:border-[#A16207]/30">
+                    <CheckCircle size={18} className="text-[#A16207] shrink-0"/>
+                    <p className="text-sm font-bold text-[#A16207] dark:text-[#F2CB05]">Project kamu telah diterima! UKK selesai.</p>
                   </div>
                 )}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-700">
                     <span className="text-xs text-slate-500">Status</span>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
-                      style={{backgroundColor: detailTarget.status==="DITERIMA"?"#ECFCCB":"#EBC4C4",
-                              color: detailTarget.status==="DITERIMA"?"#4D7C0F":"#5E0000"}}>
+                      style={{backgroundColor: detailTarget.status==="DITERIMA"?"#FEF3C7":"#DDE6FF",
+                              color: detailTarget.status==="DITERIMA"?"#A16207":"#0D1240"}}>
                       {detailTarget.status==="DITERIMA" ? "Diterima" : "Menunggu Review"}
                     </span>
                   </div>
@@ -760,7 +760,7 @@ export default function SiswaJadwalSoalPage() {
               className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
               onClick={e=>e.stopPropagation()}>
               <div className="relative px-6 py-5 overflow-hidden"
-                style={{background:"#D7263D"}}>
+                style={{background:"#0540F2"}}>
                 <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"/>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -778,11 +778,11 @@ export default function SiswaJadwalSoalPage() {
                 </div>
               </div>
               <div className="p-6 space-y-4">
-                <div className="rounded-xl border border-[#F0A3AC] dark:border-[#D7263D]/30 bg-[#FCF0F1] dark:bg-[#D7263D]/10 px-4 py-4">
+                <div className="rounded-xl border border-[#B0BFDF] dark:border-[#0540F2]/30 bg-[#FCF0F1] dark:bg-[#0540F2]/10 px-4 py-4">
                   <div className="flex items-start gap-2.5">
-                    <AlertCircle size={15} className="text-[#D7263D] mt-0.5 shrink-0"/>
+                    <AlertCircle size={15} className="text-[#0540F2] mt-0.5 shrink-0"/>
                     <div>
-                      <p className="text-xs font-bold text-[#9E1B2E] dark:text-[#E8677A] mb-1.5">Catatan dari Penguji</p>
+                      <p className="text-xs font-bold text-[#04198C] dark:text-[#2A6AFF] mb-1.5">Catatan dari Penguji</p>
                       <p className="text-sm text-[#7A1626] dark:text-[#E8828C] leading-relaxed whitespace-pre-line">
                         {revisiModal.pesanRevisi || "Silakan perbaiki project kamu dan kirim ulang."}
                       </p>
@@ -808,7 +808,7 @@ export default function SiswaJadwalSoalPage() {
                 </button>
                 <button onClick={()=>{ setRevisiModal(null); soalFiles[0] && setSubmitSoal(soalFiles[0]); }}
                   className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2"
-                  style={{background:"#D7263D"}}>
+                  style={{background:"#0540F2"}}>
                   <Send size={13}/> Kirim Ulang Project
                 </button>
               </div>

@@ -183,10 +183,10 @@ export function CatatanSiswaClient() {
               </p>
               <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { icon: UserIcon, val: inKelas.length, label: "Total Siswa", color: "#2962FF" },
-                  { icon: NotebookPen, val: kelasTercatat, label: "Siswa Tercatat", color: "#4D7C0F" },
-                  { icon: FileText, val: loading ? "—" : kelasTotalCatatan, label: "Total Catatan", color: "#D7263D" },
-                  { icon: AlertTriangle, val: kelasTotalPoin, label: "Total Poin", color: "#FF5722" },
+                  { icon: UserIcon, val: inKelas.length, label: "Total Siswa", color: "#056CF2" },
+                  { icon: NotebookPen, val: kelasTercatat, label: "Siswa Tercatat", color: "#A16207" },
+                  { icon: FileText, val: loading ? "—" : kelasTotalCatatan, label: "Total Catatan", color: "#0540F2" },
+                  { icon: AlertTriangle, val: kelasTotalPoin, label: "Total Poin", color: "#7C3AED" },
                 ].map((st, i) => (
                   <div key={i} className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
@@ -208,8 +208,8 @@ export function CatatanSiswaClient() {
               <div className="mb-3 flex items-center gap-2.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
                   style={{
-                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #5E0000",
-                    boxShadow: "0 5px 10px -3px #5E000080, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0D1240",
+                    boxShadow: "0 5px 10px -3px #0D124080, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
                   }}>
                   <Download size={18} />
                 </span>
@@ -258,7 +258,7 @@ export function CatatanSiswaClient() {
             <>
               <div className="overflow-x-auto">
                 <div className="min-w-170">
-                  <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#300000" }}>
+                  <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#0B0940" }}>
                     <span />
                     <span />
                     <span className="text-[10px] font-bold uppercase tracking-wider text-white">Nama Siswa</span>
@@ -292,7 +292,7 @@ export function CatatanSiswaClient() {
                         </div>
                         <div className="flex justify-center">
                           {s.totalPoin > 0 ? (
-                            <span className="inline-flex items-center justify-center rounded-lg bg-[#F7E8E8] px-2.5 py-1 text-xs font-bold text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">{s.totalPoin} poin</span>
+                            <span className="inline-flex items-center justify-center rounded-lg bg-[#F0F4FF] px-2.5 py-1 text-xs font-bold text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">{s.totalPoin} poin</span>
                           ) : <span className="text-xs text-slate-300 dark:text-slate-600">—</span>}
                         </div>
                         <div className="flex justify-end">
@@ -380,7 +380,7 @@ export function CatatanSiswaClient() {
                       <div className="flex shrink-0 items-center gap-1.5">
                         <span className="inline-flex items-center justify-center rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">{s.jumlahCatatan}</span>
                         {s.totalPoin > 0 && (
-                          <span className="inline-flex items-center justify-center rounded-lg bg-[#F7E8E8] px-2 py-1 text-[10px] font-bold text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">{s.totalPoin}</span>
+                          <span className="inline-flex items-center justify-center rounded-lg bg-[#F0F4FF] px-2 py-1 text-[10px] font-bold text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">{s.totalPoin}</span>
                         )}
                       </div>
                       <ChevronRight size={15} className="shrink-0 text-slate-300 dark:text-slate-600" />
@@ -606,7 +606,7 @@ function CatatanDetailModal({
                   <div className="mb-1.5 flex items-start justify-between gap-2">
                     <p className="text-sm font-bold text-slate-800 dark:text-white">{c.judul}</p>
                     {c.poin != null && (
-                      <span className="shrink-0 rounded-lg bg-[#F7E8E8] px-2 py-0.5 text-[10px] font-bold text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">{c.poin} poin</span>
+                      <span className="shrink-0 rounded-lg bg-[#F0F4FF] px-2 py-0.5 text-[10px] font-bold text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">{c.poin} poin</span>
                     )}
                   </div>
                   <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-600 dark:text-slate-300">{c.catatan}</p>
@@ -621,7 +621,7 @@ function CatatanDetailModal({
                         <button onClick={() => openEdit(c)} className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
                           <Pencil size={12} />
                         </button>
-                        <button onClick={() => handleDelete(c.id)} className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F7E8E8] hover:text-[#8B0000] dark:hover:bg-[#300000]/20">
+                        <button onClick={() => handleDelete(c.id)} className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F0F4FF] hover:text-[#04198C] dark:hover:bg-[#0B0940]/20">
                           <Trash2 size={12} />
                         </button>
                       </div>

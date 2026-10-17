@@ -33,9 +33,9 @@ type SiswaProfil = {
   user: { id: string; nama: string; email: string | null; fotoProfil?: string | null } | null;
 };
 
-const ACCENT_VIOLET = "#5E0000";
-const ACCENT_ORANGE = "#D7263D";
-const PROFILE_CARD_GRADIENT = "#300000";
+const ACCENT_VIOLET = "#0D1240";
+const ACCENT_ORANGE = "#0540F2";
+const PROFILE_CARD_GRADIENT = "#0B0940";
 
 function getNama(s: SiswaProfil): string { return s.nama ?? s.user?.nama ?? "—"; }
 function toTitleCase(str: string): string {
@@ -51,7 +51,7 @@ function formatTanggal(iso: string | null): string {
 }
 
 const INPUT =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all focus:border-[#1745b0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1745b0]/12 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:placeholder:text-slate-600 dark:focus:bg-slate-800";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all focus:border-[#04198c] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#04198c]/12 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-200 dark:placeholder:text-slate-600 dark:focus:bg-slate-800";
 
 function EditProfilModal({
   siswa, kelasGradient, onClose, onSave,
@@ -142,7 +142,7 @@ function EditProfilModal({
             </button>
           </div>
           <div className="max-h-[60vh] space-y-4 overflow-y-auto px-6 py-5">
-            <p className="rounded-xl bg-[#EEF3FF] px-3.5 py-2.5 text-xs text-[#1745B0] dark:bg-[#1745B0]/20 dark:text-[#93B4FF]">
+            <p className="rounded-xl bg-[#EEF1FF] px-3.5 py-2.5 text-xs text-[#04198C] dark:bg-[#04198C]/20 dark:text-[#93B4FF]">
               Lengkapi data diri kamu di bawah ini.
             </p>
             <div className="flex flex-col gap-1.5">
@@ -211,7 +211,7 @@ function EditProfilModal({
                 </div>
               </div>
             </div>
-            {error && <p className="text-xs text-[#8B0000]">{error}</p>}
+            {error && <p className="text-xs text-[#04198C]">{error}</p>}
           </div>
           <div className="flex justify-end gap-3 border-t border-slate-100 px-6 py-4 dark:border-slate-700/50">
             <button onClick={onClose}
@@ -342,7 +342,7 @@ export default function SiswaProfilPage() {
   const isP = profil.jenisKelamin === "Perempuan";
   const kelasGrad = PROFILE_CARD_GRADIENT;
   const avatarGrad = isP
-    ? "#5E0000"
+    ? "#0D1240"
     : kelasGrad;
   const tglLahir = [profil.tempatLahir, formatTanggal(profil.tanggalLahir)].filter(Boolean).join(", ") || "—";
   const jurusanShort = (profil.jurusan ?? "—").replace(
@@ -354,7 +354,7 @@ export default function SiswaProfilPage() {
     <div className="space-y-5">
       <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
             <User size={22} className="text-white sm:hidden" />
             <User size={26} className="hidden text-white sm:block" />
           </div>
@@ -403,9 +403,9 @@ export default function SiswaProfilPage() {
             </div>
 
             <h2 className="text-center text-lg font-extrabold text-slate-800 dark:text-white">{nama}</h2>
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#1745B0]/10 px-3.5 py-1.5 dark:bg-[#6B93FF]/15">
-              <IdCard size={14} className="text-[#1745B0] dark:text-[#93B4FF]" />
-              <span className="font-mono text-sm font-extrabold tracking-wide text-[#1745B0] dark:text-[#93B4FF]">
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#04198C]/10 px-3.5 py-1.5 dark:bg-[#6B93FF]/15">
+              <IdCard size={14} className="text-[#04198C] dark:text-[#93B4FF]" />
+              <span className="font-mono text-sm font-extrabold tracking-wide text-[#04198C] dark:text-[#93B4FF]">
                 NIS {profil.nis}
               </span>
             </div>
@@ -419,8 +419,8 @@ export default function SiswaProfilPage() {
             {profil.jenisKelamin && (
               <span className={`mt-3 rounded-lg px-3.5 py-1.5 text-[11px] font-bold ${
                 isP
-                  ? "bg-[#F7E8E8] text-[#750000] dark:bg-[#300000]/20 dark:text-[#A62E2E]"
-                  : "bg-[#EEF3FF] text-[#1745B0] dark:bg-[#1745B0]/20 dark:text-[#6B93FF]"
+                  ? "bg-[#F0F4FF] text-[#750000] dark:bg-[#0B0940]/20 dark:text-[#056CF2]"
+                  : "bg-[#EEF1FF] text-[#04198C] dark:bg-[#04198C]/20 dark:text-[#6B93FF]"
               }`}>
                 {profil.jenisKelamin}
               </span>
@@ -456,17 +456,17 @@ export default function SiswaProfilPage() {
           >
             <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <InfoField icon={Users} label="Jenis Kelamin" value={profil.jenisKelamin}
-                iconBg={isP ? "#EBC4C4" : "#e3ecff"} iconColor={isP ? "#300000" : "#1745b0"} />
+                iconBg={isP ? "#DDE6FF" : "#e8eeff"} iconColor={isP ? "#0B0940" : "#04198c"} />
               <InfoField icon={Calendar} label="Tempat, Tgl Lahir" value={tglLahir}
-                iconBg="#D7263D" iconColor="#D7263D" />
+                iconBg="#0540F2" iconColor="#0540F2" />
               <InfoField icon={GraduationCap} label="Kelas" value={profil.kelas.nama}
-                iconBg="#EBC4C4" iconColor="#300000" />
+                iconBg="#DDE6FF" iconColor="#0B0940" />
               <InfoField icon={BookOpen} label="Jurusan" value={profil.jurusan}
-                iconBg="#EBC4C4" iconColor="#5E0000" />
+                iconBg="#DDE6FF" iconColor="#0D1240" />
               <InfoField icon={Users} label="Nama Orang Tua" value={profil.namaOrtu}
-                iconBg="#e3ecff" iconColor="#1745b0" />
+                iconBg="#e8eeff" iconColor="#04198c" />
               <InfoField icon={Hash} label="NIS" value={profil.nis}
-                iconBg="#E3ECFF" iconColor="#1745B0" />
+                iconBg="#E8EEFF" iconColor="#04198C" />
             </div>
           </SectionCard>
 
@@ -486,9 +486,9 @@ export default function SiswaProfilPage() {
           >
             <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <InfoField icon={Phone} label="No. HP" value={profil.noHp}
-                iconBg="#e3ecff" iconColor="#1745b0" />
+                iconBg="#e8eeff" iconColor="#04198c" />
               <InfoField icon={MapPin} label="Alamat Lengkap" value={formatAlamatLengkap(profil)}
-                iconBg="#D7263D" iconColor="#D7263D" />
+                iconBg="#0540F2" iconColor="#0540F2" />
             </div>
           </SectionCard>
         </div>

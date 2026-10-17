@@ -8,14 +8,14 @@ import {
 import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
 
-const REF_PRIMARY = "#D7263D";
-const REF_DANGER = "#5e0000";
+const REF_PRIMARY = "#0540F2";
+const REF_DANGER = "#0d1240";
 
 export const GRID_COLS = "28px 40px 2.0fr 1.8fr 1.1fr 1.1fr 1.8fr";
 
 export function SiswaTableHead() {
   return (
-    <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#300000" }}>
+    <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#0B0940" }}>
       <span />
       <span />
       <span className="text-[10px] font-bold uppercase tracking-wider text-white">Nama Siswa</span>
@@ -113,7 +113,7 @@ export function SiswaTableRow({
             whileTap={{ scale: 0.92 }}
             onClick={() => onImpersonate(siswa)}
             title="Pantau akun siswa"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#C3F84A] text-black shadow-sm transition-colors hover:brightness-95"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F2CB05] text-black shadow-sm transition-colors hover:brightness-95"
           >
             <ScanEye size={13} />
           </motion.button>

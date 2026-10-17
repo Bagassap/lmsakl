@@ -121,9 +121,9 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
     >
       <motion.div
         variants={item}
-        className="flex items-start gap-2.5 rounded-xl border border-[#D7263D]/15 bg-[#D7263D]/5 px-3.5 py-3"
+        className="flex items-start gap-2.5 rounded-xl border border-[#0540F2]/15 bg-[#0540F2]/5 px-3.5 py-3"
       >
-        <Sparkles size={16} className="mt-0.5 shrink-0 text-[#D7263D]" />
+        <Sparkles size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
         <p className="text-xs leading-relaxed text-black/65">
           {role === "SISWA"
             ? "Selamat datang! Untuk keamanan akun Anda, silakan buat password baru. Password default Anda adalah NIS Anda."
@@ -134,9 +134,9 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
       {bypassIdentityVerification ? (
         <motion.div
           variants={item}
-          className="flex items-start gap-2.5 rounded-xl border border-[#2962FF]/20 bg-[#2962FF]/5 px-3.5 py-3"
+          className="flex items-start gap-2.5 rounded-xl border border-[#056CF2]/20 bg-[#056CF2]/5 px-3.5 py-3"
         >
-          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#1745B0]" />
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#04198C]" />
           <p className="text-xs leading-relaxed text-black/65">
             Identitas Anda sudah diverifikasi oleh admin — langsung buat password baru di bawah ini.
           </p>
@@ -145,7 +145,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
         <>
           <motion.div
             variants={item}
-            className="flex items-start gap-2.5 rounded-xl border border-[#D7263D]/20 bg-[#D7263D]/5 px-3.5 py-3"
+            className="flex items-start gap-2.5 rounded-xl border border-[#0540F2]/20 bg-[#0540F2]/5 px-3.5 py-3"
           >
             <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#C22540]" />
             <p className="text-xs leading-relaxed text-black/65">
@@ -173,7 +173,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
                 value={identityConfirm}
                 onChange={(e) => setIdentityConfirm(e.target.value)}
                 placeholder={profileCompleted ? undefined : "Ketik persis sesuai data akun Anda"}
-                className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15"
+                className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#0540F2] focus:bg-white focus:ring-2 focus:ring-[#0540F2]/15"
               />
             </div>
             <p className="text-[11px] text-black/40">
@@ -187,7 +187,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
             <motion.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-start gap-2.5 rounded-xl border border-[#8B0000]/20 bg-[#8B0000]/5 px-3.5 py-3"
+              className="flex items-start gap-2.5 rounded-xl border border-[#04198C]/20 bg-[#04198C]/5 px-3.5 py-3"
             >
               <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#750000]" />
               <p className="text-xs leading-relaxed text-black/70">
@@ -220,7 +220,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
               value={values[key]}
               onChange={(e) => set(key, e.target.value)}
               placeholder={placeholder}
-              className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 pr-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15"
+              className="w-full rounded-xl border border-black/10 bg-black/3 px-4 py-3 pl-11 pr-11 text-sm text-black placeholder:text-black/35 outline-none transition-all focus:border-[#0540F2] focus:bg-white focus:ring-2 focus:ring-[#0540F2]/15"
             />
             <button
               type="button"
@@ -238,7 +238,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border-l-4 border-l-[#D7263D] bg-[#D7263D] px-3 py-2 text-sm font-medium text-white"
+          className="rounded-lg border-l-4 border-l-[#0540F2] bg-[#0540F2] px-3 py-2 text-sm font-medium text-white"
         >
           {error}
         </motion.p>
@@ -250,8 +250,8 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
         disabled={loading}
         whileHover={!loading ? { scale: 1.02 } : undefined}
         whileTap={!loading ? { scale: 0.98 } : undefined}
-        className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(215,38,61,0.55)] transition-all hover:shadow-[0_14px_40px_-8px_rgba(215,38,61,0.70)] hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-70"
-        style={{ background: "#D7263D" }}
+        className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(5,64,242,0.55)] transition-all hover:shadow-[0_14px_40px_-8px_rgba(5,64,242,0.70)] hover:brightness-90 disabled:cursor-not-allowed disabled:opacity-70"
+        style={{ background: "#0540F2" }}
       >
         {loading ? (
           <>

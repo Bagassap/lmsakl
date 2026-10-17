@@ -34,9 +34,9 @@ function MobileRow({ icon: Icon, label, value, href }: {
   );
 }
 
-const HEADER_GRADIENT = "#300000";
-const REF_PRIMARY = "#D7263D";
-const REF_SUCCESS = "#2962ff";
+const HEADER_GRADIENT = "#0B0940";
+const REF_PRIMARY = "#0540F2";
+const REF_SUCCESS = "#056cf2";
 
 function FieldItem({ icon: Icon, label, value, full, href }: {
   icon: React.ElementType; label: string; value: string | null | undefined; full?: boolean; href?: string | null;
@@ -154,7 +154,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-slate-700 dark:text-white">Kelengkapan Data {pct}%</p>
                     {missing.length === 0 ? (
-                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#1745B0] dark:text-[#6B93FF]">
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#04198C] dark:text-[#6B93FF]">
                         <CheckCircle2 size={11} /> Semua data sudah lengkap
                       </p>
                     ) : (
@@ -300,7 +300,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-slate-800 dark:text-white">Kelengkapan Data {pct}%</p>
                   {missing.length === 0 ? (
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#1745B0] dark:text-[#6B93FF]">
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#04198C] dark:text-[#6B93FF]">
                       <CheckCircle2 size={11} /> Semua data sudah lengkap
                     </p>
                   ) : (

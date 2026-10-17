@@ -34,16 +34,16 @@ interface DashboardData {
 }
 
 
-const P = "#D7263D";
-const R = "#300000";
-const G = "#2962FF";
+const P = "#0540F2";
+const R = "#0B0940";
+const G = "#056CF2";
 
 function Skeleton({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700/60 ${className}`} />;
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
-  UMUM: P, AKADEMIK: "#5E0000", EKSKUL: G, DARURAT: R,
+  UMUM: P, AKADEMIK: "#0D1240", EKSKUL: G, DARURAT: R,
 };
 const kColor = (k: string) => KATEGORI_COLOR[k] ?? P;
 
@@ -128,7 +128,7 @@ export default function GuruDashboardPage() {
 
   if (error) return (
     <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-      <AlertCircle size={40} className="text-[#A62E2E]" />
+      <AlertCircle size={40} className="text-[#056CF2]" />
       <p className="text-sm text-slate-500 dark:text-slate-400">{error}</p>
       <button onClick={load} className="flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white"
         style={{ backgroundColor: P }}>
@@ -154,7 +154,7 @@ export default function GuruDashboardPage() {
       validThru: "2024/2025",
       holder: user.nama,
       footerRightLabel: "Guru",
-      gradient: "#D7263D",
+      gradient: "#0540F2",
       onLime: false,
       icon: ClipboardCheck,
     },
@@ -166,7 +166,7 @@ export default function GuruDashboardPage() {
       validThru: "2024/2025",
       holder: user.nama,
       footerRightLabel: "Guru",
-      gradient: "#C3F84A",
+      gradient: "#F2CB05",
       onLime: true,
       icon: Users,
     },
@@ -178,7 +178,7 @@ export default function GuruDashboardPage() {
       validThru: "2024/2025",
       holder: user.nama,
       footerRightLabel: "Guru",
-      gradient: "#FF5722",
+      gradient: "#7C3AED",
       onLime: false,
       icon: GraduationCap,
     },
@@ -190,7 +190,7 @@ export default function GuruDashboardPage() {
       validThru: "2024/2025",
       holder: user.nama,
       footerRightLabel: "Guru",
-      gradient: "#2962FF",
+      gradient: "#056CF2",
       onLime: false,
       icon: Megaphone,
     },
@@ -239,7 +239,7 @@ export default function GuruDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D7263D" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#0540F2" }} />Total
               </span>
             </div>
           </div>
@@ -270,7 +270,7 @@ export default function GuruDashboardPage() {
                   transition={{ delay: 0.5 + i * 0.06 }}
                   className="flex items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/30">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                    style={{ background: "#5E0000" }}>
+                    style={{ background: "#0D1240" }}>
                     {k.nama.charAt(0)}
                   </div>
                   <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{k.nama}</p>
@@ -332,11 +332,11 @@ export default function GuruDashboardPage() {
 
       <div className="relative z-10 space-y-5 p-4">
 
-      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(215,38,61,0.35)] dark:bg-[#1c2434]">
+      <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(5,64,242,0.35)] dark:bg-[#1c2434]">
         <Link
           href="/guru/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-          style={{ background: `linear-gradient(135deg, ${P}, #9E1B2E)` }}
+          style={{ background: `linear-gradient(135deg, ${P}, #04198C)` }}
         >
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />
@@ -361,11 +361,11 @@ export default function GuruDashboardPage() {
 
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
-            { href: "/guru/materi", label: "Materi", icon: BookOpen, color: "#D7263D" },
-            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, color: "#C3F84A", dark: true },
-            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, color: "#2962FF" },
-            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: "#FF5722" },
-            { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, color: "#5E0000", badge: data.pengumuman.length },
+            { href: "/guru/materi", label: "Materi", icon: BookOpen, color: "#0540F2" },
+            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, color: "#F2CB05", dark: true },
+            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, color: "#056CF2" },
+            { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, color: "#7C3AED" },
+            { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, color: "#0D1240", badge: data.pengumuman.length },
           ].map((s, i) => (
             <motion.div key={s.href}
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
@@ -380,7 +380,7 @@ export default function GuruDashboardPage() {
                   }}>
                   <s.icon size={19} style={{ color: s.dark ? "#1c2434" : "#fff" }} />
                   {!!s.badge && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8B0000] px-1 text-[9px] font-bold text-white shadow-sm">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#04198C] px-1 text-[9px] font-bold text-white shadow-sm">
                       {s.badge}
                     </span>
                   )}
@@ -444,7 +444,7 @@ export default function GuruDashboardPage() {
             {kelasWali.map((k) => (
               <li key={k.id} className="flex items-center gap-3 px-5 py-3.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
-                  style={{ background: "#5E0000" }}>
+                  style={{ background: "#0D1240" }}>
                   {k.nama.charAt(0)}
                 </div>
                 <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{k.nama}</p>

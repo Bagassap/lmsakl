@@ -6,9 +6,9 @@ import { avatarColorFor, toTitleCase } from "@/components/data-siswa/shared";
 import type { LaporanAkhirRow } from "./laporan-akhir-types";
 
 const STATUS_CFG: Record<string, { label: string; bg: string; clr: string; icon: typeof Clock }> = {
-  TERKIRIM: { label: "Menunggu Review", bg: "#E3ECFF", clr: "#1745B0", icon: Clock },
-  DITERIMA: { label: "Diterima", bg: "#ECFCCB", clr: "#4D7C0F", icon: CheckCircle2 },
-  REVISI: { label: "Perlu Revisi", bg: "#F8D6DA", clr: "#9E1B2E", icon: AlertTriangle },
+  TERKIRIM: { label: "Menunggu Review", bg: "#E8EEFF", clr: "#04198C", icon: Clock },
+  DITERIMA: { label: "Diterima", bg: "#FEF3C7", clr: "#A16207", icon: CheckCircle2 },
+  REVISI: { label: "Perlu Revisi", bg: "#E0E8FF", clr: "#04198C", icon: AlertTriangle },
 };
 
 export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpen, mobileNative = false }: {
@@ -81,7 +81,7 @@ export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpe
                         {r.laporan ? (
                           <button onClick={() => onOpen(r)}
                             className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:brightness-105"
-                            style={{ background: "#D7263D" }}>
+                            style={{ background: "#0540F2" }}>
                             <Eye size={11} /> Lihat
                           </button>
                         ) : (
@@ -124,7 +124,7 @@ export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpe
                     {r.laporan ? (
                       <button onClick={() => onOpen(r)}
                         className="ml-[50px] flex w-fit items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm"
-                        style={{ background: "#D7263D" }}>
+                        style={{ background: "#0540F2" }}>
                         <Eye size={11} /> Lihat
                       </button>
                     ) : (

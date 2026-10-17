@@ -38,7 +38,7 @@ export function SubmisiSayaModal({
             style={{ maxHeight: "92vh" }}
             onClick={(e) => e.stopPropagation()}>
             <div className="relative px-6 py-5 overflow-hidden"
-              style={{ background: isDiterima ? "#C3F84A" : isRevisi ? "#D7263D" : "#1745B0" }}>
+              style={{ background: isDiterima ? "#F2CB05" : isRevisi ? "#0540F2" : "#04198C" }}>
               <div className={`pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full ${isDiterima ? "bg-black/5" : "bg-white/10"}`} />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -59,23 +59,23 @@ export function SubmisiSayaModal({
             </div>
             <div className="space-y-4 overflow-y-auto p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" style={{ maxHeight: "calc(92vh - 84px)" }}>
               {(tipe === "PILIHAN_GANDA" || tipe === "ESSAY" || tipe === "SPREADSHEET") && target.nilai !== null && (
-                <div className="flex items-center justify-between rounded-xl border border-[#F0A3AC] bg-[#FCF0F1] px-4 py-3 dark:border-[#D7263D]/30 dark:bg-[#D7263D]/10">
-                  <p className="text-sm font-bold text-[#9E1B2E] dark:text-[#E8677A]">Nilai Kamu</p>
-                  <p className="text-2xl font-black leading-none text-[#C22540] dark:text-[#E8677A]">{target.nilai}</p>
+                <div className="flex items-center justify-between rounded-xl border border-[#B0BFDF] bg-[#FCF0F1] px-4 py-3 dark:border-[#0540F2]/30 dark:bg-[#0540F2]/10">
+                  <p className="text-sm font-bold text-[#04198C] dark:text-[#2A6AFF]">Nilai Kamu</p>
+                  <p className="text-2xl font-black leading-none text-[#C22540] dark:text-[#2A6AFF]">{target.nilai}</p>
                 </div>
               )}
               {isDiterima && (
-                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F7FEE7] dark:bg-[#C3F84A]/10 border border-[#ECFCCB] dark:border-[#C3F84A]/20">
-                  <CheckCircle size={18} className="text-[#4D7C0F] shrink-0" />
-                  <p className="text-sm font-bold text-[#4D7C0F] dark:text-[#BEF264]">Tugas kamu telah diterima!</p>
+                <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F7FEE7] dark:bg-[#F2CB05]/10 border border-[#FEF3C7] dark:border-[#F2CB05]/20">
+                  <CheckCircle size={18} className="text-[#A16207] shrink-0" />
+                  <p className="text-sm font-bold text-[#A16207] dark:text-[#BEF264]">Tugas kamu telah diterima!</p>
                 </div>
               )}
               {isRevisi && (
-                <div className="rounded-xl border border-[#F0A3AC] dark:border-[#D7263D]/30 bg-[#FCF0F1] dark:bg-[#D7263D]/10 px-4 py-4">
+                <div className="rounded-xl border border-[#B0BFDF] dark:border-[#0540F2]/30 bg-[#FCF0F1] dark:bg-[#0540F2]/10 px-4 py-4">
                   <div className="flex items-start gap-2.5">
-                    <AlertCircle size={15} className="text-[#D7263D] mt-0.5 shrink-0" />
+                    <AlertCircle size={15} className="text-[#0540F2] mt-0.5 shrink-0" />
                     <div>
-                      <p className="text-xs font-bold text-[#9E1B2E] dark:text-[#E8677A] mb-1.5">Catatan dari Guru/Admin</p>
+                      <p className="text-xs font-bold text-[#04198C] dark:text-[#2A6AFF] mb-1.5">Catatan dari Guru/Admin</p>
                       <p className="text-sm text-[#7A1626] dark:text-[#E8828C] leading-relaxed whitespace-pre-line">
                         {target.pesanRevisi || "Silakan perbaiki tugas kamu dan kirim ulang."}
                       </p>
@@ -98,7 +98,7 @@ export function SubmisiSayaModal({
               {isSpreadsheet ? (
                 <button onClick={() => setViewSpreadsheet(true)}
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "#FF5722" }}>
+                  style={{ background: "#7C3AED" }}>
                   <Sheet size={14} /> Lihat Spreadsheet Terkirim
                 </button>
               ) : isSoalBased ? (
@@ -115,7 +115,7 @@ export function SubmisiSayaModal({
               {isRevisi && (
                 <button onClick={onKirimUlang}
                   className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-bold text-white"
-                  style={{ background: "#D7263D" }}>
+                  style={{ background: "#0540F2" }}>
                   <Send size={13} /> Kirim Ulang Tugas
                 </button>
               )}

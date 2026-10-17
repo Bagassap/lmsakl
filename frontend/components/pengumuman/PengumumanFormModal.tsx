@@ -22,11 +22,11 @@ export type PengumumanItem = {
 const KATEGORI_OPTIONS = ["Umum", "Akademik", "Magang", "Ujian", "Lainnya"];
 const PRIORITAS_OPTIONS = [
   { value: "NORMAL",   label: "Normal",   cls: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300" },
-  { value: "PENTING",  label: "Penting",  cls: "bg-[#F8D6DA] text-[#9E1B2E] dark:bg-[#5C1420]/40 dark:text-[#E8677A]" },
-  { value: "MENDESAK", label: "Mendesak", cls: "bg-[#EBC4C4] text-[#5E0000] dark:bg-[#300000]/40 dark:text-[#A62E2E]" },
+  { value: "PENTING",  label: "Penting",  cls: "bg-[#E0E8FF] text-[#04198C] dark:bg-[#5C1420]/40 dark:text-[#2A6AFF]" },
+  { value: "MENDESAK", label: "Mendesak", cls: "bg-[#DDE6FF] text-[#0D1240] dark:bg-[#0B0940]/40 dark:text-[#056CF2]" },
 ];
 
-const INPUT_CLS = "w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition-all focus:border-[#5E0000] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5E0000]/15 dark:border-slate-600 dark:bg-slate-700/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#8B0000] dark:focus:bg-slate-700";
+const INPUT_CLS = "w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition-all focus:border-[#0D1240] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D1240]/15 dark:border-slate-600 dark:bg-slate-700/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#04198C] dark:focus:bg-slate-700";
 
 export function PengumumanFormModal({
   open,
@@ -119,7 +119,7 @@ export function PengumumanFormModal({
           >
             <div
               className="relative flex items-center gap-3 overflow-hidden px-6 py-5"
-              style={{ background: "#5E0000" }}
+              style={{ background: "#0D1240" }}
             >
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
@@ -142,7 +142,7 @@ export function PengumumanFormModal({
             <form onSubmit={handleSubmit} className="space-y-4 p-6">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  Judul <span className="text-[#8B0000]">*</span>
+                  Judul <span className="text-[#04198C]">*</span>
                 </label>
                 <input
                   type="text"
@@ -174,7 +174,7 @@ export function PengumumanFormModal({
                         onClick={() => setPrioritas(p.value)}
                         className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-bold transition-all ${
                           prioritas === p.value
-                            ? `${p.cls} ring-2 ring-offset-1 ring-[#5E0000]`
+                            ? `${p.cls} ring-2 ring-offset-1 ring-[#0D1240]`
                             : "bg-gray-100 text-gray-500 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-400"
                         }`}
                       >
@@ -187,7 +187,7 @@ export function PengumumanFormModal({
 
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  Konten <span className="text-[#8B0000]">*</span>
+                  Konten <span className="text-[#04198C]">*</span>
                 </label>
                 <textarea
                   rows={6}
@@ -198,14 +198,14 @@ export function PengumumanFormModal({
                 />
               </div>
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:bg-[#5E0000]/5 dark:border-slate-600 dark:bg-slate-700/40 dark:hover:bg-[#300000]/20">
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:bg-[#0D1240]/5 dark:border-slate-600 dark:bg-slate-700/40 dark:hover:bg-[#0B0940]/20">
                 <input
                   type="checkbox"
                   checked={isPinned}
                   onChange={(e) => setIsPinned(e.target.checked)}
-                  className="h-4 w-4 accent-[#5E0000]"
+                  className="h-4 w-4 accent-[#0D1240]"
                 />
-                <Pin size={14} className="text-[#5E0000]" />
+                <Pin size={14} className="text-[#0D1240]" />
                 <div>
                   <p className="text-sm font-semibold text-gray-800 dark:text-slate-200">Sematkan pengumuman ini</p>
                   <p className="text-xs text-gray-400 dark:text-slate-500">Akan tampil di paling atas dengan penanda khusus</p>
@@ -213,7 +213,7 @@ export function PengumumanFormModal({
               </label>
 
               {error && (
-                <p className="rounded-xl bg-[#F7E8E8] px-4 py-2.5 text-sm text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">
+                <p className="rounded-xl bg-[#F0F4FF] px-4 py-2.5 text-sm text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">
                   {error}
                 </p>
               )}
@@ -230,7 +230,7 @@ export function PengumumanFormModal({
                   type="submit"
                   disabled={saving}
                   className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-md disabled:opacity-60"
-                  style={{ background: "#5E0000" }}
+                  style={{ background: "#0D1240" }}
                 >
                   {saving && <Loader2 size={14} className="animate-spin" />}
                   {saving ? "Menyimpan…" : isEdit ? "Simpan Perubahan" : "Publikasikan"}

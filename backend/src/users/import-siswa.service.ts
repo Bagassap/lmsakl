@@ -25,7 +25,7 @@ export class ImportSiswaService {
     const header = sheet.addRow(HEADER_ROW);
     header.eachCell((cell) => {
       cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD7263D' } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0540F2' } };
       cell.alignment = { vertical: 'middle', horizontal: 'center' };
     });
     sheet.addRow([1, 'Contoh Nama Siswa', '260401999', 'X AKL 1', JURUSAN_VALID[0], new Date().getFullYear(), 'Laki-laki']);

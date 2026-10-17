@@ -11,7 +11,7 @@ const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 export function KehadiranAreaChart({ data }: PropsType) {
   const options: ApexOptions = {
     legend: { show: false },
-    colors: ["#2962FF", "#9E1B2E"],
+    colors: ["#056CF2", "#04198C"],
     chart: {
       type: "line",
       toolbar: { show: false },

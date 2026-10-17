@@ -5,10 +5,10 @@ import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
 const THEMES: { from: string; to: string; onLime: boolean }[] = [
-  { from: "#D7263D", to: "#9E1B2E", onLime: false }, // merah (brand)
-  { from: "#C3F84A", to: "#8FCB1F", onLime: true },  // lime
-  { from: "#FF5722", to: "#C23D0F", onLime: false }, // oren
-  { from: "#2962FF", to: "#1745B0", onLime: false }, // biru
+  { from: "#0540F2", to: "#04198C", onLime: false }, // merah (brand)
+  { from: "#F2CB05", to: "#8FCB1F", onLime: true },  // lime
+  { from: "#7C3AED", to: "#C23D0F", onLime: false }, // oren
+  { from: "#056CF2", to: "#04198C", onLime: false }, // biru
 ];
 
 function useCountUp(target: number, duration = 1200) {

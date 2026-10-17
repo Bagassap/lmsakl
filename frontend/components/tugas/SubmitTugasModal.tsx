@@ -10,8 +10,8 @@ function LampiranGuru({ tugas }: { tugas: TugasItem }) {
   if (!tugas.fileUrl) return null;
   return (
     <a href={tugas.fileUrl} target="_blank" rel="noopener noreferrer"
-      className="mb-4 flex shrink-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-[#93B4FF] hover:bg-[#EEF3FF] dark:border-slate-600 dark:bg-slate-700/40 dark:text-slate-200 dark:hover:bg-slate-700">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF3FF] text-[#2962FF] dark:bg-[#1745B0]/30 dark:text-[#6B93FF]">
+      className="mb-4 flex shrink-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-[#93B4FF] hover:bg-[#EEF1FF] dark:border-slate-600 dark:bg-slate-700/40 dark:text-slate-200 dark:hover:bg-slate-700">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF1FF] text-[#056CF2] dark:bg-[#04198C]/30 dark:text-[#6B93FF]">
         <Download size={14} />
       </span>
       <span className="min-w-0 flex-1 truncate">
@@ -54,7 +54,7 @@ function SubmitFileModal({
         className="w-full max-w-md overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-2xl"
         style={{ maxHeight: "92vh" }}
         onClick={(e) => e.stopPropagation()}>
-        <div className="relative px-6 py-5 overflow-hidden" style={{ background: "#2962FF" }}>
+        <div className="relative px-6 py-5 overflow-hidden" style={{ background: "#056CF2" }}>
           <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ function SubmitFileModal({
               onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
             {file ? (
               <div className="flex items-center justify-center gap-2 text-sm text-slate-700 dark:text-slate-200">
-                <FileIcon size={16} className="text-[#2962FF]" /><span className="font-medium">{file.name}</span>
+                <FileIcon size={16} className="text-[#056CF2]" /><span className="font-medium">{file.name}</span>
               </div>
             ) : (
               <div><Upload size={26} className="mx-auto text-slate-300 mb-2" /><p className="text-sm text-slate-500">Klik untuk upload PDF/PPT/DOC/ZIP/RAR jawaban (maks. 100MB)</p></div>
@@ -106,7 +106,7 @@ function SubmitFileModal({
             </button>
             <button type="submit" disabled={saving || !file}
               className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60 flex items-center justify-center gap-2"
-              style={{ background: "#2962FF" }}>
+              style={{ background: "#056CF2" }}>
               {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kumpulkan</>}
             </button>
           </div>
@@ -133,7 +133,7 @@ function SubmitSoalModal({
   });
   const [catatan, setCatatan] = useState("");
   const [saving, setSaving] = useState(false);
-  const warna = isPg ? "#D7263D" : "#1745B0";
+  const warna = isPg ? "#0540F2" : "#04198C";
 
   async function submit() {
     setSaving(true);
@@ -199,10 +199,10 @@ function SubmitSoalModal({
                           <button key={huruf} type="button"
                             onClick={() => setJawaban((prev) => ({ ...prev, [s.id]: huruf }))}
                             className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm transition-all ${
-                              active ? "border-[#E8677A] bg-[#FCF0F1] dark:bg-[#5C1420]/20" : "border-slate-200 hover:border-[#F0A3AC] dark:border-slate-600"
+                              active ? "border-[#2A6AFF] bg-[#FCF0F1] dark:bg-[#5C1420]/20" : "border-slate-200 hover:border-[#B0BFDF] dark:border-slate-600"
                             }`}>
                             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                              active ? "bg-[#D7263D] text-white" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
+                              active ? "bg-[#0540F2] text-white" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
                             }`}>{huruf}</span>
                             <span className="text-slate-700 dark:text-slate-200">{teks}</span>
                           </button>

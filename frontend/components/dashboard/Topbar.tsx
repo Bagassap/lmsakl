@@ -115,10 +115,10 @@ const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
 };
 
 const NOTIF_STYLE: Record<NotifType, { bg: string; color: string }> = {
-  info:    { bg: "#E3ECFF", color: "#1745B0" },
-  success: { bg: "#FAFAED", color: "#B8B84A" },
-  warning: { bg: "#F8D6DA", color: "#D7263D" },
-  error:   { bg: "#EBC4C4", color: "#300000" },
+  info:    { bg: "#E8EEFF", color: "#04198C" },
+  success: { bg: "#FEF3C7", color: "#D97706" },
+  warning: { bg: "#E0E8FF", color: "#0540F2" },
+  error:   { bg: "#DDE6FF", color: "#0B0940" },
 };
 
 const NOTIF_ICON: Record<NotifType, React.ComponentType<{ size?: number; style?: React.CSSProperties }>> = {
@@ -392,7 +392,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             >
               <Clock size={16} />
               {pendingResetCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#8B0000] text-[8px] font-bold text-white ring-2 ring-white dark:ring-slate-900">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#04198C] text-[8px] font-bold text-white ring-2 ring-white dark:ring-slate-900">
                   {pendingResetCount > 9 ? "9+" : pendingResetCount}
                 </span>
               )}
@@ -410,7 +410,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             >
               <Bell size={16} />
               {unreadCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#8B0000] text-[8px] font-bold text-white ring-2 ring-white dark:ring-slate-900">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#04198C] text-[8px] font-bold text-white ring-2 ring-white dark:ring-slate-900">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
@@ -461,7 +461,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                           key={n.id}
                           onClick={() => handleNotifClick(n)}
                           className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-gray-50 dark:hover:bg-slate-700/50 ${
-                            !n.isRead ? "bg-[#F7E8E8]/40 dark:bg-[#300000]/10" : ""
+                            !n.isRead ? "bg-[#F0F4FF]/40 dark:bg-[#0B0940]/10" : ""
                           }`}
                         >
                           <div
@@ -508,7 +508,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                 src={user.fotoProfil}
                 nama={user.nama}
                 sizePx={28}
-                fallbackBg="#D7263D"
+                fallbackBg="#0540F2"
                 textClassName="text-[11px] font-bold"
               />
               <span className={`hidden text-sm font-medium sm:block ${redHeader ? "text-white lg:text-gray-700 lg:dark:text-slate-200" : "text-gray-700 dark:text-slate-200"}`}>
@@ -576,7 +576,7 @@ export function Topbar({ user }: { user: UserPayload }) {
 
                   <button
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-[#8B0000] transition-colors hover:bg-[#F7E8E8] dark:hover:bg-[#300000]/20"
+                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-[#04198C] transition-colors hover:bg-[#F0F4FF] dark:hover:bg-[#0B0940]/20"
                   >
                     <LogOut size={14} />
                     Keluar
@@ -647,7 +647,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                         onClick={() => { setSearchOpen(false); router.push(item.href); }}
                         onMouseEnter={() => setSelectedIdx(i)}
                         className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-gray-50 dark:hover:bg-slate-700/50"
-                        style={isSelected ? { backgroundColor: "rgba(215,38,61,0.1)" } : {}}
+                        style={isSelected ? { backgroundColor: "rgba(5,64,242,0.1)" } : {}}
                       >
                         <div
                           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
@@ -663,7 +663,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                         <div className="min-w-0 flex-1">
                           <p
                             className="text-sm font-medium"
-                            style={{ color: isSelected ? "#D7263D" : undefined }}
+                            style={{ color: isSelected ? "#0540F2" : undefined }}
                           >
                             {item.label}
                           </p>

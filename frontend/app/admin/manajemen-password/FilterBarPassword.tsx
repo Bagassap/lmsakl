@@ -89,18 +89,18 @@ export function FilterBarPassword({
       </div>
 
       {wali && (
-        <div className="relative mt-4 flex items-center justify-between gap-2 rounded-2xl border border-[#EBC4C4] bg-[#F7E8E8]/50 p-3 dark:border-[#300000]/30 dark:bg-[#300000]/10">
+        <div className="relative mt-4 flex items-center justify-between gap-2 rounded-2xl border border-[#DDE6FF] bg-[#F0F4FF]/50 p-3 dark:border-[#0B0940]/30 dark:bg-[#0B0940]/10">
           <div className="flex min-w-0 items-center gap-2.5">
-            <Avatar src={wali.fotoProfil} nama={wali.nama} sizePx={34} fallbackBg="#5E0000" textClassName="text-xs font-bold" />
+            <Avatar src={wali.fotoProfil} nama={wali.nama} sizePx={34} fallbackBg="#0D1240" textClassName="text-xs font-bold" />
             <div className="min-w-0">
-              <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#750000] dark:text-[#A62E2E]">
+              <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#750000] dark:text-[#056CF2]">
                 <UserCheck size={11} /> Wali Kelas
               </p>
               <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{wali.nama}</p>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${wali.mustChangePassword ? "bg-[#8B0000] text-white" : "bg-[#2962FF] text-white"}`}>
+            <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold ${wali.mustChangePassword ? "bg-[#04198C] text-white" : "bg-[#056CF2] text-white"}`}>
               {wali.mustChangePassword ? "Belum Ganti" : "Sudah Ganti"}
             </span>
             <button onClick={onResetWali}
@@ -127,7 +127,7 @@ export function FilterBarPassword({
                 <motion.span
                   layoutId="password-status-pill-active"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#2962FF] shadow-sm"
+                  className="absolute inset-0 rounded-full bg-[#056CF2] shadow-sm"
                 />
               )}
               <span className={`relative flex items-center gap-1.5 transition-colors ${active ? "text-white" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"}`}>

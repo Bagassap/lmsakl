@@ -55,10 +55,10 @@ function wibInputToIso(value: string) {
 }
 
 const TIPE_OPTIONS: { value: TugasTipe; label: string; icon: typeof Send; gradient: string; onLight?: boolean; desc: string }[] = [
-  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#D7263D", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
-  { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#300000", desc: "Siswa memilih jawaban A–D untuk tiap soal." },
-  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#B8B84A", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
-  { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#FF5722", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
+  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#0540F2", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
+  { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#0B0940", desc: "Siswa memilih jawaban A–D untuk tiap soal." },
+  { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#D97706", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
+  { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#7C3AED", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
 ];
 
 export function TugasFormModal({
@@ -321,7 +321,7 @@ export function TugasFormModal({
             <form onSubmit={handleSubmit} className="flex-1 space-y-4 overflow-y-auto p-6">
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  Mata Pelajaran <span className="text-[#8B0000]">*</span>
+                  Mata Pelajaran <span className="text-[#04198C]">*</span>
                 </label>
                 {mapelOptions ? (
                   <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_CLS}>
@@ -372,14 +372,14 @@ export function TugasFormModal({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                    Judul Tugas <span className="text-[#8B0000]">*</span>
+                    Judul Tugas <span className="text-[#04198C]">*</span>
                   </label>
                   <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)}
                     placeholder="Contoh: Membuat Landing Page" className={INPUT_CLS} />
                 </div>
                 <div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-slate-300">
-                    <CalendarClock size={12} /> Deadline <span className="text-[#8B0000]">*</span>
+                    <CalendarClock size={12} /> Deadline <span className="text-[#04198C]">*</span>
                   </label>
                   
                   <button type="button" onClick={openDeadlinePicker}
@@ -469,13 +469,13 @@ export function TugasFormModal({
                   <div className="mb-3 flex gap-1.5">
                     <button type="button" onClick={() => setSpreadsheetMode("SAMA")}
                       className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                        spreadsheetMode === "SAMA" ? "bg-[#FF5722] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
+                        spreadsheetMode === "SAMA" ? "bg-[#7C3AED] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
                       }`}>
                       Sama untuk Semua
                     </button>
                     <button type="button" onClick={() => setSpreadsheetMode("PER_SISWA")}
                       className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
-                        spreadsheetMode === "PER_SISWA" ? "bg-[#FF5722] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
+                        spreadsheetMode === "PER_SISWA" ? "bg-[#7C3AED] text-white" : "bg-gray-100 text-gray-500 dark:bg-slate-700 dark:text-slate-400"
                       }`}>
                       Beda per Siswa
                     </button>
@@ -488,12 +488,12 @@ export function TugasFormModal({
                           placeholder="Tempel link Google Sheets (harus dibagikan: Siapa saja yang memiliki link)"
                           className={INPUT_CLS + " sm:flex-1"} />
                         <button type="button" onClick={handleImportLink} disabled={importing || !importLinkUrl.trim()}
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#FF5722] px-4 py-2.5 text-xs font-bold text-white shadow-sm disabled:opacity-60">
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2.5 text-xs font-bold text-white shadow-sm disabled:opacity-60">
                           {importing ? <Loader2 size={14} className="animate-spin" /> : <Sheet size={14} />}
                           {importing ? "Mengimpor..." : "Impor dari Link"}
                         </button>
                       </div>
-                      {importError && <p className="mb-2 text-[11px] font-semibold text-[#8B0000]">{importError}</p>}
+                      {importError && <p className="mb-2 text-[11px] font-semibold text-[#04198C]">{importError}</p>}
                       <div className="h-[420px]">
                         <UniverSpreadsheet key={spreadsheetKey} ref={spreadsheetRef} initialSnapshot={starterSpreadsheet} />
                       </div>
@@ -530,7 +530,7 @@ export function TugasFormModal({
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <label className="block text-xs font-bold text-gray-700 dark:text-slate-300">
-                      Daftar Soal <span className="text-[#8B0000]">*</span>
+                      Daftar Soal <span className="text-[#04198C]">*</span>
                     </label>
                     <button type="button" onClick={addSoal}
                       className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm">
@@ -544,7 +544,7 @@ export function TugasFormModal({
                           <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400">Soal {idx + 1}</span>
                           {soalList.length > 1 && (
                             <button type="button" onClick={() => removeSoal(idx)}
-                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#A62E2E] hover:bg-[#F7E8E8] dark:hover:bg-[#300000]/20">
+                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#056CF2] hover:bg-[#F0F4FF] dark:hover:bg-[#0B0940]/20">
                               <Trash2 size={13} />
                             </button>
                           )}
@@ -554,7 +554,7 @@ export function TugasFormModal({
                         {tipe === "PILIHAN_GANDA" && (
                           <div>
                             <label className="mb-1.5 block text-[11px] font-bold text-gray-500 dark:text-slate-400">
-                              Pilihan Jawaban <span className="text-[#8B0000]">*</span>{" "}
+                              Pilihan Jawaban <span className="text-[#04198C]">*</span>{" "}
                               <span className="font-normal text-gray-400">(klik lingkaran di samping pilihan untuk menandai jawaban yang benar)</span>
                             </label>
                             <div className="space-y-1.5">
@@ -565,7 +565,7 @@ export function TugasFormModal({
                                     <button type="button" onClick={() => updateSoal(idx, { jawabanBenar: huruf })}
                                       title="Tandai sebagai jawaban benar"
                                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-all ${
-                                        isKey ? "border-[#2962FF] bg-[#2962FF] text-white" : "border-gray-300 bg-white text-gray-400 hover:border-[#6B93FF] dark:bg-slate-700 dark:border-slate-600"
+                                        isKey ? "border-[#056CF2] bg-[#056CF2] text-white" : "border-gray-300 bg-white text-gray-400 hover:border-[#6B93FF] dark:bg-slate-700 dark:border-slate-600"
                                       }`}>
                                       {isKey ? <CheckCircle2 size={15} /> : huruf}
                                     </button>
@@ -573,15 +573,15 @@ export function TugasFormModal({
                                       onChange={(e) => updateSoal(idx, { [`pilihan${huruf}`]: e.target.value } as Partial<SoalDraft>)}
                                       placeholder={`Pilihan ${huruf}`}
                                       className={`w-full rounded-lg border bg-white px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-primary dark:bg-slate-800 dark:text-slate-100 ${
-                                        isKey ? "border-[#93B4FF] dark:border-[#1745B0]" : "border-gray-200 dark:border-slate-600"
+                                        isKey ? "border-[#93B4FF] dark:border-[#04198C]" : "border-gray-200 dark:border-slate-600"
                                       }`} />
-                                    {isKey && <span className="shrink-0 text-[10px] font-bold text-[#2962FF]">Jawaban Benar</span>}
+                                    {isKey && <span className="shrink-0 text-[10px] font-bold text-[#056CF2]">Jawaban Benar</span>}
                                   </div>
                                 );
                               })}
                             </div>
                             {s.pertanyaan.trim() && !s.jawabanBenar ? (
-                              <p className="mt-1.5 pl-9 text-[10px] font-bold text-[#8B0000]">⚠ Belum ada jawaban benar yang ditandai untuk soal ini</p>
+                              <p className="mt-1.5 pl-9 text-[10px] font-bold text-[#04198C]">⚠ Belum ada jawaban benar yang ditandai untuk soal ini</p>
                             ) : (
                               <p className="mt-1.5 pl-9 text-[10px] text-gray-400">Klik lingkaran huruf untuk menandai jawaban benar</p>
                             )}
@@ -590,16 +590,16 @@ export function TugasFormModal({
                         {tipe === "ESSAY" && (
                           <div>
                             <label className="mb-1 block text-[11px] font-bold text-gray-500 dark:text-slate-400">
-                              Kunci Jawaban <span className="text-[#8B0000]">*</span>{" "}
+                              Kunci Jawaban <span className="text-[#04198C]">*</span>{" "}
                               <span className="font-normal text-gray-400">(acuan untuk kamu cocokkan saat menilai, tidak dikirim ke siswa)</span>
                             </label>
                             <textarea rows={2} value={s.jawabanBenar} onChange={(e) => updateSoal(idx, { jawabanBenar: e.target.value })}
                               placeholder="Tulis jawaban ideal / poin kunci yang harus ada..."
-                              className={`w-full resize-none rounded-lg border bg-[#EEF3FF]/50 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#6B93FF] dark:bg-[#1745B0]/10 dark:text-slate-100 ${
-                                s.pertanyaan.trim() && !s.jawabanBenar.trim() ? "border-[#C25858] dark:border-[#470000]" : "border-[#93B4FF] dark:border-[#1745B0]"
+                              className={`w-full resize-none rounded-lg border bg-[#EEF1FF]/50 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#6B93FF] dark:bg-[#04198C]/10 dark:text-slate-100 ${
+                                s.pertanyaan.trim() && !s.jawabanBenar.trim() ? "border-[#2A6AFF] dark:border-[#0D1240]" : "border-[#93B4FF] dark:border-[#04198C]"
                               }`} />
                             {s.pertanyaan.trim() && !s.jawabanBenar.trim() && (
-                              <p className="mt-1.5 text-[10px] font-bold text-[#8B0000]">⚠ Belum ada kunci jawaban untuk soal ini</p>
+                              <p className="mt-1.5 text-[10px] font-bold text-[#04198C]">⚠ Belum ada kunci jawaban untuk soal ini</p>
                             )}
                           </div>
                         )}
@@ -610,7 +610,7 @@ export function TugasFormModal({
               )}
 
               {error && (
-                <p className="rounded-xl bg-[#F7E8E8] px-4 py-2.5 text-sm text-[#750000] dark:bg-[#300000]/30 dark:text-[#A62E2E]">{error}</p>
+                <p className="rounded-xl bg-[#F0F4FF] px-4 py-2.5 text-sm text-[#750000] dark:bg-[#0B0940]/30 dark:text-[#056CF2]">{error}</p>
               )}
             </form>
 

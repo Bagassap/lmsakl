@@ -93,7 +93,7 @@ export function PenempatanTable({
                       <td className="whitespace-nowrap px-4 py-3">
                         {canManage ? (
                           <select value={p.status} disabled={busy} onChange={(e) => onUbahStatus?.(p, e.target.value as StatusPenempatan)}
-                            className="rounded-lg border-0 px-2.5 py-1 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#D7263D]/30"
+                            className="rounded-lg border-0 px-2.5 py-1 text-[11px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0540F2]/30"
                             style={{ backgroundColor: cfg.bg, color: cfg.clr }}>
                             <option value="AKTIF">Aktif</option>
                             <option value="SELESAI">Selesai</option>
@@ -110,7 +110,7 @@ export function PenempatanTable({
                           <div className="flex items-center gap-1.5">
                             {onEdit && (
                               <button onClick={() => onEdit(p)} disabled={busy}
-                                className="flex items-center gap-1 rounded-lg bg-[#F7E8E8] px-2.5 py-1.5 text-xs font-bold text-[#8B0000] shadow-sm transition-colors hover:bg-[#EBC4C4] disabled:opacity-40 dark:bg-[#300000]/20">
+                                className="flex items-center gap-1 rounded-lg bg-[#F0F4FF] px-2.5 py-1.5 text-xs font-bold text-[#04198C] shadow-sm transition-colors hover:bg-[#DDE6FF] disabled:opacity-40 dark:bg-[#0B0940]/20">
                                 <Pencil size={12} /> Edit
                               </button>
                             )}
@@ -144,7 +144,7 @@ export function PenempatanTable({
                       </div>
                       {canManage ? (
                         <select value={p.status} disabled={busy} onChange={(e) => onUbahStatus?.(p, e.target.value as StatusPenempatan)}
-                          className="shrink-0 rounded-lg border-0 px-2 py-1 text-[10px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#D7263D]/30"
+                          className="shrink-0 rounded-lg border-0 px-2 py-1 text-[10px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#0540F2]/30"
                           style={{ backgroundColor: cfg.bg, color: cfg.clr }}>
                           <option value="AKTIF">Aktif</option>
                           <option value="SELESAI">Selesai</option>
@@ -169,7 +169,7 @@ export function PenempatanTable({
                       <div className="flex items-center gap-1.5 pl-[50px]">
                         {onEdit && (
                           <button onClick={() => onEdit(p)} disabled={busy}
-                            className="flex items-center gap-1 rounded-lg bg-[#F7E8E8] px-2.5 py-1.5 text-xs font-bold text-[#8B0000] shadow-sm transition-colors hover:bg-[#EBC4C4] disabled:opacity-40 dark:bg-[#300000]/20">
+                            className="flex items-center gap-1 rounded-lg bg-[#F0F4FF] px-2.5 py-1.5 text-xs font-bold text-[#04198C] shadow-sm transition-colors hover:bg-[#DDE6FF] disabled:opacity-40 dark:bg-[#0B0940]/20">
                             <Pencil size={12} /> Edit
                           </button>
                         )}

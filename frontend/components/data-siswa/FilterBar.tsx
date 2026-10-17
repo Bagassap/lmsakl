@@ -4,8 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Search, X, Users, Mars, Venus, Filter, Sparkles, School, ChevronDown } from "lucide-react";
 import { kelasShort, type SiswaCardData, type KelasRef } from "./shared";
 
-const REF_PRIMARY = "#D7263D";
-const REF_FEMALE = "#5e0000";
+const REF_PRIMARY = "#0540F2";
+const REF_FEMALE = "#0d1240";
 
 const GENDER_PILLS = [
   { value: "" as const, label: "Semua", icon: Users, color: "#64748B" },
@@ -61,7 +61,7 @@ export function FilterBar({
               <select
                 value={selectedKelasId}
                 onChange={(e) => onSelectKelas(e.target.value)}
-                className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#D7263D] focus:outline-none focus:ring-2 focus:ring-[#D7263D]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 transition-all focus:border-[#0540F2] focus:outline-none focus:ring-2 focus:ring-[#0540F2]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 {kelasList.map((k) => <option key={k.id} value={k.id}>{kelasShort(k.nama)}</option>)}
               </select>
@@ -81,7 +81,7 @@ export function FilterBar({
                 value={search}
                 onChange={(e) => onSearch(e.target.value)}
                 placeholder="Cari nama atau NIS…"
-                className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#D7263D] focus:outline-none focus:ring-2 focus:ring-[#D7263D]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
+                className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 transition-all focus:border-[#0540F2] focus:outline-none focus:ring-2 focus:ring-[#0540F2]/12 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:placeholder:text-slate-500"
               />
               <AnimatePresence>
                 {search && (
@@ -215,7 +215,7 @@ export function FilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="text-xs font-semibold text-slate-400 transition-colors hover:text-[#8B0000] dark:text-slate-500"
+            className="text-xs font-semibold text-slate-400 transition-colors hover:text-[#04198C] dark:text-slate-500"
           >
             Clear all
           </button>

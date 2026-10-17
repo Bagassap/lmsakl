@@ -68,8 +68,8 @@ export function PermintaanPasswordCard({
       <div className="mb-3 flex items-center gap-2.5">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
           style={{
-            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D",
-            boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
+            background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2",
+            boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
           }}>
           <Inbox size={18} />
         </span>
@@ -81,7 +81,7 @@ export function PermintaanPasswordCard({
 
       <div className="grid grid-cols-2 gap-2.5">
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#8B00001A", color: "#8B0000" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#04198C1A", color: "#04198C" }}>
             <Clock size={15} />
           </span>
           <div className="min-w-0">
@@ -90,7 +90,7 @@ export function PermintaanPasswordCard({
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#4D7C0F1A", color: "#4D7C0F" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "#A162071A", color: "#A16207" }}>
             <CheckCircle2 size={15} />
           </span>
           <div className="min-w-0">
@@ -112,13 +112,13 @@ export function PermintaanPasswordCard({
           </div>
         ) : (
           pending.map((r) => (
-            <div key={r.id} className="rounded-xl border-l-4 border-[#E8677A] bg-[#FCF0F1]/50 p-2.5 dark:bg-[#5C1420]/10">
+            <div key={r.id} className="rounded-xl border-l-4 border-[#2A6AFF] bg-[#FCF0F1]/50 p-2.5 dark:bg-[#5C1420]/10">
               <div className="flex items-start gap-2">
                 <Avatar
                   src={r.user?.fotoProfil}
                   nama={r.namaPengaju}
                   sizePx={30}
-                  fallbackBg={r.user ? (r.user.role === "SISWA" ? "#2962FF" : "#5E0000") : "linear-gradient(135deg,#94a3b8,#64748b)"}
+                  fallbackBg={r.user ? (r.user.role === "SISWA" ? "#056CF2" : "#0D1240") : "linear-gradient(135deg,#94a3b8,#64748b)"}
                   textClassName="text-[10px] font-bold"
                 />
                 <div className="min-w-0 flex-1">

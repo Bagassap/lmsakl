@@ -91,13 +91,13 @@ export function formatAlamatLengkap(s: AlamatFields): string {
 }
 
 export const AVATAR_PALETTE = [
-  "#300000", // charcoal gelap
-  "#5e0000", // charcoal
-  "#d7263d", // oren
-  "#2962ff", // powder blue
-  "#1745b0", // powder blue gelap
+  "#0B0940", // charcoal gelap
+  "#0d1240", // charcoal
+  "#0540f2", // oren
+  "#056cf2", // powder blue
+  "#04198c", // powder blue gelap
   "#9c9776", // platinum gelap
-  "#8b0000", // charcoal muted
+  "#04198c", // charcoal muted
   "#93b4ff", // powder blue terang
 ] as const;
 

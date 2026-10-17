@@ -19,9 +19,9 @@ function printSlip(opts: { nama: string; loginId?: string; password: string }) {
   }).format(new Date()) + " WIB";
   w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Slip Password — ${opts.nama}</title>
     <style>
-      body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:24px;color:#300000;}
+      body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:24px;color:#0B0940;}
       .card{border:2px dashed #cbd5e1;border-radius:16px;padding:20px;max-width:340px;margin:0 auto;}
-      h1{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#D7263D;margin:0 0 4px;}
+      h1{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#0540F2;margin:0 0 4px;}
       .nama{font-size:18px;font-weight:800;margin:0 0 16px;}
       .row{margin-bottom:12px;}
       .label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:700;}
@@ -114,7 +114,7 @@ export function ResetPasswordModal({
           exit={{ scale: 0.95, opacity: 0, y: 24 }} transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}>
           {successPassword ? (
             <>
-              <div className="relative overflow-hidden px-6 py-5" style={{ background: "#4D7C0F" }}>
+              <div className="relative overflow-hidden px-6 py-5" style={{ background: "#A16207" }}>
                 <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
                 <div className="relative flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -133,9 +133,9 @@ export function ResetPasswordModal({
                 </div>
               </div>
               <div className="space-y-4 px-5 py-5">
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#E3ECFF] bg-[#EEF3FF] px-3.5 py-3 dark:border-[#1745B0]/30 dark:bg-[#1745B0]/10">
-                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#1745B0]" />
-                  <p className="text-xs leading-relaxed text-[#1745B0] dark:text-[#6B93FF]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
+                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#04198C]" />
+                  <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                     Ini satu-satunya kesempatan melihat password ini di layar — setelah ditutup, sistem hanya
                     menyimpan hash-nya dan tidak bisa ditampilkan ulang. Salin atau catat sekarang.
                   </p>
@@ -150,14 +150,14 @@ export function ResetPasswordModal({
                   )}
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Password Baru</p>
-                    <p className="font-mono text-lg font-extrabold tracking-wide text-[#4D7C0F] dark:text-[#8FCB1F]">{successPassword}</p>
+                    <p className="font-mono text-lg font-extrabold tracking-wide text-[#A16207] dark:text-[#8FCB1F]">{successPassword}</p>
                   </div>
                 </div>
 
                 <div className="flex gap-2">
                   <button type="button" onClick={handleCopy}
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
-                    {copied ? <CheckCheck size={15} className="text-[#4D7C0F]" /> : <Copy size={15} />}
+                    {copied ? <CheckCheck size={15} className="text-[#A16207]" /> : <Copy size={15} />}
                     {copied ? "Tersalin" : "Salin"}
                   </button>
                   <button type="button" onClick={() => printSlip({ nama: userName, loginId: effectiveLoginId, password: successPassword })}
@@ -170,7 +170,7 @@ export function ResetPasswordModal({
                 <motion.button type="button" onClick={onClose}
                   whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                   className="flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-white shadow-md"
-                  style={{ backgroundColor: "#4D7C0F" }}>
+                  style={{ backgroundColor: "#A16207" }}>
                   Selesai
                 </motion.button>
               </div>
@@ -178,7 +178,7 @@ export function ResetPasswordModal({
           ) : (
           <>
           <div className="relative overflow-hidden px-6 py-5"
-            style={{ background: "#D7263D" }}>
+            style={{ background: "#0540F2" }}>
             <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
             <div className="relative flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -199,25 +199,25 @@ export function ResetPasswordModal({
           <div className="space-y-4 px-5 py-5">
             {resetToNis && (
               alreadyChanged ? (
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#E3ECFF] bg-[#EEF3FF] px-3.5 py-3 dark:border-[#1745B0]/30 dark:bg-[#1745B0]/10">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#2962FF]" />
-                  <p className="text-xs leading-relaxed text-[#1745B0] dark:text-[#6B93FF]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#056CF2]" />
+                  <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                     <strong>Siswa ini sudah mengganti password sendiri.</strong>
                   </p>
                 </div>
               ) : (
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#F8D6DA] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
-                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#D7263D]" />
-                  <p className="text-xs leading-relaxed text-[#9E1B2E] dark:text-[#E8677A]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#E0E8FF] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
+                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
+                  <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#2A6AFF]">
                     <strong>Siswa ini belum mengganti password</strong> (masih menggunakan NIS).
                   </p>
                 </div>
               )
             )}
 
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#F8D6DA] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
-              <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#D7263D]" />
-              <p className="text-xs leading-relaxed text-[#9E1B2E] dark:text-[#E8677A]">
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#E0E8FF] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
+              <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
+              <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#2A6AFF]">
                 {resetToNis
                   ? (alreadyChanged
                       ? <>Siswa sudah memiliki password sendiri. Reset akan mengembalikan password ke <strong>NIS siswa ({nis})</strong> dan siswa akan diminta membuat password baru lagi saat login berikutnya.</>
@@ -278,7 +278,7 @@ export function ResetPasswordModal({
                 di sistem belum akurat sehingga siswa tidak bisa lolos verifikasi sendiri.
               </span>
             </label>
-            {error && <p className="text-xs text-[#8B0000]">{error}</p>}
+            {error && <p className="text-xs text-[#04198C]">{error}</p>}
           </div>
           <div className="flex items-center justify-end gap-2 border-t border-gray-100 px-5 py-4 dark:border-slate-800">
             <button type="button" onClick={onClose}
@@ -286,9 +286,9 @@ export function ResetPasswordModal({
               Batal
             </button>
             <motion.button type="button" onClick={handleReset} disabled={saving}
-              whileHover={{ scale: 1.03, boxShadow: "0 8px 24px #D7263D55" }} whileTap={{ scale: 0.97 }}
+              whileHover={{ scale: 1.03, boxShadow: "0 8px 24px #0540F255" }} whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-white shadow-md transition-opacity disabled:opacity-60"
-              style={{ backgroundColor: "#D7263D" }}>
+              style={{ backgroundColor: "#0540F2" }}>
               {saving
                 ? <><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />Mereset…</>
                 : <><KeyRound size={14} />Reset Password</>}
@@ -303,7 +303,7 @@ export function ResetPasswordModal({
     )}
 
     <AnimatePresence>
-      <MobileDetailModal onClose={onClose} accent={successPassword ? "#4D7C0F" : "#D7263D"} className="lg:hidden">
+      <MobileDetailModal onClose={onClose} accent={successPassword ? "#A16207" : "#0540F2"} className="lg:hidden">
         {successPassword ? (
           <>
             <div className="relative px-6 pb-6 pt-10 text-center">
@@ -318,9 +318,9 @@ export function ResetPasswordModal({
 
             <div className="relative -mt-4 rounded-t-3xl bg-white pb-6 pt-6 dark:bg-slate-900">
               <div className="mx-auto max-w-md space-y-4 px-6">
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#E3ECFF] bg-[#EEF3FF] px-3.5 py-3 dark:border-[#1745B0]/30 dark:bg-[#1745B0]/10">
-                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#1745B0]" />
-                  <p className="text-xs leading-relaxed text-[#1745B0] dark:text-[#6B93FF]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
+                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#04198C]" />
+                  <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                     Ini satu-satunya kesempatan melihat password ini di layar — setelah ditutup, sistem hanya
                     menyimpan hash-nya dan tidak bisa ditampilkan ulang. Salin atau catat sekarang.
                   </p>
@@ -335,14 +335,14 @@ export function ResetPasswordModal({
                   )}
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Password Baru</p>
-                    <p className="font-mono text-lg font-extrabold tracking-wide text-[#4D7C0F] dark:text-[#8FCB1F]">{successPassword}</p>
+                    <p className="font-mono text-lg font-extrabold tracking-wide text-[#A16207] dark:text-[#8FCB1F]">{successPassword}</p>
                   </div>
                 </div>
 
                 <div className="flex gap-2">
                   <button type="button" onClick={handleCopy}
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
-                    {copied ? <CheckCheck size={15} className="text-[#4D7C0F]" /> : <Copy size={15} />}
+                    {copied ? <CheckCheck size={15} className="text-[#A16207]" /> : <Copy size={15} />}
                     {copied ? "Tersalin" : "Salin"}
                   </button>
                   <button type="button" onClick={() => printSlip({ nama: userName, loginId: effectiveLoginId, password: successPassword })}
@@ -352,7 +352,7 @@ export function ResetPasswordModal({
                 </div>
 
                 <button type="button" onClick={onClose}
-                  className="w-full rounded-xl py-3 text-sm font-bold text-white shadow-sm" style={{ backgroundColor: "#4D7C0F" }}>
+                  className="w-full rounded-xl py-3 text-sm font-bold text-white shadow-sm" style={{ backgroundColor: "#A16207" }}>
                   Selesai
                 </button>
               </div>
@@ -374,25 +374,25 @@ export function ResetPasswordModal({
               <div className="mx-auto max-w-md space-y-4 px-6">
                 {resetToNis && (
                   alreadyChanged ? (
-                    <div className="flex items-start gap-2.5 rounded-xl border border-[#E3ECFF] bg-[#EEF3FF] px-3.5 py-3 dark:border-[#1745B0]/30 dark:bg-[#1745B0]/10">
-                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#2962FF]" />
-                      <p className="text-xs leading-relaxed text-[#1745B0] dark:text-[#6B93FF]">
+                    <div className="flex items-start gap-2.5 rounded-xl border border-[#E8EEFF] bg-[#EEF1FF] px-3.5 py-3 dark:border-[#04198C]/30 dark:bg-[#04198C]/10">
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#056CF2]" />
+                      <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#6B93FF]">
                         <strong>Siswa ini sudah mengganti password sendiri.</strong>
                       </p>
                     </div>
                   ) : (
-                    <div className="flex items-start gap-2.5 rounded-xl border border-[#F8D6DA] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
-                      <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#D7263D]" />
-                      <p className="text-xs leading-relaxed text-[#9E1B2E] dark:text-[#E8677A]">
+                    <div className="flex items-start gap-2.5 rounded-xl border border-[#E0E8FF] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
+                      <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
+                      <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#2A6AFF]">
                         <strong>Siswa ini belum mengganti password</strong> (masih menggunakan NIS).
                       </p>
                     </div>
                   )
                 )}
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#F8D6DA] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
-                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#D7263D]" />
-                  <p className="text-xs leading-relaxed text-[#9E1B2E] dark:text-[#E8677A]">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#E0E8FF] bg-[#FCF0F1] px-3.5 py-3 dark:border-[#5C1420]/30 dark:bg-[#5C1420]/10">
+                  <ShieldAlert size={16} className="mt-0.5 shrink-0 text-[#0540F2]" />
+                  <p className="text-xs leading-relaxed text-[#04198C] dark:text-[#2A6AFF]">
                     {resetToNis
                       ? (alreadyChanged
                           ? <>Siswa sudah memiliki password sendiri. Reset akan mengembalikan password ke <strong>NIS siswa ({nis})</strong> dan siswa akan diminta membuat password baru lagi saat login berikutnya.</>
@@ -453,7 +453,7 @@ export function ResetPasswordModal({
                     di sistem belum akurat sehingga siswa tidak bisa lolos verifikasi sendiri.
                   </span>
                 </label>
-                {error && <p className="text-xs text-[#8B0000]">{error}</p>}
+                {error && <p className="text-xs text-[#04198C]">{error}</p>}
 
                 <div className="flex gap-2 pt-1">
                   <button type="button" onClick={onClose}
@@ -462,7 +462,7 @@ export function ResetPasswordModal({
                   </button>
                   <button type="button" onClick={handleReset} disabled={saving}
                     className="flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-sm disabled:opacity-60"
-                    style={{ backgroundColor: "#D7263D" }}>
+                    style={{ backgroundColor: "#0540F2" }}>
                     {saving
                       ? <><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />Mereset…</>
                       : <><KeyRound size={14} />Reset Password</>}

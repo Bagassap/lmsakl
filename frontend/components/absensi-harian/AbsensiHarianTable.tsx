@@ -182,7 +182,7 @@ export function AbsensiHarianTable({
                   <div className="min-w-0">
                     {lokasiParsed ? (
                       <button onClick={openDokumen} title="Lihat lokasi absen"
-                        className="block max-w-full truncate text-left text-[11px] text-[#D7263D] hover:underline">
+                        className="block max-w-full truncate text-left text-[11px] text-[#0540F2] hover:underline">
                         {lokasiParsed.lat.slice(0, 8)}…
                       </button>
                     ) : (
@@ -192,16 +192,16 @@ export function AbsensiHarianTable({
                   <div className="flex justify-center">
                     {fotoRaw ? (
                       <button onClick={openDokumen} title="Lihat foto selfie"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#EEF3FF] dark:hover:bg-[#1745B0]/20">
-                        <Camera size={13} className="text-[#2962FF]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#EEF1FF] dark:hover:bg-[#04198C]/20">
+                        <Camera size={13} className="text-[#056CF2]" />
                       </button>
                     ) : <Camera size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
                   <div className="flex justify-center">
                     {ttdRaw ? (
                       <button onClick={openDokumen} title="Lihat tanda tangan"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#F7E8E8] dark:hover:bg-[#300000]/20">
-                        <PenTool size={13} className="text-[#8B0000]" />
+                        className="flex h-6 w-6 items-center justify-center rounded-lg hover:bg-[#F0F4FF] dark:hover:bg-[#0B0940]/20">
+                        <PenTool size={13} className="text-[#04198C]" />
                       </button>
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
@@ -216,7 +216,7 @@ export function AbsensiHarianTable({
                     {hasDok && (
                       <button onClick={openDokumen}
                         className="group flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:shadow-md hover:scale-105 active:scale-95"
-                        style={{ background: "#5E0000" }}>
+                        style={{ background: "#0D1240" }}>
                         <Eye size={11} /> Lihat
                       </button>
                     )}
@@ -250,7 +250,7 @@ export function AbsensiHarianTable({
                       <button onClick={() => setTablePage(i)}
                         className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                           i === tablePage
-                            ? "bg-[#8B0000] text-white shadow-sm"
+                            ? "bg-[#04198C] text-white shadow-sm"
                             : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                         }`}>
                         {i + 1}

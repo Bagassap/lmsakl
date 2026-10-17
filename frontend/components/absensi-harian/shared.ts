@@ -4,57 +4,57 @@ import type { StatusAbsensi } from "./types";
 export const STATUS_CFG: Record<StatusAbsensi, {
   label: string; bg: string; clr: string; darkBg: string; icon: React.ElementType;
 }> = {
-  HADIR: { label: "Hadir", bg: "#E3ECFF", clr: "#2962FF", darkBg: "#2962FF20", icon: CheckCircle2 },
-  IZIN:  { label: "Izin",  bg: "#EBC4C4", clr: "#8B0000", darkBg: "#8B000020", icon: AlertCircle  },
-  SAKIT: { label: "Sakit", bg: "#FAFAED", clr: "#B8B84A", darkBg: "#B8B84A20", icon: Thermometer  },
-  ALPA:  { label: "Alpa",  bg: "#F8D6DA", clr: "#D7263D", darkBg: "#D7263D20", icon: MinusCircle  },
+  HADIR: { label: "Hadir", bg: "#DCFCE7", clr: "#059669", darkBg: "#05966920", icon: CheckCircle2 },
+  IZIN:  { label: "Izin",  bg: "#FEF3C7", clr: "#D97706", darkBg: "#D9770620", icon: AlertCircle  },
+  SAKIT: { label: "Sakit", bg: "#EDE9FE", clr: "#7C3AED", darkBg: "#7C3AED20", icon: Thermometer  },
+  ALPA:  { label: "Alpa",  bg: "#FEE2E2", clr: "#DC2626", darkBg: "#DC262620", icon: MinusCircle  },
 };
 
 export const PULANG_CFG = {
-  label: "Pulang", bg: "#ECEBE8", clr: "#5E0000", darkBg: "#5E000020", icon: LogOut,
+  label: "Pulang", bg: "#E8EEFF", clr: "#0540F2", darkBg: "#0540F220", icon: LogOut,
 };
 
 export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
-  HADIR: "#2962FF",
-  IZIN:  "#8B0000",
-  SAKIT: "#B8B84A",
-  ALPA:  "#D7263D",
+  HADIR: "#059669",
+  IZIN:  "#D97706",
+  SAKIT: "#7C3AED",
+  ALPA:  "#DC2626",
 };
-export const PULANG_GRADIENT = "#5E0000";
+export const PULANG_GRADIENT = "#0540F2";
 
-export const BRAND_GRADIENT = "#D7263D";
+export const BRAND_GRADIENT = "#0540F2";
 
 export const CARD_GRADIENTS = [
-  "#D7263D",
-  "#300000",
-  "#2962FF",
-  "#B8B84A",
-  "#E8677A",
-  "#5E0000",
+  "#0540F2",
+  "#0B0940",
+  "#056CF2",
+  "#D97706",
+  "#2A6AFF",
+  "#0D1240",
 ];
 
-export const CARD_ACCENT = ["#D7263D", "#300000", "#2962FF", "#B8B84A", "#E8677A", "#5E0000"];
+export const CARD_ACCENT = ["#0540F2", "#0B0940", "#056CF2", "#D97706", "#2A6AFF", "#0D1240"];
 
 export const DASHBOARD_GRADIENTS = [
-  "#D7263D",
-  "#C3F84A",
-  "#FF5722",
-  "#2962FF",
+  "#0540F2",
+  "#F2CB05",
+  "#7C3AED",
+  "#056CF2",
 ];
-export const DASHBOARD_ACCENT = ["#D7263D", "#C3F84A", "#FF5722", "#2962FF"];
-export const DASHBOARD_PASTEL = ["#F8D6DA", "#ECFCCB", "#FFE3D2", "#E3ECFF"];
+export const DASHBOARD_ACCENT = ["#0540F2", "#F2CB05", "#7C3AED", "#056CF2"];
+export const DASHBOARD_PASTEL = ["#E0E8FF", "#FEF3C7", "#EDE9FE", "#E8EEFF"];
 
 export const WALLET_GRADIENTS = [
-  "#D7263D",
-  "#C3F84A",
-  "#FF5722",
-  "#2962FF",
+  "#0540F2",
+  "#F2CB05",
+  "#7C3AED",
+  "#056CF2",
 ];
 export const WALLET_ON_LIME = [false, true, false, false];
 export const WALLET_ON_TEXT = WALLET_ON_LIME.map((lime) => (lime ? "#000000" : "#FFFFFF"));
 
 export function reportCardFg(gradient: string): string {
-  return gradient === "#C3F84A" ? "#000000" : "#FFFFFF";
+  return gradient === "#F2CB05" ? "#000000" : "#FFFFFF";
 }
 
 export const WALLET_WAVE_PATTERN =
@@ -64,9 +64,9 @@ export const WALLET_DOT_PATTERN = "radial-gradient(circle, rgba(255,255,255,0.55
 export const WALLET_DOT_SIZE = "18px 18px";
 
 export const RANGE_MODE_CARDS: { key: "harian" | "mingguan" | "bulanan"; label: string; caption: string; icon: React.ElementType; gradient: string; onLime?: boolean }[] = [
-  { key: "harian", label: "Harian", caption: "Rekap hari ini", icon: CalendarDays, gradient: "#8B0000" },
-  { key: "mingguan", label: "Mingguan", caption: "Rekap minggu ini", icon: CalendarRange, gradient: "#C3F84A", onLime: true },
-  { key: "bulanan", label: "Bulanan", caption: "Rekap bulan ini", icon: CalendarCheck2, gradient: "#D32F2F" },
+  { key: "harian", label: "Harian", caption: "Rekap hari ini", icon: CalendarDays, gradient: "#04198C" },
+  { key: "mingguan", label: "Mingguan", caption: "Rekap minggu ini", icon: CalendarRange, gradient: "#F2CB05", onLime: true },
+  { key: "bulanan", label: "Bulanan", caption: "Rekap bulan ini", icon: CalendarCheck2, gradient: "#056CF2" },
 ];
 
 export function todayJakarta(): string {
@@ -120,7 +120,7 @@ export function getInitials(name: string) {
   return name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 }
 
-const AVATAR_COLORS = ["#300000", "#D7263D", "#2962FF", "#B8B84A", "#5E0000", "#E8677A"];
+const AVATAR_COLORS = ["#0B0940", "#0540F2", "#056CF2", "#D97706", "#0D1240", "#2A6AFF"];
 export function avatarColor(name: string) {
   let h = 0;
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) & 0x7fffffff;

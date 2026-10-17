@@ -22,11 +22,11 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 const ROW_PALETTES = [
-  { gradient: "#2962FF" },
-  { gradient: "#B8B84A" },
-  { gradient: "#D7263D" },
-  { gradient: "#4D7C0F" },
-  { gradient: "#E8677A" },
+  { gradient: "#056CF2" },
+  { gradient: "#D97706" },
+  { gradient: "#0540F2" },
+  { gradient: "#A16207" },
+  { gradient: "#2A6AFF" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -107,7 +107,7 @@ export function MateriListPage({
       {!embedded && (
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
               <BookOpen size={22} className="text-white sm:hidden" />
               <BookOpen size={26} className="hidden text-white sm:block" />
             </div>
@@ -147,14 +147,14 @@ export function MateriListPage({
         <AnimatePresence>
           {!canCreate && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#F8D6DA] bg-[#FCF0F1] px-4 py-3 text-sm text-[#9E1B2E] dark:border-[#5C1420]/40 dark:bg-[#5C1420]/20 dark:text-[#E8677A]">
+              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#E0E8FF] bg-[#FCF0F1] px-4 py-3 text-sm text-[#04198C] dark:border-[#5C1420]/40 dark:bg-[#5C1420]/20 dark:text-[#2A6AFF]">
               <AlertCircle size={14} className="shrink-0" />
               Anda belum terdaftar sebagai pengampu mata pelajaran apa pun, jadi belum bisa menambahkan materi. Hubungi admin bila ini keliru.
             </motion.div>
           )}
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#EBC4C4] bg-[#F7E8E8] px-4 py-3 text-sm text-[#750000] dark:border-[#300000]/40 dark:bg-[#300000]/20 dark:text-[#A62E2E]">
+              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
               <AlertCircle size={14} className="shrink-0" />{error}
             </motion.div>
           )}
@@ -239,11 +239,11 @@ export function MateriListPage({
                           {canEdit(m) && (
                             <>
                               <button onClick={() => { setEditItem(m); setModalOpen(true); }} title="Edit"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#FCF0F1] hover:text-[#D7263D] dark:hover:bg-[#5C1420]/20">
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#FCF0F1] hover:text-[#0540F2] dark:hover:bg-[#5C1420]/20">
                                 <Pencil size={14} />
                               </button>
                               <button onClick={() => handleDelete(m)} title="Hapus"
-                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F7E8E8] hover:text-[#8B0000] dark:hover:bg-[#300000]/20">
+                                className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#F0F4FF] hover:text-[#04198C] dark:hover:bg-[#0B0940]/20">
                                 <Trash2 size={14} />
                               </button>
                             </>
@@ -294,14 +294,14 @@ export function MateriListPage({
           <AnimatePresence>
             {!canCreate && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex items-center gap-2 rounded-2xl border border-[#F8D6DA] bg-[#FCF0F1] px-4 py-3 text-sm text-[#9E1B2E] dark:border-[#5C1420]/40 dark:bg-[#5C1420]/20 dark:text-[#E8677A]">
+                className="flex items-center gap-2 rounded-2xl border border-[#E0E8FF] bg-[#FCF0F1] px-4 py-3 text-sm text-[#04198C] dark:border-[#5C1420]/40 dark:bg-[#5C1420]/20 dark:text-[#2A6AFF]">
                 <AlertCircle size={14} className="shrink-0" />
                 Anda belum terdaftar sebagai pengampu mata pelajaran apa pun, jadi belum bisa menambahkan materi.
               </motion.div>
             )}
             {error && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex items-center gap-2 rounded-2xl border border-[#EBC4C4] bg-[#F7E8E8] px-4 py-3 text-sm text-[#750000] dark:border-[#300000]/40 dark:bg-[#300000]/20 dark:text-[#A62E2E]">
+                className="flex items-center gap-2 rounded-2xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
                 <AlertCircle size={14} className="shrink-0" />{error}
               </motion.div>
             )}
@@ -365,7 +365,7 @@ export function MateriListPage({
 
       <AnimatePresence>
         {detailItem && (
-          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#D7263D">
+          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#0540F2">
             <div className="relative px-6 pb-6 pt-10 text-center">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/8" />

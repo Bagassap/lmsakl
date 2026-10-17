@@ -20,11 +20,11 @@ function formatDate(iso: string): string {
 }
 
 const ROW_PALETTES = [
-  { gradient: "#2962FF" },
-  { gradient: "#B8B84A" },
-  { gradient: "#D7263D" },
-  { gradient: "#4D7C0F" },
-  { gradient: "#E8677A" },
+  { gradient: "#056CF2" },
+  { gradient: "#D97706" },
+  { gradient: "#0540F2" },
+  { gradient: "#A16207" },
+  { gradient: "#2A6AFF" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -73,7 +73,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
       {!embedded && (
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex items-center gap-3 sm:gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #D7263D", boxShadow: "0 5px 10px -3px #D7263D80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl sm:h-14 sm:w-14" style={{ background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #0540F2", boxShadow: "0 5px 10px -3px #0540F280, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)" }}>
               <BookOpen size={22} className="text-white sm:hidden" />
               <BookOpen size={26} className="hidden text-white sm:block" />
             </div>
@@ -105,7 +105,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
         <AnimatePresence>
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#EBC4C4] bg-[#F7E8E8] px-4 py-3 text-sm text-[#750000] dark:border-[#300000]/40 dark:bg-[#300000]/20 dark:text-[#A62E2E]">
+              className="mx-5 mb-4 flex items-center gap-2 rounded-xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
               <AlertCircle size={14} className="shrink-0" />{error}
             </motion.div>
           )}
@@ -179,13 +179,13 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button type="button" onClick={() => setMapelFilter(null)}
               className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors"
-              style={mapelFilter === null ? { background: "#D7263D", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
+              style={mapelFilter === null ? { background: "#0540F2", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
               Semua
             </button>
             {uniqueMapel.map((mp) => (
               <button key={mp} type="button" onClick={() => setMapelFilter(mp)}
                 className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-[0_2px_6px_rgba(0,0,0,0.05)] transition-colors"
-                style={mapelFilter === mp ? { background: "#D7263D", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
+                style={mapelFilter === mp ? { background: "#0540F2", color: "#fff" } : { background: "#fff", color: "#64748b" }}>
                 {mp}
               </button>
             ))}
@@ -195,7 +195,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
         <AnimatePresence>
           {error && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="flex items-center gap-2 rounded-2xl border border-[#EBC4C4] bg-[#F7E8E8] px-4 py-3 text-sm text-[#750000] dark:border-[#300000]/40 dark:bg-[#300000]/20 dark:text-[#A62E2E]">
+              className="flex items-center gap-2 rounded-2xl border border-[#DDE6FF] bg-[#F0F4FF] px-4 py-3 text-sm text-[#750000] dark:border-[#0B0940]/40 dark:bg-[#0B0940]/20 dark:text-[#056CF2]">
               <AlertCircle size={14} className="shrink-0" />{error}
             </motion.div>
           )}
@@ -251,7 +251,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
 
       <AnimatePresence>
         {detailItem && (
-          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#D7263D">
+          <MobileDetailModal onClose={() => setDetailItem(null)} accent="#0540F2">
             <div className="relative px-6 pb-6 pt-10 text-center">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
               <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/8" />

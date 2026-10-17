@@ -17,17 +17,17 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 const TIPE_BADGE: Record<string, { icon: typeof ListChecks; cls: string }> = {
-  PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#F8D6DA] text-[#9E1B2E] dark:bg-[#5C1420]/40 dark:text-[#E8677A]" },
-  ESSAY: { icon: PenLine, cls: "bg-[#E3ECFF] text-[#1745B0] dark:bg-[#1745B0]/40 dark:text-[#6B93FF]" },
-  SPREADSHEET: { icon: Sheet, cls: "bg-[#FFE0D6] text-[#B53D1A] dark:bg-[#FF5722]/20 dark:text-[#FF8A5C]" },
+  PILIHAN_GANDA: { icon: ListChecks, cls: "bg-[#E0E8FF] text-[#04198C] dark:bg-[#5C1420]/40 dark:text-[#2A6AFF]" },
+  ESSAY: { icon: PenLine, cls: "bg-[#E8EEFF] text-[#04198C] dark:bg-[#04198C]/40 dark:text-[#6B93FF]" },
+  SPREADSHEET: { icon: Sheet, cls: "bg-[#FFE0D6] text-[#B53D1A] dark:bg-[#7C3AED]/20 dark:text-[#FF8A5C]" },
 };
 
 const ROW_PALETTES = [
-  { bar: "#2962FF", gradient: "#2962FF" },
-  { bar: "#2962FF", gradient: "#2962FF" },
-  { bar: "#300000", gradient: "#300000" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#1745B0", gradient: "#1745B0" },
+  { bar: "#056CF2", gradient: "#056CF2" },
+  { bar: "#056CF2", gradient: "#056CF2" },
+  { bar: "#0B0940", gradient: "#0B0940" },
+  { bar: "#0540F2", gradient: "#0540F2" },
+  { bar: "#04198C", gradient: "#04198C" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -44,16 +44,16 @@ function rowStatus(t: TugasItem, onKumpulkan: (t: TugasItem) => void, onLihatDet
   const btn = isTerkunci
     ? { label: "Percobaan Habis", icon: <Lock size={11} />, bg: "#F1F5F9", clr: "#94a3b8", border: "#e2e8f0", disabled: true, onClick: () => {} }
     : isDiterima
-    ? { label: "Diterima", icon: <CheckCircle size={11} />, bg: "#ECFCCB", clr: "#4D7C0F", border: "#C3F84A", onClick: () => onLihatDetail(mySubmisi!, t) }
+    ? { label: "Diterima", icon: <CheckCircle size={11} />, bg: "#FEF3C7", clr: "#A16207", border: "#F2CB05", onClick: () => onLihatDetail(mySubmisi!, t) }
     : isRevisi
-    ? { label: isLockdown ? "Kerjakan Ulang" : "Revisi", icon: <AlertCircle size={11} />, bg: "#D7263D", clr: "#D7263D", border: "#D7263D", onClick: () => (isLockdown ? onKumpulkan(t) : onLihatDetail(mySubmisi!, t)) }
+    ? { label: isLockdown ? "Kerjakan Ulang" : "Revisi", icon: <AlertCircle size={11} />, bg: "#0540F2", clr: "#0540F2", border: "#0540F2", onClick: () => (isLockdown ? onKumpulkan(t) : onLihatDetail(mySubmisi!, t)) }
     : bisaCobaLagi
-    ? { label: "Kerjakan Lagi", icon: <Send size={11} />, bg: "#FFE0D6", clr: "#FF5722", border: "#FF5722", onClick: () => onKumpulkan(t) }
+    ? { label: "Kerjakan Lagi", icon: <Send size={11} />, bg: "#FFE0D6", clr: "#7C3AED", border: "#7C3AED", onClick: () => onKumpulkan(t) }
     : isTerkirim
-    ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#E3ECFF", clr: "#1745B0", border: "#1745B0", onClick: () => onLihatDetail(mySubmisi!, t) }
+    ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#E8EEFF", clr: "#04198C", border: "#04198C", onClick: () => onLihatDetail(mySubmisi!, t) }
     : overdue
-    ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#EBC4C4", clr: "#300000", border: "#300000", onClick: () => onKumpulkan(t) }
-    : { label: t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY" ? "Kerjakan" : t.tipe === "SPREADSHEET" ? "Buka Spreadsheet" : "Kumpulkan", icon: <Send size={11} />, bg: "#E3ECFF", clr: "#2962FF", border: "#2962FF", onClick: () => onKumpulkan(t) };
+    ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#DDE6FF", clr: "#0B0940", border: "#0B0940", onClick: () => onKumpulkan(t) }
+    : { label: t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY" ? "Kerjakan" : t.tipe === "SPREADSHEET" ? "Buka Spreadsheet" : "Kumpulkan", icon: <Send size={11} />, bg: "#E8EEFF", clr: "#056CF2", border: "#056CF2", onClick: () => onKumpulkan(t) };
 
   return { mySubmisi, isLockdown, isDiterima, btn };
 }
@@ -101,16 +101,16 @@ export function TugasListCardSiswa({
         </div>
         <div className="flex gap-5 border-b border-slate-100 dark:border-slate-700">
           <button onClick={() => setTab("active")}
-            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "active" ? "border-[#2962FF]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-            style={tab === "active" ? { color: "#2962FF" } : {}}>
+            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "active" ? "border-[#056CF2]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
+            style={tab === "active" ? { color: "#056CF2" } : {}}>
             Aktif
-            {tab === "active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#2962FF" }}>{active.length}</span>}
+            {tab === "active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#056CF2" }}>{active.length}</span>}
           </button>
           <button onClick={() => setTab("completed")}
-            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#2962FF]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-            style={tab === "completed" ? { color: "#2962FF" } : {}}>
+            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#056CF2]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
+            style={tab === "completed" ? { color: "#056CF2" } : {}}>
             Selesai
-            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#2962FF" }}>{completed.length}</span>}
+            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#056CF2" }}>{completed.length}</span>}
           </button>
         </div>
       </div>
@@ -166,7 +166,7 @@ export function TugasListCardSiswa({
                     <td className="px-4 py-3 text-right">
                       <div className="flex flex-wrap items-center justify-end gap-1.5">
                         {(t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY") && mySubmisi?.nilai !== null && mySubmisi?.nilai !== undefined && (
-                          <span className="inline-flex items-center rounded-lg bg-[#FCF0F1] px-2 py-1 text-[11px] font-bold text-[#C22540] dark:bg-[#5C1420]/20 dark:text-[#E8677A]">
+                          <span className="inline-flex items-center rounded-lg bg-[#FCF0F1] px-2 py-1 text-[11px] font-bold text-[#C22540] dark:bg-[#5C1420]/20 dark:text-[#2A6AFF]">
                             Nilai {mySubmisi.nilai}
                           </span>
                         )}
@@ -177,7 +177,7 @@ export function TugasListCardSiswa({
                         )}
                         {t.fileUrl && (
                           <a href={t.fileUrl} target="_blank" rel="noopener noreferrer" title={`Unduh lampiran${t.fileName ? `: ${t.fileName}` : ""}`}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF3FF] hover:text-[#2962FF] dark:hover:bg-[#1745B0]/20">
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-all hover:bg-[#EEF1FF] hover:text-[#056CF2] dark:hover:bg-[#04198C]/20">
                             <Download size={14} />
                           </a>
                         )}
@@ -202,19 +202,19 @@ export function TugasListCardSiswa({
         <div className="flex items-center gap-5">
           <button type="button" onClick={() => setTab("active")}
             className="-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors"
-            style={tab === "active" ? { borderColor: "#D7263D", color: "#D7263D" } : { borderColor: "transparent", color: "#94a3b8" }}>
+            style={tab === "active" ? { borderColor: "#0540F2", color: "#0540F2" } : { borderColor: "transparent", color: "#94a3b8" }}>
             Aktif
             <span className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-              style={tab === "active" ? { background: "#D7263D18", color: "#D7263D" } : { background: "#E2E8F0", color: "#94a3b8" }}>
+              style={tab === "active" ? { background: "#0540F218", color: "#0540F2" } : { background: "#E2E8F0", color: "#94a3b8" }}>
               {active.length}
             </span>
           </button>
           <button type="button" onClick={() => setTab("completed")}
             className="-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors"
-            style={tab === "completed" ? { borderColor: "#2962FF", color: "#2962FF" } : { borderColor: "transparent", color: "#94a3b8" }}>
+            style={tab === "completed" ? { borderColor: "#056CF2", color: "#056CF2" } : { borderColor: "transparent", color: "#94a3b8" }}>
             Selesai
             <span className="rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-              style={tab === "completed" ? { background: "#2962FF18", color: "#2962FF" } : { background: "#E2E8F0", color: "#94a3b8" }}>
+              style={tab === "completed" ? { background: "#056CF218", color: "#056CF2" } : { background: "#E2E8F0", color: "#94a3b8" }}>
               {completed.length}
             </span>
           </button>
@@ -223,9 +223,9 @@ export function TugasListCardSiswa({
         {uniqueMapel.length > 1 && (
           <button type="button" onClick={() => setShowFilterSheet(true)}
             className="relative -mb-px mb-1.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
-            style={mapelFilter ? { background: "#D7263D18", color: "#D7263D" } : { background: "#F1F5F9", color: "#94a3b8" }}>
+            style={mapelFilter ? { background: "#0540F218", color: "#0540F2" } : { background: "#F1F5F9", color: "#94a3b8" }}>
             <SlidersHorizontal size={14} />
-            {mapelFilter && <span className="absolute right-0 top-0 h-2 w-2 rounded-full border-2 border-white" style={{ background: "#D7263D" }} />}
+            {mapelFilter && <span className="absolute right-0 top-0 h-2 w-2 rounded-full border-2 border-white" style={{ background: "#0540F2" }} />}
           </button>
         )}
       </div>
@@ -237,7 +237,7 @@ export function TugasListCardSiswa({
       )}
       {!loading && shown.length === 0 && (
         <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1c2434]">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#C3F84A30" }}>
+          <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#F2CB0530" }}>
             <ClipboardList size={24} style={{ color: "#8A9E1F" }} />
           </div>
           <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada tugas dengan nama "${search.trim()}"` : "Belum ada tugas tersedia"}</p>
@@ -284,7 +284,7 @@ export function TugasListCardSiswa({
 
     <AnimatePresence>
       {detailItem && detail && (
-        <MobileDetailModal onClose={() => setDetailItem(null)} accent="#D7263D">
+        <MobileDetailModal onClose={() => setDetailItem(null)} accent="#0540F2">
           <div className="relative px-6 pb-6 pt-10 text-center">
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-white/8" />
@@ -359,16 +359,16 @@ export function TugasListCardSiswa({
             <div className="max-h-[60vh] space-y-1.5 overflow-y-auto px-5 py-5">
               <button type="button" onClick={() => { setMapelFilter(null); setShowFilterSheet(false); }}
                 className="flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-colors"
-                style={mapelFilter === null ? { borderColor: "#D7263D", background: "#D7263D18", color: "#D7263D" } : { borderColor: "#F1F5F9", background: "transparent", color: "#334155" }}>
+                style={mapelFilter === null ? { borderColor: "#0540F2", background: "#0540F218", color: "#0540F2" } : { borderColor: "#F1F5F9", background: "transparent", color: "#334155" }}>
                 Semua Mapel
-                {mapelFilter === null && <CheckCircle size={16} style={{ color: "#D7263D" }} />}
+                {mapelFilter === null && <CheckCircle size={16} style={{ color: "#0540F2" }} />}
               </button>
               {uniqueMapel.map((mp) => (
                 <button key={mp} type="button" onClick={() => { setMapelFilter(mp); setShowFilterSheet(false); }}
                   className="flex w-full items-center justify-between gap-2 rounded-2xl border-2 px-4 py-3 text-left text-sm font-bold transition-colors"
-                  style={mapelFilter === mp ? { borderColor: "#D7263D", background: "#D7263D18", color: "#D7263D" } : { borderColor: "#F1F5F9", background: "transparent", color: "#334155" }}>
+                  style={mapelFilter === mp ? { borderColor: "#0540F2", background: "#0540F218", color: "#0540F2" } : { borderColor: "#F1F5F9", background: "transparent", color: "#334155" }}>
                   {mp}
-                  {mapelFilter === mp && <CheckCircle size={16} style={{ color: "#D7263D" }} />}
+                  {mapelFilter === mp && <CheckCircle size={16} style={{ color: "#0540F2" }} />}
                 </button>
               ))}
             </div>

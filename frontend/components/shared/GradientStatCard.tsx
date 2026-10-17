@@ -6,12 +6,12 @@ import type { ComponentType } from "react";
 type Tone = "blue" | "navy" | "green" | "lime" | "red" | "ink";
 
 const TONE_HEX: Record<Tone, string> = {
-  navy: "#D7263D", // merah (brand)
-  blue: "#2962FF", // biru
-  green: "#4D7C0F",
-  lime: "#C3F84A",
-  red: "#FF5722",  // oren
-  ink: "#300000",
+  navy: "#0540F2", // merah (brand)
+  blue: "#056CF2", // biru
+  green: "#A16207",
+  lime: "#F2CB05",
+  red: "#7C3AED",  // oren
+  ink: "#0B0940",
 };
 
 const cardVariants = {
