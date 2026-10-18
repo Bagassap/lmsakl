@@ -10,6 +10,9 @@ import { formatTgl, CARD_GRADIENTS, DASHBOARD_ACCENT, DASHBOARD_PASTEL } from ".
 import { BelumAbsenPanel } from "./BelumAbsenPanel";
 import type { LaporanSeringTidakHadir as LaporanData, PeriodeLaporan, SiswaAbsensi } from "./types";
 import { iconFg } from "@/lib/iconPalette";
+import { useIsAppMode } from "@/lib/pwaInstall";
+import { AppSheet } from "@/components/app/AppSheet";
+import { icon3dStyle } from "@/components/shared/Icon3D";
 
 const INLINE_LIMIT = 5;
 
@@ -71,6 +74,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
   const [data, setData] = useState<LaporanData | null>(null);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const app = useIsAppMode();
 
   useEffect(() => {
     if (!kelasId) { setData(null); setLoading(false); return; }
@@ -97,18 +101,17 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
     <>
       {cta ? (
         <button type="button" onClick={() => setShowModal(true)}
-          className="flex w-full items-center gap-3 rounded-3xl p-4 text-left transition-transform active:scale-[0.98]"
-          style={{ background: "#A1F919" }}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white">
-            <TrendingDown size={18} className="text-[#000000] dark:text-[#A1F919]" />
+          className="flex w-full items-center gap-3 rounded-3xl bg-white p-4 text-left shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] transition-transform active:scale-[0.98] dark:bg-[#1E293B]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" style={icon3dStyle("amber")}>
+            <TrendingDown size={22} color="#fff" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-extrabold text-[#000000] dark:text-[#A1F919]">Siswa Bermasalah</p>
-            <p className="truncate text-[10.5px] font-semibold text-[#000000] dark:text-[#A1F919]">
+            <p className="text-[15px] font-extrabold text-slate-900 dark:text-white">Siswa Bermasalah</p>
+            <p className="truncate text-xs font-semibold text-slate-600 dark:text-slate-300">
               {loading ? "Memuat..." : totalBermasalah > 0 ? `${totalBermasalah} siswa jarang absen · alpa tertinggi ${alpaTertinggi}x` : "Tidak ada catatan alpa"}
             </p>
           </div>
-          <ArrowRight size={16} className="shrink-0 text-[#000000] dark:text-[#A1F919]" />
+          <ArrowRight size={16} className="shrink-0 text-slate-400" />
         </button>
       ) : compact ? (
         <button type="button" onClick={() => setShowModal(true)}
@@ -208,7 +211,58 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
       </div>
       )}
 
-      {typeof document !== "undefined" && createPortal(
+      {app && (
+        <AppSheet open={showModal} onClose={() => setShowModal(false)} title="Siswa Sering Tidak Hadir"
+          subtitle={data ? `${kelasNama ? `${kelasNama} · ` : ""}${formatTgl(data.tanggalMulai)} – ${formatTgl(data.tanggalSelesai)}` : "Memuat..."}>
+          <div className="flex gap-2">
+            {([
+              { key: "mingguan", label: "7 Hari" },
+              { key: "bulanan", label: "30 Hari" },
+            ] as { key: PeriodeLaporan; label: string }[]).map((opt) => (
+              <button key={opt.key} type="button" onClick={() => setPeriode(opt.key)}
+                className={`rounded-full px-4 py-1.5 text-xs font-bold ${periode === opt.key ? "bg-[#D7263D] text-white" : "bg-[#FDECEE] text-[#D7263D]"}`}>
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {[
+              { v: String(totalBermasalah), l: "Bermasalah", bg: "#FDECEE", fg: "#D7263D" },
+              { v: `${alpaTertinggi}x`, l: "Alpa terbanyak", bg: "#FFF4E0", fg: "#D97706" },
+              { v: `${rataKehadiran}%`, l: "Rata hadir", bg: "#E3F8EF", fg: "#059669" },
+            ].map((t) => (
+              <div key={t.l} className="rounded-2xl px-2 py-2.5 text-center" style={{ background: t.bg }}>
+                <p className="text-lg font-extrabold leading-none" style={{ color: t.fg }}>{t.v}</p>
+                <p className="mt-1 text-[10px] font-semibold text-slate-700">{t.l}</p>
+              </div>
+            ))}
+          </div>
+          {loading ? (
+            <p className="py-10 text-center text-xs font-semibold text-slate-600">Memuat data...</p>
+          ) : rows.length === 0 ? (
+            <div className="flex flex-col items-center gap-2 py-10 text-center">
+              <ShieldCheck size={22} className="text-[#059669]" />
+              <p className="text-xs font-semibold text-slate-600">Tidak ada siswa dengan catatan alpa pada periode ini</p>
+            </div>
+          ) : (
+            <div className="mt-3 space-y-2">
+              {rows.map((r, i) => (
+                <div key={r.siswaId} className="flex items-center gap-3 rounded-2xl bg-[#FDECEE] px-3 py-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-extrabold text-[#D7263D]">{i + 1}</span>
+                  <Avatar src={r.fotoProfil} nama={r.nama ?? "-"} sizePx={34} fallbackBg={avatarColorFor(r.nama ?? "-")} textClassName="text-[10px] font-extrabold" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold text-slate-900">{r.nama}</p>
+                    <p className="truncate text-xs text-slate-600">{r.nis ?? "—"} · Alpa {r.summary.ALPA}x</p>
+                  </div>
+                  <span className="shrink-0 text-sm font-extrabold text-[#D7263D]">{r.summary.persentaseKehadiran}%</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </AppSheet>
+      )}
+
+      {!app && typeof document !== "undefined" && createPortal(
         <AnimatePresence>
         {showModal && (
           <div className="fixed inset-0 z-100 flex items-center justify-center p-4">

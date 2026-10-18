@@ -1,6 +1,7 @@
 import { CheckCircle2, MinusCircle, AlertCircle, Thermometer, LogOut, CalendarDays, CalendarRange, CalendarCheck2 } from "lucide-react";
 import type { StatusAbsensi } from "./types";
 import type { Tone3D } from "@/components/shared/Icon3D";
+import { isAppModeNow } from "@/lib/pwaInstall";
 
 export const STATUS_CFG: Record<StatusAbsensi, {
   label: string; bg: string; clr: string; darkBg: string; icon: React.ElementType;
@@ -26,8 +27,8 @@ export const PULANG_GRADIENT = "#00AAFA";
 
 export const BRAND_GRADIENT = "#D7263D";
 
+// Urutan warna kartu AKL: merah, sky, lime, hitam (berbeda dari PPLG)
 export const CARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
-
 export const CARD_ACCENT = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
 
 export const DASHBOARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
@@ -35,8 +36,6 @@ export const DASHBOARD_ACCENT = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
 export const DASHBOARD_PASTEL = ["#FDECEE", "#E6F7FF", "#F6FEE8", "#F2F2F2"];
 
 export const WALLET_ON_TEXT = ["#FFFFFF", "#FFFFFF", "#000000", "#FFFFFF"];
-
-// Urutan warna kartu AKL: merah, sky, lime, hitam (berbeda dari PPLG)
 export const WALLET_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
 
 export const WALLET_WAVE_PATTERN =
@@ -118,3 +117,22 @@ export function parseLokasi(raw: string | null | undefined) {
 }
 
 export { API_BASE, resolveMediaSrc } from "@/lib/media";
+
+/* Mode aplikasi: warna status memakai palet 5 warna (ungu + hijau, biru, oranye, ungu).
+   Dijalankan sekali di klien sebelum komponen merender; browser biasa tidak berubah. */
+// Mode aplikasi: palet status & kartu 4 warna khas AKL (PPLG: hijau/biru/oranye/ungu; AKL: sky/hijau/oranye/merah, tanpa ungu)
+if (typeof window !== "undefined" && isAppModeNow()) {
+  Object.assign(STATUS_CFG.HADIR, { bg: "#E0F2FE", clr: "#0284C7", darkBg: "#0284C733" });
+  Object.assign(STATUS_CFG.IZIN, { bg: "#E3F8EF", clr: "#059669", darkBg: "#05966933" });
+  Object.assign(STATUS_CFG.SAKIT, { bg: "#FFF4E0", clr: "#D97706", darkBg: "#D9770633" });
+  Object.assign(STATUS_CFG.ALPA, { bg: "#FDECEE", clr: "#D7263D", darkBg: "#D7263D33" });
+  Object.assign(PULANG_CFG, { bg: "#E0F2FE", clr: "#0284C7", darkBg: "#0284C733" });
+  Object.assign(STATUS_GRADIENT, { HADIR: "#0EA5E9", IZIN: "#10B981", SAKIT: "#F59E0B", ALPA: "#D7263D" });
+  CARD_GRADIENTS.splice(0, CARD_GRADIENTS.length, "#D7263D", "#0EA5E9", "#F59E0B", "#10B981", "#D7263D", "#0EA5E9");
+  CARD_ACCENT.splice(0, CARD_ACCENT.length, "#D7263D", "#0284C7", "#D97706", "#059669", "#D7263D", "#0284C7");
+  DASHBOARD_GRADIENTS.splice(0, DASHBOARD_GRADIENTS.length, "#D7263D", "#0EA5E9", "#F59E0B", "#10B981");
+  DASHBOARD_ACCENT.splice(0, DASHBOARD_ACCENT.length, "#D7263D", "#0284C7", "#D97706", "#059669");
+  DASHBOARD_PASTEL.splice(0, DASHBOARD_PASTEL.length, "#FDECEE", "#E0F2FE", "#FFF4E0", "#E3F8EF");
+  WALLET_ON_TEXT.splice(0, WALLET_ON_TEXT.length, "#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF");
+  WALLET_GRADIENTS.splice(0, WALLET_GRADIENTS.length, "#D7263D", "#0EA5E9", "#F59E0B", "#10B981");
+}
