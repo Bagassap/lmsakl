@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ClipboardCheck, CalendarDays, BookOpen,
-  ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Eye, X, Bell, Check,
-  Users, TrendingUp, LogOut, FileText, Download, Send, Loader2, Settings2,
+  Settings2, ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Eye, X,
+  Users, TrendingUp, LogOut, FileText, Download, Bell, Check,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { DokumenModal } from "@/components/absensi-harian/DokumenModal";
@@ -17,6 +17,7 @@ import { AbsensiHarianTable } from "@/components/absensi-harian/AbsensiHarianTab
 import { BelumAbsenPanel } from "@/components/absensi-harian/BelumAbsenPanel";
 import { LaporanSeringTidakHadir } from "@/components/absensi-harian/LaporanSeringTidakHadir";
 import { JadwalAbsenCard } from "@/components/absensi-harian/JadwalAbsenCard";
+import { KelolaKelasModal, type Guru } from "@/components/absensi-harian/KelolaKelasModal";
 import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
 import { Avatar } from "@/components/shared/Avatar";
 import { MobileDatePicker } from "@/components/shared/MobileDatePicker";
@@ -29,10 +30,8 @@ import { Rocket } from "@/components/app/Rocket";
 import { icon3dStyle, MENU_TONE } from "@/components/shared/Icon3D";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppStatusSheet } from "@/components/app/AppUI";
-import { iconFg } from "@/lib/iconPalette";
-import { KelolaKelasModal, type Guru } from "@/components/absensi-harian/KelolaKelasModal";
 
-function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: string; tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
+function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
   const app = useIsAppMode();
   const toast = useToast();
   const [sending, setSending] = useState(false);
@@ -46,7 +45,7 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
       const res = await fetch("/api/absensi-harian/kirim-pengingat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kelasId, tanggal }),
+        body: JSON.stringify({ tanggal }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) { toast.error("Gagal mengirim pengingat", data?.message ?? ""); return; }
@@ -55,7 +54,7 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
       try { await navigator.clipboard.writeText(text); } catch {}
 
       setSent(true);
-      toast.success("Pengingat terkirim!", `Notifikasi masuk ke ${data.count} siswa · daftar nama juga disalin untuk WA`);
+      toast.success("Pengingat terkirim!", `Notifikasi masuk ke ${data.count} siswa di seluruh kelas · daftar nama juga disalin untuk WA`);
       setTimeout(() => setSent(false), 2000);
     } catch {
       toast.error("Server tidak dapat dijangkau", "");
@@ -64,17 +63,34 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
     }
   }
 
+  if (bold) {
+    return (
+      <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
+        className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
+        style={{ background: app ? "#FDECEE" : "#D7263D" }}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"}`}>
+          {sent ? <Check size={16} /> : <Bell size={16} />}
+        </span>
+        <div className="mt-2 min-w-0">
+          <p className={`truncate text-sm font-extrabold ${app ? "text-slate-900" : "text-black"}`}>{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
+          <p className={`truncate text-[10.5px] font-semibold ${app ? "text-slate-500" : "text-black/70"}`}>
+            {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
+          </p>
+        </div>
+      </button>
+    );
+  }
+
   return (
-    <button type="button" onClick={kirim} disabled={!kelasId || belum.length === 0 || sending}
-      className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-      style={{ background: "#A61B2E" }}>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#D7263D]">
-        {sent ? <Check size={16} /> : <Bell size={16} />}
+    <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
+      className="flex w-full items-center gap-2.5 rounded-2xl border-2 border-transparent bg-[#F6FEE8] px-4 py-3 text-left transition-all hover:border-[#F6FEE8] disabled:cursor-default disabled:opacity-50 dark:bg-[#48700B]/15 dark:hover:border-[#48700B]/60">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#A1F919] text-black">
+        {sent ? <Check size={15} /> : <Bell size={15} />}
       </span>
-      <div className="mt-2 min-w-0">
-        <p className="truncate text-sm font-extrabold text-white">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
-        <p className="truncate text-[10.5px] font-semibold text-white">
-          {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
+      <div className="min-w-0">
+        <p className="truncate text-sm font-bold text-[#48700B] dark:text-[#A1F919]">{sent ? "Terkirim!" : "Kirim Pengingat Absen (Semua Kelas)"}</p>
+        <p className="truncate text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]/80">
+          {belum.length > 0 ? `${belum.length} siswa belum absen di seluruh kelas` : "Semua siswa di seluruh kelas sudah absen"}
         </p>
       </div>
     </button>
@@ -93,7 +109,7 @@ function KehadiranSlimCard({ hadirPct, kelasNama, onClick }: { hadirPct: number;
           <p className="mt-0.5 text-2xl font-black text-slate-800 dark:text-white">{hadirPct}%</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-white" style={{ background: "#D7263D" }}>
             <TrendingUp size={18} />
           </span>
           <ArrowRight size={16} className="text-slate-300" />
@@ -274,7 +290,6 @@ export default function AdminAbsensiHarianPage() {
   const toast = useToast();
   const [kelasList, setKelasList] = useState<Kelas[]>([]);
   const [guruList, setGuruList] = useState<Guru[]>([]);
-  const [showKelola, setShowKelola] = useState(false);
   const [selectedId, setSelectedId] = useState<string>("");
   const [tanggal, setTanggal] = useState(() => todayJakarta());
   const exportRange = useExportRange(tanggal);
@@ -282,11 +297,11 @@ export default function AdminAbsensiHarianPage() {
   const [loading, setLoading] = useState(false);
   const [dokumenSiswa, setDokumenSiswa] = useState<SiswaAbsensi | null>(null);
   const [dokumenSource, setDokumenSource] = useState<"hadir" | "pulang">("hadir");
+  const [showKelola, setShowKelola] = useState(false);
   const [kelasPage, setKelasPage] = useState(0);
   const [activeFilter, setActiveFilter] = useState<FilterAbsensi | null>(null);
   const [tablePage, setTablePage] = useState(0);
   const [tablePageSize, setTablePageSize] = useState<number>(10);
-  const [sendingReminder, setSendingReminder] = useState(false);
   const [laporanOpen, setLaporanOpen] = useState(false);
   const [statusPageOpen, setStatusPageOpen] = useState(false);
   const [kelasPickerOpen, setKelasPickerOpen] = useState(false);
@@ -335,27 +350,6 @@ export default function AdminAbsensiHarianPage() {
   const rekap = selected?.rekap ?? { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
   const pulangCount = selected?.pulangCount ?? 0;
   const total = siswaList.length;
-  const belumAbsenCount = siswaList.filter((s) => s.status === null).length;
-  const sudahAbsen = siswaList.filter((s) => s.status !== null).length;
-
-  async function kirimPengingat() {
-    if (!selectedId || belumAbsenCount === 0) return;
-    setSendingReminder(true);
-    try {
-      const res = await fetch("/api/absensi-harian/kirim-pengingat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kelasId: selectedId, tanggal }),
-      });
-      const data = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(data?.message ?? "Gagal mengirim pengingat");
-      toast.success("Pengingat terkirim", `${data?.count ?? 0} siswa menerima notifikasi pengingat absensi`);
-    } catch (e) {
-      toast.error("Gagal mengirim pengingat", e instanceof Error ? e.message : "Coba lagi");
-    } finally {
-      setSendingReminder(false);
-    }
-  }
 
   function kelasStat(k: Kelas) {
     const idx = kelasList.findIndex((x) => x.id === k.id);
@@ -365,8 +359,7 @@ export default function AdminAbsensiHarianPage() {
     const sk = r?.rekap.SAKIT ?? 0;
     const al = r?.rekap.ALPA ?? 0;
     const tt = r?.siswa.length ?? k._count?.siswa ?? 0;
-    const pl = r?.pulangCount ?? 0;
-    return { idx: idx < 0 ? 0 : idx, hd, iz, sk, al, tt, pl, pct: tt > 0 ? Math.round((hd / tt) * 100) : 0 };
+    return { idx: idx < 0 ? 0 : idx, hd, iz, sk, al, tt, pct: tt > 0 ? Math.round((hd / tt) * 100) : 0 };
   }
   const kelasPageSlice = kelasList.slice(kelasPage * KELAS_PER_PAGE, kelasPage * KELAS_PER_PAGE + KELAS_PER_PAGE);
   const kelasPageCount = Math.ceil(kelasList.length / KELAS_PER_PAGE);
@@ -383,6 +376,7 @@ export default function AdminAbsensiHarianPage() {
   }
 
   const hadirPct = total > 0 ? Math.round((rekap.HADIR / total) * 100) : 0;
+  const sudahAbsen = siswaList.filter((s) => s.status !== null).length;
   const filterOptions: { key: FilterAbsensi | null; label: string; icon: React.ElementType; count: number; color: string }[] = [
     { key: null, label: "Semua", icon: Users, count: total, color: "#334155" },
     { key: "HADIR", label: "Hadir", icon: STATUS_CFG.HADIR.icon, count: rekap.HADIR, color: STATUS_CFG.HADIR.clr },
@@ -411,9 +405,9 @@ export default function AdminAbsensiHarianPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:col-span-2">
-            <div className="p-6">
+        <div className="mb-8 rounded-3xl border border-slate-100 bg-white p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-8">
+            <div className="lg:col-span-2">
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kelas</p>
                 <div className="flex items-center gap-2">
@@ -438,7 +432,7 @@ export default function AdminAbsensiHarianPage() {
               {kelasList.length === 0 ? (
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="h-32 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+                    <div key={i} className="h-40 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
                   ))}
                 </div>
               ) : (
@@ -458,10 +452,11 @@ export default function AdminAbsensiHarianPage() {
                           </span>
                           <span className="text-[11px] font-bold tabular-nums text-slate-400 dark:text-slate-500">{s.pct}%</span>
                         </div>
+
                         <div className="relative">
                           <p className="truncate text-lg font-black leading-tight text-slate-800 dark:text-white">{k.nama}</p>
                           <p className="mt-0.5 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                            {s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al} · Pulang {s.pl}
+                            {s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}
                           </p>
                         </div>
                       </button>
@@ -470,71 +465,83 @@ export default function AdminAbsensiHarianPage() {
                 </div>
               )}
 
-              {selectedId && (
-                <button type="button" onClick={kirimPengingat} disabled={sendingReminder || belumAbsenCount === 0}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-[#000000] transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: "#A1F919" }}>
-                  {sendingReminder ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
-                  {belumAbsenCount === 0
-                    ? "Semua siswa sudah absen"
-                    : `Kirim Pengingat Absensi (${belumAbsenCount} siswa)`}
-                </button>
+              {rekapAll.length > 0 && (
+                <div className="mt-4">
+                  <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} />
+                </div>
               )}
             </div>
 
-            <div className="border-t border-slate-100 p-5 dark:border-slate-700">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-800 dark:text-white">
-                    Status Kehadiran Hari Ini <span className="font-medium text-slate-400">({total})</span>
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">{formatTgl(tanggal)}</p>
-                </div>
-                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700/50 sm:w-full sm:max-w-xs">
-                  <CalendarDays size={14} className="shrink-0 text-slate-400" />
-                  <input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)}
-                    className="w-full min-w-0 bg-transparent text-sm font-semibold text-slate-700 focus:outline-none dark:text-slate-200" />
-                </div>
+            <div className="flex flex-col">
+              <div className="mb-3 flex items-center justify-between">
+                <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Keterangan Absensi</p>
+                <a href="#status-kehadiran-hari-ini"
+                  className="flex items-center gap-1 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                  More <ArrowRight size={12} />
+                </a>
               </div>
+              <BelumAbsenPanel siswaList={siswaList} />
+            </div>
+          </div>
+        </div>
 
-              <div className="mt-6 mb-2 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-6 pb-2 dark:border-slate-700">
-                <span className="mr-1 text-xs font-semibold text-slate-400">Status:</span>
-                {filterOptions.map((opt) => {
-                  const active = activeFilter === opt.key;
-                  return (
-                    <button key={String(opt.key)} type="button"
-                      onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
-                      className="rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
-                      style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : {}}>
-                      <span className={`flex items-center gap-2 ${active ? "" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
-                        <opt.icon size={16} />
-                        {opt.label}
-                        <span className={`rounded-md px-2 py-0.5 text-xs ${active ? "bg-white/20" : "bg-slate-100 dark:bg-slate-700"}`}>
-                          {opt.count}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
+        <div id="status-kehadiran-hari-ini" className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="flex h-full flex-col rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:col-span-2">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-slate-800 dark:text-white">
+                  Status Kehadiran Hari Ini <span className="font-medium text-slate-400">({total})</span>
+                </p>
               </div>
-
-              <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-[11px] dark:border-slate-700">
-                <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                  <Users size={12} className="text-[#D7263D]" />
-                  Total {total} siswa
+              <div className="relative flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700/50 sm:w-full sm:max-w-xs">
+                <CalendarDays size={14} className="shrink-0 text-slate-400" />
+                <span className="pointer-events-none w-full min-w-0 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                  {formatTglSlash(tanggal)}
                 </span>
-                <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                  <TrendingUp size={12} className="text-[#D7263D]" />
-                  Kehadiran {hadirPct}%
-                </span>
-                <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-                  <LogOut size={12} className="text-[#D7263D]" />
-                  Sudah pulang {pulangCount} siswa
-                </span>
+                <input type="date" value={tanggal} onChange={(e) => setTanggal(e.target.value)}
+                  aria-label="Pilih tanggal"
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
               </div>
             </div>
 
-            <div className="overflow-hidden border-t border-slate-100 dark:border-slate-700">
+            <div className="mt-6 mb-2 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-6 pb-2 dark:border-slate-700 sm:gap-2.5">
+              <span className="mr-1 text-xs font-semibold text-slate-400">Status:</span>
+              {filterOptions.map((opt) => {
+                const active = activeFilter === opt.key;
+                return (
+                  <button key={String(opt.key)} type="button"
+                    onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
+                    className="rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-5 sm:py-2.5 sm:text-sm"
+                    style={active ? { backgroundColor: opt.color, color: "#fff" } : {}}>
+                    <span className={`flex items-center gap-1 sm:gap-2 ${active ? "text-white" : "text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white"}`}>
+                      <opt.icon size={13} className="sm:hidden" />
+                      <opt.icon size={16} className="hidden sm:block" />
+                      {opt.label}
+                      <span className={`rounded-md px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-xs ${active ? "bg-white/20" : "bg-slate-100 dark:bg-slate-700"}`}>
+                        {opt.count}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 text-[11px] dark:border-slate-700">
+              <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+                <Users size={12} className="text-[#D7263D]" />
+                Total {total} siswa
+              </span>
+              <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+                <TrendingUp size={12} className="text-[#D7263D]" />
+                Kehadiran {hadirPct}%
+              </span>
+              <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+                <LogOut size={12} className="text-[#D7263D]" />
+                Sudah pulang {pulangCount} siswa
+              </span>
+            </div>
+
+            <div className="mt-4 -mx-5 -mb-5 overflow-hidden rounded-b-3xl border-t border-slate-100 dark:border-slate-700">
               <AbsensiHarianTable
                 loading={loading}
                 hasSiswa={siswaList.length > 0}
@@ -549,6 +556,9 @@ export default function AdminAbsensiHarianPage() {
                 tablePageSize={tablePageSize}
                 setTablePageSize={setTablePageSize}
                 onOpenDokumen={(s, source) => { setDokumenSiswa(s); setDokumenSource(source); }}
+                kelasId={selectedId}
+                tanggal={tanggal}
+                onStatusUpdated={loadRekap}
               />
             </div>
           </div>
@@ -599,7 +609,7 @@ export default function AdminAbsensiHarianPage() {
               </p>
             </div>
 
-            <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.kelas.nama} siswaList={siswaList} />
+            <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.kelas.nama} />
 
             <JadwalAbsenCard />
           </div>
@@ -645,7 +655,7 @@ export default function AdminAbsensiHarianPage() {
                   <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">Progres Absen</p>
                 </div>
               </div>
-              <KirimPengingatCard kelasId={selectedId} tanggal={tanggal} siswaList={siswaList} bold />
+              <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} bold />
             </div>
           </section>
 
@@ -711,8 +721,8 @@ export default function AdminAbsensiHarianPage() {
 
           <div className="grid grid-cols-2 gap-2.5">
             <FlatStatTile icon={ClipboardCheck} value={`${sudahAbsen}/${total}`} label="Progres Absen"
-              bg="#00AAFA" fg="#FFFFFF" />
-            <KirimPengingatCard kelasId={selectedId} tanggal={tanggal} siswaList={siswaList} />
+              bg="#0EA5E9" fg="#FFFFFF" />
+            <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} bold />
           </div>
 
           <div className="rounded-3xl bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
@@ -764,10 +774,12 @@ export default function AdminAbsensiHarianPage() {
                     return (
                       <button key={k.id} type="button"
                         onClick={() => { setSelectedId(k.id); setKelasPickerOpen(false); }}
-                        className={`flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left transition-colors ${isSelected ? "bg-primary/10" : ""}`}>
+                        className="flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left transition-colors"
+                        style={isSelected ? { background: "#FDECEE" } : undefined}>
                         <div className="min-w-0">
-                          <p className={`truncate text-sm font-bold ${isSelected ? "text-primary" : "text-slate-800 dark:text-slate-100"}`}>{k.nama}</p>
-                          <p className="truncate text-[11px] text-slate-400">{s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al} · Pulang {s.pl}</p>
+                          <p className={`truncate text-sm font-bold ${isSelected ? "" : "text-slate-800 dark:text-slate-100"}`}
+                            style={isSelected ? { color: "#D7263D" } : undefined}>{k.nama}</p>
+                          <p className="truncate text-[11px] text-slate-400">{s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}</p>
                         </div>
                         <span className={`shrink-0 rounded-lg px-2 py-1 text-xs font-bold ${
                             isSelected ? "bg-[#FDECEE] text-[#D7263D] dark:bg-[#D7263D]/30 dark:text-[#F5A3AE]" : "bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-300"
@@ -790,8 +802,8 @@ export default function AdminAbsensiHarianPage() {
           {statusPageOpen && (
             <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed inset-0 z-50 flex flex-col bg-surface dark:bg-[#1c2434]">
-              <div className="shrink-0 bg-primary pb-3 pt-4">
+              className="fixed inset-0 z-50 flex flex-col bg-[#FFFFFF] dark:bg-[#1E293B]">
+              <div className="shrink-0 pb-3 pt-4" style={{ background: appMode ? "#FDECEE" : "#D7263D" }}>
                 <div className="relative flex items-center justify-between px-4">
                   <button type="button" onClick={() => setStatusPageOpen(false)}
                     className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${appMode ? "bg-white text-slate-700" : "bg-white/15 text-white active:bg-white/25"}`}>
@@ -816,9 +828,9 @@ export default function AdminAbsensiHarianPage() {
                       <button key={String(opt.key)} type="button"
                         onClick={() => (opt.key === null ? setActiveFilter(null) : toggleFilter(opt.key))}
                         className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors"
-                        style={active ? { backgroundColor: opt.color, color: iconFg(opt.color) } : { backgroundColor: "#fff" }}>
-                        <opt.icon size={13} className={active ? "" : "text-slate-400"} />
-                        <span className={active ? "" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
+                        style={active ? { backgroundColor: opt.color, color: "#fff" } : { backgroundColor: "#fff" }}>
+                        <opt.icon size={13} className={active ? "text-white" : "text-slate-400"} />
+                        <span className={active ? "text-white" : "text-slate-500 dark:text-slate-300"}>{opt.label}</span>
                         <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-bold dark:bg-slate-700"
                           style={active ? { color: opt.color } : undefined}>
                           {opt.count}
@@ -896,7 +908,7 @@ export default function AdminAbsensiHarianPage() {
                 style={{ maxHeight: "88vh" }}>
                 <div className="flex items-center justify-between px-5 pt-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: appMode ? "#D7263D" : "#D7263D" }}>
                       <FileText size={16} />
                     </span>
                     <div>

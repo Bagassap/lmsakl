@@ -3,13 +3,11 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { TrendingDown, ShieldCheck, Medal, AlertTriangle, Flame, Gauge, X, ArrowRight, ClipboardList } from "lucide-react";
+import { TrendingDown, ShieldCheck, Medal, AlertTriangle, Flame, Gauge, X, ArrowRight } from "lucide-react";
 import { Avatar } from "@/components/shared/Avatar";
 import { avatarColorFor } from "@/components/data-siswa/shared";
 import { formatTgl, CARD_GRADIENTS, DASHBOARD_ACCENT, DASHBOARD_PASTEL } from "./shared";
-import { BelumAbsenPanel } from "./BelumAbsenPanel";
-import type { LaporanSeringTidakHadir as LaporanData, PeriodeLaporan, SiswaAbsensi } from "./types";
-import { iconFg } from "@/lib/iconPalette";
+import type { LaporanSeringTidakHadir as LaporanData, PeriodeLaporan } from "./types";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppSheet } from "@/components/app/AppSheet";
 import { icon3dStyle } from "@/components/shared/Icon3D";
@@ -69,7 +67,7 @@ function StatPill({
   );
 }
 
-export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact, cta }: { kelasId: string; kelasNama?: string; siswaList?: SiswaAbsensi[]; compact?: boolean; cta?: boolean }) {
+export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { kelasId: string; kelasNama?: string; compact?: boolean; cta?: boolean }) {
   const [periode, setPeriode] = useState<PeriodeLaporan>("mingguan");
   const [data, setData] = useState<LaporanData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -129,22 +127,6 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, siswaList, compact
         </button>
       ) : (
       <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-        {siswaList && (
-          <>
-            <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#000000]" style={{ background: "#A1F919" }}>
-                <ClipboardList size={18} />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-slate-800 dark:text-white">Belum Absen Hari Ini</p>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">Hadir & pulang{kelasNama ? ` · ${kelasNama}` : ""}</p>
-              </div>
-            </div>
-            <BelumAbsenPanel siswaList={siswaList} compact />
-            <div className="my-4 border-t border-slate-100 dark:border-slate-700" />
-          </>
-        )}
-
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-black" style={{ background: "#D7263D" }}>

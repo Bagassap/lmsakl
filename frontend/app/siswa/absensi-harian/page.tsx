@@ -18,27 +18,6 @@ import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { compressImage, readAsDataUrl, describePhotoError } from "@/lib/compressImage";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AbsensiAppMobile } from "@/components/absensi-harian/AbsensiAppMobile";
-import { iconFg } from "@/lib/iconPalette";
-
-// Kombinasi menu absensi AKL: merah (primary) + sky (aksen kedua, pengganti oranye PPLG).
-const MOBILE_PRIMARY = "#D7263D";
-const MOBILE_DEEP = "#0EA5E9";
-const MOBILE_INK = "#000000";
-// Datang & Pulang sama-sama primary; kuning untuk elemen netral (judul riwayat, tab tidak aktif)
-const MOBILE_DATANG = MOBILE_PRIMARY;
-const MOBILE_PULANG = MOBILE_PRIMARY;
-const MOBILE_HEADER_BG = BRAND_GRADIENT;
-const mobileTabAccent = (tab: "DATANG" | "PULANG") => (tab === "PULANG" ? MOBILE_PULANG : MOBILE_DATANG);
-// Status riwayat memakai warna semantik (hijau/amber/ungu/merah) dari STATUS_CFG
-const MOBILE_STATUS_CLR: Record<StatusAbsensi, string> = {
-  HADIR: STATUS_CFG.HADIR.clr, SAKIT: STATUS_CFG.SAKIT.clr, IZIN: STATUS_CFG.IZIN.clr, ALPA: STATUS_CFG.ALPA.clr,
-};
-// Ikon 3D glossy (kilau atas + bayangan dalam), sama seperti ikon header halaman lain
-const glossy3d = (clr: string): React.CSSProperties => ({
-  background: `linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), ${clr}`,
-  boxShadow: `0 5px 10px -3px ${clr}80, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)`,
-  color: iconFg(clr),
-});
 
 type StatusSaya = {
   sudahAbsen: boolean;
@@ -106,7 +85,6 @@ export default function SiswaAbsensiHarianPage() {
 
   const [jam, setJam] = useState("--:--:--");
   const [selectedRiwayatTab, setSelectedRiwayatTab] = useState<Tab>("DATANG");
-  const riwayatTabAutoRef = useRef(false);
   const [riwayatData, setRiwayatData] = useState<RiwayatRow[] | null>(null);
   const [riwayatLoading, setRiwayatLoading] = useState(false);
   const [riwayatDetail, setRiwayatDetail] = useState<{ tab: Tab; row: RiwayatRow } | null>(null);
@@ -130,10 +108,6 @@ export default function SiswaAbsensiHarianPage() {
       ]);
       const d: StatusSaya = await statusRes.json();
       setData(d);
-      if (!riwayatTabAutoRef.current) {
-        riwayatTabAutoRef.current = true;
-        if (d.sudahPulang && !d.sudahAbsen) setSelectedRiwayatTab("PULANG");
-      }
       if (dashRes.ok) {
         const dash = await dashRes.json();
         if (dash?.absensi) setSummary(dash.absensi);
@@ -296,6 +270,7 @@ export default function SiswaAbsensiHarianPage() {
   const status = (data?.status ?? "HADIR") as StatusAbsensi;
   const cfg = STATUS_CFG[status];
   const pulangLabel = data?.pulangLabel ?? "";
+  const winInfo = getWindowInfo(window_, pulangLabel);
 
   const TABS: { key: Tab; label: string; icon: typeof LogIn }[] = [
     { key: "DATANG", label: "Absen Datang", icon: LogIn },
@@ -340,7 +315,13 @@ export default function SiswaAbsensiHarianPage() {
 
             <div className="col-span-12 xl:col-span-7">
 
-              
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="text-xs text-slate-400 dark:text-slate-500">{formatTgl(today)}</span>
+                <span className="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <Clock size={11} /> {winInfo.label} · {winInfo.range}
+                </span>
+              </div>
+
               <div className="mb-4 flex gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/60">
                 {TABS.map((t) => {
                   const active = activeTab === t.key;
@@ -349,7 +330,7 @@ export default function SiswaAbsensiHarianPage() {
                     <button key={t.key} type="button" onClick={() => setActiveTab(t.key)}
                       className="flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition-all"
                       style={active
-                        ? { background: t.key === "PULANG" ? `linear-gradient(135deg,${PULANG_CFG.clr}dd,${PULANG_CFG.clr})` : BRAND_GRADIENT, color: "#fff" }
+                        ? { background: t.key === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT, color: "#fff" }
                         : { background: "transparent", color: "#94a3b8" }}>
                       <Icon size={15} /> {t.label}
                     </button>
@@ -405,7 +386,7 @@ export default function SiswaAbsensiHarianPage() {
                 ) : (
                   data?.sudahPulang ? (
                     <motion.div key="pulang-sudah" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="overflow-hidden rounded-2xl shadow-lg" style={{ background: `linear-gradient(160deg,${PULANG_CFG.clr}dd,${PULANG_CFG.clr})` }}>
+                      className="overflow-hidden rounded-2xl shadow-lg" style={{ background: PULANG_CFG.clr }}>
                       <RingkasanAbsen
                         title="Kepulangan Tercatat"
                         desc={<>Anda tercatat <b>Pulang</b> hari ini</>}
@@ -488,11 +469,11 @@ export default function SiswaAbsensiHarianPage() {
             </div>
             <div className="space-y-4 rounded-t-[28px] bg-[#FFFFFF] p-4 dark:bg-[#1E293B]">
 
-            <div className="rounded-[28px] bg-white p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1c2434]">
-              <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">{formatTgl(today)}</p>
-              <p className="mt-1 font-mono text-4xl font-black tabular-nums text-slate-800 dark:text-white">{jam}</p>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-800"
-                style={{ color: data?.sudahAbsen && data?.sudahPulang ? MOBILE_PRIMARY : data?.sudahAbsen ? MOBILE_INK : MOBILE_INK }}>
+            <div className="rounded-[28px] p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]" style={{ background: BRAND_GRADIENT }}>
+              <p className="text-xs font-semibold text-[#FDECEE]">{formatTgl(today)}</p>
+              <p className="mt-1 font-digital text-4xl font-bold tracking-wider tabular-nums text-white">{jam}</p>
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold"
+                style={{ color: data?.sudahAbsen && data?.sudahPulang ? "#D7263D" : data?.sudahAbsen ? "#D7263D" : "#94A3B8" }}>
                 <Clock size={12} />
                 {data?.sudahAbsen && data?.sudahPulang
                   ? "Absensi hari ini lengkap"
@@ -504,9 +485,9 @@ export default function SiswaAbsensiHarianPage() {
 
             <div className="rounded-[28px] bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
               <div className="grid grid-cols-2 gap-3">
-                <RiwayatTabCard icon={LogIn} label="Absen Datang" accent={MOBILE_DATANG} active={selectedRiwayatTab === "DATANG"}
+                <RiwayatTabCard icon={LogIn} label="Absen Datang" active={selectedRiwayatTab === "DATANG"}
                   onClick={() => setSelectedRiwayatTab("DATANG")} />
-                <RiwayatTabCard icon={LogOut} label="Absen Pulang" accent={MOBILE_PULANG} active={selectedRiwayatTab === "PULANG"}
+                <RiwayatTabCard icon={LogOut} label="Absen Pulang" active={selectedRiwayatTab === "PULANG"}
                   onClick={() => setSelectedRiwayatTab("PULANG")} />
               </div>
             </div>
@@ -514,7 +495,7 @@ export default function SiswaAbsensiHarianPage() {
             <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-                  style={glossy3d(MOBILE_DEEP)}>
+                  style={{ background: selectedRiwayatTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT }}>
                   {selectedRiwayatTab === "DATANG" ? <LogIn size={18} /> : <LogOut size={18} />}
                 </span>
                 <div className="min-w-0">
@@ -535,12 +516,12 @@ export default function SiswaAbsensiHarianPage() {
                 ) : (
                   riwayatData.map((row) => {
                     const waktu = selectedRiwayatTab === "DATANG" ? row.waktuAbsen : row.waktuPulang;
-                    const rowAccent = selectedRiwayatTab === "DATANG" && row.status ? MOBILE_STATUS_CLR[row.status] : mobileTabAccent(selectedRiwayatTab);
+                    const rowAccent = selectedRiwayatTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT;
                     return (
                       <button key={row.tanggal} type="button"
                         onClick={() => setRiwayatDetail({ tab: selectedRiwayatTab, row })}
                         className="flex w-full items-center gap-3 rounded-2xl bg-slate-50 p-3 text-left dark:bg-slate-800">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={glossy3d(rowAccent)}>
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: rowAccent }}>
                           <Clock size={16} />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -567,7 +548,7 @@ export default function SiswaAbsensiHarianPage() {
                     : (needsActionDatang ? "DATANG" : needsActionPulang ? "PULANG" : (data?.sudahAbsen ? "PULANG" : "DATANG"));
               const mainNeedsAction = mainTab === "DATANG" ? needsActionDatang : needsActionPulang;
               const mainDone = mainTab === "DATANG" ? data?.sudahAbsen : data?.sudahPulang;
-              const mainAccent = mobileTabAccent(mainTab);
+              const mainAccent = mainTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT;
               const mainName = mainTab === "DATANG" ? "Absen Datang" : "Absen Pulang";
               const label = mainDone ? `${mainName} Sudah Tercatat` : mainNeedsAction ? `${mainName} Sekarang` : `${mainName} Ditutup`;
               return (
@@ -649,7 +630,7 @@ export default function SiswaAbsensiHarianPage() {
                       onReload={() => {}}
                       showMap
                       onWhite
-                      accentColor={appMode ? MOBILE_PRIMARY : riwayatDetail.row.status ? MOBILE_STATUS_CLR[riwayatDetail.row.status] : MOBILE_PRIMARY}
+                      accentColor={appMode ? "#D7263D" : BRAND_GRADIENT}
                     />
                   ) : (
                     <RingkasanAbsen
@@ -663,7 +644,7 @@ export default function SiswaAbsensiHarianPage() {
                       onReload={() => {}}
                       showMap
                       onWhite
-                      accentColor={MOBILE_PULANG}
+                      accentColor={appMode ? "#D7263D" : PULANG_CFG.clr}
                     />
                   )}
                 </MobileDetailModal>
@@ -700,7 +681,7 @@ function RingkasanAbsen({
       <>
         <div className="relative px-6 py-8 text-center">
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", damping: 10, delay: 0.1 }}
-            className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full" style={glossy3d(accentColor)}>
+            className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full shadow-lg" style={{ background: accentColor }}>
             <CheckCircle2 size={30} className="text-white" />
           </motion.div>
           <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">{title}</h2>
@@ -808,8 +789,11 @@ function RingkasanAbsen({
                 <iframe src={`https://maps.google.com/maps?q=${titik.lat},${titik.lng}&output=embed`}
                   className="h-32 w-full border-0" loading="lazy" title="Lokasi absen" />
                 <a href={`https://maps.google.com/maps?q=${titik.lat},${titik.lng}`} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 border-t border-white/10 px-3 py-2 text-[11px] font-semibold text-white/80 hover:text-white">
-                  <ExternalLink size={12} /> Buka di Google Maps
+                  className="flex items-center justify-between gap-2 px-3 py-2">
+                  <span className="truncate font-mono text-[10.5px] text-white/70">{lokasi}</span>
+                  <span className="flex shrink-0 items-center gap-1 text-[10.5px] font-bold text-white/90">
+                    <ExternalLink size={10} /> Maps
+                  </span>
                 </a>
               </div>
             )}
@@ -941,7 +925,7 @@ function FormAbsen({
     <div className="space-y-4 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="flex items-center gap-3 px-5 pt-5">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-md"
-          style={{ background: activeTipe === "PULANG" ? `linear-gradient(135deg,${PULANG_CFG.clr}dd,${PULANG_CFG.clr})` : BRAND_GRADIENT }}>
+          style={{ background: activeTipe === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT }}>
           {activeTipe === "PULANG" ? <LogOut size={18} /> : activeTipe === "HADIR" ? <LogIn size={18} /> : (() => { const Icon = STATUS_CFG[activeTipe].icon; return <Icon size={18} />; })()}
         </div>
         <div className="min-w-0">
@@ -1008,60 +992,12 @@ function FormAbsen({
         <motion.button whileTap={{ scale: 0.98 }} onClick={onSubmit}
           disabled={disabled}
           className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-md disabled:opacity-50"
-          style={{ background: activeTipe === "PULANG" ? `linear-gradient(135deg,${PULANG_CFG.clr}dd,${PULANG_CFG.clr})` : BRAND_GRADIENT }}>
+          style={{ background: activeTipe === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT }}>
           {submitting ? <Loader2 size={16} className="animate-spin" /> : (activeTipe === "PULANG" ? <LogOut size={16} /> : <LogIn size={16} />)}
           {submitting ? "Menyimpan..." : activeTipe === "PULANG" ? "Absen Pulang Sekarang" : `Absen ${STATUS_CFG[activeTipe].label} Sekarang`}
         </motion.button>
       </div>
     </div>
-  );
-}
-
-function RiwayatTabCard({ icon: Icon, label, accent, active, onClick }: {
-  icon: typeof LogIn;
-  label: string;
-  accent: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onClick}
-      className="flex flex-col items-center gap-2 rounded-3xl p-4 text-center"
-      style={{ background: active ? accent : "#F8FAFC" }}>
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white"
-        style={active ? { ...glossy3d("#FFFFFF33"), boxShadow: "0 5px 10px -3px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.6), inset 0 -3px 4px rgba(0,0,0,0.18)" } : glossy3d(MOBILE_DEEP)}>
-        <Icon size={20} />
-      </span>
-      <p className="text-[11px] font-bold" style={{ color: active ? "#fff" : MOBILE_INK }}>{label}</p>
-    </motion.button>
-  );
-}
-
-function MobileDetailModal({
-  onClose, accent, children,
-}: {
-  onClose: () => void;
-  accent: string;
-  children: React.ReactNode;
-}) {
-  if (typeof document === "undefined") return null;
-  return createPortal(
-    <>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        onClick={onClose} className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" />
-      <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
-        transition={{ type: "spring", damping: 30, stiffness: 300 }}
-        className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-3xl shadow-2xl"
-        style={{ background: accent }}>
-        <div className="sticky top-0 flex justify-end p-3">
-          <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-            <X size={16} />
-          </button>
-        </div>
-        {children}
-      </motion.div>
-    </>,
-    document.body
   );
 }
 
@@ -1097,98 +1033,119 @@ function MobileFormAbsen({
   const [direction, setDirection] = useState(1);
 
   useEffect(() => {
-    if (open) setStep(0);
+    if (open) { setDirection(1); setStep(0); }
   }, [open]);
 
   const isIzinSakit = activeTipe === "IZIN" || activeTipe === "SAKIT";
-  const steps = showStatusPicker ? ["foto", "lokasi", "status", "info"] : ["foto", "lokasi", "info"];
-  const stepKey = steps[step];
-
   const fotoMissing = !fotoPreview;
   const lokasiMissing = !lokasi;
   const ttdMissing = !ttd;
   const catatanMissing = isIzinSakit && !catatan.trim();
-  const canSubmit = !submitting && !compressingFoto && !fotoMissing && !lokasiMissing && !ttdMissing && !catatanMissing;
-
-  const accentColor = activeTipe === "PULANG" ? MOBILE_PULANG : MOBILE_DATANG;
+  const accentColor = app ? "#D7263D" : activeTipe === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT;
   const fotoLabel = isIzinSakit ? "Foto Surat Izin/Sakit" : "Foto Selfie";
+  const titikLokasi = lokasi ? parseLokasi(lokasi) : null;
+
+  const headerIcon = activeTipe === "PULANG" ? <LogOut size={16} /> : activeTipe === "HADIR" ? <LogIn size={16} /> : (() => { const Icon = STATUS_CFG[activeTipe].icon; return <Icon size={16} />; })();
+  const headerTitle = activeTipe === "PULANG" ? "Absen Pulang" : `Absen ${STATUS_CFG[activeTipe].label}`;
+
+  const steps = showStatusPicker ? (["foto", "lokasi", "status", "info"] as const) : (["foto", "lokasi", "info"] as const);
+  const stepLabels: Record<(typeof steps)[number], string> = { foto: "Foto", lokasi: "Lokasi", status: "Status Kehadiran", info: "Keterangan & Tanda Tangan" };
+  const stepKey = steps[step];
+  const lastStep = step === steps.length - 1;
+  const stepValid =
+    stepKey === "foto" ? !fotoMissing && !compressingFoto :
+    stepKey === "lokasi" ? !lokasiMissing :
+    stepKey === "status" ? true :
+    !ttdMissing && !catatanMissing;
 
   function goNext() {
-    if (step < steps.length - 1) {
-      setDirection(1);
-      setStep((s) => s + 1);
-    }
+    if (!stepValid) return;
+    if (lastStep) { onSubmit(); return; }
+    setDirection(1);
+    setStep((s) => s + 1);
   }
-
   function goBack() {
-    if (step > 0) {
-      setDirection(-1);
-      setStep((s) => s - 1);
-    } else {
-      onClose();
-    }
+    setDirection(-1);
+    setStep((s) => Math.max(0, s - 1));
   }
 
   if (typeof document === "undefined") return null;
-
   return createPortal(
     <AnimatePresence>
-      {open && (
-        <>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={onClose} className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" />
-          <motion.div initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92vh] flex-col overflow-hidden rounded-t-3xl bg-white dark:bg-[#1c2434]">
-            <div className="flex items-center justify-between px-5 pt-5">
-              <button onClick={goBack} className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50">
-                <ChevronLeft size={18} />
-              </button>
-              <div className="flex items-center gap-1.5">
-                {steps.map((s, i) => (
-                  <span key={s} className="h-1.5 rounded-full transition-all"
-                    style={{ width: i === step ? 20 : 6, background: i <= step ? accentColor : "#e2e8f0" }} />
-                ))}
-              </div>
-              <button onClick={onClose} className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700/50">
-                <X size={18} />
-              </button>
-            </div>
+        {open && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center">
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => !submitting && onClose()}
+            />
 
-            <div className="flex-1 overflow-y-auto px-5 pb-6 pt-4">
-              <AnimatePresence mode="wait">
-                <motion.div key={stepKey}
-                  initial={{ opacity: 0, x: direction * 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: direction * -24 }}
-                  transition={{ duration: 0.25 }}>
-                  {stepKey === "foto" && (
-                    <div>
-                      <h3 className="text-base font-extrabold text-slate-800 dark:text-white">{fotoLabel}</h3>
-                      <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
-                        {isIzinSakit ? "Unggah foto surat keterangan izin/sakit" : "Ambil foto selfie untuk bukti kehadiran"}
-                      </p>
-                      <div className="mt-5">
+            <motion.div
+              initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 300 }}
+              className="relative z-10 flex w-full flex-col overflow-hidden rounded-t-3xl bg-white dark:bg-[#1E293B]"
+              style={{ maxHeight: "92vh" }}
+            >
+              <div className="flex items-center justify-between px-5 pt-5">
+                <div className="flex items-center gap-1.5">
+                  {steps.map((s, i) => (
+                    <span key={s} className="h-1.5 w-6 rounded-full transition-colors" style={{ background: i <= step ? accentColor : "#E2E8F0" }} />
+                  ))}
+                </div>
+                <button type="button" onClick={() => !submitting && onClose()}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+                  <X size={15} />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 px-5 pb-2 pt-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: accentColor }}>
+                  {headerIcon}
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-[10.5px] font-bold uppercase tracking-wider" style={{ color: accentColor }}>{headerTitle} · {step + 1}/{steps.length}</span>
+                  <h3 className="text-lg font-extrabold leading-tight text-slate-800 dark:text-white">{stepLabels[stepKey]}</h3>
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-5 pb-5">
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.div key={stepKey}
+                    initial={{ opacity: 0, x: direction * 28 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: direction * -28 }}
+                    transition={{ duration: 0.22 }}
+                  >
+                    {stepKey === "foto" && (
+                      <div>
+                        <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                          <Camera size={12} /> {fotoLabel} <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+                        </p>
                         {fotoPreview ? (
-                          <div className="relative mx-auto flex h-40 w-40 items-center justify-center">
-                            <img src={fotoPreview} alt="Preview" className="h-40 w-40 rounded-2xl object-cover shadow-md" />
+                          <div className="relative">
+                            <img src={fotoPreview} alt="Preview" className="h-56 w-full rounded-2xl object-cover shadow-sm" />
                             <button onClick={onFotoClear}
-                              className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#A1F919] text-[#000000] shadow-md">
+                              className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm">
                               <X size={14} />
                             </button>
                           </div>
                         ) : (
                           <button onClick={() => fileInputRef.current?.click()} disabled={compressingFoto}
-                            className={`mx-auto flex h-40 w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#D7263D] hover:text-[#D7263D] disabled:cursor-wait disabled:opacity-70 ${
+                            className={`flex h-56 w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed text-slate-400 transition-colors active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 ${
                               fotoMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
                             }`}>
                             {compressingFoto ? (
                               <>
-                                <Loader2 size={26} className="animate-spin" />
-                                <span className="text-xs font-semibold">Memproses foto...</span>
+                                <Loader2 size={30} className="animate-spin" />
+                                <span className="text-xs font-bold">Memproses foto...</span>
                               </>
                             ) : (
                               <>
-                                <Camera size={26} />
-                                <span className="text-xs font-semibold">{isIzinSakit ? "Unggah Foto" : "Ambil Foto"}</span>
+                                <div className="flex h-16 w-16 items-center justify-center rounded-full" style={{ backgroundColor: `${accentColor}18` }}>
+                                  <Camera size={26} style={{ color: accentColor }} />
+                                </div>
+                                <span className="text-xs font-bold">{isIzinSakit ? "Ketuk untuk unggah foto" : "Ketuk untuk ambil foto"}</span>
                               </>
                             )}
                           </button>
@@ -1197,128 +1154,170 @@ function MobileFormAbsen({
                           className="hidden" onChange={onFotoChange} />
                         {fotoMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">{fotoLabel} wajib diisi</p>}
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {stepKey === "lokasi" && (
-                    <div>
-                      <h3 className="text-base font-extrabold text-slate-800 dark:text-white">Lokasi Absen</h3>
-                      <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Pastikan GPS aktif agar lokasi terdeteksi akurat</p>
-                      <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border p-6 text-center"
-                        style={{
-                          borderColor: lokasiMissing ? "#F0566A" : "#e2e8f0",
-                          backgroundColor: lokasi ? `${MOBILE_DEEP}26` : `${MOBILE_PRIMARY}18`,
-                        }}>
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full"
-                          style={{ backgroundColor: lokasi ? MOBILE_DEEP : `${MOBILE_PRIMARY}33` }}>
-                          <MapPin size={22} style={{ color: lokasi ? MOBILE_INK : MOBILE_PRIMARY }} />
-                        </span>
-                        {lokasiLoading ? (
-                          <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
-                        ) : lokasi ? (
-                          <span className="font-mono text-xs text-slate-600 dark:text-slate-300">{lokasi}</span>
-                        ) : (
-                          <>
-                            <span className="text-xs font-semibold text-[#A61B2E]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
-                            <button type="button" onClick={onRetryLokasi}
-                              className="rounded-full bg-[#A61B2E] px-4 py-1.5 text-[11px] font-bold text-white">
-                              Coba lagi
-                            </button>
-                          </>
+                    {stepKey === "lokasi" && (
+                      <div>
+                        <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                          <MapPin size={12} /> Lokasi <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+                        </p>
+                        <div className={`flex items-center gap-2.5 rounded-2xl border bg-slate-50 px-3.5 py-4 dark:bg-slate-900/40 ${
+                          lokasiMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-100 dark:border-slate-700"
+                        }`}>
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: lokasi ? "#D7263D18" : "#D7263D18" }}>
+                            <MapPin size={16} className={lokasi ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#5D900F] dark:text-[#A1F919]"} />
+                          </span>
+                          {lokasiLoading ? (
+                            <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
+                          ) : lokasi ? (
+                            <span className="truncate font-mono text-xs text-slate-600 dark:text-slate-300">{lokasi}</span>
+                          ) : (
+                            <div className="flex flex-1 items-center justify-between gap-2">
+                              <span className="text-xs text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
+                              <button type="button" onClick={onRetryLokasi} className={`shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold shadow-sm dark:bg-slate-800 ${app ? "text-[#D7263D]" : "text-[#D7263D]"}`}>
+                                Coba lagi
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        {lokasiMissing && !lokasiLoading && (
+                          <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi (GPS) wajib diisi"}</p>
+                        )}
+                        {titikLokasi && (
+                          <div className="mt-3 overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700">
+                            <iframe src={`https://maps.google.com/maps?q=${titikLokasi.lat},${titikLokasi.lng}&output=embed`}
+                              className="h-40 w-full border-0" loading="lazy" title="Peta lokasi" />
+                          </div>
                         )}
                       </div>
-                      {lokasiMissing && !lokasiLoading && (
-                        <p className="mt-2 text-center text-[11px] font-semibold text-[#A61B2E]">Lokasi (GPS) wajib diisi</p>
-                      )}
-                    </div>
-                  )}
+                    )}
 
-                  {stepKey === "status" && (
-                    <div>
-                      <h3 className="text-base font-extrabold text-slate-800 dark:text-white">Status Kehadiran</h3>
-                      <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Pilih status kehadiranmu hari ini</p>
-                      <div className="mt-5 space-y-2.5">
+                    {stepKey === "status" && (
+                      <div className="space-y-2.5">
                         {(["HADIR", "IZIN", "SAKIT"] as const).map((s) => {
-                          const c = { ...STATUS_CFG[s], clr: MOBILE_STATUS_CLR[s], bg: `${MOBILE_STATUS_CLR[s]}14` };
+                          const c = STATUS_CFG[s];
                           const active = statusPilihan === s;
                           const Icon = c.icon;
+                          const desc = s === "HADIR" ? "Saya hadir di sekolah hari ini" : s === "IZIN" ? "Saya izin tidak masuk hari ini" : "Saya sakit tidak masuk hari ini";
                           return (
                             <button key={s} type="button" onClick={() => setStatusPilihan(s)}
                               className="flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-colors"
-                              style={active
-                                ? { borderColor: c.clr, background: c.bg }
-                                : { borderColor: "#e2e8f0", background: "transparent" }}>
-                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                                style={{ background: active ? c.clr : "#f1f5f9", color: active ? iconFg(c.clr) : "#94a3b8" }}>
-                                <Icon size={16} />
+                              style={active ? { borderColor: c.clr, background: c.bg } : { borderColor: "#FFFFFF", background: "transparent" }}>
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${c.clr}18` }}>
+                                <Icon size={18} style={{ color: c.clr }} />
                               </span>
-                              <span className="text-sm font-bold" style={{ color: active ? c.clr : "#64748b" }}>{c.label}</span>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-bold" style={{ color: active ? c.clr : "#334155" }}>{c.label}</p>
+                                <p className="text-[11px] text-slate-400">{desc}</p>
+                              </div>
+                              {active && <CheckCircle2 size={18} className="shrink-0" style={{ color: c.clr }} />}
                             </button>
                           );
                         })}
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  {stepKey === "info" && (
-                    <div className="space-y-5">
-                      <div>
-                        <h3 className="text-base font-extrabold text-slate-800 dark:text-white">
-                          {isIzinSakit ? "Alasan & Tanda Tangan" : "Keterangan & Tanda Tangan"}
-                        </h3>
-                        <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Lengkapi data terakhir sebelum mengirim</p>
-                      </div>
-
-                      <div>
-                        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                          <MessageSquareText size={12} />
-                          {isIzinSakit
-                            ? <>Keterangan / Alasan <span className="text-[#D7263D] normal-case">*wajib</span></>
-                            : "Keterangan (opsional)"}
-                        </p>
-                        <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={3}
-                          placeholder={isIzinSakit ? "Tulis alasan izin/sakit..." : "Tulis keterangan tambahan..."}
-                          className={`w-full resize-none rounded-xl border bg-slate-50 px-3 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 dark:bg-slate-900/40 dark:text-slate-200 ${
-                            catatanMissing ? "border-[#F0566A] focus:ring-[#F0566A] dark:border-[#000000]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
-                          }`} />
-                        {catatanMissing && <p className="mt-1 text-[11px] font-semibold text-[#A61B2E]">Keterangan wajib diisi</p>}
-                      </div>
-
-                      <div>
-                        <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                          <FileSignature size={12} /> Tanda Tangan <span className="text-[#D7263D] normal-case">*wajib</span>
-                        </p>
-                        <div className={ttdMissing ? "rounded-xl ring-2 ring-[#F0566A]" : ""}>
-                          <SignaturePad onChange={setTtd} />
+                    {stepKey === "info" && (
+                      <div className="space-y-4">
+                        <div>
+                          <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <MessageSquareText size={12} />
+                            {isIzinSakit
+                              ? <>Keterangan / Alasan <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span></>
+                              : "Keterangan (opsional)"}
+                          </p>
+                          <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2}
+                            placeholder={isIzinSakit ? "Tulis alasan izin/sakit..." : "Tulis keterangan tambahan..."}
+                            className={`w-full resize-none rounded-2xl border bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 dark:bg-slate-900/40 dark:text-slate-200 ${
+                              catatanMissing ? "border-[#A1F919] focus:ring-[#A1F919] dark:border-[#48700B]" : app ? "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
+                            }`} />
+                          {catatanMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Keterangan wajib diisi</p>}
                         </div>
-                        {ttdMissing && <p className="mt-1 text-[11px] font-semibold text-[#A61B2E]">Tanda tangan wajib diisi</p>}
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
 
-            <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-700/50">
-              {stepKey === "info" ? (
-                <motion.button whileTap={{ scale: 0.98 }} onClick={onSubmit} disabled={!canSubmit}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white shadow-md disabled:opacity-50"
+                        <div>
+                          <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                            <FileSignature size={12} /> Tanda Tangan <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+                          </p>
+                          <div className={ttdMissing ? "rounded-xl ring-2 ring-[#A1F919]" : ""}>
+                            <SignaturePad onChange={setTtd} />
+                          </div>
+                          {ttdMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Tanda tangan wajib diisi</p>}
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="flex items-center gap-3 border-t border-slate-100 px-5 py-4 dark:border-slate-700">
+                {step > 0 && (
+                  <button type="button" onClick={goBack}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+                    <ChevronLeft size={18} />
+                  </button>
+                )}
+                <motion.button whileTap={{ scale: 0.97 }} type="button" onClick={goNext}
+                  disabled={!stepValid || submitting}
+                  className={`flex flex-1 items-center justify-center gap-2 py-3.5 text-sm font-bold text-white shadow-md disabled:opacity-50 ${app ? "rounded-full" : "rounded-2xl"}`}
                   style={{ background: accentColor }}>
-                  {submitting ? <Loader2 size={16} className="animate-spin" /> : (activeTipe === "PULANG" ? <LogOut size={16} /> : <LogIn size={16} />)}
-                  {submitting ? "Menyimpan..." : activeTipe === "PULANG" ? "Absen Pulang Sekarang" : `Absen ${STATUS_CFG[activeTipe].label} Sekarang`}
+                  {lastStep
+                    ? (submitting ? <Loader2 size={16} className="animate-spin" /> : (activeTipe === "PULANG" ? <LogOut size={16} /> : <LogIn size={16} />))
+                    : <ChevronRight size={16} />}
+                  {lastStep
+                    ? (submitting ? "Menyimpan..." : activeTipe === "PULANG" ? "Absen Pulang Sekarang" : `Absen ${STATUS_CFG[activeTipe].label} Sekarang`)
+                    : "Lanjut"}
                 </motion.button>
-              ) : (
-                <button onClick={goNext}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white shadow-md"
-                  style={{ background: accentColor }}>
-                  Lanjut <ChevronRight size={16} />
-                </button>
-              )}
-            </div>
-          </motion.div>
-        </>
-      )}
+              </div>
+            </motion.div>
+          </div>
+        )}
     </AnimatePresence>,
+    document.body
+  );
+}
+
+function RiwayatTabCard({ icon: Icon, label, active, onClick }: {
+  icon: typeof LogIn;
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onClick}
+      className={`flex flex-col items-center gap-2 rounded-3xl p-4 text-center ${active ? "bg-[#A1F919]" : "bg-white dark:bg-slate-800"}`}>
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white">
+        <Icon size={20} style={{ color: active ? "#D7263D" : "#94A3B8" }} />
+      </span>
+      <p className={`text-[11px] font-bold ${active ? "text-black" : "text-slate-500 dark:text-slate-300"}`}>{label}</p>
+    </motion.button>
+  );
+}
+
+function MobileDetailModal({ onClose, accent, children }: { onClose: () => void; accent: string; children: React.ReactNode }) {
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-end justify-center">
+      <motion.div
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        transition={{ duration: 0.18 }}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+      <motion.div
+        initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
+        transition={{ type: "spring", damping: 28, stiffness: 300 }}
+        className="relative z-10 w-full overflow-hidden rounded-t-3xl"
+        style={{ background: accent }}
+      >
+        <button type="button" onClick={onClose}
+          className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300">
+          <X size={15} />
+        </button>
+        <div className="overflow-y-auto" style={{ maxHeight: "92vh" }}>
+          {children}
+        </div>
+      </motion.div>
+    </div>,
     document.body
   );
 }

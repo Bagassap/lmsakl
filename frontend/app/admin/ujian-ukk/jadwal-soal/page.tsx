@@ -36,7 +36,7 @@ interface Soal { id: string; judul: string; deskripsi?: string; fileUrl: string;
 interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; soal: Soal[]; }
 interface Submisi { id: string; fileUrl: string; fileName: string; catatan?: string; pesanRevisi?: string; status: StatusSubmisi; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; nama: string; user: { id: string; nama: string } }; }
 
-function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }); }
+function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }); }
 function isValidDriveUrl(url: string) {
   return url.startsWith("https://drive.google.com/") || url.startsWith("https://docs.google.com/");
 }
@@ -48,8 +48,8 @@ function statusBadge(s: StatusSubmisi) {
 function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#D7263D", GURU: "#D7263D", SISWA: "#D7263D" }; return m[role] ?? "#64748b"; }
 
 function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const [tYear, tMonth, tDate] = todayJakarta().split("-").map(Number);
+  const today = new Date(tYear, tMonth - 1, tDate);
 
   const ukkDateObjs = tahapanList
     .map((t) => { const d = new Date(t.tanggal); d.setHours(0,0,0,0); return d; })
@@ -79,7 +79,7 @@ function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
     return d;
   });
 
-  const monthLabel = weekStart.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+  const monthLabel = weekStart.toLocaleDateString("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
   const byDate: Record<string, Tahapan[]> = {};
   for (const t of tahapanList) {
