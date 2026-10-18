@@ -7,35 +7,35 @@ export const STATUS_CFG: Record<StatusAbsensi, {
   label: string; bg: string; clr: string; darkBg: string; icon: React.ElementType;
 }> = {
   // Tata letak warna status AKL berbeda dari PPLG: Hadir/Pulang sky, Izin lime, Sakit hitam, Alpa merah
-  HADIR: { label: "Hadir", bg: "#E6F7FF", clr: "#0284C7", darkBg: "#00AAFA20", icon: CheckCircle2 },
-  IZIN:  { label: "Izin",  bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: AlertCircle  },
-  SAKIT: { label: "Sakit", bg: "#F2F2F2", clr: "#000000", darkBg: "#00000020", icon: Thermometer  },
-  ALPA:  { label: "Alpa",  bg: "#FDECEE", clr: "#D7263D", darkBg: "#D7263D20", icon: MinusCircle  },
+  HADIR: { label: "Hadir", bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: CheckCircle2 },
+  IZIN:  { label: "Izin",  bg: "#E6F7FF", clr: "#00AAFA", darkBg: "#00AAFA20", icon: AlertCircle  },
+  SAKIT: { label: "Sakit", bg: "#E6F7FF", clr: "#00AAFA", darkBg: "#00AAFA20", icon: Thermometer  },
+  ALPA:  { label: "Alpa",  bg: "#F2F2F2", clr: "#000000", darkBg: "#00000020", icon: MinusCircle  },
 };
 
 export const PULANG_CFG = {
-  label: "Pulang", bg: "#E6F7FF", clr: "#0284C7", darkBg: "#00AAFA20", icon: LogOut,
+  label: "Pulang", bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: LogOut,
 };
 
 export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
-  HADIR: "#00AAFA",
-  IZIN:  "#A1F919",
-  SAKIT: "#000000",
-  ALPA:  "#D7263D",
+  HADIR: "#A1F919",
+  IZIN:  "#00AAFA",
+  SAKIT: "#00AAFA",
+  ALPA:  "#000000",
 };
-export const PULANG_GRADIENT = "#00AAFA";
+export const PULANG_GRADIENT = "#D7263D";
 
 export const BRAND_GRADIENT = "#D7263D";
 
 // Urutan warna kartu AKL: merah, sky, lime, hitam (berbeda dari PPLG)
 export const CARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
-export const CARD_ACCENT = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
+export const CARD_ACCENT = ["#D7263D", "#A1F919", "#A1F919", "#A1F919", "#00AAFA", "#000000"];
 
 export const DASHBOARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
-export const DASHBOARD_ACCENT = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
-export const DASHBOARD_PASTEL = ["#FDECEE", "#E6F7FF", "#F6FEE8", "#F2F2F2"];
+export const DASHBOARD_ACCENT = ["#00AAFA", "#A1F919", "#A1F919", "#D7263D"];
+export const DASHBOARD_PASTEL = ["#FDECEE", "#F6FEE8", "#F6FEE8", "#FDECEE"];
 
-export const WALLET_ON_TEXT = ["#FFFFFF", "#FFFFFF", "#000000", "#FFFFFF"];
+export const WALLET_ON_TEXT = ["#FFFFFF", "#000000", "#000000", "#FFFFFF"];
 export const WALLET_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
 
 export const WALLET_WAVE_PATTERN =
@@ -118,10 +118,9 @@ export function parseLokasi(raw: string | null | undefined) {
 
 export { API_BASE, resolveMediaSrc } from "@/lib/media";
 
-/* Mode aplikasi: warna status memakai palet 5 warna (ungu + hijau, biru, oranye, ungu).
-   Dijalankan sekali di klien sebelum komponen merender; browser biasa tidak berubah. */
-// Mode aplikasi: palet status & kartu 4 warna khas AKL (PPLG: hijau/biru/oranye/ungu; AKL: sky/hijau/oranye/merah, tanpa ungu)
-if (typeof window !== "undefined" && isAppModeNow()) {
+/* Palet status & kartu khas AKL, berlaku di aplikasi maupun desktop/browser (mengikuti PPLG yang kini menyeragamkan palet).
+   AKL: Hadir/Pulang sky, Izin hijau, Sakit oranye, Alpa merah; kartu merah-sky-oranye-hijau (PPLG: ungu/oranye). */
+if (typeof window !== "undefined") {
   Object.assign(STATUS_CFG.HADIR, { bg: "#E0F2FE", clr: "#0284C7", darkBg: "#0284C733" });
   Object.assign(STATUS_CFG.IZIN, { bg: "#E3F8EF", clr: "#059669", darkBg: "#05966933" });
   Object.assign(STATUS_CFG.SAKIT, { bg: "#FFF4E0", clr: "#D97706", darkBg: "#D9770633" });
