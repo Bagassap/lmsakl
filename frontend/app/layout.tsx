@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ToastProvider } from "@/components/shared/ToastSystem";
-import { WhatsAppBantuan } from "@/components/shared/WhatsAppBantuan";
 import { PwaInstall } from "@/components/shared/PwaInstall";
 import { AppModeFlag } from "@/components/shared/AppModeFlag";
 
@@ -57,7 +56,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-black">
         <ToastProvider>
           {children}
-          <WhatsAppBantuan />
           <PwaInstall />
           <AppModeFlag />
         </ToastProvider>
