@@ -189,6 +189,71 @@ export class AbsensiHarianService {
     return this.getAllRekap(tanggal, userId, role);
   }
 
+  // Dipanggil dari tombol "Kirim Pengingat" — mengirim notifikasi in-app
+  // (muncul di lonceng notifikasi siswa) ke siswa yang belum tercatat hadir
+  // (status kosong atau ALPA) hari ini. ADMIN sengaja tidak perlu memilih
+  // kelas — kelasId kosong dari ADMIN berarti "semua kelas sekaligus".
+  // GURU tetap wajib mengisi kelasId dan dibatasi ke kelas yang benar-benar
+  // diwalikannya.
+  async kirimPengingatBelumAbsen(
+    kelasId: string | undefined,
+    tanggal: string,
+    actorUserId: string,
+    actorRole: string,
+  ) {
+    const isAdmin = actorRole === 'ADMIN';
+
+    let kelasNama: string | null = null;
+    if (!isAdmin) {
+      if (!kelasId) throw new BadRequestException('kelasId wajib diisi');
+      const myKelasIds = await this.kelasService.getGuruKelasIds(actorUserId);
+      if (!myKelasIds.includes(kelasId)) {
+        throw new ForbiddenException('Anda bukan wali kelas untuk kelas ini');
+      }
+      const kelas = await this.prisma.kelas.findUnique({ where: { id: kelasId }, select: { nama: true } });
+      if (!kelas) throw new NotFoundException('Kelas tidak ditemukan');
+      kelasNama = kelas.nama;
+    }
+
+    const siswaList = await this.prisma.siswa.findMany({
+      where: isAdmin ? { userId: { not: null } } : { kelasId, userId: { not: null } },
+      select: { id: true, userId: true },
+    });
+    const existing = await this.prisma.absensiHarian.findMany({
+      where: isAdmin ? { tanggal } : { kelasId, tanggal },
+      select: { siswaId: true, status: true },
+    });
+    const statusMap = new Map(existing.map((a) => [a.siswaId, a.status]));
+    const belumAbsenUserIds = siswaList
+      .filter((s) => {
+        const status = statusMap.get(s.id) ?? null;
+        return status === null || status === 'ALPA';
+      })
+      .map((s) => s.userId!);
+
+    if (belumAbsenUserIds.length === 0) return { count: 0 };
+
+    await this.notificationService.createMany(belumAbsenUserIds, {
+      title:   'Pengingat Absen',
+      message: isAdmin
+        ? 'Kamu belum tercatat absen hari ini. Segera lakukan presensi.'
+        : `Kamu belum tercatat absen hari ini di kelas ${kelasNama}. Segera lakukan presensi.`,
+      type:    NotificationType.ABSENSI,
+      link:    '/absensi-harian',
+    });
+
+    return { count: belumAbsenUserIds.length };
+  }
+
+  // Pengingat otomatis sesuai jadwal absen (termasuk penyesuaian jadwal oleh
+  // admin). Jalan tiap menit, tapi hanya bertindak tepat pada 4 titik waktu:
+  //  1. jam buka absen datang        -> semua siswa
+  //  2. 15 menit sebelum datang tutup -> siswa yang belum tercatat hadir
+  //  3. jam buka absen pulang        -> siswa hadir yang belum absen pulang
+  //  4. 15 menit sebelum pulang tutup -> siswa hadir yang belum absen pulang
+  // Notifikasi masuk ke lonceng dan, kalau perangkat sudah mengaktifkan
+  // notifikasi, juga muncul sebagai push di HP.
+  @Cron('* * * * *', { timeZone: 'Asia/Jakarta' })
   async kirimPengingatAbsen(kelasId: string, tanggal: string, userId: string, role: string) {
     if (role === 'GURU') {
       const myKelasIds = await this.kelasService.getGuruKelasIds(userId);

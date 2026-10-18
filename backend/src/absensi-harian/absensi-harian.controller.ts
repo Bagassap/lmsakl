@@ -278,7 +278,7 @@ export class AbsensiHarianController {
   @Roles(Role.ADMIN, Role.GURU)
   @Post('kirim-pengingat')
   kirimPengingatAbsen(@Body() dto: KirimPengingatAbsenDto, @Request() req: any) {
-    return this.service.kirimPengingatAbsen(dto.kelasId, dto.tanggal, req.user.id, req.user.role);
+    return this.service.kirimPengingatBelumAbsen(dto.kelasId, dto.tanggal, req.user.id, req.user.role);
   }
 
   @UseGuards(RolesGuard)
