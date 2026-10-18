@@ -2,7 +2,7 @@ import type { CSSProperties, ElementType } from "react";
 
 export type Tone3D = "indigo" | "emerald" | "amber" | "violet" | "red" | "sky";
 
-// Palet ikon 4 warna mengikuti LMS PPLG (hijau, biru, oranye, ungu), tetapi ungu diganti merah khas AKL.
+// Palet ikon 4 warna mengikuti LMS AKL (hijau, biru, oranye, ungu), tetapi ungu diganti merah khas AKL.
 // "indigo" & "violet" (dipakai kode yang diporting dari PPLG) ikut dipetakan ke merah.
 export const TONE_3D: Record<Tone3D, [string, string]> = {
   indigo: ["#F0566A", "#B3172C"],

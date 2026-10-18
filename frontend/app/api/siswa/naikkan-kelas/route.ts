@@ -4,9 +4,11 @@ import { NextResponse } from "next/server";
 const BACKEND = process.env.BACKEND_URL || "http://localhost:3001";
 
 export async function POST(request: Request) {
-  const token = (await cookies()).get("token")?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get("token")?.value;
   if (!token) return NextResponse.json({ message: "Tidak terautentikasi" }, { status: 401 });
-  const body = await request.json().catch(() => ({}));
+
+  const body = await request.json().catch(() => null);
   try {
     const res = await fetch(`${BACKEND}/api/siswa/naikkan-kelas`, {
       method: "POST",

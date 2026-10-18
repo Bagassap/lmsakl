@@ -20,7 +20,7 @@ export function PenempatanTable({
 }: {
   loading: boolean;
   list: PenempatanMagang[];
-  busyId: string | null;
+  busyId?: string | null;
   canManage?: boolean;
   mobileNative?: boolean;
   onUbahStatus?: (p: PenempatanMagang, status: StatusPenempatan) => void;
@@ -62,7 +62,8 @@ export function PenempatanTable({
               <thead className="border-b border-slate-100 bg-slate-50/60 dark:border-slate-700/40 dark:bg-slate-700/20">
                 <tr>
                   <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Siswa</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Tempat &amp; Pembimbing</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Tempat</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Pembimbing</th>
                   <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Periode</th>
                   <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Status</th>
                   {canManage && (
@@ -88,7 +89,9 @@ export function PenempatanTable({
                       </td>
                       <td className="px-4 py-3">
                         <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{p.tempatMagang.namaTempat}</p>
-                        <p className="text-[11px] text-slate-400">Pembimbing: {toTitleCase(p.guruPembimbing.user.nama)}</p>
+                      </td>
+                      <td className="px-4 py-3">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{toTitleCase(p.guruPembimbing.user.nama)}</p>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-[11px] text-slate-500 dark:text-slate-400">
                         {fmtTgl(p.tanggalMulai)}{p.tanggalSelesai ? ` – ${fmtTgl(p.tanggalSelesai)}` : ""}
@@ -111,12 +114,10 @@ export function PenempatanTable({
                       {canManage && (
                         <td className="whitespace-nowrap px-4 py-3">
                           <div className="flex items-center gap-1.5">
-                            {onEdit && (
-                              <button onClick={() => onEdit(p)} disabled={busy}
-                                className="flex items-center gap-1 rounded-lg bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-bold text-[#A61B2E] shadow-sm transition-colors hover:bg-[#FDECEE] disabled:opacity-40 dark:bg-[#000000]/20">
-                                <Pencil size={12} /> Edit
-                              </button>
-                            )}
+                            <button onClick={() => onEdit?.(p)} disabled={busy}
+                              className="flex items-center gap-1 rounded-lg bg-[#FDECEE] px-2.5 py-1.5 text-xs font-bold text-[#D7263D] shadow-sm transition-colors hover:bg-[#FDECEE] disabled:opacity-40 dark:bg-[#000000]/20">
+                              <Pencil size={12} /> Edit
+                            </button>
                             <button onClick={() => onHapus?.(p)} disabled={busy}
                               className="flex items-center gap-1 rounded-lg bg-[#F6FEE8] px-2.5 py-1.5 text-xs font-bold text-[#5D900F] dark:text-[#A1F919] shadow-sm transition-colors hover:bg-[#F6FEE8] disabled:opacity-40 dark:bg-[#48700B]/20">
                               <Trash2 size={12} /> Hapus
@@ -212,12 +213,10 @@ export function PenempatanTable({
 
                     {canManage && (
                       <div className="flex items-center gap-1.5 pl-[50px]">
-                        {onEdit && (
-                          <button onClick={() => onEdit(p)} disabled={busy}
-                            className="flex items-center gap-1 rounded-lg bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-bold text-[#A61B2E] shadow-sm transition-colors hover:bg-[#FDECEE] disabled:opacity-40 dark:bg-[#000000]/20">
-                            <Pencil size={12} /> Edit
-                          </button>
-                        )}
+                        <button onClick={() => onEdit?.(p)} disabled={busy}
+                          className="flex items-center gap-1 rounded-lg bg-[#FDECEE] px-2.5 py-1.5 text-xs font-bold text-[#D7263D] shadow-sm transition-colors hover:bg-[#FDECEE] disabled:opacity-40 dark:bg-[#000000]/20">
+                          <Pencil size={12} /> Edit
+                        </button>
                         <button onClick={() => onHapus?.(p)} disabled={busy}
                           className="flex items-center gap-1 rounded-lg bg-[#F6FEE8] px-2.5 py-1.5 text-xs font-bold text-[#5D900F] dark:text-[#A1F919] shadow-sm transition-colors hover:bg-[#F6FEE8] disabled:opacity-40 dark:bg-[#48700B]/20">
                           <Trash2 size={12} /> Hapus

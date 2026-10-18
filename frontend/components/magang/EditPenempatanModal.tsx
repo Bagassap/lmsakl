@@ -71,8 +71,8 @@ export function EditPenempatanModal({
             <Briefcase size={18} className="text-white" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">Magang</p>
-            <h2 className="text-base font-extrabold text-white">Edit Penempatan Magang</h2>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">PKL</p>
+            <h2 className="text-base font-extrabold text-white">Edit Penempatan PKL</h2>
           </div>
           <button onClick={onClose}
             className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25">

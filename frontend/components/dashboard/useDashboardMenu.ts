@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Bell, Users, Briefcase,
   FileText, KeyRound,
   Building2, ClipboardCheck, FileBarChart,
-  CalendarDays, Trophy, BookOpen, NotebookPen, Settings,
+  CalendarDays, Trophy, NotebookPen, BookOpen, Settings,
 } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
 import { SUPER_ADMIN_LOGIN_ID } from "@/lib/constants";
@@ -64,7 +64,7 @@ export const MENUS: Record<string, MenuItem[]> = {
     { key: "materi",       href: "/siswa/materi",       label: "Materi",      icon: BookOpen },
     { key: "catatan-siswa", href: "/siswa/catatan-siswa", label: "Catatan Saya", icon: NotebookPen },
     {
-      key: "magang", href: "/siswa/magang", label: "PKL", icon: Briefcase, locked: true,
+      key: "magang", label: "PKL", icon: Briefcase,
       submenu: [
         { href: "/siswa/magang/penempatan", label: "Penempatan", icon: Building2 },
         { href: "/siswa/magang/absensi",    label: "Absensi",    icon: ClipboardCheck },
@@ -83,7 +83,7 @@ export const MENUS: Record<string, MenuItem[]> = {
 
 /**
  * Status akses fitur siswa: PKL/UKK hanya terbuka untuk kelas XII (ditulis
- * romawi "XII Akuntansi 1" atau angka "12 AKL 1") dan kalau admin sudah mengaktifkannya
+ * romawi "XII RPL 1" atau angka "12 PG 1") dan kalau admin sudah mengaktifkannya
  * di menu Pengaturan.
  */
 export function useSiswaFitur(enabled = true) {
@@ -123,12 +123,30 @@ export function useSiswaFitur(enabled = true) {
 
 export function useDashboardMenu(user: UserPayload): { items: MenuItem[]; pendingResetCount: number } {
   const isSuperAdmin = user.loginId === SUPER_ADMIN_LOGIN_ID;
+  const isGuru = user.role === "GURU";
   const isSiswa = user.role === "SISWA";
+
+  const [guruHasMapel, setGuruHasMapel] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!isGuru) return;
+    let cancelled = false;
+    fetch("/api/mapel/saya", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: string[]) => {
+        if (!cancelled) setGuruHasMapel(Array.isArray(list) && list.length > 0);
+      })
+      .catch(() => { if (!cancelled) setGuruHasMapel(true); });
+    return () => { cancelled = true; };
+  }, [isGuru]);
 
   const { kelasXII: siswaKelasXII, magangAktif, ukkAktif } = useSiswaFitur(isSiswa);
 
   const items = (MENUS[user.role] ?? [])
-    .filter((item) => item.key !== "manajemen-password" || isSuperAdmin)
+    .filter((item) => {
+      if (item.key === "manajemen-password") return isSuperAdmin;
+      if (item.key === "materi" && isGuru) return guruHasMapel !== false;
+      return true;
+    })
     .map((item) => {
       if (!isSiswa || (item.key !== "magang" && item.key !== "ujian-ukk")) return item;
       const fiturAktif = item.key === "magang" ? magangAktif : ukkAktif;

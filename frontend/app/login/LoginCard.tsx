@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
-import { Landmark, Scale } from "lucide-react";
 import { LoginForm } from "./LoginForm";
 
 const cardVariants: Variants = {
@@ -16,11 +15,10 @@ const cardVariants: Variants = {
 };
 
 const logoVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.7, rotate: -6 },
+  hidden: { opacity: 0, scale: 0.7 },
   visible: {
     opacity: 1,
     scale: 1,
-    rotate: 0,
     transition: { duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] },
   },
 };
@@ -37,7 +35,13 @@ export function LoginCard() {
         className="relative flex flex-1 min-h-0 flex-col items-center justify-center overflow-hidden px-6 py-8 sm:min-h-0 sm:w-[320px] sm:shrink-0 sm:flex-none sm:rounded-3xl sm:px-10 sm:py-12"
         style={{ backgroundColor: "#D7263D" }}
       >
-        <Scale className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 text-[#F5A3AE]/[0.08] sm:h-36 sm:w-36" />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
+            backgroundSize: "18px 18px",
+          }}
+        />
 
         <div className="pointer-events-none absolute -left-16 -top-16 h-48 w-48 rounded-full bg-[#D7263D]/50 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-[#D7263D]/30 blur-3xl" />
@@ -48,32 +52,40 @@ export function LoginCard() {
             className="relative flex shrink-0 items-center justify-center"
           >
             <motion.div
-              className="absolute h-32 w-32 rounded-full bg-[#F0566A]/30 blur-2xl sm:h-40 sm:w-40"
-              animate={{ scale: [1, 1.12, 1], opacity: [0.5, 0.9, 0.5] }}
+              className="absolute h-32 w-32 rounded-full bg-[#D7263D]/35 blur-2xl sm:h-48 sm:w-48"
+              animate={{ scale: [1, 1.15, 1], opacity: [0.45, 0.85, 0.45] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             />
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#F07A8A]/60 bg-white/95 p-2 shadow-[0_0_28px_rgba(215,38,61,0.55)] sm:h-24 sm:w-24 sm:p-3">
-              <Image
-                src="/AKL.png"
-                alt="Logo AKL"
-                width={628}
-                height={810}
-                priority
-                className="h-full w-auto object-contain"
-              />
-            </div>
+            <div
+              className="absolute h-24 w-24 rounded-full blur-xl sm:h-32 sm:w-32"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(215,38,61,0.45), rgba(215,38,61,0.2) 60%, transparent 80%)",
+              }}
+            />
+            <Image
+              src="/AKL.png"
+              alt="Logo AKL"
+              width={676}
+              height={904}
+              priority
+              className="relative h-16 w-auto sm:h-27.5"
+              style={{
+                filter:
+                  "drop-shadow(0 0 22px rgba(215,38,61,0.7)) drop-shadow(0 6px 18px rgba(0,0,0,0.55))",
+              }}
+            />
           </motion.div>
 
-          <div className="relative z-10 mt-5 sm:mt-7">
-            <p className="flex items-center justify-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.24em] text-[#F5A3AE]/70">
-              <Landmark size={11} className="shrink-0" />
-              Kompetensi Keahlian
+          <div className="relative z-10 mt-6 sm:mt-8">
+            <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-white/45">
+              Platform Pendidikan
             </p>
 
-            <h1 className="mt-1 text-xl font-bold leading-[1.15] tracking-wide text-white sm:text-[1.85rem]">
-              Akuntansi
+            <h1 className="mt-0.5 text-xl font-bold leading-[1.2] tracking-wide text-white sm:text-[1.75rem]">
+              Sistem
               <br />
-              <span>Keuangan Lembaga</span>
+              <span className="text-[#FDECEE]">Pembelajaran</span>
             </h1>
 
             <div
@@ -85,15 +97,16 @@ export function LoginCard() {
       </div>
 
       <div className="relative z-10 flex shrink-0 flex-col rounded-t-3xl bg-white px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:flex-1 sm:rounded-3xl sm:px-12 sm:py-14">
-        <h2 className="hidden text-2xl font-semibold text-stone-900 sm:block">Selamat Datang Kembali</h2>
-        <p className="mt-2 hidden text-sm text-stone-500 sm:block">
-          Masuk dengan NIS dan kata sandi Anda untuk mengakses LMS AKL
+        <h2 className="hidden text-2xl font-semibold text-black sm:block">Selamat Datang</h2>
+        <p className="mt-2 hidden text-sm text-black/55 sm:block">
+          Masuk ke akun Anda untuk mengakses sistem pembelajaran
         </p>
 
         <LoginForm />
 
-        <p className="mt-8 hidden text-center text-xs text-stone-400 sm:block">
-          {`© ${new Date().getFullYear()} LMS AKL · SMK Ma'arif NU 01 Limpung`}
+        <p className="mt-8 hidden text-center text-xs text-black/35 sm:block">
+          &copy; {new Date().getFullYear()} LMS AKL &middot; SMK Ma&apos;arif
+          NU 01 Limpung
         </p>
       </div>
     </motion.div>

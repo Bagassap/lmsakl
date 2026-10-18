@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ClipboardCheck, CalendarDays, BookOpen,
   ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Eye, X, Bell, Check,
-  Users, TrendingUp, LogOut, FileText, Download, Send, Loader2,
+  Users, TrendingUp, LogOut, FileText, Download, Send, Loader2, Settings2,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { DokumenModal } from "@/components/absensi-harian/DokumenModal";
@@ -30,6 +30,7 @@ import { icon3dStyle, MENU_TONE } from "@/components/shared/Icon3D";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppStatusSheet } from "@/components/app/AppUI";
 import { iconFg } from "@/lib/iconPalette";
+import { KelolaKelasModal, type Guru } from "@/components/absensi-harian/KelolaKelasModal";
 
 function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: string; tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
   const app = useIsAppMode();
@@ -272,6 +273,8 @@ export default function AdminAbsensiHarianPage() {
   const appMode = useIsAppMode();
   const toast = useToast();
   const [kelasList, setKelasList] = useState<Kelas[]>([]);
+  const [guruList, setGuruList] = useState<Guru[]>([]);
+  const [showKelola, setShowKelola] = useState(false);
   const [selectedId, setSelectedId] = useState<string>("");
   const [tanggal, setTanggal] = useState(() => todayJakarta());
   const exportRange = useExportRange(tanggal);
@@ -295,7 +298,13 @@ export default function AdminAbsensiHarianPage() {
     setKelasList(Array.isArray(list) ? list : []);
   }, []);
 
-  useEffect(() => { loadKelasList(); }, [loadKelasList]);
+  const loadGuruList = useCallback(async () => {
+    const res = await fetch("/api/kelas/guru-list");
+    const list = await res.json().catch(() => []);
+    setGuruList(Array.isArray(list) ? list : []);
+  }, []);
+
+  useEffect(() => { loadKelasList(); loadGuruList(); }, [loadKelasList, loadGuruList]);
 
   useEffect(() => {
     const maxPage = Math.max(0, Math.ceil(kelasList.length / KELAS_PER_PAGE) - 1);
@@ -408,6 +417,10 @@ export default function AdminAbsensiHarianPage() {
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kelas</p>
                 <div className="flex items-center gap-2">
+                  <button onClick={() => setShowKelola(true)}
+                    className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600">
+                    <Settings2 size={12} /> Kelola Kelas
+                  </button>
                   {kelasPageCount > 1 && (
                     <span className="text-xs font-semibold text-slate-400">{kelasPage + 1} / {kelasPageCount}</span>
                   )}
@@ -604,6 +617,10 @@ export default function AdminAbsensiHarianPage() {
               <ChevronDown size={16} className="ml-2 shrink-0 text-[#D7263D]" />
             </button>
             <MobileDatePicker value={tanggal} onChange={setTanggal} />
+            <button type="button" onClick={() => setShowKelola(true)} aria-label="Kelola kelas"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FDECEE] text-[#D7263D]">
+              <Settings2 size={16} />
+            </button>
           </div>
 
           <button type="button" onClick={() => setStatusPageOpen(true)}
@@ -684,6 +701,10 @@ export default function AdminAbsensiHarianPage() {
               <ChevronDown size={14} className="ml-2 shrink-0 text-slate-400" />
             </button>
             <MobileDatePicker value={tanggal} onChange={setTanggal} flat />
+            <button type="button" onClick={() => setShowKelola(true)}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-500 dark:bg-slate-700/40 dark:text-slate-300">
+              <Settings2 size={15} />
+            </button>
           </div>
 
           <KehadiranSlimCard hadirPct={hadirPct} kelasNama={selected?.kelas.nama} onClick={() => setStatusPageOpen(true)} />
@@ -934,6 +955,9 @@ export default function AdminAbsensiHarianPage() {
       <AnimatePresence>
         {dokumenSiswa && (
           <DokumenModal siswa={dokumenSiswa} tanggal={tanggal} kelas={selected?.kelas.nama ?? ""} source={dokumenSource} onClose={() => setDokumenSiswa(null)} />
+        )}
+        {showKelola && (
+          <KelolaKelasModal kelasList={kelasList} guruList={guruList} onClose={() => setShowKelola(false)} onSaved={() => { loadKelasList(); loadRekap(); }} />
         )}
       </AnimatePresence>
     </>

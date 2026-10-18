@@ -5,7 +5,9 @@ import { motion, type Variants } from "framer-motion";
 import Cropper, { type Area } from "react-easy-crop";
 import { Loader2, Upload, RotateCcw, ImagePlus } from "lucide-react";
 import { getCroppedImg } from "@/lib/getCroppedImg";
-import { compressImage, describePhotoError } from "@/lib/compressImage";
+import { compressToMaxBytes, describePhotoError } from "@/lib/compressImage";
+
+const MAX_UPLOAD_BYTES = 1024 * 1024;
 
 const container: Variants = {
   hidden: {},
@@ -70,7 +72,7 @@ export function LengkapiFotoProfilForm() {
     let file: File;
     try {
       const cropped = await getCroppedImg(imageSrc, croppedAreaPixels);
-      file = await compressImage(cropped);
+      file = await compressToMaxBytes(cropped, MAX_UPLOAD_BYTES);
     } catch {
       setError(describePhotoError().detail);
       setLoading(false);
@@ -106,7 +108,6 @@ export function LengkapiFotoProfilForm() {
         ref={inputRef}
         type="file"
         accept="image/jpeg,image/png,image/webp"
-        capture="user"
         className="hidden"
         onChange={handleFile}
       />
@@ -116,19 +117,17 @@ export function LengkapiFotoProfilForm() {
           variants={item}
           type="button"
           onClick={() => inputRef.current?.click()}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          className="group relative mx-auto mb-8 flex h-40 w-40 items-center justify-center rounded-full border-2 border-dashed border-[#D7263D]/30 bg-[#D7263D]/5 transition-colors hover:border-[#D7263D]/55 hover:bg-[#D7263D]/10 sm:h-44 sm:w-44"
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.99 }}
+          className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-blue/25 bg-blue/5 px-6 py-14 text-center transition-colors hover:border-blue/45 hover:bg-blue/8"
         >
-          <div className="flex flex-col items-center gap-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D7263D]/10 transition-colors group-hover:bg-[#D7263D]/20">
-              <ImagePlus size={22} className="text-[#D7263D]" />
-            </div>
-            <p className="px-4 text-xs font-semibold text-black/70">Pilih Foto</p>
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue/10">
+            <ImagePlus size={24} className="text-blue" />
           </div>
-          <span className="absolute -bottom-7 left-1/2 w-48 -translate-x-1/2 text-[11px] text-black/40">
-            JPG, PNG, WEBP · maks 5MB
-          </span>
+          <div>
+            <p className="text-sm font-semibold text-black/80">Pilih foto dari galeri atau kamera</p>
+            <p className="mt-1 text-xs text-black/45">JPG, PNG, atau WEBP — maksimal 5MB</p>
+          </div>
         </motion.button>
       ) : (
         <motion.div variants={item} className="flex flex-col gap-4">

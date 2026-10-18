@@ -16,12 +16,12 @@ const CONFIG: Record<FeatureType, {
   footerHint: (isGuru: boolean) => string;
 }> = {
   magang: {
-    title: "Magang",
-    footerHint: (isGuru) => `Pantau pengumuman dari ${isGuru ? "koordinator magang" : "pembimbing magang"} Anda`,
+    title: "PKL",
+    footerHint: (isGuru) => `Pantau pengumuman dari ${isGuru ? "koordinator PKL" : "pembimbing PKL"} Anda`,
   },
   "ujian-ukk": {
-    title: "Ujian UKK",
-    footerHint: () => "Pantau pengumuman dari panitia Ujian UKK",
+    title: "UKK",
+    footerHint: () => "Pantau pengumuman dari panitia UKK",
   },
 };
 

@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
-import { iconSoft } from "@/lib/iconPalette";
 
 export function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -13,7 +12,7 @@ export function timeAgo(iso: string): string {
   if (h < 24) return `${h} jam lalu`;
   const d = Math.floor(h / 24);
   if (d < 7)  return `${d} hari lalu`;
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
 }
 
 export interface ActivityItem {
@@ -84,7 +83,7 @@ export default function ActivityList({
               {item.badge && (
                 <span
                   className="mt-1 inline-block rounded px-1.5 py-0.5 text-[9px] font-bold"
-                  style={iconSoft(item.stripColor)}
+                  style={{ backgroundColor: item.stripColor + "22", color: item.stripColor }}
                 >
                   {item.badge}
                 </span>

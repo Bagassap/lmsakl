@@ -8,7 +8,6 @@ import { LayoutGrid, X, Lock, ChevronRight } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
 import { useIsAppMode } from "@/lib/pwaInstall";
-import { iconColor, iconSoft } from "@/lib/iconPalette";
 
 const SIDE_KEYS = ["absensi-harian", "materi", "pengumuman"];
 const PINNED_LABELS: Record<string, string> = {
@@ -40,12 +39,6 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const leftPinned = side.slice(0, 2);
   const rightPinned = side.slice(2);
   const rest = items.filter((i) => i.key !== "dashboard" && !SIDE_KEYS.includes(i.key));
-  // Ikon menu diwarnai bergiliran berurutan (termasuk submenu) agar ikon yang berdampingan tidak pernah sama
-  const colorStarts = rest.reduce<number[]>((acc, item, i) => {
-    const prev = i === 0 ? 0 : acc[i - 1] + (rest[i - 1].submenu && !rest[i - 1].locked ? rest[i - 1].submenu!.length : 1);
-    acc.push(prev);
-    return acc;
-  }, []);
   const menuHref = `/${user.role.toLowerCase()}/menu`;
   const moreActive = rest.some((i) => isItemActive(i, pathname)) || pathname === menuHref;
   const dashboardActive = dashboardItem ? isItemActive(dashboardItem, pathname) : false;
@@ -108,10 +101,16 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
 
         {dashboardItem && (
           <Link href={dashboardItem.href ?? "#"} className="relative flex flex-1 flex-col items-center">
-            <span className="absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_10px_24px_-6px_rgba(215,38,61,0.55)] ring-4 ring-white dark:ring-[#1c2434]">
+            <span
+              className={`absolute -top-6 flex h-14 w-14 items-center justify-center rounded-full text-white ring-4 ring-white dark:ring-[#1E293B]`}
+              style={{ background: ACT, boxShadow: "0 10px 24px -6px rgba(215,38,61,0.55)" }}
+            >
               <dashboardItem.icon size={22} />
             </span>
-            <span className={`mt-8 text-[10px] font-semibold ${dashboardActive ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
+            <span
+              className="mt-8 text-[10px] font-semibold"
+              style={{ color: dashboardActive ? ON : OFF }}
+            >
               Dashboard
             </span>
           </Link>
@@ -162,22 +161,21 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               className="absolute inset-x-0 bottom-0 flex max-h-[75vh] flex-col rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] dark:bg-[#1E293B]"
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-700">
+              <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-white/6">
                 <p className="text-sm font-bold text-slate-800 dark:text-white">Menu Lainnya</p>
                 <button
                   type="button"
                   onClick={() => setMoreOpen(false)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-700/50 dark:text-slate-400"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300"
                 >
                   <X size={16} />
                 </button>
               </div>
               <div className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
-                {rest.map((item, i) => (
+                {rest.map((item) => (
                   <MoreMenuItem
                     key={item.key}
                     item={item}
-                    colorStart={colorStarts[i]}
                     pendingResetCount={pendingResetCount}
                     onNavigate={() => setMoreOpen(false)}
                   />
@@ -191,8 +189,8 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   );
 }
 
-function MoreMenuItem({ item, colorStart, pendingResetCount, onNavigate }: {
-  item: MenuItem; colorStart: number; pendingResetCount: number; onNavigate: () => void;
+function MoreMenuItem({ item, pendingResetCount, onNavigate }: {
+  item: MenuItem; pendingResetCount: number; onNavigate: () => void;
 }) {
   if (item.submenu && !item.locked) {
     return (
@@ -201,15 +199,15 @@ function MoreMenuItem({ item, colorStart, pendingResetCount, onNavigate }: {
           <item.icon size={13} /> {item.label}
         </p>
         <div className="space-y-0.5">
-          {item.submenu.map((sub, si) => (
+          {item.submenu.map((sub) => (
             <Link
               key={sub.href}
               href={sub.href}
               onClick={onNavigate}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-700/40"
+              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={iconSoft(iconColor(colorStart + si))}>
-                <sub.icon size={14} />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/[0.07]">
+                <sub.icon size={14} className="text-slate-500 dark:text-slate-300" />
               </span>
               {sub.label}
             </Link>
@@ -223,10 +221,10 @@ function MoreMenuItem({ item, colorStart, pendingResetCount, onNavigate }: {
     <Link
       href={item.href ?? "#"}
       onClick={onNavigate}
-      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/40"
+      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-white/5"
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(iconColor(colorStart))}>
-        <item.icon size={16} />
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/[0.07]">
+        <item.icon size={16} className="text-slate-500 dark:text-slate-300" />
       </span>
       <span className="flex-1">{item.label}</span>
       {item.key === "manajemen-password" && pendingResetCount > 0 && (

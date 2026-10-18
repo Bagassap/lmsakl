@@ -15,7 +15,6 @@ import { AppProfileCard } from "@/components/app/AppProfileCard";
 import { AppMobileFrame, AppBanner, AppInfoRow, AppSectionTitle, AppPillButton } from "@/components/app/AppUI";
 import { icon3dStyle } from "@/components/shared/Icon3D";
 import { useIsAppMode } from "@/lib/pwaInstall";
-import { iconColor, iconSoft } from "@/lib/iconPalette";
 
 type SiswaProfil = {
   id: string;
@@ -42,23 +41,18 @@ const ACCENT_VIOLET = "#D7263D";
 const ACCENT_ORANGE = "#A1F919";
 const PROFILE_CARD_GRADIENT = "#D7263D";
 
-// Ikon info profil bergiliran dari 4 warna utama; di grid 2 kolom urutan ini juga beda secara vertikal
-function infoIconProps(k: number) {
-  const soft = iconSoft(iconColor(k));
-  return { iconBg: String(soft.background), iconColor: String(soft.color) };
-}
-
 function getNama(s: SiswaProfil): string { return s.nama ?? s.user?.nama ?? "—"; }
 function toTitleCase(str: string): string {
   return str.toLowerCase().split(" ").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 function kelasShort(kelas: string): string {
-  return kelas.replace("Akuntansi dan Keuangan Lembaga", "AKL");
+  return kelas
+    .replace("Akuntansi dan Keuangan Lembaga", "AKL");
 }
 function formatTanggal(iso: string | null): string {
   if (!iso) return "—";
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  return new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 }
 
 const INPUT_DEFAULT =
@@ -294,10 +288,10 @@ function SectionCard({
         style={{ background: gradient, color: fg, borderBottom: "1px solid rgba(255,255,255,0.15)" }}
       >
         <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/20">
-            <Icon size={14} className="text-white" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg" style={{ backgroundColor: `${fg}1A` }}>
+            <Icon size={14} />
           </div>
-          <span className="text-sm font-semibold text-white">{title}</span>
+          <span className="text-sm font-semibold">{title}</span>
         </div>
         {action}
       </div>
@@ -309,14 +303,15 @@ function SectionCard({
 function MiniStat({
   label, value, gradient, icon: Icon,
 }: { label: string; value: string; gradient: string; icon: React.ElementType }) {
+  const fg = gradient === "#A1F919" ? "#000000" : "#FFFFFF";
   return (
-    <div className="relative overflow-hidden rounded-xl p-3 text-center" style={{ background: gradient }}>
-      <div className="pointer-events-none absolute -right-3 -top-3 h-12 w-12 rounded-full bg-white/10" />
+    <div className="relative overflow-hidden rounded-xl p-3 text-center" style={{ background: gradient, color: fg }}>
+      <div className="pointer-events-none absolute -right-3 -top-3 h-12 w-12 rounded-full" style={{ backgroundColor: `${fg}1a` }} />
       <div className="relative flex items-center justify-center gap-1">
-        <Icon size={11} className="text-white/70" />
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-white/70">{label}</p>
+        <Icon size={11} style={{ color: `${fg}B3` }} />
+        <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: `${fg}B3` }}>{label}</p>
       </div>
-      <p className="relative mt-0.5 text-sm font-extrabold text-white leading-tight">{value}</p>
+      <p className="relative mt-0.5 text-sm font-extrabold leading-tight">{value}</p>
     </div>
   );
 }
@@ -363,10 +358,8 @@ export default function SiswaProfilPage() {
     ? "#D7263D"
     : kelasGrad;
   const tglLahir = [profil.tempatLahir, formatTanggal(profil.tanggalLahir)].filter(Boolean).join(", ") || "—";
-  const jurusanShort = (profil.jurusan ?? "—").replace(
-    "Akuntansi dan Keuangan Lembaga",
-    "AKL",
-  );
+  const jurusanShort = (profil.jurusan ?? "—")
+    .replace("Akuntansi dan Keuangan Lembaga", "AKL");
 
   return (
     <div className="space-y-5">
@@ -438,8 +431,6 @@ export default function SiswaProfilPage() {
       >
         <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/50 dark:bg-[#1E293B]">
           <div className="relative h-24" style={{ background: kelasGrad }}>
-            <div className="pointer-events-none absolute inset-0 opacity-30"
-              style={{ backgroundImage: "radial-gradient(circle at 80% 20%, rgba(255,255,255,0.3) 0%, transparent 60%)" }} />
             <span className="absolute right-3 top-3 rounded-lg bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
               {kelasShort(profil.kelas.nama)}
             </span>
@@ -521,17 +512,17 @@ export default function SiswaProfilPage() {
           >
             <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <InfoField icon={Users} label="Jenis Kelamin" value={profil.jenisKelamin}
-                {...infoIconProps(0)} />
+                iconBg={isP ? "#FDECEE" : "#FDECEE"} iconColor={isP ? "#000000" : "#D7263D"} />
               <InfoField icon={Calendar} label="Tempat, Tgl Lahir" value={tglLahir}
-                {...infoIconProps(1)} />
+                iconBg="#FDECEE" iconColor="#00AAFA" />
               <InfoField icon={GraduationCap} label="Kelas" value={profil.kelas.nama}
-                {...infoIconProps(2)} />
+                iconBg="#FDECEE" iconColor="#00AAFA" />
               <InfoField icon={BookOpen} label="Jurusan" value={profil.jurusan}
-                {...infoIconProps(3)} />
+                iconBg="#FDECEE" iconColor="#00AAFA" />
               <InfoField icon={Users} label="Nama Orang Tua" value={profil.namaOrtu}
-                {...infoIconProps(4)} />
+                iconBg="#F6FEE8" iconColor="#5D900F" />
               <InfoField icon={Hash} label="NIS" value={profil.nis}
-                {...infoIconProps(5)} />
+                iconBg="#FDECEE" iconColor="#D7263D" />
             </div>
           </SectionCard>
 
@@ -551,9 +542,9 @@ export default function SiswaProfilPage() {
           >
             <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <InfoField icon={Phone} label="No. HP" value={profil.noHp}
-                {...infoIconProps(0)} />
+                iconBg="#FDECEE" iconColor="#D7263D" />
               <InfoField icon={MapPin} label="Alamat Lengkap" value={formatAlamatLengkap(profil)}
-                {...infoIconProps(1)} />
+                iconBg="#FDECEE" iconColor="#D7263D" />
             </div>
           </SectionCard>
         </div>

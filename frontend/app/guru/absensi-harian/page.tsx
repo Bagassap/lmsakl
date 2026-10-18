@@ -343,7 +343,22 @@ function MobileSiswaCard({
         )}
       </div>
 
-      {!isPulangView && editing && (
+      {!isPulangView && editing && app && (
+        <AppStatusSheet
+          nama={siswa.nama}
+          current={siswa.status}
+          saving={saving}
+          onClose={() => setEditing(false)}
+          onPick={(k) => { onSaveStatus(siswa.siswaId, k as StatusAbsensi); setEditing(false); }}
+          options={[
+            { key: "HADIR", label: "Hadir", desc: "Siswa hadir", icon: STATUS_CFG.HADIR.icon, tone: "sky" },
+            { key: "IZIN", label: "Izin", desc: "Izin tidak masuk", icon: STATUS_CFG.IZIN.icon, tone: "emerald" },
+            { key: "SAKIT", label: "Sakit", desc: "Sakit tidak masuk", icon: STATUS_CFG.SAKIT.icon, tone: "amber" },
+            { key: "ALPA", label: "Alpa", desc: "Tanpa keterangan", icon: STATUS_CFG.ALPA.icon, tone: "red" },
+          ]}
+        />
+      )}
+      {!isPulangView && editing && !app && (
         <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 dark:border-slate-700">
           {(["HADIR", "IZIN", "SAKIT", "ALPA"] as StatusAbsensi[]).map((st) => {
             const cfg = STATUS_CFG[st];

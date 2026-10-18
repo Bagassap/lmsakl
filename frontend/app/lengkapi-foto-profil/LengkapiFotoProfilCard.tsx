@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
-import { Camera } from "lucide-react";
 import { LengkapiFotoProfilForm } from "./LengkapiFotoProfilForm";
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 24, scale: 0.97 },
+  hidden: { opacity: 0, y: 24, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
@@ -16,12 +15,11 @@ const cardVariants: Variants = {
 };
 
 const logoVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.6, rotate: -8 },
+  hidden: { opacity: 0, scale: 0.7 },
   visible: {
     opacity: 1,
     scale: 1,
-    rotate: 0,
-    transition: { duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -38,48 +36,92 @@ export function LengkapiFotoProfilCard() {
         style={{ backgroundColor: "#D7263D" }}
       >
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.15]"
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
           style={{
             backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
-            backgroundSize: "16px 16px",
+            backgroundSize: "18px 18px",
           }}
         />
-        <div className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
 
-        <div className="relative z-10 flex items-center gap-3.5">
-          <motion.div variants={logoVariants} className="relative shrink-0">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/40 bg-white/95 p-1.5 shadow-[0_0_20px_rgba(215,38,61,0.55)] sm:h-14 sm:w-14">
-              <Image
-                src="/AKL.png"
-                alt="Logo AKL"
-                width={628}
-                height={810}
-                priority
-                className="h-full w-auto object-contain"
-              />
-            </div>
+        <div className="pointer-events-none absolute -left-16 -top-16 hidden h-48 w-48 rounded-full bg-[#D7263D]/50 blur-3xl sm:block" />
+        <div className="pointer-events-none absolute -bottom-20 -right-16 hidden h-56 w-56 rounded-full bg-[#D7263D]/30 blur-3xl sm:block" />
+
+        <div className="relative z-10 flex flex-row items-center gap-3 sm:flex-col sm:gap-0 sm:text-center">
+          <motion.div
+            variants={logoVariants}
+            className="relative flex shrink-0 items-center justify-center"
+          >
+            <motion.div
+              className="absolute h-24 w-24 rounded-full bg-[#D7263D]/35 blur-2xl sm:h-40 sm:w-40"
+              animate={{ scale: [1, 1.15, 1], opacity: [0.45, 0.85, 0.45] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div
+              className="absolute hidden h-28 w-28 rounded-full blur-xl sm:block"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(215,38,61,0.45), rgba(215,38,61,0.2) 60%, transparent 80%)",
+              }}
+            />
+            <Image
+              src="/AKL.png"
+              alt="Logo AKL"
+              width={676}
+              height={904}
+              priority
+              className="relative h-12 w-auto sm:h-22"
+              style={{
+                filter:
+                  "drop-shadow(0 0 22px rgba(215,38,61,0.7)) drop-shadow(0 6px 18px rgba(0,0,0,0.55))",
+              }}
+            />
           </motion.div>
 
-          <div className="min-w-0 flex-1">
-            <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#FDECEE]/70">
-              Satu Langkah Terakhir
+          <div className="relative z-10 sm:mt-8">
+            <p className="hidden text-[9.5px] font-semibold uppercase tracking-[0.22em] text-white/45 sm:block">
+              Wajib Diisi
             </p>
-            <h1 className="mt-0.5 truncate text-lg font-bold text-white sm:text-xl">
+
+            <h1 className="mt-0.5 hidden text-[1.75rem] font-bold leading-[1.2] tracking-wide text-white sm:block">
+              Lengkapi
+              <br />
+              <span
+                style={{
+                  background: "#FDECEE",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Foto Profil
+              </span>
+            </h1>
+            <h1 className="text-base font-semibold text-white sm:hidden">
               Lengkapi Foto Profil
             </h1>
-          </div>
 
-          <span className="hidden shrink-0 items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-white/85 sm:inline-flex">
-            <Camera size={11} />
-            Wajib
-          </span>
+            <div
+              className="mx-auto mt-4 hidden h-px w-16 sm:block"
+              style={{
+                background:
+                  "rgba(215,38,61,0.8)",
+              }}
+            />
+
+            <p className="mt-3 hidden text-[11.5px] font-light leading-relaxed text-white/60 sm:block">
+              Foto ini wajib diisi sekali
+              <br />
+              sebelum lanjut ke dashboard
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-col items-center px-6 py-8 text-center sm:px-10 sm:py-10">
-        <p className="max-w-xs text-sm leading-relaxed text-black/55">
-          Unggah satu foto diri yang jelas (rasio 1:1). Foto ini menjadi identitas Anda
-          di seluruh sistem dan hanya perlu diisi sekali.
+      <div className="flex flex-1 flex-col justify-center rounded-3xl bg-[#ffffff] px-8 py-10 sm:px-10 sm:py-12">
+        <h2 className="text-2xl font-semibold text-black">Lengkapi Foto Profil</h2>
+        <p className="mt-2 text-sm text-black/55">
+          Foto profil wajib diisi dengan foto diri yang jelas, format rasio 1:1 (persegi).
+          Foto ini akan digunakan sebagai identitas Anda di sistem.
         </p>
 
         <LengkapiFotoProfilForm />

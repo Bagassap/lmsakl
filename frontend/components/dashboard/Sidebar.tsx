@@ -1,20 +1,17 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  X, ChevronDown,
-  PanelLeftClose, PanelLeftOpen, Lock,
-  ShieldCheck,
+  X, ChevronRight, ChevronDown,
+  ChevronsLeft, ChevronsRight, Lock,
 } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
-import { SUPER_ADMIN_LOGIN_ID } from "@/lib/constants";
 import { Avatar } from "@/components/shared/Avatar";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
-import { ICON_BLUE, iconColor, iconSoft } from "@/lib/iconPalette";
 
 const ROLE_LABEL: Record<string, string> = {
   ADMIN: "Administrator",
@@ -22,8 +19,26 @@ const ROLE_LABEL: Record<string, string> = {
   SISWA: "Pelajar",
 };
 
+const SIDEBAR_ACCENT = "#D7263D";
+
 const TOGGLE_BTN_CLASS =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition-colors duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-400";
+  "flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 shadow-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/15 dark:hover:text-white";
+
+const GREETINGS = [
+  "Semoga harimu menyenangkan!",
+  "Tetap semangat belajar hari ini!",
+  "Sukses selalu untuk aktivitasmu!",
+  "Jangan lupa istirahat, ya!",
+  "Konsisten itu kunci keberhasilan.",
+  "Hari baru, semangat baru!",
+  "Terus berkarya dan berkembang!",
+];
+
+const WEEKDAY_NUM: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function jakartaWeekday(): number {
+  const short = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jakarta", weekday: "short" }).format(new Date());
+  return WEEKDAY_NUM[short] ?? 0;
+}
 
 export function Sidebar({
   user, open, collapsed, onClose, onToggleCollapse,
@@ -35,8 +50,9 @@ export function Sidebar({
   onToggleCollapse: () => void;
 }) {
   const pathname = usePathname();
-  const isSuperAdmin = user.loginId === SUPER_ADMIN_LOGIN_ID;
   const { items, pendingResetCount } = useDashboardMenu(user);
+  const PRIMARY  = SIDEBAR_ACCENT;
+  const greeting = GREETINGS[jakartaWeekday() % GREETINGS.length];
 
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     const s = new Set<string>();
@@ -60,256 +76,350 @@ export function Sidebar({
   }
 
   return (
-    <>
-      {open && (
-        <div onClick={onClose} className="fixed inset-0 z-30 bg-black/40 lg:hidden" />
-      )}
+    <aside
+      className={[
+        "fixed inset-y-0 left-0 z-40 flex flex-col bg-white transition-all duration-300 ease-in-out",
+        "shadow-[4px_0_24px_rgba(215,38,61,0.08)] dark:bg-[#1E293B] dark:shadow-[4px_0_24px_rgba(0,0,0,0.3)]",
+        collapsed ? "w-18" : "w-64",
+        open ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
+      ].join(" ")}
+      style={{ "--color-primary": PRIMARY } as React.CSSProperties}
+    >
 
-      <aside
+      <div
         className={[
-          "fixed inset-y-0 left-0 z-40 flex h-dvh shrink-0 flex-col transition-all duration-300 ease-in-out",
-          open ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
-          collapsed ? "w-20" : "w-64",
+          "flex h-16 shrink-0 items-center border-b border-slate-100 dark:border-white/6",
+          collapsed ? "justify-center" : "justify-between px-5",
         ].join(" ")}
       >
-        <div
-          className={[
-            "relative flex h-full w-full flex-col overflow-hidden rounded-r-2xl border-r border-slate-100 bg-white shadow-xl shadow-black/5 dark:border-slate-700 dark:bg-slate-800 dark:shadow-black/30",
-            collapsed ? "px-2 pb-4 pt-9" : "px-4 pb-4 pt-9",
-          ].join(" ")}
-        >
+        {collapsed ? (
           <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup menu"
-            className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition-colors duration-200 hover:bg-primary hover:text-white dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-400 lg:hidden"
+            onClick={onToggleCollapse}
+            title="Buka sidebar"
+            className={`h-9 w-9 ${TOGGLE_BTN_CLASS}`}
           >
-            <X className="h-4 w-4" strokeWidth={2.25} />
+            <ChevronsRight size={18} />
           </button>
-
-          <div className="relative z-10 flex h-full flex-col gap-4">
-            <div className={[collapsed ? "flex flex-col items-center gap-2.5" : "flex items-center justify-between gap-2 px-1", "mb-5"].join(" ")}>
-              <div className={collapsed ? "flex flex-col items-center" : "flex min-w-0 items-center gap-2.5"}>
-                <span
-                  className={[
-                    "relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl shadow-lg shadow-primary/30",
-                    collapsed ? "h-11 w-11" : "h-11 w-11",
-                  ].join(" ")}
-                  style={{ background: "linear-gradient(135deg, var(--color-primary), var(--color-brand-dark, #A61B2E))" }}
-                >
-                  <span className="pointer-events-none absolute -right-2 -top-3 h-8 w-8 rounded-full bg-white/15" />
-                  <span className="pointer-events-none absolute -bottom-3 -left-2 h-7 w-7 rounded-full bg-black/10" />
-                  <Image src="/AKL.png" alt="LMS AKL" width={20} height={26} className="relative h-6 w-auto object-contain drop-shadow-sm" />
-                </span>
-                {!collapsed && (
-                  <div className="min-w-0">
-                    <p className="text-[15px] font-black leading-tight tracking-tight text-slate-800 dark:text-white">
-                      LMS <span className="text-primary">AKL</span>
-                    </p>
-                    <p className="truncate text-[10px] font-semibold leading-tight text-slate-400 dark:text-slate-500">
-                      Akuntansi &amp; Keuangan Lembaga
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={onToggleCollapse}
-                aria-label={collapsed ? "Perluas sidebar" : "Ciutkan sidebar"}
-                className={`hidden lg:flex ${TOGGLE_BTN_CLASS}`}
+        ) : (
+          <>
+            <div className="flex items-center gap-2.5">
+              <div
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_3px_6px_rgba(215,38,61,0.4)] ring-1 ring-white/40 dark:ring-white/10"
+                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}
               >
-                {collapsed ? <PanelLeftOpen className="h-4 w-4" strokeWidth={2.25} /> : <PanelLeftClose className="h-4 w-4" strokeWidth={2.25} />}
-              </button>
+                <Image src="/AKL.png" alt="AKL" width={18} height={22} className="h-4.5 w-auto drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
+              </div>
+              <span className="flex items-baseline gap-1">
+                <span className="text-[17px] font-black tracking-tight text-[#D7263D]">
+                  LMS
+                </span>
+                <span className="text-[11px] font-bold tracking-[0.15em] text-slate-400 dark:text-slate-500">
+                  AKL
+                </span>
+              </span>
             </div>
 
-            <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overflow-x-hidden">
-              {items.map((item, idx) => {
-                const active = isItemActive(item);
-                const isExp  = expanded.has(item.key);
+            <button
+              onClick={onClose}
+              title="Tutup sidebar"
+              className={`h-8 w-8 ${TOGGLE_BTN_CLASS} lg:hidden`}
+            >
+              <X size={16} />
+            </button>
 
-                if (item.submenu) {
-                  const rowClass = [
-                    "group relative flex w-full items-center rounded-xl text-sm transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] py-2.5",
-                    collapsed ? "justify-center px-0" : "gap-3 pr-3 pl-2",
-                  ].join(" ");
+            <button
+              onClick={onToggleCollapse}
+              title="Sembunyikan sidebar"
+              className={`hidden h-8 w-8 ${TOGGLE_BTN_CLASS} lg:flex`}
+            >
+              <ChevronsLeft size={18} />
+            </button>
+          </>
+        )}
+      </div>
 
-                  const inner = (
-                    <>
+      <div className="border-b border-slate-100 dark:border-white/6">
+        {collapsed ? (
+          <div className="flex justify-center py-3" title={user.nama}>
+            <Avatar
+              src={user.fotoProfil}
+              nama={user.nama}
+              sizePx={40}
+              fallbackBg={SIDEBAR_ACCENT}
+              textClassName="text-sm font-extrabold"
+            />
+          </div>
+        ) : (
+          <div className="flex flex-col items-center px-5 pb-5 pt-6">
+            <div
+              className="mb-3 rounded-full ring-4 ring-offset-2 dark:ring-offset-[#000000]"
+              style={{ "--tw-ring-color": `${PRIMARY}40` } as React.CSSProperties}
+            >
+              <Avatar
+                src={user.fotoProfil}
+                nama={user.nama}
+                sizePx={64}
+                fallbackBg={SIDEBAR_ACCENT}
+                textClassName="text-2xl font-extrabold"
+              />
+            </div>
+            <p className="text-[15px] font-bold text-slate-800 dark:text-white">
+              Hello, {user.nama.split(" ")[0]}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-300">
+              {ROLE_LABEL[user.role]} · SMK Ma&apos;arif
+            </p>
+            <p className="mt-2 rounded-lg bg-[#D7263D]/[0.08] px-3 py-1 text-[10px] font-medium italic text-[#D7263D] dark:bg-white/10 dark:text-[#D7263D]">
+              &ldquo;{greeting}&rdquo;
+            </p>
+          </div>
+        )}
+      </div>
+
+      <nav className={["flex-1 overflow-y-auto", collapsed ? "px-2 py-1" : "px-3 py-1"].join(" ")}>
+        <ul className="space-y-0.5">
+          {items.map((item) => {
+            const active = isItemActive(item);
+            const isExp  = expanded.has(item.key);
+
+            if (collapsed) {
+              return (
+                <li key={item.key}>
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      title={item.label}
+                      className="relative flex h-11 w-full items-center justify-center rounded-xl transition-all duration-200"
+                    >
                       {active && (
-                        <motion.span
-                          layoutId="sidebar-active-pill"
-                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25"
+                        <motion.div
+                          layoutId="c-pill"
+                          className="absolute inset-0 rounded-xl bg-primary/10"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
                         />
                       )}
+                      {!active && (
+                        <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-white/[0.06]" />
+                      )}
                       <span
                         className={[
-                          "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200",
-                          active ? "text-white" : "",
+                          "relative flex h-7 w-7 items-center justify-center rounded-lg",
+                          active ? "bg-[#D7263D]" : "",
                         ].join(" ")}
-                        style={active ? undefined : iconSoft(iconColor(idx))}
                       >
-                        <item.icon size={17} />
+                        <item.icon size={16} style={{ color: active ? "#fff" : "#94a3b8" }} />
+                        {item.key === "manajemen-password" && pendingResetCount > 0 && (
+                          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#A1F919] ring-2 ring-white dark:ring-[#1E293B]" />
+                        )}
                       </span>
-                      {!collapsed && (
-                        <>
-                          <span className={["relative z-10 flex-1 text-left font-semibold", active ? "text-white" : "text-slate-600 group-hover:text-primary dark:text-slate-300"].join(" ")}>
-                            {item.label}
-                          </span>
-                          {item.locked ? (
-                            <Lock size={12} className={["relative z-10 shrink-0", active ? "text-white/60" : "text-slate-300 dark:text-slate-600"].join(" ")} />
-                          ) : (
-                            <ChevronDown
-                              size={14}
-                              className={[
-                                "relative z-10 shrink-0 transition-transform duration-200",
-                                isExp ? "rotate-180" : "",
-                                active ? "text-white" : "text-slate-300 dark:text-slate-600",
-                              ].join(" ")}
-                            />
-                          )}
-                        </>
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => toggleExpand(item.key)}
+                      title={item.label}
+                      className="relative flex h-11 w-full items-center justify-center rounded-xl transition-all duration-200"
+                    >
+                      {active && (
+                        <motion.div
+                          layoutId="c-pill"
+                          className="absolute inset-0 rounded-xl bg-primary/10"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        />
                       )}
-                    </>
-                  );
-
-                  return (
-                    <Fragment key={item.key}>
-                      {item.locked && item.href ? (
-                        <Link href={item.href} onClick={onClose} title={collapsed ? item.label : undefined} className={rowClass}>
-                          {inner}
-                        </Link>
-                      ) : (
-                        <button type="button" onClick={() => toggleExpand(item.key)} title={collapsed ? item.label : undefined} className={rowClass}>
-                          {inner}
-                        </button>
+                      {!active && (
+                        <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-100 dark:hover:bg-white/[0.06]" />
                       )}
+                      <span
+                        className={[
+                          "relative flex h-7 w-7 items-center justify-center rounded-lg",
+                          active ? "bg-[#D7263D]" : "",
+                        ].join(" ")}
+                      >
+                        <item.icon size={16} style={{ color: active ? "#fff" : "#94a3b8" }} />
+                      </span>
+                    </button>
+                  )}
+                </li>
+              );
+            }
 
-                      {!collapsed && (
-                        <AnimatePresence initial={false}>
-                          {isExp && !item.locked && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.22, ease: "easeInOut" }}
-                              className="overflow-hidden"
-                            >
-                              <div className="ml-[27px] mb-1 mt-0.5 space-y-0.5 border-l border-slate-100 pl-4 dark:border-slate-700">
-                                {item.submenu.map((sub, si) => {
-                                  const subActive = pathname === sub.href || pathname.startsWith(sub.href + "/");
-                                  return (
-                                    <Link
-                                      key={sub.href}
-                                      href={sub.href}
-                                      onClick={onClose}
-                                      className={[
-                                        "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] transition-colors duration-150",
-                                        subActive ? "font-semibold text-primary" : "font-normal text-slate-500 hover:text-primary dark:text-slate-400",
-                                      ].join(" ")}
-                                    >
-                                      <sub.icon size={12} style={{ color: subActive ? ICON_BLUE : iconColor(idx + si + 1) }} />
-                                      <span>{sub.label}</span>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      )}
-                    </Fragment>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={item.key}
-                    href={item.href!}
-                    onClick={onClose}
-                    title={collapsed ? item.label : undefined}
+            if (item.submenu) {
+              const innerContent = (
+                <>
+                  {active && (
+                    <motion.div
+                      layoutId="e-pill"
+                      className="absolute inset-0 rounded-xl bg-primary/10"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  {!active && (
+                    <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-50 dark:hover:bg-white/5" />
+                  )}
+                  <span
                     className={[
-                      "group relative flex items-center rounded-xl text-sm transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99] py-2.5",
-                      collapsed ? "justify-center px-0" : "gap-3 pr-3 pl-2",
+                      "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
+                      active ? "bg-[#D7263D]" : "",
                     ].join(" ")}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="sidebar-active-pill"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25"
-                      />
-                    )}
-                    <span
-                      className={[
-                        "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200",
-                        active ? "text-white" : "",
-                      ].join(" ")}
-                      style={active ? undefined : iconSoft(iconColor(idx))}
-                    >
-                      <item.icon size={17} />
-                    </span>
-                    {!collapsed && (
-                      <span className={["relative z-10 flex-1 font-semibold", active ? "text-white" : "text-slate-600 group-hover:text-primary dark:text-slate-300"].join(" ")}>
-                        {item.label}
-                      </span>
-                    )}
-                    {item.key === "manajemen-password" && pendingResetCount > 0 && (
-                      <span
-                        className={[
-                          "relative z-10 flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[10px] font-bold",
-                          active ? "bg-white text-primary" : "bg-primary text-white",
-                          collapsed ? "absolute -right-1 -top-1" : "",
-                        ].join(" ")}
-                      >
-                        {pendingResetCount > 99 ? "99+" : pendingResetCount}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="border-t border-slate-100 pt-3 dark:border-slate-700">
-              <div className={["relative overflow-hidden rounded-2xl border border-slate-100 bg-slate-50 dark:border-slate-700 dark:bg-slate-700/40", collapsed ? "flex justify-center p-2" : "p-2.5"].join(" ")}>
-                <div className={`relative flex items-center ${collapsed ? "" : "gap-3"}`}>
-                  <span className="relative shrink-0 rounded-full ring-2 ring-white dark:ring-slate-800">
-                    <Avatar src={user.fotoProfil} nama={user.nama} sizePx={40} fallbackBg="var(--color-primary)" textClassName="text-xs" />
-                    <motion.span
-                      animate={{ opacity: [1, 0.4, 1] }}
-                      transition={{ duration: 1.6, repeat: Infinity }}
-                      className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#F07A8A] ring-2 ring-white dark:ring-slate-800"
-                    />
+                    {!active && <span className="absolute inset-0 rounded-xl bg-slate-100 dark:bg-white/[0.07]" />}
+                    <item.icon size={16} className="relative" style={{ color: active ? "#fff" : "#64748b" }} />
                   </span>
-                  {!collapsed && (
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-slate-800 dark:text-white">{user.nama}</p>
-                      <div className="mt-1 flex flex-wrap items-center gap-1">
-                        <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
-                          <ShieldCheck size={10} />
-                          {ROLE_LABEL[user.role]}
-                        </span>
-                        {isSuperAdmin && (
-                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-600 dark:text-slate-300">
-                            Superadmin
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                  <span
+                    className={[
+                      "relative flex-1 text-left text-[13px] font-semibold",
+                      active ? "text-[#D7263D] dark:text-white" : "text-slate-700 dark:text-slate-300",
+                    ].join(" ")}
+                  >
+                    {item.label}
+                  </span>
+                  {item.locked ? (
+                    <Lock size={12} className="relative shrink-0 text-slate-300 dark:text-slate-600" />
+                  ) : (
+                    <ChevronDown
+                      size={14}
+                      className={[
+                        "relative shrink-0 transition-transform duration-200",
+                        isExp ? "rotate-180" : "",
+                        active ? "text-[#D7263D] dark:text-white" : "text-slate-400",
+                      ].join(" ")}
+                    />
                   )}
-                </div>
-              </div>
+                </>
+              );
 
-              {!collapsed && (
-                <p className="mt-3 px-1 text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
-                  LMS AKL — SMK Ma&apos;arif NU 01 Limpung
-                </p>
-              )}
-            </div>
-          </div>
+              return (
+                <li key={item.key}>
+                  {item.locked && item.href ? (
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      className="relative flex w-full items-center gap-3 rounded-xl px-2.5 py-2 transition-all duration-200"
+                    >
+                      {innerContent}
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={() => toggleExpand(item.key)}
+                      className="relative flex w-full items-center gap-3 rounded-xl px-2.5 py-2 transition-all duration-200"
+                    >
+                      {innerContent}
+                    </button>
+                  )}
+
+                  <AnimatePresence initial={false}>
+                    {isExp && !item.locked && (
+                      <motion.ul
+                        key="sub"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="ml-[52px] mt-1 mb-1 space-y-0.5">
+                          {item.submenu.map((sub) => {
+                            const subActive = pathname === sub.href || pathname.startsWith(sub.href + "/");
+                            return (
+                              <li key={sub.href}>
+                                <Link
+                                  href={sub.href}
+                                  onClick={onClose}
+                                  className={[
+                                    "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] transition-all duration-150",
+                                    subActive
+                                      ? "bg-primary/10 font-semibold text-[#D7263D] dark:text-white"
+                                      : "font-normal text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
+                                  ].join(" ")}
+                                >
+                                  <span
+                                    className={[
+                                      "flex h-5 w-5 shrink-0 items-center justify-center rounded-md",
+                                      subActive ? "bg-[#D7263D]/20" : "",
+                                    ].join(" ")}
+                                  >
+                                    <sub.icon
+                                      size={12}
+                                      className={subActive ? "text-[#D7263D] dark:text-white" : "text-slate-400"}
+                                    />
+                                  </span>
+                                  <span>{sub.label}</span>
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </div>
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            }
+
+            return (
+              <li key={item.key}>
+                <Link
+                  href={item.href!}
+                  onClick={onClose}
+                  className="relative flex items-center gap-3 rounded-xl px-2.5 py-2 transition-all duration-200"
+                >
+                  {active && (
+                    <motion.div
+                      layoutId="e-pill"
+                      className="absolute inset-0 rounded-xl bg-primary/10"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  {!active && (
+                    <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-50 dark:hover:bg-white/5" />
+                  )}
+
+                  <span
+                    className={[
+                      "relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
+                      active ? "bg-[#D7263D]" : "",
+                    ].join(" ")}
+                  >
+                    {!active && <span className="absolute inset-0 rounded-xl bg-slate-100 dark:bg-white/[0.07]" />}
+                    <item.icon size={16} className="relative" style={{ color: active ? "#fff" : "#64748b" }} />
+                  </span>
+
+                  <span
+                    className={[
+                      "relative flex-1 text-[13px] font-semibold",
+                      active ? "text-[#D7263D] dark:text-white" : "text-slate-700 dark:text-slate-300",
+                    ].join(" ")}
+                  >
+                    {item.label}
+                  </span>
+
+                  {item.key === "manajemen-password" && pendingResetCount > 0 && (
+                    <span className="relative flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#A1F919] px-1.5 text-[10px] font-bold text-black">
+                      {pendingResetCount > 99 ? "99+" : pendingResetCount}
+                    </span>
+                  )}
+
+                  <ChevronRight
+                    size={13}
+                    className={active ? "relative shrink-0 text-[#D7263D] dark:text-white" : "relative shrink-0 text-slate-300"}
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      {!collapsed && (
+        <div className="shrink-0 border-t border-slate-100 px-5 py-4 dark:border-white/6">
+          <p className="text-[10px] leading-relaxed text-slate-400 dark:text-slate-600">
+            LMS AKL — SMK Ma&apos;arif NU 01 Limpung
+          </p>
+          <p className="mt-0.5 text-[10px] text-slate-300 dark:text-slate-700">
+            © 2024 All Rights Reserved
+          </p>
         </div>
-      </aside>
-    </>
+      )}
+    </aside>
   );
 }
