@@ -28,7 +28,10 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const { items, pendingResetCount } = useDashboardMenu(user);
   const [moreOpen, setMoreOpen] = useState(false);
   const appMode = useIsAppMode();
-  const ACT = appMode ? "#D7263D" : "#D7263D";
+  const ACT = "#D7263D";
+  const ON = ACT;
+  const OFF = "#94a3b8";
+  const ORANGE = "#D7263D";
 
   const dashboardItem = items.find((i) => i.key === "dashboard");
   const side = SIDE_KEYS
@@ -43,7 +46,8 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
     acc.push(prev);
     return acc;
   }, []);
-  const moreActive = rest.some((i) => isItemActive(i, pathname));
+  const menuHref = `/${user.role.toLowerCase()}/menu`;
+  const moreActive = rest.some((i) => isItemActive(i, pathname)) || pathname === menuHref;
   const dashboardActive = dashboardItem ? isItemActive(dashboardItem, pathname) : false;
 
   return (
@@ -75,8 +79,8 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
               href={item.href ?? "#"}
               className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5"
             >
-              <item.icon size={20} className={active ? "text-primary" : "text-slate-400 dark:text-slate-500"} />
-              <span className={`text-[10px] font-semibold ${active ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
+              <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${appMode && active ? "bg-[#FDECEE]" : ""}`}><item.icon size={20} style={{ color: active ? ON : OFF }} /></span>
+              <span className={`text-[10px] font-semibold ${active ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
                 {PINNED_LABELS[item.key]}
               </span>
             </Link>
@@ -102,26 +106,33 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
               href={item.href ?? "#"}
               className="flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5"
             >
-              <item.icon size={20} className={active ? "text-primary" : "text-slate-400 dark:text-slate-500"} />
-              <span className={`text-[10px] font-semibold ${active ? "text-primary" : "text-slate-400 dark:text-slate-500"}`}>
+              <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${appMode && active ? "bg-[#FDECEE]" : ""}`}><item.icon size={20} style={{ color: active ? ON : OFF }} /></span>
+              <span className={`text-[10px] font-semibold ${active ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
                 {PINNED_LABELS[item.key]}
               </span>
             </Link>
           );
         })}
-        <button
+        {appMode && (
+          <Link href={menuHref} className="relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5">
+            <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${moreActive ? "bg-[#FDECEE]" : ""}`}><LayoutGrid size={20} style={{ color: moreActive ? ON : OFF }} /></span>
+            {pendingResetCount > 0 && <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#D7263D]" />}
+            <span className={`text-[10px] font-semibold ${moreActive ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>Menu</span>
+          </Link>
+        )}
+        {!appMode && <button
           type="button"
           onClick={() => setMoreOpen(true)}
           className="relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2.5"
         >
-          <LayoutGrid size={20} className={moreActive ? "text-primary" : "text-slate-400 dark:text-slate-500"} />
+          <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${appMode && moreActive ? "bg-[#FDECEE]" : ""}`}><LayoutGrid size={20} style={{ color: moreActive ? ON : OFF }} /></span>
           {pendingResetCount > 0 && (
-            <span className="absolute right-[30%] top-1.5 h-2 w-2 rounded-full bg-[#A1F919]" />
+            <span className={`absolute right-[30%] top-1.5 h-2 w-2 rounded-full ${appMode ? "bg-[#D7263D]" : "bg-[#A1F919]"}`} />
           )}
-          <span className={`text-[10px] font-semibold ${moreActive ? (appMode ? "text-[#D7263D]" : "text-[#D7263D]") : "text-slate-400 dark:text-slate-500"}`}>
+          <span className={`text-[10px] font-semibold ${moreActive ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
             Lainnya
           </span>
-        </button>
+        </button>}
       </nav>
 
       <AnimatePresence>

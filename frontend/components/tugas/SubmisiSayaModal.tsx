@@ -59,9 +59,9 @@ export function SubmisiSayaModal({
             </div>
             <div className="space-y-4 overflow-y-auto p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" style={{ maxHeight: "calc(92vh - 84px)" }}>
               {(tipe === "PILIHAN_GANDA" || tipe === "ESSAY" || tipe === "SPREADSHEET") && target.nilai !== null && (
-                <div className="flex items-center justify-between rounded-xl border border-[#F1F5F8] bg-[#F1F5F8] px-4 py-3 dark:border-[#A1F919]/30 dark:bg-[#A1F919]/10">
-                  <p className="text-sm font-bold text-[#1E293B] dark:text-[#A1F919]">Nilai Kamu</p>
-                  <p className="text-2xl font-black leading-none text-[#1E293B] dark:text-[#A1F919]">{target.nilai}</p>
+                <div className="flex items-center justify-between rounded-xl border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 dark:border-[#A1F919]/30 dark:bg-[#A1F919]/10">
+                  <p className="text-sm font-bold text-[#000000] dark:text-[#A1F919]">Nilai Kamu</p>
+                  <p className="text-2xl font-black leading-none text-[#000000] dark:text-[#A1F919]">{target.nilai}</p>
                 </div>
               )}
               {isDiterima && (

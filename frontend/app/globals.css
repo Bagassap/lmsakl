@@ -108,3 +108,173 @@ html.dark [style*=";color:#D7263D"]:not(.bg-white),
 html.dark .text-\[\#D7263D\]:not(.bg-white):not([class*="dark:text-"]) {
   color: #f5a3ae !important;
 }
+
+/* =====================================================================
+   Mode aplikasi terpasang (PWA). Atribut data-app-mode dipasang di <html>
+   oleh <AppModeFlag />. Warna utama tetap ungu brand (#D7263D) seperti
+   halaman login; lapisan ini hanya merapikan komponen lama agar mengikuti
+   pola tampilan aplikasi.
+   ===================================================================== */
+
+/* Header modal/panel berlatar ungu -> lavender dengan teks gelap (pola aplikasi).
+   Pasang class "app-sheet-header" pada kontainer header. */
+html[data-app-mode] .app-sheet-header { background: #fdecee !important; }
+html[data-app-mode] .app-sheet-header [class*="text-white"] { color: #0f172a !important; }
+html[data-app-mode] .app-sheet-header [class*="text-white/5"],
+html[data-app-mode] .app-sheet-header [class*="text-white/6"],
+html[data-app-mode] .app-sheet-header [class*="text-white/7"],
+html[data-app-mode] .app-sheet-header [class*="text-white/8"] { color: #64748b !important; }
+html[data-app-mode] .app-sheet-header [class*="bg-white/"] { background: #ffffff !important; }
+html[data-app-mode] .app-sheet-header button[class*="bg-white/"],
+html[data-app-mode] .app-sheet-header button[class*="bg-white/"] svg { color: #475569 !important; }
+
+/* Strip judul mobile berlatar ungu (tombol kembali + judul tengah) -> judul besar
+   rata kiri tanpa latar. Pasang class "app-header-row" pada baris header. */
+html[data-app-mode] [style*="background: rgb(62, 3, 179)"]:has(> .app-header-row) { background: transparent !important; }
+html[data-app-mode] .app-header-row { padding-bottom: 0.25rem !important; }
+html[data-app-mode] .app-header-row > button { display: none !important; }
+html[data-app-mode] .app-header-row h1 {
+  position: static !important; text-align: left !important; color: #0f172a !important;
+  font-size: 1.5rem !important; line-height: 2rem !important; font-weight: 800 !important;
+}
+html.dark[data-app-mode] .app-header-row h1 { color: #ffffff !important; }
+
+/* Tombol/latar lime di komponen lama -> ungu brand dengan teks putih. */
+html[data-app-mode] .bg-\[\#A1F919\],
+html[data-app-mode] button[style*="background: rgb(161, 249, 25)"],
+html[data-app-mode] a[style*="background: rgb(161, 249, 25)"],
+html[data-app-mode] button[style*="background-color: rgb(161, 249, 25)"] {
+  background: #d7263d !important; color: #ffffff !important;
+}
+html[data-app-mode] .bg-\[\#A1F919\] *,
+html[data-app-mode] button[style*="background: rgb(161, 249, 25)"] *,
+html[data-app-mode] a[style*="background: rgb(161, 249, 25)"] *,
+html[data-app-mode] button[style*="background-color: rgb(161, 249, 25)"] * { color: #ffffff !important; }
+
+/* Biru muda lama -> ungu brand. */
+html[data-app-mode] .bg-\[\#00AAFA\] { background-color: #d7263d !important; }
+html[data-app-mode] [style*="background: rgb(0, 170, 250)"],
+html[data-app-mode] [style*="background-color: rgb(0, 170, 250)"] { background: #d7263d !important; }
+
+/* ---- Dialog tengah -> panel dari bawah (bottom sheet) ---- */
+html[data-app-mode] .fixed.inset-0.items-center.justify-center:not(.flex-col):not(.pointer-events-none) {
+  align-items: flex-end !important;
+  padding: 0 !important;
+}
+html[data-app-mode] .fixed.inset-0.items-center.justify-center:not(.flex-col):not(.pointer-events-none) > :not(.absolute):not(.pointer-events-none) {
+  border-radius: 28px 28px 0 0 !important;
+  max-height: 92vh;
+}
+
+/* Konten khusus mode aplikasi (komponen server tidak bisa memakai hook). */
+.app-only { display: none; }
+html[data-app-mode] .app-only { display: block; }
+html[data-app-mode] .app-hide { display: none !important; }
+
+/* Variasi warna ikon baris info (ungu dominan, selang-seling oranye/hijau/biru). */
+html[data-app-mode] .app-info-row:nth-of-type(4n+2) .app-info-icon { background: #fdecee !important; color: #d7263d !important; }
+html[data-app-mode] .app-info-row:nth-of-type(4n+3) .app-info-icon { background: #eaf8d2 !important; color: #5d900f !important; }
+html[data-app-mode] .app-info-row:nth-of-type(4n+4) .app-info-icon { background: #e0f2fe !important; color: #0284c7 !important; }
+
+/* ================= PALET 5 WARNA (mode aplikasi) =================
+   Ungu #D7263D utama; ikon: hijau, biru, oranye, ungu. Warna lain
+   (lime, hijau tua, hitam, biru langit lama, merah) dipetakan ke palet. */
+html[data-app-mode] {
+  --color-red-50: #fdecee; --color-red-100: #fdecee; --color-red-200: #ffd0c2; --color-red-300: #f9a98f;
+  --color-red-400: #f58a66; --color-red-500: #d7263d; --color-red-600: #d7263d; --color-red-700: #d9532a; --color-red-800: #b84320; --color-red-900: #8f3318;
+  --color-rose-50: #fdecee; --color-rose-100: #fdecee; --color-rose-500: #d7263d; --color-rose-600: #d7263d; --color-rose-700: #d9532a;
+  --color-pink-50: #fdecee; --color-pink-100: #fdecee; --color-pink-500: #d7263d; --color-pink-600: #d7263d;
+  --color-yellow-50: #fff4e0; --color-yellow-100: #fff4e0; --color-yellow-400: #f59e0b; --color-yellow-500: #f59e0b; --color-yellow-600: #d97706;
+  --color-teal-50: #e0f2fe; --color-teal-100: #e0f2fe; --color-teal-500: #0ea5e9; --color-teal-600: #0284c7;
+  --color-cyan-50: #e0f2fe; --color-cyan-100: #e0f2fe; --color-cyan-500: #0ea5e9; --color-cyan-600: #0284c7;
+  --color-indigo-50: #fdecee; --color-indigo-100: #e4dbf7; --color-indigo-500: #d7263d; --color-indigo-600: #d7263d; --color-indigo-700: #a61b2e;
+  --color-blue-50: #e0f2fe; --color-blue-100: #e0f2fe; --color-blue-500: #0ea5e9; --color-blue-600: #0284c7;
+  --color-lime-50: #e3f8ef; --color-lime-100: #e3f8ef; --color-lime-500: #10b981; --color-lime-600: #059669;
+  --color-green-50: #e3f8ef; --color-green-100: #d1f4e4; --color-green-500: #10b981; --color-green-600: #059669; --color-green-700: #047857;
+}
+/* lime / hijau tua lama -> ungu */
+html[data-app-mode] [class*="text-[#5D900F]"], html[data-app-mode] [class*="text-[#48700B]"],
+html[data-app-mode] [class*="text-[#A1F919]"], html[data-app-mode] [class*="text-[#F07A8A]"] { color: #d7263d !important; }
+html.dark[data-app-mode] [class*="text-[#5D900F]"], html.dark[data-app-mode] [class*="text-[#A1F919]"],
+html.dark[data-app-mode] [class*="dark:text-[#A1F919]"] { color: #f5a3ae !important; }
+html[data-app-mode] [class*="bg-[#F6FEE8]"], html[data-app-mode] [class*="bg-[#EAF8D2]"] { background-color: #fdecee !important; }
+html[data-app-mode] [class*="bg-[#A1F919]/"], html[data-app-mode] [class*="bg-[#48700B]/"] { background-color: rgba(215,38,61,0.12) !important; }
+html[data-app-mode] [class*="border-[#A1F919]"], html[data-app-mode] [class*="border-[#5D900F]"],
+html[data-app-mode] [class*="border-[#48700B]"] { border-color: rgba(215,38,61,0.35) !important; }
+html[data-app-mode] [class*="ring-[#A1F919]"] { --tw-ring-color: rgba(215,38,61,0.3) !important; }
+html[data-app-mode] [class*="hover:bg-[#F6FEE8]"]:hover { background-color: #fdecee !important; }
+html[data-app-mode] [class*="from-[#A1F919]"], html[data-app-mode] [class*="to-[#A1F919]"] { --tw-gradient-from: #d7263d; --tw-gradient-to: #5b16d9; }
+html[data-app-mode] .text-black { color: #0f172a !important; }
+html[data-app-mode] .bg-\[\#A1F919\] .text-black, html[data-app-mode] .bg-\[\#A1F919\].text-black { color: #ffffff !important; }
+/* gaya inline: warna lime / hijau tua / biru lama / hitam */
+html[data-app-mode] [style*="color: rgb(93, 144, 15)"], html[data-app-mode] [style*="color: rgb(72, 112, 11)"],
+html[data-app-mode] [style*="color: rgb(161, 249, 25)"] { color: #d7263d !important; }
+html[data-app-mode] [style*="color: rgb(0, 170, 250)"] { color: #0284c7 !important; }
+html[data-app-mode] [style*="background: rgb(246, 254, 232)"], html[data-app-mode] [style*="background-color: rgb(246, 254, 232)"],
+html[data-app-mode] [style*="background: rgb(234, 248, 210)"] { background: #fdecee !important; }
+html[data-app-mode] [style*="background: rgb(230, 247, 255)"], html[data-app-mode] [style*="background-color: rgb(230, 247, 255)"] { background: #e0f2fe !important; }
+html[data-app-mode] [style*="background: rgba(161, 249, 25"], html[data-app-mode] [style*="background-color: rgba(161, 249, 25"] { background: rgba(215,38,61,0.12) !important; }
+html[data-app-mode] [style*="border-color: rgb(161, 249, 25)"], html[data-app-mode] [style*="border: 1px solid rgb(161, 249, 25)"] { border-color: rgba(215,38,61,0.4) !important; }
+html[data-app-mode] [style*="background: rgb(242, 242, 242)"], html[data-app-mode] [style*="background-color: rgb(242, 242, 242)"] { background: #fdecee !important; }
+html[data-app-mode] [style*="color: rgb(0, 0, 0)"] { color: #0f172a !important; }
+html[data-app-mode] [style*="background: rgb(0, 0, 0)"], html[data-app-mode] [style*="background-color: rgb(0, 0, 0)"] { background: #d7263d !important; color: #fff !important; }
+html[data-app-mode] [style*="border-color: rgb(0, 0, 0)"] { border-color: #d7263d !important; }
+
+/* ---- Tabel -> kartu ringkas (tabel asli aplikasi native) ----
+   Kolom pertama = judul kartu; kolom lain = pasangan "label: nilai" kecil;
+   kolom Aksi/File di baris bawah. data-* diisi otomatis oleh AppModeFlag. */
+@media (max-width: 1023px) {
+  html[data-app-mode] table { display: block !important; width: 100% !important; min-width: 0 !important; }
+  html[data-app-mode] table.hidden { display: none !important; }
+  html[data-app-mode] table thead, html[data-app-mode] table tfoot { display: none !important; }
+  html[data-app-mode] table tbody { display: block !important; }
+  html[data-app-mode] table tbody tr {
+    display: flex !important; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem;
+    margin: 0 0 0.6rem; padding: 0.7rem 0.9rem;
+    background: #ffffff; border-radius: 18px; border: 0 !important;
+    box-shadow: 0 2px 10px -3px rgba(215,38,61, 0.14);
+  }
+  html.dark[data-app-mode] table tbody tr { background: #1e293b; }
+  html[data-app-mode] table tbody td {
+    display: inline-flex !important; align-items: center; gap: 0.3rem;
+    padding: 0 !important; border: 0 !important; background: transparent !important;
+    font-size: 12px !important; line-height: 1.35; text-align: left !important; white-space: normal !important;
+    min-width: 0 !important; width: auto !important; max-width: 100%;
+  }
+  html[data-app-mode] table tbody td::before {
+    content: attr(data-label) ":"; font-size: 11px; font-weight: 600; color: #94a3b8;
+  }
+  html[data-app-mode] table tbody td[data-label=""]::before,
+  html[data-app-mode] table tbody td[data-title]::before,
+  html[data-app-mode] table tbody td[data-aksi]::before { display: none; }
+  html[data-app-mode] table tbody td[data-skip] { display: none !important; }
+  html[data-app-mode] table tbody td[data-title] {
+    flex: 1 0 100%; display: block !important; font-size: 14px !important; font-weight: 700;
+  }
+  html[data-app-mode] table tbody td[data-aksi], html[data-app-mode] table tbody td[data-label=""] {
+    flex: 1 0 100%; justify-content: flex-end; margin-top: 0.25rem; padding-top: 0.45rem !important;
+    border-top: 1px solid #fdecee !important;
+  }
+  html[data-app-mode] table tbody td[colspan] { flex: 1 0 100%; display: block !important; text-align: center !important; }
+  html[data-app-mode] table tbody td[colspan]::before { display: none; }
+}
+
+/* Sisa warna di luar palet (hitam, biru lama, tepi lime) */
+html[data-app-mode] [class*="text-[#000000]"] { color: #0f172a !important; }
+html[data-app-mode] [class*="bg-[#000000]/"] { background-color: rgba(215,38,61,0.10) !important; }
+html[data-app-mode] [class*="bg-[#000000]"]:not([class*="bg-[#000000]/"]) { background-color: #d7263d !important; color: #fff !important; }
+html[data-app-mode] [class*="border-[#000000]"], html[data-app-mode] [class*="ring-[#000000]"] { border-color: rgba(215,38,61,0.3) !important; --tw-ring-color: rgba(215,38,61,0.3) !important; }
+html[data-app-mode] [class*="fill-[#000000]"] { fill: #d7263d !important; }
+html[data-app-mode] [class*="text-[#00AAFA]"] { color: #0284c7 !important; }
+html[data-app-mode] [class*="bg-[#00AAFA]/"] { background-color: rgba(14,165,233,0.15) !important; }
+html[data-app-mode] [class*="border-[#00AAFA]"] { border-color: rgba(14,165,233,0.5) !important; }
+html[data-app-mode] [class*="border-l-[#A1F919]"], html[data-app-mode] [class*="border-[#F6FEE8]"] { border-color: rgba(215,38,61,0.25) !important; }
+html[data-app-mode] [class*="bg-[#EEF2FF]"], html[data-app-mode] [style*="background: rgb(238, 242, 255)"] { background: #fdecee !important; }
+html[data-app-mode] [class*="text-[#F6FEE8]"] { color: #fdecee !important; }
+html[data-app-mode] [style*="rgba(161, 249, 25"][style*="box-shadow"] { box-shadow: 0 6px 18px rgba(215,38,61,0.25) !important; }
+
+/* ---- Tanpa judul ganda: nama menu sudah ada di topbar, judul besar di bawahnya disembunyikan ---- */
+html[data-app-mode] div:not(:has(button, a, input, select, textarea)):has(> h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight)) { display: none !important; }
+html[data-app-mode] h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight) { display: none !important; }
+html[data-app-mode] p:has(+ h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight)) { display: none !important; }
+html[data-app-mode] [style*="background: rgb(62, 3, 179)"]:has(> .app-header-row) { display: none !important; }

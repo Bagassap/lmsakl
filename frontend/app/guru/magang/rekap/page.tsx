@@ -7,11 +7,14 @@ import { FileBarChart, FileUp, BarChart3, ChevronLeft } from "lucide-react";
 import { GuruLaporDiriPanel } from "@/components/magang/GuruLaporDiriPanel";
 import { GuruLaporanPanel } from "@/components/magang/GuruLaporanPanel";
 import type { LaporanAkhirRow } from "@/components/magang/laporan-akhir-types";
+import { AppTabs } from "@/components/app/AppUI";
+import { useIsAppMode } from "@/lib/pwaInstall";
 
 type Category = "lapor-diri" | "laporan";
 
 export default function GuruMagangRekapPage() {
   const router = useRouter();
+  const appMode = useIsAppMode();
   const [category, setCategory] = useState<Category>("lapor-diri");
   const [summary, setSummary] = useState({ sudahLapor: 0, belumLapor: 0, total: 0 });
   const [laporanRows, setLaporanRows] = useState<LaporanAkhirRow[]>([]);
@@ -53,8 +56,8 @@ export default function GuruMagangRekapPage() {
               <button type="button" onClick={() => setCategory("lapor-diri")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl bg-primary px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(0,170,250,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "lapor-diri" ? "2px solid #00AAFA" : "none",
+                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "lapor-diri" ? "2px solid #D7263D" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
@@ -87,7 +90,18 @@ export default function GuruMagangRekapPage() {
             </div>
           </div>
 
-          <div className="relative -mx-4 -mt-4 bg-primary lg:hidden">
+          {appMode ? (
+            <div className="space-y-5 lg:hidden">
+              <div>
+                <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">PKL</p>
+                <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Rekap &amp; Laporan PKL</h1>
+              </div>
+              <AppTabs
+                tabs={[["lapor-diri", "Lapor Diri"], ["laporan", menungguReview > 0 ? `Laporan (${menungguReview})` : "Laporan"]] as const}
+                value={category} onChange={setCategory} layoutId="app-rekap-guru-tab" />
+            </div>
+          ) : (
+          <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
             <div className="relative flex items-center px-4 pb-3 pt-4">
               <button type="button" onClick={() => router.push("/guru/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
@@ -125,6 +139,7 @@ export default function GuruMagangRekapPage() {
               </div>
             </div>
           </div>
+          )}
         </div>
 
         {category === "lapor-diri" ? <GuruLaporDiriPanel /> : <GuruLaporanPanel />}

@@ -83,7 +83,7 @@ export const MENUS: Record<string, MenuItem[]> = {
 
 /**
  * Status akses fitur siswa: PKL/UKK hanya terbuka untuk kelas XII (ditulis
- * romawi "XII RPL 1" atau angka "12 PG 1") dan kalau admin sudah mengaktifkannya
+ * romawi "XII Akuntansi 1" atau angka "12 AKL 1") dan kalau admin sudah mengaktifkannya
  * di menu Pengaturan.
  */
 export function useSiswaFitur(enabled = true) {

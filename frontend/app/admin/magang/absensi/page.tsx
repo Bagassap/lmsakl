@@ -22,8 +22,14 @@ import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 import { STATUS_CFG, PULANG_CFG, WALLET_GRADIENTS, WALLET_ON_TEXT, MONTH_NAMES, RANGE_MODE_CARDS, todayJakarta, formatTgl, formatTglSlash, avatarColor } from "@/components/absensi-harian/shared";
 import { OptionCard3D } from "@/components/shared/Icon3D";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi, RekapTempat, TempatMagang } from "@/components/absensi-magang/types";
+import { AppCard, AppSectionTitle } from "@/components/app/AppUI";
+import { Rocket } from "@/components/app/Rocket";
+import { icon3dStyle, MENU_TONE } from "@/components/shared/Icon3D";
+import { useIsAppMode } from "@/lib/pwaInstall";
+import { AppStatusSheet } from "@/components/app/AppUI";
 
 function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
+  const app = useIsAppMode();
   const toast = useToast();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -58,13 +64,13 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: "#A1F919" }}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#5D900F] dark:text-[#A1F919]">
+        style={{ background: app ? "#FDECEE" : "#A1F919" }}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"}`}>
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
-          <p className="truncate text-sm font-extrabold text-black">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
-          <p className="truncate text-[10.5px] font-semibold text-black/70">
+          <p className={`truncate text-sm font-extrabold ${app ? "text-slate-900" : "text-black"}`}>{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
+          <p className={`truncate text-[10.5px] font-semibold ${app ? "text-slate-500" : "text-black/70"}`}>
             {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
           </p>
         </div>
@@ -162,6 +168,7 @@ function MobileSiswaCard({
   onOpenDokumen: (s: SiswaAbsensi, source: "hadir" | "pulang") => void;
 }) {
   const toast = useToast();
+  const app = useIsAppMode();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const canEdit = !!tempatMagangId && !!tanggal && !isPulangView;
@@ -206,7 +213,22 @@ function MobileSiswaCard({
           <span className="text-[10.5px] font-medium tabular-nums text-slate-400 dark:text-slate-500">{s.nis ?? "—"}</span>
           {waktu && <span className="text-[10.5px] font-semibold tabular-nums text-slate-400 dark:text-slate-500">· {waktu}</span>}
         </div>
-        {editing && (
+        {editing && app && (
+          <AppStatusSheet
+            nama={s.nama}
+            current={s.status}
+            saving={saving}
+            onClose={() => setEditing(false)}
+            onPick={(k) => saveStatus(k as StatusAbsensi)}
+            options={[
+              { key: "HADIR", label: "Hadir", desc: "Siswa hadir", icon: STATUS_CFG.HADIR.icon, tone: "sky" },
+              { key: "IZIN", label: "Izin", desc: "Izin tidak masuk", icon: STATUS_CFG.IZIN.icon, tone: "emerald" },
+              { key: "SAKIT", label: "Sakit", desc: "Sakit tidak masuk", icon: STATUS_CFG.SAKIT.icon, tone: "amber" },
+              { key: "ALPA", label: "Alpa", desc: "Tanpa keterangan", icon: STATUS_CFG.ALPA.icon, tone: "red" },
+            ]}
+          />
+        )}
+        {editing && !app && (
           <div className="mt-2 flex flex-wrap items-center gap-1">
             {(["HADIR", "IZIN", "SAKIT", "ALPA"] as StatusAbsensi[]).map((st) => {
               const cfg = STATUS_CFG[st];
@@ -253,6 +275,7 @@ function MobileSiswaCard({
 }
 
 export default function AdminMagangAbsensiPage() {
+  const appMode = useIsAppMode();
   const router = useRouter();
   const toast = useToast();
   const [tempatList, setTempatList] = useState<TempatMagang[]>([]);
@@ -577,6 +600,78 @@ export default function AdminMagangAbsensiPage() {
         </div>
       </div>
 
+      {appMode && (
+        <div className="space-y-6 lg:hidden">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">PKL</p>
+              <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Absensi PKL</h1>
+            </div>
+            <MobileDatePicker value={tanggal} onChange={setTanggal} />
+          </div>
+
+          <button type="button" onClick={() => setTempatPickerOpen(true)}
+            className="flex h-12 w-full items-center justify-between rounded-full bg-slate-100 px-5 text-left dark:bg-slate-800">
+            <span className="truncate text-sm font-bold text-slate-700 dark:text-slate-200">
+              {selected ? `${selected.tempatMagang.namaTempat} · ${hadirPct}% hadir` : "Pilih tempat"}
+            </span>
+            <ChevronDown size={16} className="ml-2 shrink-0 text-slate-400" />
+          </button>
+
+          <button type="button" onClick={() => setStatusPageOpen(true)}
+            className="relative flex w-full items-center overflow-hidden rounded-3xl px-5 py-6 text-left active:scale-[0.99]" style={{ background: "linear-gradient(135deg, #D7263D 0%, #F0566A 100%)" }}>
+            <div className="relative z-10 min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-white/80">Kehadiran hari ini{selected?.tempatMagang.namaTempat ? ` · ${selected.tempatMagang.namaTempat}` : ""}</p>
+              <p className="mt-0.5 text-[34px] font-extrabold leading-none tabular-nums" style={{ color: "#FFFFFF" }}>{hadirPct}%</p>
+              <p className="mt-1.5 text-sm font-semibold text-white">{rekap.HADIR} dari {total} siswa hadir</p>
+            </div>
+            <div className="relative z-10 -my-2 h-24 w-24 shrink-0"><Rocket /></div>
+          </button>
+
+          <section className="space-y-3">
+            <AppSectionTitle>Progres &amp; Pengingat</AppSectionTitle>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col justify-between gap-3 rounded-3xl bg-white p-4 shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={icon3dStyle(MENU_TONE.absensi)}>
+                  <ClipboardCheck size={22} color="#fff" />
+                </span>
+                <div>
+                  <p className="text-xl font-extrabold leading-none text-slate-900 dark:text-white">{sudahAbsen}/{total}</p>
+                  <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">Progres Absen</p>
+                </div>
+              </div>
+              <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} bold />
+            </div>
+          </section>
+
+          <section>
+            <AppSectionTitle>Rincian Status</AppSectionTitle>
+            <div className="mt-4 grid grid-cols-4 gap-3">
+              {([
+                { key: "HADIR" as const, label: "Hadir", value: rekap.HADIR, tone: "sky" as const, icon: STATUS_CFG.HADIR.icon },
+                { key: "IZIN" as const, label: "Izin", value: rekap.IZIN, tone: "emerald" as const, icon: STATUS_CFG.IZIN.icon },
+                { key: "SAKIT" as const, label: "Sakit", value: rekap.SAKIT, tone: "amber" as const, icon: STATUS_CFG.SAKIT.icon },
+                { key: "ALPA" as const, label: "Alpa", value: rekap.ALPA, tone: "red" as const, icon: STATUS_CFG.ALPA.icon },
+              ]).map((r) => (
+                <button key={r.key} type="button" onClick={() => { setActiveFilter(r.key); setStatusPageOpen(true); }}
+                  className="flex flex-col items-center gap-2 active:scale-95">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-[22px]" style={icon3dStyle(r.tone)}>
+                    <r.icon size={26} color="#fff" />
+                  </span>
+                  <span className="text-lg font-extrabold leading-none text-slate-900 dark:text-white">{r.value}</span>
+                  <span className="-mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{r.label}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <AppSectionTitle>Belum Absen</AppSectionTitle>
+            <AppCard><BelumAbsenPanel siswaList={siswaList} compact /></AppCard>
+          </section>
+        </div>
+      )}
+      <div className={appMode ? "hidden" : "contents"}>
       <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push("/admin/dashboard")}
@@ -624,6 +719,7 @@ export default function AdminMagangAbsensiPage() {
             </div>
           </div>
         </div>
+      </div>
       </div>
 
       {typeof document !== "undefined" && createPortal(
@@ -680,17 +776,17 @@ export default function AdminMagangAbsensiPage() {
             <motion.div initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
               className="fixed inset-0 z-50 flex flex-col bg-[#FFFFFF] dark:bg-[#1E293B]">
-              <div className="shrink-0 pb-3 pt-4" style={{ background: "#D7263D" }}>
+              <div className="shrink-0 pb-3 pt-4" style={{ background: appMode ? "#FDECEE" : "#D7263D" }}>
                 <div className="relative flex items-center justify-between px-4">
                   <button type="button" onClick={() => setStatusPageOpen(false)}
-                    className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
+                    className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${appMode ? "bg-white text-slate-700" : "bg-white/15 text-white active:bg-white/25"}`}>
                     <ChevronLeft size={18} />
                   </button>
-                  <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">
-                    Status Kehadiran <span className="font-medium text-white/70">({total})</span>
+                  <h1 className={`absolute inset-x-0 text-center text-base font-bold ${appMode ? "text-slate-900" : "text-white"}`}>
+                    Status Kehadiran <span className={`font-medium ${appMode ? "text-slate-500" : "text-white/70"}`}>({total})</span>
                   </h1>
                   <button type="button" onClick={() => setLaporanOpen(true)}
-                    className="relative z-10 flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 active:scale-95" style={{ color: "#D7263D" }}>
+                    className={`relative z-10 flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 active:scale-95 ${appMode ? "text-white" : "bg-white"}`} style={appMode ? { background: "#D7263D" } : { color: "#D7263D" }}>
                     <Download size={12} />
                     <span className="text-[11px] font-bold">Unduh</span>
                   </button>
@@ -785,7 +881,7 @@ export default function AdminMagangAbsensiPage() {
                 style={{ maxHeight: "88vh" }}>
                 <div className="flex items-center justify-between px-5 pt-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: appMode ? "#D7263D" : "#D7263D" }}>
                       <FileText size={16} />
                     </span>
                     <div>

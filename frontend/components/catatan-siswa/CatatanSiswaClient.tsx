@@ -13,6 +13,8 @@ import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 import { Avatar } from "@/components/shared/Avatar";
 import { avatarColorFor } from "@/components/data-siswa/shared";
+import { useSheetHeader } from "@/components/app/AppUI";
+import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconSoft } from "@/lib/iconPalette";
 import {
   downloadCatatanPdfKelas, downloadCatatanPdfSiswa, downloadCatatanExcelKelas, downloadCatatanExcelSiswa,
@@ -55,6 +57,7 @@ function todayInput() {
 
 export function CatatanSiswaClient() {
   const toast = useToast();
+  const app = useIsAppMode();
   const pathname = usePathname();
   const isGuru = pathname?.startsWith("/guru/") ?? false;
   const isAdmin = pathname?.startsWith("/admin/") ?? false;
@@ -128,9 +131,11 @@ export function CatatanSiswaClient() {
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
         <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="p-4 sm:p-5">
-            <p className="mb-3 flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-white">
-              <Filter size={14} className="text-slate-400" /> Filter Catatan Siswa
-            </p>
+            {!app && (
+              <p className="mb-3 flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-white">
+                <Filter size={14} className="text-slate-400" /> Filter Catatan Siswa
+              </p>
+            )}
             <div className="flex flex-col gap-2 sm:flex-row">
               {kelasOptions.length > 1 && (
                 <div className="relative sm:flex-1">
@@ -173,7 +178,7 @@ export function CatatanSiswaClient() {
               </div>
             </div>
 
-            {!loading && (
+            {!loading && !app && (
               <p className="mt-3 text-[11px] font-medium text-slate-400 dark:text-slate-500">
                 Menampilkan {displayed.length} dari {inKelas.length} siswa
               </p>
@@ -368,7 +373,30 @@ export function CatatanSiswaClient() {
             )}
             {!loading && displayed.length > 0 && (
               <>
-                <div className="divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-slate-800">
+                {app && (
+                  <ul className="space-y-2">
+                    {pageItems.map((s) => (
+                      <li key={s.siswaId}>
+                        <button type="button" onClick={() => setDetailId(s.siswaId)}
+                          className="flex w-full items-center gap-3 rounded-2xl bg-white px-3 py-2.5 text-left shadow-[0_2px_10px_-3px_rgba(215,38,61,0.14)] active:scale-[0.98] dark:bg-[#1E293B]">
+                          <Avatar src={null} nama={s.nama ?? "?"} sizePx={40} fallbackBg={avatarColorFor(s.nama ?? s.nis)} textClassName="text-sm font-extrabold" />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{s.nama ?? "-"}</p>
+                            <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
+                              {s.catatanTerakhir ? `${s.catatanTerakhir.judul} · ${formatTgl(s.catatanTerakhir.tanggal)}` : "Belum ada catatan"}
+                            </p>
+                            <div className="mt-1 flex items-center gap-1.5">
+                              <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#FDECEE", color: "#D7263D" }}>{s.jumlahCatatan} catatan</span>
+                              {s.totalPoin > 0 && <span className="rounded-full bg-[#E3F8EF] px-2 py-0.5 text-[10px] font-bold text-[#059669]">{s.totalPoin} poin</span>}
+                            </div>
+                          </div>
+                          <ChevronRight size={16} className="shrink-0 text-slate-300" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className={`divide-y divide-slate-100 overflow-hidden rounded-[22px] bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.10)] dark:divide-slate-700/50 dark:bg-slate-800 ${app ? "hidden" : ""}`}>
                   {pageItems.map((s) => (
                     <button key={s.siswaId} type="button" onClick={() => setDetailId(s.siswaId)}
                       className="flex w-full items-center gap-3 p-4 text-left">
@@ -436,6 +464,7 @@ function CatatanDetailModal({
   siswaId: string; currentUserId: string; currentUserRole: string; onClose: () => void; onChanged: () => void;
 }) {
   const toast = useToast();
+  const h = useSheetHeader("#D7263D");
   const [data, setData] = useState<DetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -537,24 +566,24 @@ function CatatanDetailModal({
           <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
           <div className="relative flex items-center justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">Catatan Siswa</p>
-              <p className="truncate text-lg font-extrabold text-white">{data?.siswa.nama ?? "Memuat..."}</p>
-              <p className="text-xs text-white/70">{data?.siswa.nis}{data ? ` · Total ${data.totalPoin} poin` : ""}</p>
+              <p className={`text-[10px] font-bold uppercase tracking-widest ${h.sub}`}>Catatan Siswa</p>
+              <p className={`truncate text-lg font-extrabold ${h.title}`}>{data?.siswa.nama ?? "Memuat..."}</p>
+              <p className={`text-xs ${h.app ? "text-slate-500" : "text-white/70"}`}>{data?.siswa.nis}{data ? ` · Total ${data.totalPoin} poin` : ""}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               {data && (
                 <>
                   <button onClick={() => handleDownload("pdf")} disabled={downloading !== null}
-                    title="Unduh PDF" className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white transition-colors hover:bg-white/30 disabled:opacity-50">
+                    title="Unduh PDF" className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors disabled:opacity-50 ${h.app ? "bg-white text-slate-600" : "bg-white/20 text-white hover:bg-white/30"}`}>
                     {downloading === "pdf" ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}
                   </button>
                   <button onClick={() => handleDownload("excel")} disabled={downloading !== null}
-                    title="Unduh Excel" className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white transition-colors hover:bg-white/30 disabled:opacity-50">
+                    title="Unduh Excel" className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors disabled:opacity-50 ${h.app ? "bg-white text-slate-600" : "bg-white/20 text-white hover:bg-white/30"}`}>
                     {downloading === "excel" ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
                   </button>
                 </>
               )}
-              <button onClick={onClose} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white hover:bg-white/30">
+              <button onClick={onClose} className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${h.app ? "bg-white text-slate-600" : "bg-white/20 text-white hover:bg-white/30"}`}>
                 <X size={15} />
               </button>
             </div>

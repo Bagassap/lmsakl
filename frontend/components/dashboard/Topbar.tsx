@@ -25,6 +25,7 @@ const PAGE_TITLES: Record<string, [string, string]> = {
   "absensi-harian": ["Absensi Harian",   "Presensi kehadiran harian siswa"],
   pengumuman:     ["Pengumuman",         "Informasi dan pengumuman terkini"],
   "data-siswa":   ["Data Siswa",         "Kelola data seluruh siswa"],
+  menu:           ["Menu",               "Profil dan semua menu"],
   profil:         ["Profil Saya",        "Informasi dan pengaturan akun"],
   penempatan:     ["Penempatan Magang",  "Data penempatan magang siswa"],
   absensi:        ["Absensi",            "Data kehadiran"],
@@ -50,6 +51,7 @@ function jakartaGreetingWord(): string {
 function getPageInfo(pathname: string) {
   const segments = pathname.split("/").filter(Boolean);
   const last = segments[segments.length - 1] ?? "";
+  if (segments[1] === "pengumuman" && segments.length > 2) return { title: "Pengumuman", subtitle: "Isi dan diskusi" };
   const info = PAGE_TITLES[last];
   return info
     ? { title: info[0], subtitle: info[1] }
@@ -162,8 +164,8 @@ export function Topbar({ user }: { user: UserPayload }) {
   const appMode = useIsAppMode();
   // Di aplikasi terpasang, dashboard siswa memakai header ala aplikasi:
   // avatar + sapaan di kiri, lonceng di kanan (tanpa latar ungu).
-  const appHome = appMode && pathname === "/siswa/dashboard";
-  const purpleMobile = hasPurpleMobileHeader(pathname) && !appHome;
+  const appHome = appMode && (pathname === "/siswa/dashboard" || pathname === "/guru/dashboard" || pathname === "/admin/dashboard");
+  const purpleMobile = hasPurpleMobileHeader(pathname) || appMode;
 
   const [isDark, setIsDark] = useState(false);
   const [darkMounted, setDarkMounted] = useState(false);
@@ -351,9 +353,9 @@ export function Topbar({ user }: { user: UserPayload }) {
       <header
         className={`sticky top-0 z-30 flex items-center gap-3 px-4 py-4 transition-colors duration-200 lg:bg-white lg:px-5 lg:py-5 lg:shadow-[0_1px_4px_rgba(0,0,0,0.08)] lg:dark:bg-[#1E293B] 2xl:px-10 ${
           purpleMobile ? "bg-[#D7263D]" : "bg-surface dark:bg-[#0F172A]"
-        }`}
+        } ${appMode ? "rounded-b-[28px] shadow-[0_10px_24px_-10px_rgba(215,38,61,0.6)] lg:rounded-none" : ""}`}
       >
-        {appHome && (
+        {appMode && (
           <button
             ref={appAvatarRef}
             type="button"
@@ -368,12 +370,12 @@ export function Topbar({ user }: { user: UserPayload }) {
               textClassName="text-sm font-bold"
               ring="0 0 0 2px #fff, 0 2px 8px rgba(0,0,0,0.12)"
             />
-            <span className="truncate text-left text-base font-bold text-slate-800 dark:text-white">
-              Hi, {user.nama} 👋
+            <span className="truncate text-left text-base font-bold text-white">
+              {appHome ? <>Hi, {user.nama} 👋</> : title}
             </span>
           </button>
         )}
-        <div className={`min-w-0 items-center gap-2 lg:hidden ${appHome ? "hidden" : "flex"}`}>
+        <div className={`min-w-0 items-center gap-2 lg:hidden ${appMode ? "hidden" : "flex"}`}>
           <div
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm ${purpleMobile ? "" : "bg-primary"}`}
             style={purpleMobile ? { background: "rgba(255,255,255,0.2)" } : undefined}
@@ -450,7 +452,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             >
               <Clock size={16} />
               {pendingResetCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#A1F919] text-[8px] font-bold text-black ring-2 ring-white dark:ring-slate-900">
+                <span className={`absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold ring-2 ${appMode ? "bg-[#D7263D] text-white ring-[#D7263D] lg:ring-white" : "bg-[#A1F919] text-black ring-white dark:ring-slate-900"}`}>
                   {pendingResetCount > 9 ? "9+" : pendingResetCount}
                 </span>
               )}
@@ -468,7 +470,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             >
               <Bell size={16} />
               {unreadCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#A1F919] text-[8px] font-bold text-black ring-2 ring-white dark:ring-slate-900">
+                <span className={`absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold ring-2 ${appMode ? "bg-[#D7263D] text-white ring-[#D7263D] lg:ring-white" : "bg-[#A1F919] text-black ring-white dark:ring-slate-900"}`}>
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
@@ -481,7 +483,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.96 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-[10px] border border-gray-200 bg-white shadow-xl shadow-gray-200/60 dark:border-slate-700 dark:bg-[#1E293B] dark:shadow-black/30"
+                  className={`overflow-hidden border bg-white dark:border-slate-700 dark:bg-[#1E293B] dark:shadow-black/30 ${appMode ? "fixed inset-x-3 top-[4.75rem] z-50 rounded-3xl border-transparent shadow-2xl" : "absolute right-0 top-full mt-2 w-80 rounded-[10px] border-gray-200 shadow-xl shadow-gray-200/60"}`}
                 >
                   <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-slate-700">
                     <div>
@@ -556,7 +558,7 @@ export function Topbar({ user }: { user: UserPayload }) {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen((v) => !v)}
-              className={`${appHome ? "hidden lg:flex" : "flex"} items-center gap-2 rounded-xl py-1.5 pl-1.5 pr-3 transition-colors lg:bg-slate-100 lg:hover:bg-slate-200 lg:dark:bg-slate-700/50 lg:dark:hover:bg-slate-700 ${
+              className={`${appMode ? "hidden lg:flex" : "flex"} items-center gap-2 rounded-xl py-1.5 pl-1.5 pr-3 transition-colors lg:bg-slate-100 lg:hover:bg-slate-200 lg:dark:bg-slate-700/50 lg:dark:hover:bg-slate-700 ${
                 purpleMobile ? "bg-white/15 hover:bg-white/25" : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-700/50 dark:hover:bg-slate-700"
               }`}
             >
@@ -585,7 +587,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.97 }}
                   transition={{ duration: 0.13 }}
-                  className="absolute right-0 top-full mt-2 w-56 overflow-hidden rounded-[10px] border border-gray-200 bg-white py-2 shadow-xl shadow-gray-200/60 dark:border-slate-700 dark:bg-[#1E293B] dark:shadow-black/30"
+                  className={`absolute right-0 top-full mt-2 w-56 overflow-hidden border bg-white py-2 dark:border-slate-700 dark:bg-[#1E293B] dark:shadow-black/30 ${appMode ? "rounded-3xl border-transparent shadow-2xl" : "rounded-[10px] border-gray-200 shadow-xl shadow-gray-200/60"}`}
                 >
                   <div className="mb-1 border-b border-gray-200 px-4 pb-3 pt-1 dark:border-slate-700">
                     <p className="text-sm font-semibold text-gray-900 dark:text-white">{user.nama}</p>

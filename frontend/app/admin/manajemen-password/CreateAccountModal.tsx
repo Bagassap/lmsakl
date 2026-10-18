@@ -110,7 +110,7 @@ export function CreateAccountModal({
             transition={{ type: "spring", damping: 22, stiffness: 320 }}
             className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
 
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#D7263D] px-6 py-5">
+            <div className="app-sheet-header relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#D7263D] px-6 py-5">
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
                 <UserPlus size={18} className="text-white" />

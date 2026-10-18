@@ -141,14 +141,14 @@ export default function SiswaMagangPenempatanPage() {
           <AppEmpty icon={Users} title="Kamu belum ditempatkan PKL" desc="Admin akan menempatkan kamu ke tempat magang begitu jadwal PKL dimulai." />
         ) : (
           <>
-            <AppBanner>
+            <AppBanner tone="orange">
               <div className="flex items-center gap-3">
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" style={icon3dStyle(MENU_TONE.magang)}>
                   <Building2 size={24} color="#fff" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-lg font-extrabold leading-tight" style={{ color: APP_ACCENT }}>{aktif.tempatMagang.namaTempat}</p>
-                  {aktif.tempatMagang.bidangUsaha && <p className="truncate text-xs text-slate-500">{aktif.tempatMagang.bidangUsaha}</p>}
+                  <p className="truncate text-lg font-extrabold leading-tight text-white">{aktif.tempatMagang.namaTempat}</p>
+                  {aktif.tempatMagang.bidangUsaha && <p className="truncate text-xs text-white/80">{aktif.tempatMagang.bidangUsaha}</p>}
                 </div>
               </div>
               <span className="mt-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold" style={{ color: STATUS_PENEMPATAN_CFG[aktif.status].clr }}>

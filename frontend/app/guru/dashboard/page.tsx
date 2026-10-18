@@ -14,8 +14,10 @@ import { QuickAccessGrid } from "@/components/dashboard/QuickAccessCard";
 import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { timeAgo } from "@/components/dashboard/ActivityList";
-import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
+import { useRouter } from "next/navigation";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
+import { GuruAppHome } from "@/components/dashboard/GuruAppHome";
+import { useIsAppMode } from "@/lib/pwaInstall";
 
 
 interface Pengumuman {
@@ -89,11 +91,13 @@ function ViewAll({ href }: { href: string }) {
 
 
 export default function GuruDashboardPage() {
+  const appMode = useIsAppMode();
   const [user, setUser]       = useState<{ nama: string; role: string; id: string } | null>(null);
   const [data, setData]       = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState<string | null>(null);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const router = useRouter();
+  const setSelectedSlug = (slug: string) => router.push(`/guru/pengumuman/${slug}`);
 
   async function load() {
     setLoading(true); setError(null);
@@ -321,6 +325,11 @@ export default function GuruDashboardPage() {
 
     </div>
 
+    {appMode ? (
+      <div className="lg:hidden">
+        <GuruAppHome data={data} onOpenPengumuman={setSelectedSlug} />
+      </div>
+    ) : (
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
       <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px]" style={{ background: "#D7263D" }} />
 
@@ -356,7 +365,7 @@ export default function GuruDashboardPage() {
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
             { href: "/guru/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
-            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, tone: "indigo" as const },
+            { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, tone: "amber" as const },
             { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, tone: "emerald" as const },
             { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "amber" as const },
             { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
@@ -468,13 +477,8 @@ export default function GuruDashboardPage() {
       </div>
       </div>
     </div>
+    )}
 
-      <AnimatePresence>
-        {selectedSlug && (
-          <PengumumanDetailModal key={selectedSlug} slug={selectedSlug} canManage={false} currentUserId={user.id}
-            onClose={() => setSelectedSlug(null)} />
-        )}
-      </AnimatePresence>
     </>
   );
 }

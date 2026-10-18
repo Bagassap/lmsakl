@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft, Users } from "lucide-react";
+import { useIsAppMode } from "@/lib/pwaInstall";
 
 export type HeaderStat = { icon: React.ComponentType<{ size?: number; className?: string }>; label: string };
 
@@ -26,6 +27,7 @@ function Banner({ title, eyebrow, className = "" }: { title: string; eyebrow: st
 export function DataSiswaHeader({ title, eyebrow = "Data Siswa" }: { title: string; eyebrow?: string }) {
   const pathname = usePathname();
   const router = useRouter();
+  const app = useIsAppMode();
   const isGuru = pathname?.startsWith("/guru/") ?? false;
   const isAdmin = pathname?.startsWith("/admin/") ?? false;
 
@@ -36,6 +38,7 @@ export function DataSiswaHeader({ title, eyebrow = "Data Siswa" }: { title: stri
   return (
     <>
       <Banner title={title} eyebrow={eyebrow} className="hidden lg:block" />
+      {app ? null : (
       <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
         <div className="relative flex items-center px-4 pb-3 pt-4">
           <button type="button" onClick={() => router.push(dashboardHref)}
@@ -46,6 +49,7 @@ export function DataSiswaHeader({ title, eyebrow = "Data Siswa" }: { title: stri
         </div>
         <div className="h-7 rounded-t-[28px] bg-surface dark:bg-[#0F172A]" />
       </div>
+      )}
     </>
   );
 }

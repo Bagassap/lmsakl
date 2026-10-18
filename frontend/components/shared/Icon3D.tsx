@@ -1,25 +1,27 @@
 import type { CSSProperties, ElementType } from "react";
 
-export type Tone3D = "indigo" | "emerald" | "amber" | "red" | "sky";
+export type Tone3D = "indigo" | "emerald" | "amber" | "violet" | "red" | "sky";
 
-// Nada ikon 3D mengikuti LMS PPLG, kecuali ungu (violet) diganti merah khas AKL
+// Palet ikon 4 warna mengikuti LMS PPLG (hijau, biru, oranye, ungu), tetapi ungu diganti merah khas AKL.
+// "indigo" & "violet" (dipakai kode yang diporting dari PPLG) ikut dipetakan ke merah.
 export const TONE_3D: Record<Tone3D, [string, string]> = {
-  indigo: ["#6366F1", "#4338CA"],
+  indigo: ["#F0566A", "#B3172C"],
   emerald: ["#10B981", "#0F766E"],
   amber: ["#F59E0B", "#EA580C"],
+  violet: ["#F0566A", "#B3172C"],
   red: ["#F0566A", "#B3172C"],
   sky: ["#38BDF8", "#2563EB"],
 };
 
 // Urutan & penempatan warna sengaja berbeda dari PPLG agar tata letak pewarnaan AKL tidak sama persis
-export const TONE_ORDER: Tone3D[] = ["red", "sky", "emerald", "amber", "indigo"];
+export const TONE_ORDER: Tone3D[] = ["red", "sky", "amber", "emerald"];
 
 export const MENU_TONE = {
   dashboard: "red",
   materi: "sky",
   tugas: "sky",
-  dataSiswa: "indigo",
-  catatan: "indigo",
+  dataSiswa: "amber",
+  catatan: "sky",
   magang: "emerald",
   ukk: "amber",
   pengumuman: "red",
@@ -39,7 +41,7 @@ const COLOR_TONE: Record<string, Tone3D> = {
   "#A1F919": "emerald",
   "#5D900F": "emerald",
   "#48700B": "emerald",
-  "#000000": "indigo",
+  "#000000": "red",
   "#F59E0B": "amber",
 };
 

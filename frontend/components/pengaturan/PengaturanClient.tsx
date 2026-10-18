@@ -4,15 +4,17 @@ import { useEffect, useState } from "react";
 import { Briefcase, FileText, Loader2, Info } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
+import { useIsAppMode } from "@/lib/pwaInstall";
 
 type Pengaturan = { magangAktif: boolean; ukkAktif: boolean };
 type Key = keyof Pengaturan;
 
 function ToggleSwitch({ checked, onClick, disabled }: { checked: boolean; onClick: () => void; disabled?: boolean }) {
+  const app = useIsAppMode();
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={onClick} disabled={disabled}
       className="relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-      style={{ background: checked ? "#A1F919" : "#CBD5E1" }}>
+      style={{ background: checked ? (app ? "#D7263D" : "#A1F919") : "#CBD5E1" }}>
       <span className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-transform"
         style={{ transform: checked ? "translateX(1.25rem)" : "translateX(0.125rem)" }} />
     </button>

@@ -26,6 +26,11 @@ import {
 } from "@/components/absensi-harian/shared";
 import { OptionCard3D } from "@/components/shared/Icon3D";
 import type { Kelas, RekapKelas, SiswaAbsensi, StatusAbsensi, FilterAbsensi } from "@/components/absensi-harian/types";
+import { AppCard, AppEmpty, AppSectionTitle } from "@/components/app/AppUI";
+import { Rocket } from "@/components/app/Rocket";
+import { icon3dStyle, MENU_TONE } from "@/components/shared/Icon3D";
+import { useIsAppMode } from "@/lib/pwaInstall";
+import { AppStatusSheet } from "@/components/app/AppUI";
 import { iconFg } from "@/lib/iconPalette";
 
 function MiniStat({ icon: Icon, value, label }: { icon: React.ElementType; value: string | number; label: string }) {
@@ -43,6 +48,7 @@ function MiniStat({ icon: Icon, value, label }: { icon: React.ElementType; value
 }
 
 function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: string; tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
+  const app = useIsAppMode();
   const toast = useToast();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -77,7 +83,7 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-3xl p-4 text-center transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: "#D7263D" }}>
+        style={{ background: "#A1F919" }}>
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/20">
           {sent ? <Check size={18} className="text-white" /> : <Bell size={18} className="text-white" />}
         </span>
@@ -301,6 +307,7 @@ function MobileSiswaCard({
   saving: boolean;
   onOpenDokumen: () => void;
 }) {
+  const app = useIsAppMode();
   const [editing, setEditing] = useState(false);
   const isPulangView = activeFilter === "PULANG";
   // Siswa yang hanya absen pulang tetap ditampilkan sebagai "Pulang" di tampilan Semua
@@ -369,6 +376,7 @@ function MobileSiswaCard({
 }
 
 export default function GuruAbsensiHarianPage() {
+  const appMode = useIsAppMode();
   const toast = useToast();
   const router = useRouter();
   const [kelasList, setKelasList] = useState<Kelas[]>([]);
@@ -671,7 +679,85 @@ export default function GuruAbsensiHarianPage() {
         </div>
       </div>
 
-      <div className="relative -m-4 lg:hidden" style={{ background: "#00AAFA" }}>
+      {appMode && (
+        <div className="space-y-6 lg:hidden">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">Presensi Wajib Harian</p>
+              <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Absensi Harian</h1>
+            </div>
+            <MobileDatePicker value={tanggal} onChange={setTanggal} />
+          </div>
+
+          {kelasList.length > 1 && (
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {kelasList.map((k) => (
+                <button key={k.id} type="button" onClick={() => setSelectedId(k.id)}
+                  className="shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors"
+                  style={selectedId === k.id ? { background: "#D7263D", color: "#fff" } : { background: "#F1F5F9", color: "#475569" }}>
+                  {k.nama}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <button type="button" onClick={() => setStatusPageOpen(true)}
+            className="relative flex w-full items-center overflow-hidden rounded-3xl px-5 py-6 text-left active:scale-[0.99]" style={{ background: "linear-gradient(135deg, #D7263D 0%, #F0566A 100%)" }}>
+            <div className="relative z-10 flex-1">
+              <p className="text-xs font-semibold text-white/80">Kehadiran hari ini{selectedKelas?.nama ? ` · ${selectedKelas.nama}` : ""}</p>
+              <p className="mt-0.5 text-[34px] font-extrabold leading-none tabular-nums" style={{ color: "#FFFFFF" }}>{hadirPct}%</p>
+              <p className="mt-1.5 text-sm font-semibold text-white">{rekap.HADIR} dari {total} siswa hadir</p>
+            </div>
+            <div className="relative z-10 -my-2 h-24 w-24 shrink-0"><Rocket /></div>
+          </button>
+
+          <section className="space-y-3">
+            <AppSectionTitle>Progres &amp; Pengingat</AppSectionTitle>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col justify-between gap-3 rounded-3xl bg-white p-4 shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={icon3dStyle(MENU_TONE.absensi)}>
+                  <ClipboardCheck size={22} color="#fff" />
+                </span>
+                <div>
+                  <p className="text-xl font-extrabold leading-none text-slate-900 dark:text-white">{sudahAbsen}/{total}</p>
+                  <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">Progres Absen</p>
+                </div>
+              </div>
+              <KirimPengingatCard kelasId={selectedId} tanggal={tanggal} siswaList={siswaList} bold />
+            </div>
+          </section>
+
+          <section>
+            <AppSectionTitle>Rincian Status</AppSectionTitle>
+            <div className="mt-4 grid grid-cols-4 gap-3">
+              {([
+                { key: "HADIR" as const, label: "Hadir", value: rekap.HADIR, tone: "sky" as const, icon: STATUS_CFG.HADIR.icon },
+                { key: "IZIN" as const, label: "Izin", value: rekap.IZIN, tone: "emerald" as const, icon: STATUS_CFG.IZIN.icon },
+                { key: "SAKIT" as const, label: "Sakit", value: rekap.SAKIT, tone: "amber" as const, icon: STATUS_CFG.SAKIT.icon },
+                { key: "ALPA" as const, label: "Alpa", value: rekap.ALPA, tone: "red" as const, icon: STATUS_CFG.ALPA.icon },
+              ]).map((r) => (
+                <button key={r.key} type="button" onClick={() => { setActiveFilter(r.key); setStatusPageOpen(true); }}
+                  className="flex flex-col items-center gap-2 active:scale-95">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-[22px]" style={icon3dStyle(r.tone)}>
+                    <r.icon size={26} color="#fff" />
+                  </span>
+                  <span className="text-lg font-extrabold leading-none text-slate-900 dark:text-white">{r.value}</span>
+                  <span className="-mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{r.label}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-3">
+            <AppSectionTitle>Belum Absen</AppSectionTitle>
+            <AppCard><BelumAbsenPanel siswaList={siswaList} compact /></AppCard>
+          </section>
+
+          <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selectedKelas?.nama} cta />
+        </div>
+      )}
+      <div className={appMode ? "hidden" : "contents"}>
+      <div className="relative -m-4 lg:hidden" style={{ background: "#D7263D" }}>
         <div className="flex items-center justify-between gap-3 p-4">
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => router.push("/guru/dashboard")}
@@ -707,6 +793,7 @@ export default function GuruAbsensiHarianPage() {
 
           <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selectedKelas?.nama} cta />
         </div>
+      </div>
       </div>
 
       {typeof document !== "undefined" && createPortal(

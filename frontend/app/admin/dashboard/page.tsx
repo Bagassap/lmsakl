@@ -13,11 +13,13 @@ import GreetingHero from "@/components/dashboard/GreetingHero";
 import StatsCard from "@/components/dashboard/StatsCard";
 import { QuickAccessGrid } from "@/components/dashboard/QuickAccessCard";
 import { timeAgo } from "@/components/dashboard/ActivityList";
-import PengumumanDetailModal from "@/components/pengumuman/PengumumanDetailModal";
+import { useRouter } from "next/navigation";
 import { KehadiranAreaChart } from "@/components/dashboard/KehadiranAreaChart";
 import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
+import { AdminAppHome } from "@/components/dashboard/AdminAppHome";
+import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
 const P = "#D7263D";   
 const R = "#5D900F";   
@@ -96,11 +98,13 @@ function ViewAll({ href }: { href: string }) {
 
 
 export default function AdminDashboardPage() {
+  const appMode = useIsAppMode();
   const [user, setUser]       = useState<{ nama: string; role: string; id: string } | null>(null);
   const [data, setData]       = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState<string | null>(null);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const router = useRouter();
+  const setSelectedSlug = (slug: string) => router.push(`/admin/pengumuman/${slug}`);
   const [kelasExpanded, setKelasExpanded] = useState(false);
 
   async function load() {
@@ -175,7 +179,7 @@ export default function AdminDashboardPage() {
       suffix: " item",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#D7263D",
+      gradient: "#A1F919",
       onLime: true,
       icon: Megaphone,
     },
@@ -199,7 +203,7 @@ export default function AdminDashboardPage() {
       suffix: " kelas",
       validThru: "2024/2025",
       holder: "Admin AKL",
-      gradient: "#00AAFA",
+      gradient: "#D7263D",
       onLime: false,
       icon: FileText,
     },
@@ -331,6 +335,11 @@ export default function AdminDashboardPage() {
 
     </div>
 
+    {appMode ? (
+      <div className="lg:hidden">
+        <AdminAppHome data={data} onOpenPengumuman={setSelectedSlug} />
+      </div>
+    ) : (
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
       <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px] bg-primary" />
 
@@ -366,7 +375,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-5 gap-1.5 pt-4">
           {[
             { href: "/admin/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
-            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, tone: "indigo" as const },
+            { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, tone: "amber" as const },
             { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, tone: "emerald" as const },
             { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "amber" as const },
             { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
@@ -500,15 +509,8 @@ export default function AdminDashboardPage() {
       </div>
       </div>
     </div>
+    )}
 
-      <AnimatePresence>
-        {selectedSlug && (
-          <PengumumanDetailModal key={selectedSlug} slug={selectedSlug} canManage currentUserId={user.id}
-            onClose={() => setSelectedSlug(null)}
-            onDeleted={() => { setSelectedSlug(null); load(); }}
-            onPinChanged={() => load()} />
-        )}
-      </AnimatePresence>
     </>
   );
 }

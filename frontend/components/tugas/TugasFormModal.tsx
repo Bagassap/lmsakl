@@ -10,6 +10,7 @@ import {
 import { useToast } from "@/components/shared/ToastSystem";
 import { formatTglJam } from "./types";
 import type { TugasItem, TugasTipe, KelasSiswaItem } from "./types";
+import { useSheetHeader } from "@/components/app/AppUI";
 import type { UniverSpreadsheetHandle } from "./UniverSpreadsheet";
 
 const UniverSpreadsheet = dynamic(() => import("./UniverSpreadsheet").then((m) => m.UniverSpreadsheet), {
@@ -55,7 +56,7 @@ function wibInputToIso(value: string) {
 }
 
 const TIPE_OPTIONS: { value: TugasTipe; label: string; icon: typeof Send; gradient: string; onLight?: boolean; desc: string }[] = [
-  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#00AAFA", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
+  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#D7263D", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
   { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#A1F919", onLight: true, desc: "Siswa memilih jawaban A–D untuk tiap soal." },
   { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#00AAFA", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
   { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#A1F919", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
@@ -71,6 +72,7 @@ export function TugasFormModal({
   mapelOptions?: string[];
 }) {
   const isEdit = !!tugas;
+  const h = useSheetHeader("#D7263D");
   const toast = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const deadlineInputRef = useRef<HTMLInputElement>(null);
@@ -303,17 +305,17 @@ export function TugasFormModal({
             transition={{ type: "spring", damping: 22, stiffness: 320 }}
             className={`relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl ${tipe === "SPREADSHEET" ? "max-w-5xl" : isSoalBased ? "max-w-3xl" : "max-w-lg"}`}
           >
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#D7263D] px-6 py-5">
+            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-5" style={{ background: h.bg }}>
               <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                <ClipboardList size={18} className="text-white" />
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${h.iconBox}`}>
+                <ClipboardList size={18} />
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">Tugas</p>
-                <h2 className="text-base font-extrabold text-white">{isEdit ? "Edit Tugas" : "Tambah Tugas"}</h2>
+                <p className={`text-[10px] font-bold uppercase tracking-widest ${h.sub}`}>Tugas</p>
+                <h2 className={`text-base font-extrabold ${h.title}`}>{isEdit ? "Edit Tugas" : "Tambah Tugas"}</h2>
               </div>
               <button onClick={onClose}
-                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25">
+                className={`absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full transition-colors ${h.close}`}>
                 <X size={15} />
               </button>
             </div>

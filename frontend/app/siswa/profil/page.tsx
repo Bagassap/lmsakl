@@ -383,11 +383,11 @@ export default function SiswaProfilPage() {
               <Camera size={14} />
             </button>
           </div>
-          <h2 className="mt-3 text-xl font-extrabold text-slate-900 dark:text-white">{nama}</h2>
+          <h2 className="mt-3 text-xl font-extrabold text-white">{nama}</h2>
           <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-extrabold" style={{ color: "#D7263D" }}>
             <IdCard size={14} /> NIS {profil.nis}
           </span>
-          {profil.user?.email && <p className="mt-2 text-xs text-slate-500">{profil.user.email}</p>}
+          {profil.user?.email && <p className="mt-2 text-xs text-white/80">{profil.user.email}</p>}
           <span className="mt-2 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-slate-600">{kelasShort(profil.kelas.nama)}</span>
         </AppBanner>
 

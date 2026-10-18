@@ -4,6 +4,7 @@ import "./globals.css";
 import { ToastProvider } from "@/components/shared/ToastSystem";
 import { WhatsAppBantuan } from "@/components/shared/WhatsAppBantuan";
 import { PwaInstall } from "@/components/shared/PwaInstall";
+import { AppModeFlag } from "@/components/shared/AppModeFlag";
 
 const satoshi = localFont({
   src: [
@@ -58,6 +59,7 @@ export default function RootLayout({
           {children}
           <WhatsAppBantuan />
           <PwaInstall />
+          <AppModeFlag />
         </ToastProvider>
       </body>
     </html>

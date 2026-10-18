@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ListChecks, PenLine, CheckCircle, XCircle, Save } from "lucide-react";
 import type { TugasJawabanItem } from "./types";
 import { nilaiPilihanGanda } from "./types";
+import { useIsAppMode } from "@/lib/pwaInstall";
 
 export function TugasJawabanViewerModal({
   open, onClose, judul, tipe, jawaban, nilai, canGrade, onSaveNilai,
@@ -18,6 +19,7 @@ export function TugasJawabanViewerModal({
   canGrade?: boolean;
   onSaveNilai?: (nilai: number) => Promise<void>;
 }) {
+  const app = useIsAppMode();
   const isPg = tipe === "PILIHAN_GANDA";
   const warna = isPg ? "#A1F919" : "#00AAFA";
   const sorted = [...jawaban].sort((a, b) => (a.soal?.urutan ?? 0) - (b.soal?.urutan ?? 0));
@@ -69,9 +71,9 @@ export function TugasJawabanViewerModal({
                 </div>
               )}
               {!isPg && nilai != null && (
-                <div className="shrink-0 rounded-xl bg-white/15 px-3 py-1.5 text-center">
-                  <p className="text-[9px] font-bold uppercase tracking-widest text-white/60">Nilai</p>
-                  <p className="text-lg font-black leading-none text-white">{nilai}</p>
+                <div className={`shrink-0 rounded-xl px-3 py-1.5 text-center ${app ? "bg-white" : "bg-white/15"}`}>
+                  <p className={`text-[9px] font-bold uppercase tracking-widest ${app ? "text-slate-400" : "text-white/60"}`}>Nilai</p>
+                  <p className={`text-lg font-black leading-none ${app ? "text-[#D7263D]" : "text-white"}`}>{nilai}</p>
                 </div>
               )}
               <button onClick={onClose}
