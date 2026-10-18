@@ -7,8 +7,8 @@ import type { LaporanAkhirRow } from "./laporan-akhir-types";
 
 const STATUS_CFG: Record<string, { label: string; bg: string; clr: string; icon: typeof Clock }> = {
   TERKIRIM: { label: "Menunggu Review", bg: "#FDECEE", clr: "#D7263D", icon: Clock },
-  DITERIMA: { label: "Diterima", bg: "#F6FEE8", clr: "#5D900F", icon: CheckCircle2 },
-  REVISI: { label: "Perlu Revisi", bg: "#F2F2F2", clr: "#000000", icon: AlertTriangle },
+  DITERIMA: { label: "Diterima", bg: "#FDECEE", clr: "#D7263D", icon: CheckCircle2 },
+  REVISI: { label: "Perlu Revisi", bg: "#F2F2F2", clr: "#0F172A", icon: AlertTriangle },
 };
 
 export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpen, mobileNative = false }: {

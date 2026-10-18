@@ -399,7 +399,7 @@ export default function AdminAbsensiHarianPage() {
           <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3 sm:gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
-                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
+                style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
                 <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
                 <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
               </div>
@@ -453,7 +453,7 @@ export default function AdminAbsensiHarianPage() {
                         }`}>
                         <div className="relative flex items-center justify-between">
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)]"
-                            style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
+                            style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
                             <BookOpen size={16} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
                           </span>
                           <span className="text-[11px] font-bold tabular-nums text-slate-400 dark:text-slate-500">{s.pct}%</span>

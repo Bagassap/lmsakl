@@ -31,9 +31,9 @@ export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
 
   const LEGEND = [
     { label: "Hadir",  color: "#D7263D", pct: hadirPct, val: hadir },
-    { label: "Sakit",  color: "#5D900F", pct: sakitPct, val: sakit },
-    { label: "Izin",   color: "#5D900F", pct: izinPct,  val: izin },
-    { label: "Alpha",  color: "#5D900F", pct: alphaPct, val: alpha },
+    { label: "Sakit",  color: "#D7263D", pct: sakitPct, val: sakit },
+    { label: "Izin",   color: "#D7263D", pct: izinPct,  val: izin },
+    { label: "Alpha",  color: "#D7263D", pct: alphaPct, val: alpha },
   ];
 
   const options: ApexOptions = {
@@ -66,7 +66,7 @@ export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
         },
       },
     },
-    colors: ["#D7263D", "#A1F919", "#A1F919", "#A1F919"],
+    colors: ["#D7263D", "#D7263D", "#D7263D", "#D7263D"],
     series: [hadirPct, sakitPct, izinPct, alphaPct],
     labels: ["Hadir", "Sakit", "Izin", "Alpha"],
     stroke: { lineCap: "round" },

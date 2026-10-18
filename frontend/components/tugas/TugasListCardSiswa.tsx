@@ -48,9 +48,9 @@ function rowStatus(t: TugasItem, onKumpulkan: (t: TugasItem) => void, onLihatDet
     : bisaCobaLagi
     ? { label: "Kerjakan Lagi", icon: <Send size={11} />, bg: "#F6FEE8", clr: "#5D900F", border: "#A1F919", onClick: () => onKumpulkan(t) }
     : isTerkirim
-    ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#FDECEE", clr: "#00AAFA", border: "#00AAFA", onClick: () => onLihatDetail(mySubmisi!, t) }
+    ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#FDECEE", clr: "#0EA5E9", border: "#0EA5E9", onClick: () => onLihatDetail(mySubmisi!, t) }
     : overdue
-    ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#FDECEE", clr: "#D7263D", border: "#D7263D", onClick: () => onKumpulkan(t) }
+    ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#F2F2F2", clr: "#000000", border: "#000000", onClick: () => onKumpulkan(t) }
     : { label: t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY" ? "Kerjakan" : t.tipe === "SPREADSHEET" ? "Buka Spreadsheet" : "Kumpulkan", icon: <Send size={11} />, bg: "#A1F919", clr: "#000000", border: "#A1F919", onClick: () => onKumpulkan(t) };
 
   return { mySubmisi, isLockdown, isDiterima, btn };
@@ -106,7 +106,7 @@ export function TugasListCardSiswa({
           <button onClick={() => setTab("completed")}
             className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
             Selesai
-            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{ backgroundColor: "#A1F919" }}>{completed.length}</span>}
+            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{ backgroundColor: "#D7263D" }}>{completed.length}</span>}
           </button>
         </div>
       </div>
@@ -207,10 +207,10 @@ export function TugasListCardSiswa({
           </button>
           <button type="button" onClick={() => setTab("completed")}
             className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab === "completed" ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#94a3b8]"}`}
-            style={{ borderColor: tab === "completed" ? "#A1F919" : "transparent" }}>
+            style={{ borderColor: tab === "completed" ? "#D7263D" : "transparent" }}>
             Selesai
             <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab === "completed" ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#94a3b8]"}`}
-              style={{ background: tab === "completed" ? "#A1F91918" : "#E2E8F0" }}>
+              style={{ background: tab === "completed" ? "#D7263D18" : "#E2E8F0" }}>
               {completed.length}
             </span>
           </button>
@@ -233,7 +233,7 @@ export function TugasListCardSiswa({
       )}
       {!loading && shown.length === 0 && (
         <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#A1F91930" }}>
+          <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D30" }}>
             <ClipboardList size={24} className="text-[#5D900F] dark:text-[#A1F919]" />
           </div>
           <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada tugas dengan nama "${search.trim()}"` : "Belum ada tugas tersedia"}</p>

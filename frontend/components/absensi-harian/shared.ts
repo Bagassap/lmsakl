@@ -6,22 +6,21 @@ import { isAppModeNow } from "@/lib/pwaInstall";
 export const STATUS_CFG: Record<StatusAbsensi, {
   label: string; bg: string; clr: string; darkBg: string; icon: React.ElementType;
 }> = {
-  // Tata letak warna status AKL berbeda dari PPLG: Hadir/Pulang sky, Izin lime, Sakit hitam, Alpa merah
-  HADIR: { label: "Hadir", bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: CheckCircle2 },
-  IZIN:  { label: "Izin",  bg: "#E6F7FF", clr: "#00AAFA", darkBg: "#00AAFA20", icon: AlertCircle  },
-  SAKIT: { label: "Sakit", bg: "#E6F7FF", clr: "#00AAFA", darkBg: "#00AAFA20", icon: Thermometer  },
-  ALPA:  { label: "Alpa",  bg: "#F2F2F2", clr: "#000000", darkBg: "#00000020", icon: MinusCircle  },
+  HADIR: { label: "Hadir", bg: "#FDECEE", clr: "#D7263D", darkBg: "#D7263D20", icon: CheckCircle2 },
+  IZIN:  { label: "Izin",  bg: "#E6F7FF", clr: "#0EA5E9", darkBg: "#0EA5E920", icon: AlertCircle  },
+  SAKIT: { label: "Sakit", bg: "#E6F7FF", clr: "#0EA5E9", darkBg: "#0EA5E920", icon: Thermometer  },
+  ALPA:  { label: "Alpa",  bg: "#F2F2F2", clr: "#0F172A", darkBg: "#0F172A20", icon: MinusCircle  },
 };
 
 export const PULANG_CFG = {
-  label: "Pulang", bg: "#F6FEE8", clr: "#5D900F", darkBg: "#A1F91920", icon: LogOut,
+  label: "Pulang", bg: "#FDECEE", clr: "#D7263D", darkBg: "#D7263D20", icon: LogOut,
 };
 
 export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
-  HADIR: "#A1F919",
-  IZIN:  "#00AAFA",
-  SAKIT: "#00AAFA",
-  ALPA:  "#000000",
+  HADIR: "#D7263D",
+  IZIN:  "#0EA5E9",
+  SAKIT: "#0EA5E9",
+  ALPA:  "#0F172A",
 };
 export const PULANG_GRADIENT = "#D7263D";
 
@@ -51,7 +50,7 @@ export const RANGE_MODE_CARDS: { key: "harian" | "mingguan" | "bulanan"; label: 
 ];
 
 export function reportCardFg(gradient: string): string {
-  return gradient === "#A1F919" ? "#000000" : "#FFFFFF";
+  return gradient === "#D7263D" ? "#0F172A" : "#FFFFFF";
 }
 
 export function todayJakarta(): string {

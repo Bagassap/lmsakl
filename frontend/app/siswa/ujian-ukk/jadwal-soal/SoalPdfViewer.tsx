@@ -89,7 +89,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
         <motion.a href={directUrl} target="_blank" rel="noopener noreferrer"
           whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
           className={`flex items-center gap-2 px-5 py-2.5 text-sm font-bold shadow-md shrink-0 ${app ? "rounded-full" : "rounded-xl"}`}
-          style={app ? { background: "#D7263D", color: "#FFFFFF" } : { background: "#A1F919", color: "#000000" }}>
+          style={app ? { background: "#D7263D", color: "#FFFFFF" } : { background: "#D7263D", color: "#0F172A" }}>
           <Download size={14} /> Unduh PDF
         </motion.a>
       </div>

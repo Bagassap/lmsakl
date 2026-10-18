@@ -41,11 +41,11 @@ function isValidDriveUrl(url: string) {
   return url.startsWith("https://drive.google.com/") || url.startsWith("https://docs.google.com/");
 }
 function statusBadge(s: StatusSubmisi) {
-  if (s === "DITERIMA") return { bg: "#F6FEE8", text: "#5D900F", icon: <CheckCircle size={10} /> };
-  if (s === "REVISI")   return { bg: "#F2F2F2", text: "#000000", icon: <AlertCircle size={10} /> };
+  if (s === "DITERIMA") return { bg: "#FDECEE", text: "#D7263D", icon: <CheckCircle size={10} /> };
+  if (s === "REVISI")   return { bg: "#F2F2F2", text: "#0F172A", icon: <AlertCircle size={10} /> };
   return { bg: "#FDECEE", text: "#D7263D", icon: <Clock size={10} /> };
 }
-function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#D7263D", GURU: "#D7263D", SISWA: "#A1F919" }; return m[role] ?? "#64748b"; }
+function roleAvatar(role: string) { const m: Record<string, string> = { ADMIN: "#D7263D", GURU: "#D7263D", SISWA: "#D7263D" }; return m[role] ?? "#64748b"; }
 
 function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
   const today = new Date();
@@ -636,7 +636,7 @@ export default function AdminJadwalSoalPage() {
           <div className="hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
             <div className="relative flex items-center gap-3 sm:gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
-                style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
+                style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
                 <FileText size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden"/>
                 <FileText size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block"/>
               </div>
@@ -828,7 +828,7 @@ export default function AdminJadwalSoalPage() {
 
               <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#A1F919", color: "#000000", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#D7263D", color: "#0F172A", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#000000]/10" />
                 <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-[#000000]/15">
                   <FileText size={16} />
@@ -892,7 +892,7 @@ export default function AdminJadwalSoalPage() {
                     </button>
                     <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
                       className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
-                      style={{ background: "#A1F919", color: "#000000" }}>
+                      style={{ background: "#D7263D", color: "#0F172A" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-[#000000]/10" />
                       <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-[#000000]/15">
                         <FileText size={14} />
@@ -1183,8 +1183,8 @@ export default function AdminJadwalSoalPage() {
                 <div className="grid grid-cols-2 shrink-0 divide-x divide-y divide-slate-100 border-b border-slate-100 dark:divide-slate-700 dark:border-slate-700 sm:grid-cols-4 sm:divide-y-0">
                   {[
                     { label: "Total",    val: rows.length,   color: "#D7263D" },
-                    { label: "Diterima", val: cntDiterima,   color: "#5D900F" },
-                    { label: "Revisi",   val: cntRevisi,     color: "#5D900F" },
+                    { label: "Diterima", val: cntDiterima,   color: "#D7263D" },
+                    { label: "Revisi",   val: cntRevisi,     color: "#D7263D" },
                     { label: "Menunggu", val: cntMenunggu,   color: "#D7263D" },
                   ].map((st, i) => (
                     <div key={i} className="p-4 text-center">
@@ -1209,7 +1209,7 @@ export default function AdminJadwalSoalPage() {
                       <div key={s.id} className="flex flex-col gap-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-700/20 transition-colors sm:flex-row sm:items-center sm:gap-4 sm:px-6">
                         <div className="flex items-center gap-3 sm:contents">
                           <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
-                            style={{backgroundColor: isDone ? "#A1F919" : sc.text}}>
+                            style={{backgroundColor: isDone ? "#D7263D" : sc.text}}>
                             {nama[0]?.toUpperCase() ?? "?"}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -1236,12 +1236,12 @@ export default function AdminJadwalSoalPage() {
                           <div className="flex gap-2 shrink-0">
                             <button onClick={() => updateStatus(s.id, "DITERIMA")}
                               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-black shadow-sm transition-transform hover:scale-105"
-                              style={{background:"#A1F919"}}>
+                              style={{background:"#D7263D"}}>
                               <CheckCircle size={12}/> Terima
                             </button>
                             <button onClick={() => { setRevisiTarget(s); setPesanRevisi(""); }}
                               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shadow-sm transition-transform hover:scale-105"
-                              style={{background: "#A1F919", color: "#000000"}}>
+                              style={{background: "#D7263D", color: "#0F172A"}}>
                               <AlertCircle size={12}/> Revisi
                             </button>
                           </div>
@@ -1313,8 +1313,8 @@ export default function AdminJadwalSoalPage() {
               className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
               onClick={(e)=>e.stopPropagation()}>
 
-              <div className="relative px-6 py-5 overflow-hidden"
-                style={{background: "#A1F919", color: "#000000"}}>
+              <div className="app-sheet-header relative px-6 py-5 overflow-hidden"
+                style={{background: "#D7263D", color: "#0F172A"}}>
                 <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-[#000000]/10 pointer-events-none"/>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#000000]/15 flex items-center justify-center shrink-0">
@@ -1357,7 +1357,7 @@ export default function AdminJadwalSoalPage() {
                 </button>
                 <button onClick={kirimRevisi} disabled={!pesanRevisi.trim()}
                   className="flex-1 py-2.5 rounded-xl text-sm font-bold disabled:opacity-50 transition-all hover:brightness-110"
-                  style={{background: "#A1F919", color: "#000000"}}>
+                  style={{background: "#D7263D", color: "#0F172A"}}>
                   <span className="flex items-center justify-center gap-2">
                     <AlertCircle size={14}/> Kirim Revisi
                   </span>

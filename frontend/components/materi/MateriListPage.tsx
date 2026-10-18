@@ -26,10 +26,10 @@ function chunkOf4<T>(items: T[]): T[][] {
 
 const ROW_PALETTES = [
   { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#A1F919", gradient: "#A1F919" },
-  { bar: "#A1F919", gradient: "#A1F919" },
-  { bar: "#A1F919", gradient: "#A1F919" },
-  { bar: "#00AAFA", gradient: "#00AAFA" },
+  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#0EA5E9", gradient: "#0EA5E9" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -112,7 +112,7 @@ export function MateriListPage({
         <div className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
           <div className="relative flex items-center gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)]"
-              style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
+              style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
               <BookOpen size={26} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
             </div>
             <div>
@@ -202,7 +202,7 @@ export function MateriListPage({
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                            <FileText size={13} style={{ color: rp.gradient === "#A1F919" ? "#000000" : "#FFFFFF" }} />
+                            <FileText size={13} style={{ color: rp.gradient === "#D7263D" ? "#0F172A" : "#FFFFFF" }} />
                           </div>
                           <p className="max-w-[220px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
                         </div>

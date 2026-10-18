@@ -8,7 +8,7 @@ import { AppFold } from "@/components/app/AppUI";
 
 const REF_PRIMARY = "#D7263D";
 const REF_MALE = "#D7263D";
-const REF_FEMALE = "#5D900F";
+const REF_FEMALE = "#D7263D";
 
 const GENDER_PILLS = [
   { value: "" as const, label: "Semua", icon: Users, color: "#64748B" },

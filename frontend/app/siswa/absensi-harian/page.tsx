@@ -20,9 +20,9 @@ import { useIsAppMode } from "@/lib/pwaInstall";
 import { AbsensiAppMobile } from "@/components/absensi-harian/AbsensiAppMobile";
 import { iconFg } from "@/lib/iconPalette";
 
-// Kombinasi menu absensi: biru (primary) + kuning (aksen). Teks/glyph di atas kuning memakai navy.
+// Kombinasi menu absensi AKL: merah (primary) + sky (aksen kedua, pengganti oranye PPLG).
 const MOBILE_PRIMARY = "#D7263D";
-const MOBILE_DEEP = "#A1F919";
+const MOBILE_DEEP = "#0EA5E9";
 const MOBILE_INK = "#000000";
 // Datang & Pulang sama-sama primary; kuning untuk elemen netral (judul riwayat, tab tidak aktif)
 const MOBILE_DATANG = MOBILE_PRIMARY;
@@ -318,7 +318,7 @@ export default function SiswaAbsensiHarianPage() {
               initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", damping: 12, stiffness: 300, delay: 0.05 }}
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
-              style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
+              style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
               <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
               <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
             </motion.div>

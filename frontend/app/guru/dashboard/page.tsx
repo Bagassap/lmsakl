@@ -37,8 +37,8 @@ interface DashboardData {
 
 
 const P = "#D7263D";
-const R = "#5D900F";
-const G = "#5D900F";
+const R = "#D7263D";
+const G = "#D7263D";
 
 function Skeleton({ className = "" }: { className?: string }) {
   return <div className={`animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700/60 ${className}`} />;
@@ -157,7 +157,7 @@ export default function GuruDashboardPage() {
       suffix: " hadir",
       validThru: "2026/2027",
       holder: user.nama,
-      gradient: "#00AAFA",
+      gradient: "#0EA5E9",
       icon: ClipboardCheck,
     },
     {
@@ -167,7 +167,7 @@ export default function GuruDashboardPage() {
       suffix: " siswa",
       validThru: "2026/2027",
       holder: user.nama,
-      gradient: "#A1F919",
+      gradient: "#D7263D",
       icon: Users,
     },
     {
@@ -187,7 +187,7 @@ export default function GuruDashboardPage() {
       suffix: " info",
       validThru: "2026/2027",
       holder: user.nama,
-      gradient: "#A1F919",
+      gradient: "#D7263D",
       icon: Megaphone,
     },
   ];
@@ -237,7 +237,7 @@ export default function GuruDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#A1F919" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D7263D" }} />Total
               </span>
             </div>
           </div>
@@ -339,7 +339,7 @@ export default function GuruDashboardPage() {
         <Link
           href="/guru/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-          style={{ background: `linear-gradient(135deg, ${P}, #00AAFA)` }}
+          style={{ background: `linear-gradient(135deg, ${P}, #0EA5E9)` }}
         >
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />

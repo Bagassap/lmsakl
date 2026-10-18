@@ -14,9 +14,9 @@ export const APP_SOFT = "#FDECEE";
 export const APP_PURPLE = "#D7263D";
 export const APP_HEADER = "#D7263D";
 /** Warna kedua (aksen kecil: roket, lencana, tombol tengah). PPLG memakai oranye, AKL memakai sky. */
-export const APP_ORANGE = "#00AAFA";
+export const APP_ORANGE = "#0EA5E9";
 /** Latar banner kartu roket: sky (warna kedua AKL). */
-export const APP_HERO = "linear-gradient(135deg, #0284C7 0%, #00AAFA 100%)";
+export const APP_HERO = "linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%)";
 /** Banner merah (identitas/akun). */
 export const APP_HERO_PURPLE = "linear-gradient(135deg, #D7263D 0%, #F0566A 100%)";
 

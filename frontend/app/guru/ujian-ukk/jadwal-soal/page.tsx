@@ -178,8 +178,8 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
 }
 
 const SUBMISI_STATUS_CFG: Record<string, { label: string; color: string; bg: string }> = {
-  DITERIMA: { label: "Diterima", color: "#5D900F", bg: "#F6FEE8" },
-  REVISI: { label: "Revisi", color: "#5D900F", bg: "#FFFFFF" },
+  DITERIMA: { label: "Diterima", color: "#D7263D", bg: "#FDECEE" },
+  REVISI: { label: "Revisi", color: "#D7263D", bg: "#FFFFFF" },
   TERKIRIM: { label: "Menunggu", color: "#D7263D", bg: "#FDECEE" },
 };
 
@@ -448,7 +448,7 @@ export default function GuruJadwalSoalPage() {
 
               <button type="button" onClick={()=>{ setSoalSoalIdx(0); setOpenSoalModal(true); }}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#A1F919", color: "#000000", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#D7263D", color: "#0F172A", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#000000]/10" />
                 <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-[#000000]/15">
                   <FileText size={16} />
@@ -512,7 +512,7 @@ export default function GuruJadwalSoalPage() {
                     </button>
                     <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
                       className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
-                      style={{ background: "#A1F919", color: "#000000" }}>
+                      style={{ background: "#D7263D", color: "#0F172A" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-[#000000]/10" />
                       <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-[#000000]/15">
                         <FileText size={14} />
@@ -613,7 +613,7 @@ export default function GuruJadwalSoalPage() {
                   <button onClick={()=>setTab("completed")}
                     className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
                     Selesai
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{backgroundColor:"#A1F919"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{backgroundColor:"#D7263D"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>

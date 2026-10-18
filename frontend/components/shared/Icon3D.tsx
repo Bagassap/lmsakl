@@ -37,12 +37,15 @@ const COLOR_TONE: Record<string, Tone3D> = {
   "#D7263D": "red",
   "#A61B2E": "red",
   "#F0566A": "red",
-  "#00AAFA": "sky",
+  "#0064E0": "sky",
   "#A1F919": "emerald",
+  "#C3F84A": "emerald",
   "#5D900F": "emerald",
-  "#48700B": "emerald",
   "#000000": "red",
-  "#F59E0B": "amber",
+  "#EF4444": "amber",
+  "#C21F35": "red",
+  "#0EA5E9": "sky",
+  "#0F172A": "violet",
 };
 
 export function toneFromColor(color: string | undefined | null, fallback: Tone3D = "red"): Tone3D {

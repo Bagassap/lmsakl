@@ -123,9 +123,9 @@ const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
 
 const NOTIF_STYLE: Record<NotifType, { bg: string; color: string }> = {
   info:    { bg: "#FDECEE", color: "#D7263D" },
-  success: { bg: "#F6FEE8", color: "#5D900F" },
-  warning: { bg: "#F6FEE8", color: "#5D900F" },
-  error:   { bg: "#F6FEE8", color: "#5D900F" },
+  success: { bg: "#FDECEE", color: "#D7263D" },
+  warning: { bg: "#FDECEE", color: "#D7263D" },
+  error:   { bg: "#FDECEE", color: "#D7263D" },
 };
 
 const NOTIF_ICON: Record<NotifType, React.ComponentType<{ size?: number; style?: React.CSSProperties }>> = {

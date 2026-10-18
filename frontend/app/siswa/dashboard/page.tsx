@@ -212,7 +212,7 @@ export default function SiswaDashboardPage() {
           <Link
             href="/siswa/absensi-harian"
             className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-            style={{ background: `linear-gradient(135deg, ${P}, #00AAFA)` }}
+            style={{ background: `linear-gradient(135deg, ${P}, #0EA5E9)` }}
           >
             <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />

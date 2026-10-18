@@ -22,9 +22,9 @@ import { AdminAppHome } from "@/components/dashboard/AdminAppHome";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
 const P = "#D7263D";   
-const R = "#5D900F";   
+const R = "#D7263D";   
 const B = "#D7263D";   
-const G = "#5D900F";   
+const G = "#D7263D";   
 
 
 interface Pengumuman {
@@ -255,7 +255,7 @@ export default function AdminDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#A1F919" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D7263D" }} />Total
               </span>
             </div>
           </div>
@@ -349,7 +349,7 @@ export default function AdminDashboardPage() {
         <Link
           href="/admin/absensi-harian"
           className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
-          style={{ background: `linear-gradient(135deg, ${P}, #00AAFA)` }}
+          style={{ background: `linear-gradient(135deg, ${P}, #0EA5E9)` }}
         >
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute -bottom-8 -left-6 h-24 w-24 rounded-full bg-white/8" />

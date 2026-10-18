@@ -184,14 +184,14 @@ html[data-app-mode] .app-info-row:nth-of-type(4n+4) .app-info-icon { background:
    Ungu #D7263D utama; ikon: hijau, biru, oranye, ungu. Warna lain
    (lime, hijau tua, hitam, biru langit lama, merah) dipetakan ke palet. */
 html {
-  --color-red-50: #fdecee; --color-red-100: #fdecee; --color-red-200: #ffd0c2; --color-red-300: #f9a98f;
-  --color-red-400: #f58a66; --color-red-500: #d7263d; --color-red-600: #d7263d; --color-red-700: #d9532a; --color-red-800: #b84320; --color-red-900: #8f3318;
-  --color-rose-50: #fdecee; --color-rose-100: #fdecee; --color-rose-500: #d7263d; --color-rose-600: #d7263d; --color-rose-700: #d9532a;
+  --color-red-50: #fdecee; --color-red-100: #fdecee; --color-red-200: #fbd3d9; --color-red-300: #f5a3ae;
+  --color-red-400: #f0566a; --color-red-500: #d7263d; --color-red-600: #d7263d; --color-red-700: #c21f35; --color-red-800: #a61b2e; --color-red-900: #7a1220;
+  --color-rose-50: #fdecee; --color-rose-100: #fdecee; --color-rose-500: #d7263d; --color-rose-600: #d7263d; --color-rose-700: #c21f35;
   --color-pink-50: #fdecee; --color-pink-100: #fdecee; --color-pink-500: #d7263d; --color-pink-600: #d7263d;
   --color-yellow-50: #fff4e0; --color-yellow-100: #fff4e0; --color-yellow-400: #f59e0b; --color-yellow-500: #f59e0b; --color-yellow-600: #d97706;
   --color-teal-50: #e0f2fe; --color-teal-100: #e0f2fe; --color-teal-500: #0ea5e9; --color-teal-600: #0284c7;
   --color-cyan-50: #e0f2fe; --color-cyan-100: #e0f2fe; --color-cyan-500: #0ea5e9; --color-cyan-600: #0284c7;
-  --color-indigo-50: #fdecee; --color-indigo-100: #e4dbf7; --color-indigo-500: #d7263d; --color-indigo-600: #d7263d; --color-indigo-700: #a61b2e;
+  --color-indigo-50: #fdecee; --color-indigo-100: #f5d0d6; --color-indigo-500: #d7263d; --color-indigo-600: #d7263d; --color-indigo-700: #a61b2e;
   --color-blue-50: #e0f2fe; --color-blue-100: #e0f2fe; --color-blue-500: #0ea5e9; --color-blue-600: #0284c7;
   --color-lime-50: #e3f8ef; --color-lime-100: #e3f8ef; --color-lime-500: #10b981; --color-lime-600: #059669;
   --color-green-50: #e3f8ef; --color-green-100: #d1f4e4; --color-green-500: #10b981; --color-green-600: #059669; --color-green-700: #047857;
@@ -327,7 +327,7 @@ html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) 
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="bg-[#D7263D]/"], html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="bg-[#FDECEE]/"] { background-color: #fdecee !important; }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="text-white/"]:not(.app-sheet-header *) { color: #475569 !important; }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="text-black/"], html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="text-[#000000]/"] { color: #334155 !important; }
-html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="border-"][class*="/"] { border-color: #e4dbf7 !important; }
+html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="border-"][class*="/"] { border-color: #f5d0d6 !important; }
 html[data-app-mode] .app-sheet-header [class*="bg-white/"], html[data-app-mode] .app-sheet-header [class*="bg-black/"] { background-color: #ffffff !important; }
 html[data-app-mode] .app-sheet-header [class*="bg-[#A1F919]"] { background-color: #fdecee !important; color: #d7263d !important; }
 

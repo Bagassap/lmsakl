@@ -126,7 +126,7 @@ export function KomentarSection({
                   )}
                   {quote && (
                     <div className={`mb-1 mt-0.5 rounded-lg border-l-[3px] border-[#D7263D] px-2 py-1 text-[11px] ${mine ? "bg-white/15" : "bg-[#FDECEE] dark:bg-slate-600"}`}>
-                      <p className="font-bold" style={{ color: mine ? "#FFD2C2" : "#D7263D" }}>{quote.author.nama}</p>
+                      <p className="font-bold" style={{ color: mine ? "#FBD3D9" : "#D7263D" }}>{quote.author.nama}</p>
                       <p className="line-clamp-2 opacity-80">{quote.konten}</p>
                     </div>
                   )}

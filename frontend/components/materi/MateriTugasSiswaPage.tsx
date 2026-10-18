@@ -94,7 +94,7 @@ export function MateriTugasSiswaPage() {
       <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
         <div className="relative flex items-center gap-3 sm:gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
-            style={{ background: "linear-gradient(145deg, #F0566A 0%, #D7263D 55%, #A61B2E 100%)" }}>
+            style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
             <BookOpen size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
             <BookOpen size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
           </div>
@@ -131,9 +131,9 @@ export function MateriTugasSiswaPage() {
               <button type="button" onClick={() => setCategory("tugas")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  background: "#A1F919", color: "#000000",
-                  boxShadow: category === "tugas" ? "0 8px 24px rgba(161,249,25,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "tugas" ? "2px solid #A1F919" : "none",
+                  background: "#D7263D", color: "#0F172A",
+                  boxShadow: category === "tugas" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "tugas" ? "2px solid #D7263D" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-[#000000]/10" />
@@ -185,10 +185,10 @@ export function MateriTugasSiswaPage() {
                 </button>
                 <button type="button" onClick={() => setCategory("tugas")}
                   className="relative flex flex-1 items-center justify-center gap-1.5 rounded-xl py-3 text-sm font-bold transition-colors"
-                  style={{ color: category === "tugas" ? "#000000" : "#94a3b8" }}>
+                  style={{ color: category === "tugas" ? "#0F172A" : "#94a3b8" }}>
                   {category === "tugas" && (
                     <motion.span layoutId="materiTugasTabPill" className="absolute inset-0 rounded-xl"
-                      style={{ background: "#A1F919" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                      style={{ background: "#D7263D" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5"><Send size={15} /> Tugas</span>
                   {perluDikerjakan > 0 && (
