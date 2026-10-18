@@ -25,6 +25,7 @@ const PAGE_TITLES: Record<string, [string, string]> = {
   "absensi-harian": ["Absensi Harian",   "Presensi kehadiran harian siswa"],
   pengumuman:     ["Pengumuman",         "Informasi dan pengumuman terkini"],
   "data-siswa":   ["Data Siswa",         "Kelola data seluruh siswa"],
+  notifikasi:     ["Notifikasi",         "Pemberitahuan terbaru"],
   menu:           ["Menu",               "Profil dan semua menu"],
   profil:         ["Profil Saya",        "Informasi dan pengaturan akun"],
   penempatan:     ["Penempatan Magang",  "Data penempatan magang siswa"],
@@ -246,7 +247,6 @@ export function Topbar({ user }: { user: UserPayload }) {
   const [unreadCount,    setUnreadCount]    = useState(0);
   const notifRef = useRef<HTMLDivElement>(null);
 
-  const [pendingResetCount, setPendingResetCount] = useState(0);
 
   function handleSessionExpired() {
     window.location.href = "/login";
@@ -273,28 +273,11 @@ export function Topbar({ user }: { user: UserPayload }) {
     } finally { setNotifLoading(false); }
   }
 
-  async function fetchPendingResetCount() {
-    try {
-      const res = await fetch("/api/users/password-reset-requests", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      const list: { status: string }[] = Array.isArray(data) ? data : [];
-      setPendingResetCount(list.filter((r) => r.status === "PENDING").length);
-    } catch {  }
-  }
-
   useEffect(() => {
     fetchUnreadCount();
     const interval = setInterval(fetchUnreadCount, 30_000);
     return () => clearInterval(interval);
   }, []);
-
-  useEffect(() => {
-    if (user.role !== "ADMIN") return;
-    fetchPendingResetCount();
-    const interval = setInterval(fetchPendingResetCount, 30_000);
-    return () => clearInterval(interval);
-  }, [user.role]);
 
   useEffect(() => {
     if (notifOpen) fetchNotifications();
@@ -356,24 +339,14 @@ export function Topbar({ user }: { user: UserPayload }) {
         } ${appMode ? "rounded-b-[28px] shadow-[0_10px_24px_-10px_rgba(215,38,61,0.6)] lg:rounded-none" : ""}`}
       >
         {appMode && (
-          <button
-            ref={appAvatarRef}
-            type="button"
-            onClick={() => setDropdownOpen((v) => !v)}
-            className="flex min-w-0 items-center gap-3 lg:hidden"
-          >
-            <Avatar
-              src={user.fotoProfil}
-              nama={user.nama}
-              sizePx={44}
-              fallbackBg="#D7263D"
-              textClassName="text-sm font-bold"
-              ring="0 0 0 2px #fff, 0 2px 8px rgba(0,0,0,0.12)"
-            />
-            <span className="truncate text-left text-base font-bold text-white">
-              {appHome ? <>Hi, {user.nama} 👋</> : title}
+          <div className="flex min-w-0 items-center gap-3 lg:hidden">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#A61B2E" }}>
+              <Image src="/AKL.png" alt="LMS AKL" width={18} height={22} className="h-5 w-auto" />
+            </div>
+            <span className="truncate text-base font-bold text-white">
+              {appHome ? `Hi, ${user.nama.split(" ")[0]} 👋` : title}
             </span>
-          </button>
+          </div>
         )}
         <div className={`min-w-0 items-center gap-2 lg:hidden ${appMode ? "hidden" : "flex"}`}>
           <div
@@ -444,24 +417,9 @@ export function Topbar({ user }: { user: UserPayload }) {
             </button>
           </div>
 
-          {user.role === "ADMIN" && (
-            <button
-              onClick={() => router.push("/admin/manajemen-password")}
-              title="Permintaan reset password"
-              className="relative hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-700 dark:bg-slate-700/50 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white lg:flex"
-            >
-              <Clock size={16} />
-              {pendingResetCount > 0 && (
-                <span className={`absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold ring-2 ${appMode ? "bg-[#D7263D] text-white ring-[#D7263D] lg:ring-white" : "bg-[#A1F919] text-black ring-white dark:ring-slate-900"}`}>
-                  {pendingResetCount > 9 ? "9+" : pendingResetCount}
-                </span>
-              )}
-            </button>
-          )}
-
           <div className="relative" ref={notifRef}>
             <button
-              onClick={() => setNotifOpen((v) => !v)}
+              onClick={() => (appMode ? router.push(`/${user.role.toLowerCase()}/notifikasi`) : setNotifOpen((v) => !v))}
               className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors lg:bg-slate-100 lg:text-slate-500 lg:hover:bg-slate-200 lg:hover:text-slate-700 lg:dark:bg-slate-700/50 lg:dark:text-slate-400 lg:dark:hover:bg-slate-700 lg:dark:hover:text-white ${
                 purpleMobile
                   ? "bg-white/15 text-white hover:bg-white/25"
@@ -477,7 +435,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             </button>
 
             <AnimatePresence>
-              {notifOpen && (
+              {notifOpen && !appMode && (
                 <motion.div
                   initial={{ opacity: 0, y: 8, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -556,6 +514,12 @@ export function Topbar({ user }: { user: UserPayload }) {
           </div>
 
           <div className="relative" ref={dropdownRef}>
+            {appMode && (
+              <button ref={appAvatarRef} type="button" onClick={() => setDropdownOpen((v) => !v)} aria-label="Profil"
+                className="flex shrink-0 rounded-full lg:hidden" style={{ boxShadow: "0 0 0 2px #fff" }}>
+                <Avatar src={user.fotoProfil} nama={user.nama} sizePx={36} fallbackBg="#D7263D" textClassName="text-xs font-bold" />
+              </button>
+            )}
             <button
               onClick={() => setDropdownOpen((v) => !v)}
               className={`${appMode ? "hidden lg:flex" : "flex"} items-center gap-2 rounded-xl py-1.5 pl-1.5 pr-3 transition-colors lg:bg-slate-100 lg:hover:bg-slate-200 lg:dark:bg-slate-700/50 lg:dark:hover:bg-slate-700 ${

@@ -50,37 +50,35 @@ export function FilterBar({
       <div className="space-y-2.5 p-3">
         <div className="flex items-center gap-2">
           {kelasList.length > 1 && (
-            <div className="relative w-28 shrink-0">
+            <div className="relative w-[4.5rem] shrink-0">
               <select value={selectedKelasId} onChange={(e) => onSelectKelas(e.target.value)}
-                className="h-10 w-full appearance-none rounded-full border-0 bg-[#FDECEE] pl-3.5 pr-7 text-xs font-bold text-[#D7263D] focus:outline-none focus:ring-2 focus:ring-[#D7263D]/30">
+                className="h-10 w-full appearance-none rounded-full border-0 bg-[#FDECEE] pl-3 pr-6 text-xs font-bold text-[#D7263D] focus:outline-none focus:ring-2 focus:ring-[#D7263D]">
                 {kelasList.map((k) => <option key={k.id} value={k.id}>{kelasShort(k.nama)}</option>)}
               </select>
-              <ChevronDown size={12} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#D7263D]" />
+              <ChevronDown size={12} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#D7263D]" />
             </div>
           )}
           <div className="relative min-w-0 flex-1">
-            <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input type="search" name="data-siswa-search" autoComplete="off" value={search} onChange={(e) => onSearch(e.target.value)}
-              placeholder="Cari nama atau NIS…"
-              className="h-10 w-full rounded-full border-0 bg-[#FDECEE] pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D7263D]/30 dark:bg-slate-700 dark:text-slate-200" />
-            {search && (
-              <button type="button" onClick={() => onSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><X size={14} /></button>
-            )}
+              placeholder="Cari nama / NIS"
+              className="h-10 w-full rounded-full border-0 bg-[#FDECEE] pl-9 pr-3 text-sm text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#D7263D]" />
+          </div>
+          <div className="flex shrink-0 items-center gap-1 rounded-full bg-[#FDECEE] p-1">
+            {GENDER_PILLS.map((opt) => {
+              const active = filterGender === opt.value;
+              const OptIcon = opt.icon;
+              return (
+                <button key={opt.label} type="button" title={opt.label} aria-label={opt.label} onClick={() => onFilterGender(opt.value)}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full ${active ? "bg-[#D7263D] text-white" : "text-[#D7263D]"}`}>
+                  <OptIcon size={14} />
+                </button>
+              );
+            })}
           </div>
         </div>
-        <div className="flex items-center gap-1.5">
-          {GENDER_PILLS.map((opt) => {
-            const active = filterGender === opt.value;
-            return (
-              <button key={opt.label} type="button" onClick={() => onFilterGender(opt.value)}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold ${active ? "bg-[#D7263D] text-white" : "bg-[#FDECEE] text-[#D7263D]"}`}>
-                {opt.label} {genderCount(opt.value)}
-              </button>
-            );
-          })}
-        </div>
         {toolbarExtra && (
-          <div className="overflow-hidden rounded-2xl bg-[#FDECEE]/60 dark:bg-slate-700/30">
+          <div className="overflow-hidden rounded-2xl bg-[#FDECEE]">
             <AppFold title="Kartu pelajar & unduh">
               <div className="flex flex-wrap items-center gap-2 p-3">{toolbarExtra}</div>
             </AppFold>

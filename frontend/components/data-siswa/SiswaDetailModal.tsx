@@ -14,6 +14,7 @@ import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
 import { useSheetHeader } from "@/components/app/AppUI";
+import { AppSheet } from "@/components/app/AppSheet";
 
 function MobileRow({ icon: Icon, label, value, href }: {
   icon: React.ElementType; label: string; value: string | null | undefined; href?: string | null;
@@ -80,6 +81,77 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
   const pct = completeness(siswa);
   const missing = missingFields(siswa);
   const sudahGanti = siswa.user ? siswa.user.mustChangePassword === false : null;
+
+  if (h.app as boolean) {
+    const rows: { icon: React.ElementType; label: string; value: string | null | undefined; href?: string | null }[] = [
+      { icon: CalendarDays, label: "Tempat, tgl lahir", value: tempatTanggal },
+      { icon: User, label: "Jenis kelamin", value: siswa.jenisKelamin },
+      { icon: Phone, label: "No. HP", value: siswa.noHp, href: waLink(siswa.noHp) },
+      { icon: MapPin, label: "Alamat", value: alamatLengkap },
+      { icon: BookOpen, label: "Jurusan", value: siswa.jurusan },
+      { icon: GraduationCap, label: "Angkatan", value: String(siswa.angkatan) },
+      { icon: UserCheck, label: "Wali kelas", value: waliKelas },
+      { icon: Users, label: "Orang tua", value: siswa.namaOrtu },
+    ];
+    return (
+      <AppSheet open onClose={onClose} title={displayNama} subtitle={`NIS ${siswa.nis} · ${kelasShort(siswa.kelas.nama)}`}>
+        <div className="flex items-center gap-3">
+          <Avatar src={siswa.user?.fotoProfil} nama={displayNama} sizePx={56} fallbackBg="#D7263D" textClassName="text-base font-extrabold" />
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="flex items-center gap-2">
+              <ProgressRing percent={pct} size={28} />
+              <p className="text-xs font-bold text-slate-800">Data {pct}% lengkap</p>
+            </div>
+            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${sudahGanti === null ? "bg-[#FDECEE] text-slate-700" : sudahGanti ? "bg-[#E3F8EF] text-[#059669]" : "bg-[#FDECEE] text-[#D7263D]"}`}>
+              <KeyRound size={11} />
+              {sudahGanti === null ? "Belum ada akun" : sudahGanti ? "Password sudah diganti" : "Password masih NIS"}
+            </span>
+          </div>
+        </div>
+
+        {missing.length > 0 && (
+          <p className="mt-3 rounded-2xl bg-[#FFF4E0] px-3 py-2 text-xs font-semibold text-slate-800">
+            Belum lengkap: {missing.map((m) => m.label).join(", ")}
+          </p>
+        )}
+
+        <div className="mt-3 divide-y divide-white rounded-2xl bg-[#FDECEE]">
+          {rows.map((r) => (
+            <div key={r.label} className="flex items-start gap-3 px-3.5 py-2.5">
+              <r.icon size={15} className="mt-0.5 shrink-0 text-[#D7263D]" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold text-slate-600">{r.label}</p>
+                {r.href ? (
+                  <a href={r.href} target="_blank" rel="noopener noreferrer" className="break-words text-sm font-bold text-[#D7263D] underline">{r.value}</a>
+                ) : (
+                  <p className="break-words text-sm font-bold text-slate-900">{r.value || "—"}</p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-3 grid grid-flow-col auto-cols-fr gap-2">
+          {onEdit && (
+            <button type="button" onClick={onEdit}
+              className="flex flex-col items-center gap-1 rounded-2xl bg-[#D7263D] px-1 py-2.5 text-[11px] font-bold text-white"><Pencil size={16} /> Edit</button>
+          )}
+          {onResetPassword && siswa.user && (
+            <button type="button" onClick={onResetPassword}
+              className="flex flex-col items-center gap-1 rounded-2xl bg-[#FDECEE] px-1 py-2.5 text-[11px] font-bold text-[#D7263D]"><KeyRound size={16} /> Reset</button>
+          )}
+          {onImpersonate && siswa.user && (
+            <button type="button" onClick={onImpersonate}
+              className="flex flex-col items-center gap-1 rounded-2xl bg-[#FDECEE] px-1 py-2.5 text-[11px] font-bold text-[#D7263D]"><Eye size={16} /> Pantau</button>
+          )}
+          {onKeluarkan && (
+            <button type="button" onClick={onKeluarkan}
+              className="flex flex-col items-center gap-1 rounded-2xl bg-[#FDECEE] px-1 py-2.5 text-[11px] font-bold text-[#D7263D]"><Trash2 size={16} /> Keluarkan</button>
+          )}
+        </div>
+      </AppSheet>
+    );
+  }
 
   return (
     <>
