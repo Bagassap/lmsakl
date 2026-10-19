@@ -74,6 +74,7 @@ export function LoginForm() {
       };
       // Tawarkan pasang aplikasi dulu, baru layar Selamat Datang.
       if (canInstall) {
+        (document.activeElement as HTMLElement | null)?.blur?.();
         markInstallHandled();
         setAfterInstall(() => proceed);
         return;
@@ -154,7 +155,7 @@ export function LoginForm() {
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border-l-4 border-l-[#0EA5E9] bg-[#A61B2E] px-3 py-2 text-sm font-medium text-white"
+          className="rounded-lg border-l-4 border-l-[#D7263D] bg-[#A61B2E] px-3 py-2 text-sm font-medium text-white"
         >
           {error}
         </motion.p>

@@ -26,7 +26,9 @@ const PRIMARY = "#D7263D";
 
 const PALETTE = [
   { bg: "#FDECEE", text: "#D7263D", bar: "#D7263D", gradient: "#D7263D" },
-  { bg: "#F6FEE8", text: "#000000", bar: "#000000", gradient: "#A1F919" },
+  { bg: "#E0F2FE", text: "#0284C7", bar: "#0EA5E9", gradient: "#0EA5E9" },
+  { bg: "#FFF4E0", text: "#D97706", bar: "#F59E0B", gradient: "#F59E0B" },
+  { bg: "#E3F8EF", text: "#059669", bar: "#10B981", gradient: "#10B981" },
 ];
 function rowPalette(idx: number) { return PALETTE[idx % PALETTE.length]; }
 

@@ -6,12 +6,12 @@ import type { ComponentType } from "react";
 type Tone = "blue" | "navy" | "green" | "lime" | "red" | "ink";
 
 const TONE_HEX: Record<Tone, string> = {
-  blue: "#D7263D",
-  navy: "#0EA5E9",
-  green: "#D7263D",
-  lime: "#D7263D",
-  red: "#D7263D",
-  ink: "#0F172A",
+  blue: "#0284C7",
+  navy: "#D7263D",
+  green: "#059669",
+  lime: "#E8562B",
+  red: "#E8562B",
+  ink: "#D7263D",
 };
 
 const cardVariants = {
@@ -30,7 +30,7 @@ export function GradientStatCard({
   icon: ComponentType<{ size?: number; className?: string }>;
   tone: Tone;
 }) {
-  const fg = TONE_HEX[tone] === "#D7263D" ? "#0F172A" : "#FFFFFF";
+  const fg = "#FFFFFF";
 
   return (
     <motion.div

@@ -10,7 +10,7 @@ const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 export function KehadiranBarChart({ data }: PropsType) {
   const options: ApexOptions = {
-    colors: ["#D7263D", "#D7263D"],
+    colors: ["#10B981", "#D7263D"],
     chart: {
       type: "bar",
       stacked: true,

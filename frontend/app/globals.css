@@ -101,8 +101,8 @@ html.dark .thin-scrollbar::-webkit-scrollbar-thumb:hover {
   background-color: #64748b;
 }
 
-html.dark [style^="color: rgb(62, 3, 179)"]:not(.bg-white),
-html.dark [style*=" color: rgb(62, 3, 179)"]:not(.bg-white),
+html.dark [style^="color: rgb(215, 38, 61)"]:not(.bg-white),
+html.dark [style*=" color: rgb(215, 38, 61)"]:not(.bg-white),
 html.dark [style^="color:#D7263D"]:not(.bg-white),
 html.dark [style*=";color:#D7263D"]:not(.bg-white),
 html.dark .text-\[\#D7263D\]:not(.bg-white):not([class*="dark:text-"]) {
@@ -130,7 +130,7 @@ html[data-app-mode] .app-sheet-header button[class*="bg-white/"] svg { color: #4
 
 /* Strip judul mobile berlatar ungu (tombol kembali + judul tengah) -> judul besar
    rata kiri tanpa latar. Pasang class "app-header-row" pada baris header. */
-html[data-app-mode] [style*="background: rgb(62, 3, 179)"]:has(> .app-header-row) { background: transparent !important; }
+html[data-app-mode] [style*="background: rgb(215, 38, 61)"]:has(> .app-header-row) { background: transparent !important; }
 html[data-app-mode] .app-header-row { padding-bottom: 0.25rem !important; }
 html[data-app-mode] .app-header-row > button { display: none !important; }
 html[data-app-mode] .app-header-row h1 {
@@ -177,7 +177,7 @@ html[data-app-mode] .app-hide { display: none !important; }
 
 /* Variasi warna ikon baris info (ungu dominan, selang-seling oranye/hijau/biru). */
 html[data-app-mode] .app-info-row:nth-of-type(4n+2) .app-info-icon { background: #fdecee !important; color: #d7263d !important; }
-html[data-app-mode] .app-info-row:nth-of-type(4n+3) .app-info-icon { background: #eaf8d2 !important; color: #5d900f !important; }
+html[data-app-mode] .app-info-row:nth-of-type(4n+3) .app-info-icon { background: #e3f8ef !important; color: #059669 !important; }
 html[data-app-mode] .app-info-row:nth-of-type(4n+4) .app-info-icon { background: #e0f2fe !important; color: #0284c7 !important; }
 
 /* ================= PALET 5 WARNA (mode aplikasi) =================
@@ -281,7 +281,7 @@ html [style*="rgba(161, 249, 25"][style*="box-shadow"] { box-shadow: 0 6px 18px 
 html[data-app-mode] div:not(:has(button, a, input, select, textarea)):has(> h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight)) { display: none !important; }
 html[data-app-mode] h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight) { display: none !important; }
 html[data-app-mode] p:has(+ h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight)) { display: none !important; }
-html[data-app-mode] [style*="background: rgb(62, 3, 179)"]:has(> .app-header-row) { display: none !important; }
+html[data-app-mode] [style*="background: rgb(215, 38, 61)"]:has(> .app-header-row) { display: none !important; }
 
 /* ---- Semua modal/sheet: gaya aplikasi seragam (form, tombol, header polos, teks terbaca, tanpa transparansi) ---- */
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > .absolute.inset-0 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.5) !important; }
@@ -338,6 +338,58 @@ html[data-app-mode] .app-sheet-header:has(> .w-12.h-12) { padding: 14px 16px !im
 html[data-app-mode] .app-sheet-header:has(> .w-12.h-12) h2 { font-size: 15px !important; margin-top: 0 !important; }
 
 /* Penanda "wajib diisi"/error di formulir absensi -> oranye */
-html [class*="text-[#5D900F]"][class*="text-[11px]"], html [class*="text-[#5D900F]"].normal-case { color: #d7263d !important; }
+html [class*="text-[#5D900F]"][class*="text-[11px]"], html [class*="text-[#5D900F]"].normal-case { color: #e8562b !important; }
 html [class*="border-[#A1F919]"], html [class*="border-[#48700B]"] { border-color: #d7263d !important; }
 html [class*="ring-[#A1F919]"] { --tw-ring-color: #d7263d !important; }
+
+/* ---- Desktop: tanpa border di komponen mana pun ----
+   Pengecualian: spinner (animate-spin) dan kotak kecil (kotak centang, penanda) agar tidak hilang. */
+@media (min-width: 1024px) {
+  *:not(.animate-spin):not(.h-3):not(.h-4):not(.h-5):not(.h-6):not(.size-3):not(.size-4):not(.size-5):not(.size-6) {
+    border-width: 0 !important;
+  }
+  html:not(.dark) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+    background-color: #fdecee !important;
+  }
+  html.dark :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+    background-color: #334155 !important;
+  }
+}
+
+/* =====================================================================
+   TEMA GELAP: permukaan & teks yang tidak punya varian dark: dipaksa solid
+   dan terbaca (kartu transparan/pastel, filter, kolom isian). Berlaku di
+   desktop dan mode aplikasi.
+   ===================================================================== */
+html.dark :is(.bg-white, .bg-\[\#FFFFFF\], .bg-\[\#ffffff\]):not([class*="dark:bg-"]):not([class*="dark:from-"]):not([class*="bg-[#D7263D]"] *):not([class*="bg-[#D7263D]"] *):not([style*="background: rgb(215, 38, 61)"] *):not([style*="background: rgb(215, 38, 61)"] *):not([style*="linear-gradient"] *) { background-color: #1e293b; }
+html.dark :is(.bg-slate-50, .bg-gray-50, .bg-slate-100, .bg-gray-100):not([class*="dark:bg-"]) { background-color: #273449; }
+html.dark :is(.bg-slate-200, .bg-gray-200):not([class*="dark:bg-"]) { background-color: #334155; }
+html.dark [class*="bg-primary-light"]:not([class*="dark:bg-"]), html.dark [class*="bg-[#FDECEE]"]:not([class*="dark:bg-"]), html.dark [style*="background: rgb(253, 236, 238)"], html.dark [style*="background-color: rgb(253, 236, 238)"] { background-color: #2a2350 !important; }
+html.dark [class*="bg-[#E3F8EF]"]:not([class*="dark:bg-"]), html.dark [style*="background: rgb(227, 248, 239)"], html.dark [style*="background-color: rgb(227, 248, 239)"] { background-color: #143b33 !important; }
+html.dark [class*="bg-[#FDECEE]"]:not([class*="dark:bg-"]), html.dark [style*="background: rgb(253, 236, 238)"], html.dark [style*="background-color: rgb(253, 236, 238)"] { background-color: #4a2a22 !important; }
+html.dark [class*="bg-[#E0F2FE]"]:not([class*="dark:bg-"]), html.dark [style*="background: rgb(224, 242, 254)"], html.dark [style*="background-color: rgb(224, 242, 254)"] { background-color: #16394f !important; }
+html.dark [class*="bg-[#FFF4E0]"]:not([class*="dark:bg-"]), html.dark [style*="background: rgb(255, 244, 224)"], html.dark [style*="background-color: rgb(255, 244, 224)"] { background-color: #4a3a17 !important; }
+html.dark [style*="background: rgb(255, 255, 255)"], html.dark [style*="background-color: rgb(255, 255, 255)"] { background-color: #1e293b !important; }
+
+/* transparan -> solid (di luar header/topbar ungu & backdrop modal) */
+html.dark :is([class*="bg-white/"], [class*="bg-black/"], [class*="bg-slate-"][class*="/"], [class*="bg-gray-"][class*="/"], [class*="bg-[#FDECEE]/"], [class*="bg-[#D7263D]/"], [class*="bg-[#D7263D]/"]):not([class*="dark:bg-"]):not(.absolute.inset-0):not(.pointer-events-none):not(header *):not([class*="bg-[#D7263D]"] *):not(.app-sheet-header *):not([style*="linear-gradient"] *) { background-color: #273449 !important; }
+html.dark [class*="opacity-"]:is(.bg-white, [class*="bg-slate-"]) { opacity: 1; }
+
+/* teks */
+html.dark :is(.text-black, .text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, [class*="text-[#0F172A]"], [class*="text-[#000000]"]):not([class*="dark:text-"]) { color: #f1f5f9; }
+html.dark :is(.text-slate-700, .text-gray-700, .text-slate-600, .text-gray-600):not([class*="dark:text-"]) { color: #cbd5e1; }
+html.dark :is(.text-slate-500, .text-gray-500, .text-slate-400, .text-gray-400):not([class*="dark:text-"]) { color: #94a3b8; }
+html.dark :is([class*="text-black/"], [class*="text-slate-900/"], [class*="text-slate-800/"]):not([class*="dark:text-"]) { color: #cbd5e1; }
+html.dark :is(.text-\[\#D7263D\], .text-primary):not([class*="dark:text-"]):not([class~="bg-[#D7263D]"]):not([class~="bg-primary"]):not([class*="bg-[#D7263D]"]) { color: #f5a3ae; }
+html.dark [style*="color: rgb(15, 23, 42)"], html.dark [style*="color: rgb(0, 0, 0)"] { color: #f1f5f9 !important; }
+html.dark [style*="color: rgb(100, 116, 139)"], html.dark [style*="color: rgb(71, 85, 105)"] { color: #cbd5e1 !important; }
+html.dark :is(input, textarea, select) { color: #f1f5f9; }
+html.dark :is(input, textarea)::placeholder { color: #94a3b8; }
+html.dark :is(select option) { background-color: #1e293b; color: #f1f5f9; }
+
+/* Kontras teks: abu terang (slate-400) di latar terang dinaikkan; label grafik di tema gelap */
+html:not(.dark) :is(.text-slate-400, .text-gray-400):not([class*="dark:text-"]):not([class*="text-white"]) { color: #64748b; }
+html.dark :is(.apexcharts-text, .apexcharts-xaxis-label, .apexcharts-yaxis-label, .apexcharts-legend-text) { fill: #94a3b8 !important; color: #94a3b8 !important; }
+html.dark .apexcharts-gridline { stroke: #334155; }
+html.dark [style*="color: rgb(215, 38, 61)"]:not([style*="background: rgb(215, 38, 61)"]):not([style*="background-color: rgb(215, 38, 61)"]):not([style*="linear-gradient"]) { color: #f5a3ae !important; }
+html:not(.dark) [style*="color: rgb(148, 163, 184)"] { color: #64748b !important; }
