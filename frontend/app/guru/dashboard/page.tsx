@@ -177,7 +177,7 @@ export default function GuruDashboardPage() {
       suffix: " kelas",
       validThru: "2026/2027",
       holder: user.nama,
-      gradient: "#E8562B",
+      gradient: "#D97706",
       icon: GraduationCap,
     },
     {

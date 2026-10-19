@@ -155,7 +155,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#0EA5E9",
+      gradient: "#0284C7",
       icon: ClipboardCheck,
     },
     {
@@ -167,7 +167,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#D7263D",
+      gradient: "#059669",
       icon: CheckCircle,
     },
     {
@@ -179,7 +179,7 @@ export default function SiswaDashboardPage() {
       holder: user.nama,
       footerLeftLabel: "Kelas",
       footerRightLabel: "Siswa",
-      gradient: "#D7263D",
+      gradient: "#D97706",
       icon: Megaphone,
     },
     {

@@ -30,7 +30,7 @@ export function QuickAccessGrid({ cards }: { cards: QuickAccessCardData[] }) {
 }
 
 function QuickAccessCard({ card, index }: { card: QuickAccessCardData; index: number }) {
-  const fg = card.gradient === "#D7263D" ? "#0F172A" : "#FFFFFF";
+  const fg = card.gradient === "#F59E0B" ? "#0F172A" : "#FFFFFF";
 
   return (
     <motion.div
