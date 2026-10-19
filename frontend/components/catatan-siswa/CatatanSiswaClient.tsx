@@ -267,7 +267,7 @@ export function CatatanSiswaClient() {
             <>
               <div className="overflow-x-auto">
                 <div className="min-w-170">
-                  <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#0F172A" }}>
+                  <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#D7263D" }}>
                     <span />
                     <span />
                     <span className="text-[10px] font-bold uppercase tracking-wider text-white">Nama Siswa</span>
