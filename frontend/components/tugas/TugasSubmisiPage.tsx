@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CalendarClock, CheckCircle, Download, ListChecks, PenLine, Sheet, UserX, ChevronRight, LogOut, PlusCircle, RotateCcw } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft, X, CalendarClock, CheckCircle, Download, ListChecks, PenLine, Sheet, UserX, ChevronRight, LogOut, PlusCircle, RotateCcw } from "lucide-react";
 import type { TugasItem, TugasSubmisiItem } from "./types";
 import { formatTgl, formatTglJam, statusInfo, tipeLabel, LOCKDOWN_TIPE, maksimalPercobaanEfektif } from "./types";
 import { TugasSpreadsheetViewerModal } from "./TugasSpreadsheetViewerModal";
@@ -17,11 +18,12 @@ type SubmisiRow = TugasSubmisiItem & { siswa?: TugasSubmisiItem["siswa"] & { kel
 const SEMUA = "__semua__";
 
 /**
- * Halaman Submisi Tugas (menu sendiri, bukan modal), mengikuti LMS PPLG: tiap kelas punya tab sendiri
+ * Submisi Tugas, mengikuti LMS PPLG: halaman sendiri di aplikasi mobile, modal besar di web desktop (prop onClose); tiap kelas punya tab sendiri
  * supaya satu tugas untuk beberapa kelas tidak tercampur. Versi AKL tetap memuat penampil Spreadsheet
  * dan kontrol batas percobaan (+1 percobaan / reset) untuk tugas yang dikerjakan di LMS.
  */
-export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "ADMIN" | "GURU" }) {
+export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; role: "ADMIN" | "GURU"; onClose?: () => void }) {
+  const asModal = !!onClose;
   const toast = useToast();
   const router = useRouter();
   const back = `/${role.toLowerCase()}/materi?tab=tugas`;
@@ -100,17 +102,17 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
 
   const namaOf = (s: SubmisiRow) => s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
 
-  return (
-    <div className="mx-auto w-full max-w-3xl space-y-4 pb-6">
+  const body = (
+    <div className={asModal ? "w-full space-y-5" : "mx-auto w-full max-w-3xl space-y-4 pb-6"}>
       <div className="flex items-center gap-3">
-        <button type="button" onClick={() => router.push(back)} aria-label="Kembali"
+        <button type="button" onClick={() => (onClose ? onClose() : router.push(back))} aria-label={asModal ? "Tutup" : "Kembali"}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDECEE] text-[#D7263D]">
-          <ArrowLeft size={18} />
+          {asModal ? <X size={18} /> : <ArrowLeft size={18} />}
         </button>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-base font-extrabold text-slate-900 dark:text-white">{tugas?.judul ?? "Submisi Tugas"}</p>
+          <p className={`truncate font-extrabold text-slate-900 dark:text-white ${asModal ? "text-xl sm:text-2xl" : "text-base"}`}>{tugas?.judul ?? "Submisi Tugas"}</p>
           {tugas && (
-            <p className="flex flex-wrap items-center gap-x-2 text-xs text-slate-600 dark:text-slate-300">
+            <p className={`flex flex-wrap items-center gap-x-2 text-slate-600 dark:text-slate-300 ${asModal ? "text-sm" : "text-xs"}`}>
               <span>{tugas.mapel}</span><span>· {tipeLabel(tugas.tipe)}</span>
               <span className="flex items-center gap-1"><CalendarClock size={11} /> {formatTgl(tugas.deadline)}</span>
             </p>
@@ -129,7 +131,7 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
               const on = aktif === k.id;
               return (
                 <button key={k.id} type="button" onClick={() => setKelasAktif(k.id)}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold ${on ? "bg-[#D7263D] text-white" : "bg-white text-[#D7263D] dark:bg-slate-800"}`}>
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full font-bold ${asModal ? "px-5 py-2.5 text-sm" : "px-4 py-2 text-xs"} ${on ? "bg-[#D7263D] text-white" : "bg-white text-[#D7263D] dark:bg-slate-800"}`}>
                   {k.nama}
                 </button>
               );
@@ -139,7 +141,7 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
           <div className="flex gap-2">
             {([["sudah", `Sudah mengumpulkan (${sudahK.length})`, CheckCircle], ["belum", `Belum mengumpulkan (${belumK.length})`, UserX]] as const).map(([k, label, Icon]) => (
               <button key={k} type="button" onClick={() => setTab(k)}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-2 text-xs font-bold ${tab === k ? "bg-[#D7263D] text-white" : "bg-[#FDECEE] text-[#D7263D]"}`}>
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-full font-bold ${asModal ? "py-3 text-sm" : "py-2 text-xs"} ${tab === k ? "bg-[#D7263D] text-white" : "bg-[#FDECEE] text-[#D7263D]"}`}>
                 <Icon size={13} /> {label}
               </button>
             ))}
@@ -152,9 +154,9 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
               ) : belumK.map((s) => {
                 const nama = s.user?.nama || s.nama || "Siswa";
                 return (
-                  <div key={s.id} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-[0_2px_10px_-3px_rgba(215,38,61,0.14)] dark:bg-slate-800">
+                  <div key={s.id} className={`flex items-center gap-3 rounded-2xl bg-white shadow-[0_2px_10px_-3px_rgba(215,38,61,0.14)] dark:bg-slate-800 ${asModal ? "px-5 py-4" : "px-3 py-2.5"}`}>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF4E0] text-sm font-bold text-[#B45309]">{nama[0]?.toUpperCase()}</span>
-                    <p className="min-w-0 flex-1 truncate text-sm font-bold text-slate-900 dark:text-white">{nama}</p>
+                    <p className={`min-w-0 flex-1 truncate font-bold text-slate-900 dark:text-white ${asModal ? "text-base" : "text-sm"}`}>{nama}</p>
                     <span className="shrink-0 rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[10px] font-bold text-[#B45309]">Belum kumpul</span>
                   </div>
                 );
@@ -170,11 +172,11 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
               return (
                 <div key={s.id} className="rounded-2xl bg-white shadow-[0_2px_10px_-3px_rgba(215,38,61,0.14)] dark:bg-slate-800">
                   <button type="button" onClick={open}
-                    className="flex w-full items-center gap-3 px-3 py-2.5 text-left active:scale-[0.99]">
+                    className={`flex w-full items-center gap-3 text-left active:scale-[0.99] ${asModal ? "px-5 py-4" : "px-3 py-2.5"}`}>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FDECEE] text-[#D7263D]"><Icon size={17} /></span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">{nama}</span>
-                      <span className="block truncate text-[11px] text-slate-600 dark:text-slate-300">{formatTglJam(s.submittedAt)}</span>
+                      <span className={`block truncate font-bold text-slate-900 dark:text-white ${asModal ? "text-base" : "text-sm"}`}>{nama}</span>
+                      <span className={`block truncate text-slate-600 dark:text-slate-300 ${asModal ? "text-sm" : "text-[11px]"}`}>{formatTglJam(s.submittedAt)}</span>
                     </span>
                     {(isSoal || isSpreadsheet) && s.nilai !== null && <span className="shrink-0 rounded-full bg-[#D7263D] px-2 py-0.5 text-[10px] font-bold text-white">{s.nilai}</span>}
                     <span className="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ background: sc.bg, color: sc.color }}>{sc.label}</span>
@@ -234,6 +236,18 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
         jawaban={jawabanT?.jawaban ?? []} nilai={jawabanT?.nilai} canGrade
         onSaveNilai={async (nilai) => { if (!jawabanT) return; await simpanNilai(jawabanT.id, nilai); setJawabanT(null); }}
       />
+    </div>
+  );
+
+  if (!onClose) return body;
+  return (
+    <div className="fixed inset-0 z-70 flex items-end justify-center sm:items-center sm:p-6">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose} className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+      <motion.div initial={{ opacity: 0, scale: 0.95, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: "spring", damping: 26, stiffness: 320 }}
+        className="relative z-10 flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
+        <div className="overflow-y-auto p-6 sm:p-8">{body}</div>
+      </motion.div>
     </div>
   );
 }
