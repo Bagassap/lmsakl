@@ -303,7 +303,7 @@ export function TugasListCard({
             {canCreate && (
               <button type="button" onClick={onAddTugas}
                 className="mb-1.5 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-black shadow-sm"
-                style={{ background: "#D7263D", color: "#0F172A" }}>
+                style={{ background: "#D7263D", color: "#FFFFFF" }}>
                 <Plus size={13} /> Tambah
               </button>
             )}
