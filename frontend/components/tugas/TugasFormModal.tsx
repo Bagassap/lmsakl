@@ -411,14 +411,14 @@ export function TugasFormModal({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                    Judul Tugas <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>
+                    Judul Tugas <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
                   </label>
                   <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)}
                     placeholder="Contoh: Membuat Landing Page" className={INPUT_CLS} />
                 </div>
                 <div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-slate-300">
-                    <CalendarClock size={12} /> Deadline <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>
+                    <CalendarClock size={12} /> Deadline <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
                   </label>
                   
                   <button type="button" onClick={openDeadlinePicker}
@@ -608,7 +608,7 @@ export function TugasFormModal({
                           <span className="text-[11px] font-bold text-gray-500 dark:text-slate-400">Soal {idx + 1}</span>
                           {soalList.length > 1 && (
                             <button type="button" onClick={() => removeSoal(idx)}
-                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#5D900F] dark:text-[#A1F919] hover:bg-[#F6FEE8] dark:hover:bg-[#48700B]/20">
+                              className="flex h-6 w-6 items-center justify-center rounded-lg text-[#5D900F] dark:text-[#F5A3AE] hover:bg-[#F6FEE8] dark:hover:bg-[#48700B]/20">
                               <Trash2 size={13} />
                             </button>
                           )}
@@ -618,7 +618,7 @@ export function TugasFormModal({
                         {tipe === "PILIHAN_GANDA" && (
                           <div>
                             <label className="mb-1.5 block text-[11px] font-bold text-gray-500 dark:text-slate-400">
-                              Pilihan Jawaban <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>{" "}
+                              Pilihan Jawaban <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>{" "}
                               <span className="font-normal text-gray-400">(klik lingkaran di samping pilihan untuk menandai jawaban yang benar)</span>
                             </label>
                             <div className="space-y-1.5">
@@ -629,7 +629,7 @@ export function TugasFormModal({
                                     <button type="button" onClick={() => updateSoal(idx, { jawabanBenar: huruf })}
                                       title="Tandai sebagai jawaban benar"
                                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-all ${
-                                        isKey ? "border-[#A1F919] bg-[#A1F919] text-black" : "border-gray-300 bg-white text-gray-400 hover:border-[#A1F919] dark:bg-slate-700 dark:border-slate-600"
+                                        isKey ? "border-[#D97706] bg-[#D7263D] text-white" : "border-gray-300 bg-white text-gray-400 hover:border-[#D97706] dark:bg-slate-700 dark:border-slate-600"
                                       }`}>
                                       {isKey ? <CheckCircle2 size={15} /> : huruf}
                                     </button>
@@ -637,15 +637,15 @@ export function TugasFormModal({
                                       onChange={(e) => updateSoal(idx, { [`pilihan${huruf}`]: e.target.value } as Partial<SoalDraft>)}
                                       placeholder={`Pilihan ${huruf}`}
                                       className={`w-full rounded-lg border bg-white px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#D7263D] dark:bg-slate-800 dark:text-slate-100 ${
-                                        isKey ? "border-[#A1F919] dark:border-[#48700B]" : "border-gray-200 dark:border-slate-600"
+                                        isKey ? "border-[#D97706] dark:border-[#48700B]" : "border-gray-200 dark:border-slate-600"
                                       }`} />
-                                    {isKey && <span className="shrink-0 text-[10px] font-bold text-[#5D900F] dark:text-[#A1F919]">Jawaban Benar</span>}
+                                    {isKey && <span className="shrink-0 text-[10px] font-bold text-[#5D900F] dark:text-[#F5A3AE]">Jawaban Benar</span>}
                                   </div>
                                 );
                               })}
                             </div>
                             {s.pertanyaan.trim() && !s.jawabanBenar ? (
-                              <p className="mt-1.5 pl-9 text-[10px] font-bold text-[#5D900F] dark:text-[#A1F919]">⚠ Belum ada jawaban benar yang ditandai untuk soal ini</p>
+                              <p className="mt-1.5 pl-9 text-[10px] font-bold text-[#5D900F] dark:text-[#F5A3AE]">⚠ Belum ada jawaban benar yang ditandai untuk soal ini</p>
                             ) : (
                               <p className="mt-1.5 pl-9 text-[10px] text-gray-400">Klik lingkaran huruf untuk menandai jawaban benar</p>
                             )}
@@ -654,16 +654,16 @@ export function TugasFormModal({
                         {tipe === "ESSAY" && (
                           <div>
                             <label className="mb-1 block text-[11px] font-bold text-gray-500 dark:text-slate-400">
-                              Kunci Jawaban <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>{" "}
+                              Kunci Jawaban <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>{" "}
                               <span className="font-normal text-gray-400">(acuan untuk kamu cocokkan saat menilai, tidak dikirim ke siswa)</span>
                             </label>
                             <textarea rows={2} value={s.jawabanBenar} onChange={(e) => updateSoal(idx, { jawabanBenar: e.target.value })}
                               placeholder="Tulis jawaban ideal / poin kunci yang harus ada..."
-                              className={`w-full resize-none rounded-lg border bg-[#F6FEE8]/50 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#A1F919] dark:bg-[#48700B]/10 dark:text-slate-100 ${
-                                s.pertanyaan.trim() && !s.jawabanBenar.trim() ? "border-[#A1F919] dark:border-[#48700B]" : "border-[#F6FEE8] dark:border-[#48700B]"
+                              className={`w-full resize-none rounded-lg border bg-[#F6FEE8]/50 px-3 py-1.5 text-xs text-gray-800 outline-none focus:border-[#D97706] dark:bg-[#48700B]/10 dark:text-slate-100 ${
+                                s.pertanyaan.trim() && !s.jawabanBenar.trim() ? "border-[#D97706] dark:border-[#48700B]" : "border-[#F6FEE8] dark:border-[#48700B]"
                               }`} />
                             {s.pertanyaan.trim() && !s.jawabanBenar.trim() && (
-                              <p className="mt-1.5 text-[10px] font-bold text-[#5D900F] dark:text-[#A1F919]">⚠ Belum ada kunci jawaban untuk soal ini</p>
+                              <p className="mt-1.5 text-[10px] font-bold text-[#5D900F] dark:text-[#F5A3AE]">⚠ Belum ada kunci jawaban untuk soal ini</p>
                             )}
                           </div>
                         )}
@@ -674,7 +674,7 @@ export function TugasFormModal({
               )}
 
               {error && (
-                <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-[#48700B]/30 dark:text-[#A1F919]">{error}</p>
+                <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-[#48700B]/30 dark:text-[#F5A3AE]">{error}</p>
               )}
             </form>
 

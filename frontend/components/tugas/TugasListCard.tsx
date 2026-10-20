@@ -92,7 +92,7 @@ export function TugasListCard({
           <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
           <input value={search} onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama tugas atau mapel..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#A1F919] focus:ring-2 focus:ring-[#FFFFFF] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#FFFFFF] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
         </div>
         <div className="flex gap-6 border-b border-slate-100 dark:border-slate-700">
           <button onClick={() => setTab("active")}
@@ -101,9 +101,9 @@ export function TugasListCard({
             {tab === "active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#D7263D" }}>{active.length}</span>}
           </button>
           <button onClick={() => setTab("completed")}
-            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
+            className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#D97706] text-[#5D900F] dark:text-[#F5A3AE]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
             Selesai
-            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{ backgroundColor: "#D97706" }}>{completed.length}</span>}
+            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{ backgroundColor: "#D97706" }}>{completed.length}</span>}
           </button>
         </div>
       </div>
@@ -188,7 +188,7 @@ export function TugasListCard({
                               <Pencil size={12} />
                             </button>
                             <button onClick={() => onDeleteTugas(t.id)}
-                              className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:hover:bg-[#48700B]/20">
+                              className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#F5A3AE] dark:hover:bg-[#48700B]/20">
                               <Trash2 size={12} />
                             </button>
                           </>
@@ -281,11 +281,11 @@ export function TugasListCard({
               </span>
             </button>
             <button type="button" onClick={() => setTab("completed")}
-              className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab === "completed" ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#94a3b8]"}`}
+              className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab === "completed" ? "text-[#5D900F] dark:text-[#F5A3AE]" : "text-[#94a3b8]"}`}
               style={{ borderColor: tab === "completed" ? "#D97706" : "transparent" }}>
               Selesai
-              <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab === "completed" ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#94a3b8]"}`}
-                style={{ background: tab === "completed" ? "#D7263D18" : "#E2E8F0" }}>
+              <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab === "completed" ? "text-[#5D900F] dark:text-[#F5A3AE]" : "text-[#94a3b8]"}`}
+                style={{ background: tab === "completed" ? "#D9770618" : "#E2E8F0" }}>
                 {completed.length}
               </span>
             </button>
@@ -302,7 +302,7 @@ export function TugasListCard({
             )}
             {canCreate && (
               <button type="button" onClick={onAddTugas}
-                className="mb-1.5 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-black shadow-sm"
+                className="mb-1.5 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-white shadow-sm"
                 style={{ background: "#D97706", color: "#FFFFFF" }}>
                 <Plus size={13} /> Tambah
               </button>
@@ -317,8 +317,8 @@ export function TugasListCard({
         )}
         {!loading && shown.length === 0 && (
           <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.05)] dark:bg-[#1E293B]">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D7263D30" }}>
-              <ClipboardList size={24} className="text-[#5D900F] dark:text-[#A1F919]" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ backgroundColor: "#D9770630" }}>
+              <ClipboardList size={24} className="text-[#5D900F] dark:text-[#F5A3AE]" />
             </div>
             <p className="mt-4 text-sm text-slate-400">{search.trim() ? `Tidak ada tugas dengan nama "${search.trim()}"` : tab === "active" ? "Tidak ada tugas aktif" : "Tidak ada tugas selesai"}</p>
           </div>

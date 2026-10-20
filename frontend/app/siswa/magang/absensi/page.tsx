@@ -244,7 +244,7 @@ export default function SiswaMagangAbsensiPage() {
         <>
           <div className="hidden flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:flex">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6FEE8] dark:bg-[#48700B]/20">
-              <AlertCircle size={26} className="text-[#5D900F] dark:text-[#A1F919]" />
+              <AlertCircle size={26} className="text-[#5D900F] dark:text-[#F5A3AE]" />
             </div>
             <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">Belum Ada Penempatan PKL</h2>
             <p className="mt-1.5 max-w-sm text-sm text-slate-400 dark:text-slate-500">
@@ -272,7 +272,7 @@ export default function SiswaMagangAbsensiPage() {
             <div className="rounded-t-[28px] bg-[#FFFFFF] p-4 dark:bg-[#1E293B]">
               <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6FEE8] dark:bg-[#48700B]/20">
-                  <AlertCircle size={26} className="text-[#5D900F] dark:text-[#A1F919]" />
+                  <AlertCircle size={26} className="text-[#5D900F] dark:text-[#F5A3AE]" />
                 </div>
                 <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">Belum Ada Penempatan PKL</h2>
                 <p className="mt-1.5 max-w-sm text-sm text-slate-400 dark:text-slate-500">
@@ -732,20 +732,20 @@ function FormAbsen({
   const fotoField = (
     <div>
       <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-        <Camera size={12} /> {fotoLabel} <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+        <Camera size={12} /> {fotoLabel} <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span>
       </p>
       {fotoPreview ? (
         <div className="relative flex h-18 items-center">
           <img src={fotoPreview} alt="Preview" className="h-18 w-18 rounded-xl object-cover shadow-sm" />
           <button onClick={onFotoClear}
-            className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#A1F919] text-black shadow-md">
+            className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#D7263D] text-white shadow-md">
             ×
           </button>
         </div>
       ) : (
         <button onClick={() => fileInputRef.current?.click()} disabled={compressingFoto}
           className={`flex h-18 w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed text-slate-400 transition-colors hover:border-[#D7263D] hover:text-[#D7263D] disabled:cursor-wait disabled:opacity-70 ${
-            fotoMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
+            fotoMissing ? "border-[#D97706] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
           }`}>
           {compressingFoto ? (
             <>
@@ -762,26 +762,26 @@ function FormAbsen({
       )}
       <input ref={fileInputRef} type="file" accept="image/*" {...(isIzinSakit ? {} : { capture: "user" as const })}
         className="hidden" onChange={onFotoChange} />
-      {fotoMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">{fotoLabel} wajib diisi</p>}
+      {fotoMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">{fotoLabel} wajib diisi</p>}
     </div>
   );
 
   const lokasiField = (
     <div>
       <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-        <MapPin size={12} /> Lokasi <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+        <MapPin size={12} /> Lokasi <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span>
       </p>
       <div className={`flex h-18 items-center gap-2 rounded-xl border bg-slate-50 px-3 py-2.5 dark:bg-slate-900/40 ${
-        lokasiMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-100 dark:border-slate-700"
+        lokasiMissing ? "border-[#D97706] dark:border-[#48700B]" : "border-slate-100 dark:border-slate-700"
       }`}>
-        <MapPin size={15} className={lokasi ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#5D900F] dark:text-[#A1F919]"} />
+        <MapPin size={15} className={lokasi ? "text-[#5D900F] dark:text-[#F5A3AE]" : "text-[#5D900F] dark:text-[#F5A3AE]"} />
         {lokasiLoading ? (
           <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
         ) : lokasi ? (
           <span className="font-mono text-xs text-slate-600 dark:text-slate-300">{lokasi}</span>
         ) : (
           <div className="flex flex-1 items-center justify-between gap-2">
-            <span className="text-xs text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
+            <span className="text-xs text-[#5D900F] dark:text-[#F5A3AE]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
             <button type="button" onClick={onRetryLokasi} className="shrink-0 text-[11px] font-bold text-[#D7263D] hover:underline">
               Coba lagi
             </button>
@@ -789,7 +789,7 @@ function FormAbsen({
         )}
       </div>
       {lokasiMissing && !lokasiLoading && (
-        <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi (GPS) wajib diisi"}</p>
+        <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">{lokasiError ?? "Lokasi (GPS) wajib diisi"}</p>
       )}
     </div>
   );
@@ -841,25 +841,25 @@ function FormAbsen({
           <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
             <MessageSquareText size={12} />
             {isIzinSakit
-              ? <>Keterangan / Alasan <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span></>
+              ? <>Keterangan / Alasan <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span></>
               : "Keterangan (opsional)"}
           </p>
           <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2}
             placeholder={isIzinSakit ? "Tulis alasan izin/sakit..." : "Tulis keterangan tambahan..."}
             className={`w-full resize-none rounded-xl border bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 dark:bg-slate-900/40 dark:text-slate-200 ${
-              catatanMissing ? "border-[#A1F919] focus:ring-[#A1F919] dark:border-[#48700B]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
+              catatanMissing ? "border-[#D97706] focus:ring-[#D97706] dark:border-[#48700B]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
             }`} />
-          {catatanMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Keterangan wajib diisi</p>}
+          {catatanMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">Keterangan wajib diisi</p>}
         </div>
 
         <div>
           <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-            <FileSignature size={12} /> Tanda Tangan <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+            <FileSignature size={12} /> Tanda Tangan <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span>
           </p>
-          <div className={ttdMissing ? "rounded-xl ring-2 ring-[#A1F919]" : ""}>
+          <div className={ttdMissing ? "rounded-xl ring-2 ring-[#D97706]" : ""}>
             <SignaturePad onChange={setTtd} />
           </div>
-          {ttdMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Tanda tangan wajib diisi</p>}
+          {ttdMissing && <p className="mt-1 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">Tanda tangan wajib diisi</p>}
         </div>
 
         <motion.button whileTap={{ scale: 0.98 }} onClick={onSubmit}
@@ -994,7 +994,7 @@ function MobileFormAbsen({
                     {stepKey === "foto" && (
                       <div>
                         <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                          <Camera size={12} /> {fotoLabel} <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+                          <Camera size={12} /> {fotoLabel} <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span>
                         </p>
                         {fotoPreview ? (
                           <div className="relative">
@@ -1007,7 +1007,7 @@ function MobileFormAbsen({
                         ) : (
                           <button onClick={() => fileInputRef.current?.click()} disabled={compressingFoto}
                             className={`flex h-56 w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed text-slate-400 transition-colors active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 ${
-                              fotoMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
+                              fotoMissing ? "border-[#D97706] dark:border-[#48700B]" : "border-slate-200 dark:border-slate-600"
                             }`}>
                             {compressingFoto ? (
                               <>
@@ -1026,20 +1026,20 @@ function MobileFormAbsen({
                         )}
                         <input ref={fileInputRef} type="file" accept="image/*" {...(isIzinSakit ? {} : { capture: "user" as const })}
                           className="hidden" onChange={onFotoChange} />
-                        {fotoMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">{fotoLabel} wajib diisi</p>}
+                        {fotoMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">{fotoLabel} wajib diisi</p>}
                       </div>
                     )}
 
                     {stepKey === "lokasi" && (
                       <div>
                         <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                          <MapPin size={12} /> Lokasi <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+                          <MapPin size={12} /> Lokasi <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span>
                         </p>
                         <div className={`flex items-center gap-2.5 rounded-2xl border bg-slate-50 px-3.5 py-4 dark:bg-slate-900/40 ${
-                          lokasiMissing ? "border-[#A1F919] dark:border-[#48700B]" : "border-slate-100 dark:border-slate-700"
+                          lokasiMissing ? "border-[#D97706] dark:border-[#48700B]" : "border-slate-100 dark:border-slate-700"
                         }`}>
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: lokasi ? "#D7263D18" : "#D7263D18" }}>
-                            <MapPin size={16} className={lokasi ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#5D900F] dark:text-[#A1F919]"} />
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: lokasi ? "#D9770618" : "#D9770618" }}>
+                            <MapPin size={16} className={lokasi ? "text-[#5D900F] dark:text-[#F5A3AE]" : "text-[#5D900F] dark:text-[#F5A3AE]"} />
                           </span>
                           {lokasiLoading ? (
                             <span className="text-xs text-slate-400">Mendeteksi lokasi...</span>
@@ -1047,7 +1047,7 @@ function MobileFormAbsen({
                             <span className="truncate font-mono text-xs text-slate-600 dark:text-slate-300">{lokasi}</span>
                           ) : (
                             <div className="flex flex-1 items-center justify-between gap-2">
-                              <span className="text-xs text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
+                              <span className="text-xs text-[#5D900F] dark:text-[#F5A3AE]">{lokasiError ?? "Lokasi belum terdeteksi"}</span>
                               <button type="button" onClick={onRetryLokasi} className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#D7263D] shadow-sm dark:bg-slate-800">
                                 Coba lagi
                               </button>
@@ -1055,7 +1055,7 @@ function MobileFormAbsen({
                           )}
                         </div>
                         {lokasiMissing && !lokasiLoading && (
-                          <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">{lokasiError ?? "Lokasi (GPS) wajib diisi"}</p>
+                          <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">{lokasiError ?? "Lokasi (GPS) wajib diisi"}</p>
                         )}
                         {titikLokasi && (
                           <div className="mt-3 overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-700">
@@ -1097,25 +1097,25 @@ function MobileFormAbsen({
                           <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
                             <MessageSquareText size={12} />
                             {isIzinSakit
-                              ? <>Keterangan / Alasan <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span></>
+                              ? <>Keterangan / Alasan <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span></>
                               : "Keterangan (opsional)"}
                           </p>
                           <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2}
                             placeholder={isIzinSakit ? "Tulis alasan izin/sakit..." : "Tulis keterangan tambahan..."}
                             className={`w-full resize-none rounded-2xl border bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 dark:bg-slate-900/40 dark:text-slate-200 ${
-                              catatanMissing ? "border-[#A1F919] focus:ring-[#A1F919] dark:border-[#48700B]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
+                              catatanMissing ? "border-[#D97706] focus:ring-[#D97706] dark:border-[#48700B]" : "border-slate-200 focus:ring-[#D7263D] dark:border-slate-600"
                             }`} />
-                          {catatanMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Keterangan wajib diisi</p>}
+                          {catatanMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">Keterangan wajib diisi</p>}
                         </div>
 
                         <div>
                           <p className="mb-2.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-                            <FileSignature size={12} /> Tanda Tangan <span className="text-[#5D900F] dark:text-[#A1F919] normal-case">*wajib</span>
+                            <FileSignature size={12} /> Tanda Tangan <span className="text-[#5D900F] dark:text-[#F5A3AE] normal-case">*wajib</span>
                           </p>
-                          <div className={ttdMissing ? "rounded-xl ring-2 ring-[#A1F919]" : ""}>
+                          <div className={ttdMissing ? "rounded-xl ring-2 ring-[#D97706]" : ""}>
                             <SignaturePad onChange={setTtd} />
                           </div>
-                          {ttdMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#A1F919]">Tanda tangan wajib diisi</p>}
+                          {ttdMissing && <p className="mt-2 text-[11px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">Tanda tangan wajib diisi</p>}
                         </div>
                       </div>
                     )}

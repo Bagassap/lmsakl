@@ -134,9 +134,9 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
       {bypassIdentityVerification ? (
         <motion.div
           variants={item}
-          className="flex items-start gap-2.5 rounded-xl border border-[#A1F919]/20 bg-[#A1F919]/5 px-3.5 py-3"
+          className="flex items-start gap-2.5 rounded-xl border border-[#D97706] bg-[#FDECEE] px-3.5 py-3"
         >
-          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#5D900F] dark:text-[#A1F919]" />
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#5D900F] dark:text-[#F5A3AE]" />
           <p className="text-xs leading-relaxed text-black/65">
             Identitas Anda sudah diverifikasi oleh admin — langsung buat password baru di bawah ini.
           </p>
@@ -145,9 +145,9 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
         <>
           <motion.div
             variants={item}
-            className="flex items-start gap-2.5 rounded-xl border border-[#A1F919]/20 bg-[#A1F919]/5 px-3.5 py-3"
+            className="flex items-start gap-2.5 rounded-xl border border-[#D97706] bg-[#FDECEE] px-3.5 py-3"
           >
-            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#000000] dark:text-[#A1F919]" />
+            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#000000] dark:text-[#F5A3AE]" />
             <p className="text-xs leading-relaxed text-black/65">
               Untuk keamanan, konfirmasi identitas Anda sebelum membuat password baru —
               ini mencegah orang lain mengganti password akun Anda dengan NIS yang bukan miliknya.
@@ -187,9 +187,9 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
             <motion.div
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-start gap-2.5 rounded-xl border border-[#A1F919]/20 bg-[#A1F919]/5 px-3.5 py-3"
+              className="flex items-start gap-2.5 rounded-xl border border-[#D97706] bg-[#FDECEE] px-3.5 py-3"
             >
-              <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#5D900F] dark:text-[#A1F919]" />
+              <AlertTriangle size={16} className="mt-0.5 shrink-0 text-[#5D900F] dark:text-[#F5A3AE]" />
               <p className="text-xs leading-relaxed text-black/70">
                 Sudah gagal beberapa kali? Kemungkinan {profileCompleted ? "tanggal lahir" : "nama"} yang tersimpan
                 di sistem sekolah berbeda dari yang Anda ingat — bukan berarti Anda salah ketik.
@@ -238,7 +238,7 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border-l-4 border-l-[#A1F919] bg-[#000000] px-3 py-2 text-sm font-medium text-white"
+          className="rounded-lg border-l-4 border-l-[#D97706] bg-[#000000] px-3 py-2 text-sm font-medium text-white"
         >
           {error}
         </motion.p>

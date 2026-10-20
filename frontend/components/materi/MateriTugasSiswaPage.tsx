@@ -192,7 +192,7 @@ export function MateriTugasSiswaPage() {
                   )}
                   <span className="relative z-10 flex items-center gap-1.5"><Send size={15} /> Tugas</span>
                   {perluDikerjakan > 0 && (
-                    <span className="absolute -right-1 -top-1 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A1F919] px-1 text-[9px] font-bold text-black">
+                    <span className="absolute -right-1 -top-1 z-10 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D7263D] px-1 text-[9px] font-bold text-white">
                       {perluDikerjakan}
                     </span>
                   )}

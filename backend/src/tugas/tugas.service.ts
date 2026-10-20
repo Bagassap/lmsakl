@@ -423,10 +423,13 @@ export class TugasService {
       ? { fileUrl: null, fileName: null, submittedSpreadsheet: null }
       : { fileUrl, fileName, submittedSpreadsheet: null };
 
+    // Pengumpulan otomatis diterima (mengikuti LMS PPLG); tugas lembar pengerjaan AKL tetap TERKIRIM
+    // sampai guru menyimpan nilai, agar batas percobaan (+1 / reset) tetap berlaku.
+    const statusBaru = LOCKDOWN_TIPE.has(tugas.tipe) ? 'TERKIRIM' : 'DITERIMA';
     const submisi = await this.prisma.tugasSubmisi.upsert({
       where: { tugasId_siswaId: { tugasId: dto.tugasId, siswaId: siswa.id } },
-      create: { tugasId: dto.tugasId, siswaId: siswa.id, catatan: dto.catatan, ...data },
-      update: { catatan: dto.catatan, status: 'TERKIRIM', pesanRevisi: null, updatedAt: new Date(), ...data },
+      create: { tugasId: dto.tugasId, siswaId: siswa.id, catatan: dto.catatan, status: statusBaru, ...data },
+      update: { catatan: dto.catatan, status: statusBaru, pesanRevisi: null, updatedAt: new Date(), ...data },
     });
 
     if (isSoalBased) {

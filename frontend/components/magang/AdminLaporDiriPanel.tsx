@@ -57,7 +57,7 @@ export function AdminLaporDiriPanel() {
             </div>
             <button type="button" onClick={() => setOnlyBelum((v) => !v)}
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
-                onlyBelum ? "bg-[#A1F919] text-black" : "bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300"
+                onlyBelum ? "bg-[#D7263D] text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300"
               }`}>
               <XCircle size={12} /> Belum Lapor
             </button>

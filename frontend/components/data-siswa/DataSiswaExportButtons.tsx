@@ -30,12 +30,12 @@ export function DataSiswaExportButtons({ kelasId, kelasNama, jurusan }: { kelasI
   return (
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => run("pdf")} disabled={!!loadingKind}
-        className={app ? "flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#D7263D] px-4 text-xs font-bold text-white disabled:opacity-60" : "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40 border-[#A1F919]/20 bg-[#F6FEE8] text-[#5D900F] dark:bg-[#A1F919]/15 dark:text-[#A1F919]"}>
+        className={app ? "flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#D7263D] px-4 text-xs font-bold text-white disabled:opacity-60" : "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40 border-[#D97706] bg-[#F6FEE8] text-[#5D900F] dark:bg-slate-700 dark:text-[#F5A3AE]"}>
         {loadingKind === "pdf" ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} />}
         Download PDF
       </button>
       <button type="button" onClick={() => run("excel")} disabled={!!loadingKind}
-        className={app ? "flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#D7263D] px-4 text-xs font-bold text-white disabled:opacity-60" : "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40 border-[#A1F919]/20 bg-[#F6FEE8] text-[#5D900F] dark:bg-[#A1F919]/15 dark:text-[#A1F919]"}>
+        className={app ? "flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#D7263D] px-4 text-xs font-bold text-white disabled:opacity-60" : "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40 border-[#D97706] bg-[#F6FEE8] text-[#5D900F] dark:bg-slate-700 dark:text-[#F5A3AE]"}>
         {loadingKind === "excel" ? <Loader2 size={13} className="animate-spin" /> : <FileSpreadsheet size={13} />}
         Download Excel
       </button>

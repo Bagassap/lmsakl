@@ -149,14 +149,14 @@ export function MateriFormModal({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                    Judul <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>
+                    Judul <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
                   </label>
                   <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)}
                     placeholder="Contoh: Modul Dasar Akuntansi Perusahaan Jasa" className={INPUT_CLS} />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                    Mata Pelajaran <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>
+                    Mata Pelajaran <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
                   </label>
                   {mapelOptions ? (
                     <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_CLS}>
@@ -216,7 +216,7 @@ export function MateriFormModal({
 
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  File Modul <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>
+                  File Modul <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
                 </label>
                 <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#D7263D]/40 hover:bg-[#D7263D]/5 dark:border-slate-600 dark:bg-slate-700/40">
                   <Upload size={16} className="shrink-0 text-[#D7263D]" />
@@ -237,7 +237,7 @@ export function MateriFormModal({
               </div>
 
               {error && (
-                <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-[#48700B]/30 dark:text-[#A1F919]">
+                <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-[#48700B]/30 dark:text-[#F5A3AE]">
                   {error}
                 </p>
               )}

@@ -19,7 +19,7 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), {
   ssr: false,
   loading: () => (
     <div className="flex-1 flex items-center justify-center py-20">
-      <Loader2 size={28} className="animate-spin text-[#5D900F] dark:text-[#A1F919]" />
+      <Loader2 size={28} className="animate-spin text-[#5D900F] dark:text-[#F5A3AE]" />
     </div>
   ),
 });
@@ -119,9 +119,9 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
 
               <div>
                 <label className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5 block">
-                  Link Google Drive <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>
+                  Link Google Drive <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
                 </label>
-                <div className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 transition-colors ${urlError ? "border-[#A1F919] bg-[#F6FEE8] dark:bg-[#48700B]/10" : "border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 focus-within:border-[#A1F919]"}${app ? " focus-within:border-[#D7263D]" : ""}`}>
+                <div className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2.5 transition-colors ${urlError ? "border-[#D97706] bg-[#F6FEE8] dark:bg-[#48700B]/10" : "border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 focus-within:border-[#D97706]"}${app ? " focus-within:border-[#D7263D]" : ""}`}>
                   <Link2 size={15} className="text-slate-400 shrink-0"/>
                   <input
                     type="url"
@@ -131,15 +131,15 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                     className="flex-1 text-sm bg-transparent text-slate-700 dark:text-slate-200 outline-none placeholder:text-slate-400"
                   />
                   {driveUrl && isValidDriveUrl(driveUrl) && (
-                    <CheckCircle size={15} className="text-[#5D900F] dark:text-[#A1F919] shrink-0"/>
+                    <CheckCircle size={15} className="text-[#5D900F] dark:text-[#F5A3AE] shrink-0"/>
                   )}
                 </div>
-                {urlError && <p className="mt-1 text-[11px] text-[#5D900F] dark:text-[#A1F919]">{urlError}</p>}
+                {urlError && <p className="mt-1 text-[11px] text-[#5D900F] dark:text-[#F5A3AE]">{urlError}</p>}
               </div>
 
               {driveUrl && isValidDriveUrl(driveUrl) && (
                 <a href={driveUrl} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-semibold text-[#5D900F] dark:text-[#A1F919] hover:text-[#48700B]">
+                  className="flex items-center gap-2 text-xs font-semibold text-[#5D900F] dark:text-[#F5A3AE] hover:text-[#48700B]">
                   <ExternalLink size={12}/> Cek link (buka di tab baru)
                 </a>
               )}
@@ -148,7 +148,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                 <label className="text-xs font-semibold text-slate-500 mb-1 block">Catatan (opsional)</label>
                 <textarea value={catatan} onChange={e=>setCatatan(e.target.value)} rows={2}
                   placeholder="Tambahkan keterangan jika diperlukan..."
-                  className={`w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none placeholder:text-slate-400 ${app ? "focus:border-[#D7263D]" : "focus:border-[#A1F919]"}`}/>
+                  className={`w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none placeholder:text-slate-400 ${app ? "focus:border-[#D7263D]" : "focus:border-[#D97706]"}`}/>
               </div>
 
               <div className="flex gap-3">
@@ -157,7 +157,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                   Batal
                 </button>
                 <button type="submit" disabled={saving || !driveUrl.trim()}
-                  className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-full text-white" : "rounded-xl text-black"}`}
+                  className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-full text-white" : "rounded-xl text-white"}`}
                   style={{background: app ? "#D7263D" : "#D97706"}}>
                   {saving ? <><Loader2 size={14} className="animate-spin"/> Mengirim...</> : <><Send size={14}/> Kirim Project</>}
                 </button>
@@ -286,35 +286,32 @@ export default function SiswaJadwalSoalPage() {
                   onClick={e=>{if(e.target===e.currentTarget)setOpenJadwalModal(false)}}>
                   <motion.div initial={{scale:0.93,opacity:0,y:24}} animate={{scale:1,opacity:1,y:0}} exit={{scale:0.93,opacity:0,y:24}}
                     transition={{type:"spring",damping:26,stiffness:340}}
-                    className={`w-full max-w-3xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-2xl"}`}
+                    className={`w-full max-w-5xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-3xl"}`}
                     style={{maxHeight:"92vh"}}>
-                    <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background: appMode ? "#FDECEE" : "#D7263D"}}>
-                      <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white"}`}>
-                        <CalendarDays size={22}/>
+                    <div className="flex items-start gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8 shrink-0">
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#FDECEE] text-[#D7263D]">
+                        <CalendarDays size={26}/>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white/95"}`}>Jadwal UKK</span>
-                        <h2 className={`mt-1 text-lg font-extrabold leading-snug line-clamp-2 ${appMode ? "text-slate-900" : "text-white"}`}>
+                        <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
                           {curSoal ? curSoal.judul : "Jadwal UKK"}
                         </h2>
-                        <p className={`mt-0.5 text-[11px] ${appMode ? "text-slate-500" : "text-white/70"}`}>{curSoal?.fileName ?? (allSoal.length===0 ? "Belum ada file jadwal" : `${allSoal.length} info UKK`)}</p>
+                        <p className={`mt-0.5 text-sm text-slate-500`}>{curSoal?.fileName ?? (allSoal.length===0 ? "Belum ada file jadwal" : `${allSoal.length} info UKK`)}</p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {allSoal.length > 1 && (<>
                           <button onClick={()=>setSoalJadwalIdx(i=>Math.max(0,i-1))} disabled={soalJadwalIdx===0}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}><ChevronLeft size={16}/></button>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}><ChevronLeft size={18}/></button>
                           <button onClick={()=>setSoalJadwalIdx(i=>Math.min(allSoal.length-1,i+1))} disabled={soalJadwalIdx===allSoal.length-1}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}><ChevronRight size={16}/></button>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}><ChevronRight size={18}/></button>
                         </>)}
                         <button onClick={()=>setOpenJadwalModal(false)}
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}><X size={16}/></button>
+                          className={`w-10 h-10 rounded-full flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}><X size={18}/></button>
                       </div>
                     </div>
                     {curSoal ? <SoalPdfViewer soal={curSoal} onClose={()=>setOpenJadwalModal(false)}/> : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#5D900F] dark:text-[#A1F919]"/>
+                        <FileText size={30} className="text-[#5D900F] dark:text-[#F5A3AE]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada file jadwal</p>
                       </div>
                     )}
@@ -334,30 +331,27 @@ export default function SiswaJadwalSoalPage() {
                   onClick={e=>{if(e.target===e.currentTarget)setOpenSoalModal(false)}}>
                   <motion.div initial={{scale:0.93,opacity:0,y:24}} animate={{scale:1,opacity:1,y:0}} exit={{scale:0.93,opacity:0,y:24}}
                     transition={{type:"spring",damping:26,stiffness:340}}
-                    className={`w-full max-w-3xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-2xl"}`}
+                    className={`w-full max-w-5xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-3xl"}`}
                     style={{maxHeight:"92vh"}}>
-                    <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background: appMode ? "#FDECEE" : "#D7263D"}}>
-                      <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white"}`}>
+                    <div className="flex items-start gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8 shrink-0">
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#FDECEE] text-[#D7263D]">
                         <FileText size={22}/>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white/95"}`}>Soal UKK</span>
-                        <h2 className={`mt-1 text-lg font-extrabold leading-snug line-clamp-2 ${appMode ? "text-slate-900" : "text-white"}`}>
+                        <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
                           {curSoal ? curSoal.judul : "Soal UKK"}
                         </h2>
-                        <p className={`mt-0.5 text-[11px] ${appMode ? "text-slate-500" : "text-white/70"}`}>{curSoal?.fileName ?? `${totalSoal} soal tersedia`}</p>
+                        <p className={`mt-0.5 text-sm text-slate-500`}>{curSoal?.fileName ?? `${totalSoal} soal tersedia`}</p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {allSoal.length > 1 && (<>
                           <button onClick={()=>setSoalSoalIdx(i=>Math.max(0,i-1))} disabled={soalSoalIdx===0}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}><ChevronLeft size={16}/></button>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}><ChevronLeft size={18}/></button>
                           <button onClick={()=>setSoalSoalIdx(i=>Math.min(allSoal.length-1,i+1))} disabled={soalSoalIdx===allSoal.length-1}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}><ChevronRight size={16}/></button>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}><ChevronRight size={18}/></button>
                         </>)}
                         <button onClick={()=>setOpenSoalModal(false)}
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}><X size={16}/></button>
+                          className={`w-10 h-10 rounded-full flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}><X size={18}/></button>
                       </div>
                     </div>
                     {curSoal ? <SoalPdfViewer soal={curSoal} onClose={()=>setOpenSoalModal(false)}/> : (
@@ -489,9 +483,9 @@ export default function SiswaJadwalSoalPage() {
                     {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
                   </button>
                   <button onClick={()=>setTab("completed")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed"?"border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]":"text-slate-400 border-transparent hover:text-slate-600"}`}>
+                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed"?"border-[#D97706] text-[#5D900F] dark:text-[#F5A3AE]":"text-slate-400 border-transparent hover:text-slate-600"}`}>
                     Completed
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{backgroundColor:"#D97706"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D97706"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>
@@ -694,11 +688,11 @@ export default function SiswaJadwalSoalPage() {
                   </span>
                 </button>
                 <button type="button" onClick={()=>setTab("completed")}
-                  className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab==="completed"?"text-[#5D900F] dark:text-[#A1F919]":"text-[#94a3b8]"}`}
+                  className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab==="completed"?"text-[#5D900F] dark:text-[#F5A3AE]":"text-[#94a3b8]"}`}
                   style={{ borderColor: tab==="completed"?"#D97706":"transparent" }}>
                   Selesai
-                  <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab==="completed"?"text-[#5D900F] dark:text-[#A1F919]":"text-[#94a3b8]"}`}
-                    style={{ background: tab==="completed"?"#D7263D18":"#E2E8F0" }}>
+                  <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab==="completed"?"text-[#5D900F] dark:text-[#F5A3AE]":"text-[#94a3b8]"}`}
+                    style={{ background: tab==="completed"?"#D9770618":"#E2E8F0" }}>
                     {completed.length}
                   </span>
                 </button>
@@ -819,9 +813,9 @@ export default function SiswaJadwalSoalPage() {
               </div>
               <div className="p-6 space-y-4">
                 {detailTarget.status==="DITERIMA" && (
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F6FEE8] dark:bg-[#A1F919]/10 border border-[#F6FEE8] dark:border-[#A1F919]/20">
-                    <CheckCircle size={18} className="text-[#5D900F] dark:text-[#A1F919] shrink-0"/>
-                    <p className="text-sm font-bold text-[#48700B] dark:text-[#A1F919]">Project kamu telah diterima! UKK selesai.</p>
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#F6FEE8] dark:bg-slate-700 border border-[#F6FEE8] dark:border-[#D97706]">
+                    <CheckCircle size={18} className="text-[#5D900F] dark:text-[#F5A3AE] shrink-0"/>
+                    <p className="text-sm font-bold text-[#48700B] dark:text-[#F5A3AE]">Project kamu telah diterima! UKK selesai.</p>
                   </div>
                 )}
                 <div className="space-y-3">
@@ -873,25 +867,25 @@ export default function SiswaJadwalSoalPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-[#000000]/15 flex items-center justify-center">
-                      <AlertCircle size={18} className="text-[#000000] dark:text-[#A1F919]"/>
+                      <AlertCircle size={18} className="text-[#000000] dark:text-[#F5A3AE]"/>
                     </div>
                     <div>
                       <p className="text-[10px] font-bold text-[#000000]/70 uppercase tracking-widest">Perlu Revisi</p>
-                      <p className="text-base font-extrabold text-[#000000] dark:text-[#A1F919] leading-tight">{revisiModal.soal?.judul}</p>
+                      <p className="text-base font-extrabold text-[#000000] dark:text-[#F5A3AE] leading-tight">{revisiModal.soal?.judul}</p>
                     </div>
                   </div>
-                  <button onClick={()=>setRevisiModal(null)} className="w-8 h-8 rounded-xl bg-[#000000]/15 flex items-center justify-center text-[#000000] dark:text-[#A1F919] hover:bg-[#000000]/25">
+                  <button onClick={()=>setRevisiModal(null)} className="w-8 h-8 rounded-xl bg-[#000000]/15 flex items-center justify-center text-[#000000] dark:text-[#F5A3AE] hover:bg-[#000000]/25">
                     <X size={15}/>
                   </button>
                 </div>
               </div>
               <div className="p-6 space-y-4">
-                <div className="rounded-xl border border-[#FFFFFF] dark:border-[#A1F919]/30 bg-[#FFFFFF] dark:bg-[#A1F919]/10 px-4 py-4">
+                <div className="rounded-xl border border-[#FFFFFF] dark:border-[#D97706] bg-[#FFFFFF] dark:bg-slate-700 px-4 py-4">
                   <div className="flex items-start gap-2.5">
-                    <AlertCircle size={15} className="text-[#5D900F] dark:text-[#A1F919] mt-0.5 shrink-0"/>
+                    <AlertCircle size={15} className="text-[#5D900F] dark:text-[#F5A3AE] mt-0.5 shrink-0"/>
                     <div>
-                      <p className="text-xs font-bold text-[#000000] dark:text-[#A1F919] mb-1.5">Catatan dari Penguji</p>
-                      <p className="text-sm text-[#000000] dark:text-[#A1F919] leading-relaxed whitespace-pre-line">
+                      <p className="text-xs font-bold text-[#000000] dark:text-[#F5A3AE] mb-1.5">Catatan dari Penguji</p>
+                      <p className="text-sm text-[#000000] dark:text-[#F5A3AE] leading-relaxed whitespace-pre-line">
                         {revisiModal.pesanRevisi || "Silakan perbaiki project kamu dan kirim ulang."}
                       </p>
                     </div>

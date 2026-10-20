@@ -19,7 +19,7 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), {
   ssr: false,
   loading: () => (
     <div className="flex-1 flex items-center justify-center py-20">
-      <Loader2 size={28} className="animate-spin text-[#5D900F] dark:text-[#A1F919]" />
+      <Loader2 size={28} className="animate-spin text-[#5D900F] dark:text-[#F5A3AE]" />
     </div>
   ),
 });
@@ -321,35 +321,32 @@ export default function GuruJadwalSoalPage() {
                   onClick={e=>{if(e.target===e.currentTarget)setOpenJadwalModal(false)}}>
                   <motion.div initial={{scale:0.93,opacity:0,y:24}} animate={{scale:1,opacity:1,y:0}} exit={{scale:0.93,opacity:0,y:24}}
                     transition={{type:"spring",damping:26,stiffness:340}}
-                    className={`w-full max-w-3xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-2xl"}`}
+                    className={`w-full max-w-5xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-3xl"}`}
                     style={{maxHeight:"92vh"}}>
-                    <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background: appMode ? "#FDECEE" : "#D7263D"}}>
-                      <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white"}`}>
-                        <CalendarDays size={22}/>
+                    <div className="flex items-start gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8 shrink-0">
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#FDECEE] text-[#D7263D]">
+                        <CalendarDays size={26}/>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white/95"}`}>Jadwal UKK</span>
-                        <h2 className={`mt-1 text-lg font-extrabold leading-snug line-clamp-2 ${appMode ? "text-slate-900" : "text-white"}`}>
+                        <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
                           {curSoal ? curSoal.judul : "Jadwal UKK"}
                         </h2>
-                        <p className={`mt-0.5 text-[11px] ${appMode ? "text-slate-500" : "text-white/70"}`}>{curSoal?.fileName ?? (allSoal.length===0 ? "Belum ada file jadwal" : `${allSoal.length} info UKK`)}</p>
+                        <p className={`mt-0.5 text-sm text-slate-500`}>{curSoal?.fileName ?? (allSoal.length===0 ? "Belum ada file jadwal" : `${allSoal.length} info UKK`)}</p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {allSoal.length > 1 && (<>
                           <button onClick={()=>setSoalJadwalIdx(i=>Math.max(0,i-1))} disabled={soalJadwalIdx===0}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}>
-                            <ChevronLeft size={16}/>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            <ChevronLeft size={18}/>
                           </button>
                           <button onClick={()=>setSoalJadwalIdx(i=>Math.min(allSoal.length-1,i+1))} disabled={soalJadwalIdx===allSoal.length-1}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}>
-                            <ChevronRight size={16}/>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            <ChevronRight size={18}/>
                           </button>
                         </>)}
                         <button onClick={()=>setOpenJadwalModal(false)}
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}>
-                          <X size={16}/>
+                          className={`w-10 h-10 rounded-full flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}>
+                          <X size={18}/>
                         </button>
                       </div>
                     </div>
@@ -357,7 +354,7 @@ export default function GuruJadwalSoalPage() {
                       <SoalPdfViewer soal={curSoal} onClose={()=>setOpenJadwalModal(false)}/>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-                        <FileText size={30} className="text-[#5D900F] dark:text-[#A1F919]"/>
+                        <FileText size={30} className="text-[#5D900F] dark:text-[#F5A3AE]"/>
                         <p className="font-bold text-slate-700 dark:text-slate-200">Belum ada file jadwal</p>
                       </div>
                     )}
@@ -377,30 +374,27 @@ export default function GuruJadwalSoalPage() {
                   onClick={e=>{if(e.target===e.currentTarget)setOpenSoalModal(false)}}>
                   <motion.div initial={{scale:0.93,opacity:0,y:24}} animate={{scale:1,opacity:1,y:0}} exit={{scale:0.93,opacity:0,y:24}}
                     transition={{type:"spring",damping:26,stiffness:340}}
-                    className={`w-full max-w-3xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-2xl"}`}
+                    className={`w-full max-w-5xl bg-white dark:bg-slate-900 shadow-2xl flex flex-col overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-3xl"}`}
                     style={{maxHeight:"92vh"}}>
-                    <div className="relative flex items-start gap-4 px-6 py-5 overflow-hidden shrink-0"
-                      style={{background: appMode ? "#FDECEE" : "#D7263D"}}>
-                      <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"/>
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white"}`}>
+                    <div className="flex items-start gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8 shrink-0">
+                      <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 bg-[#FDECEE] text-[#D7263D]">
                         <FileText size={22}/>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`rounded-lg px-2.5 py-0.5 text-[10px] font-bold ${appMode ? "bg-white text-[#D7263D]" : "bg-white/20 text-white/95"}`}>Soal UKK</span>
-                        <h2 className={`mt-1 text-lg font-extrabold leading-snug line-clamp-2 ${appMode ? "text-slate-900" : "text-white"}`}>
+                        <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
                           {curSoal ? curSoal.judul : "Soal UKK"}
                         </h2>
-                        <p className={`mt-0.5 text-[11px] ${appMode ? "text-slate-500" : "text-white/70"}`}>{curSoal?.fileName ?? `${totalSoal} soal tersedia`}</p>
+                        <p className={`mt-0.5 text-sm text-slate-500`}>{curSoal?.fileName ?? `${totalSoal} soal tersedia`}</p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         {allSoal.length > 1 && (<>
                           <button onClick={()=>setSoalSoalIdx(i=>Math.max(0,i-1))} disabled={soalSoalIdx===0}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}>
-                            <ChevronLeft size={16}/>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            <ChevronLeft size={18}/>
                           </button>
                           <button onClick={()=>setSoalSoalIdx(i=>Math.min(allSoal.length-1,i+1))} disabled={soalSoalIdx===allSoal.length-1}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-40 ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}>
-                            <ChevronRight size={16}/>
+                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            <ChevronRight size={18}/>
                           </button>
                         </>)}
                         <button onClick={()=>{ setOpenSoalModal(false); setOpenTambahSoal(true); }}
@@ -408,8 +402,8 @@ export default function GuruJadwalSoalPage() {
                           <CloudUpload size={13}/> Tambah
                         </button>
                         <button onClick={()=>setOpenSoalModal(false)}
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center ${appMode ? "bg-white text-slate-600" : "bg-white/15 text-white/80 hover:bg-white/30"}`}>
-                          <X size={16}/>
+                          className={`w-10 h-10 rounded-full flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}>
+                          <X size={18}/>
                         </button>
                       </div>
                     </div>
@@ -611,9 +605,9 @@ export default function GuruJadwalSoalPage() {
                     {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
                   </button>
                   <button onClick={()=>setTab("completed")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
+                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#D97706] text-[#5D900F] dark:text-[#F5A3AE]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
                     Selesai
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{backgroundColor:"#D97706"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D97706"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>

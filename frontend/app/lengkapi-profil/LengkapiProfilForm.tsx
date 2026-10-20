@@ -165,7 +165,7 @@ export function LengkapiProfilForm() {
             placeholder="Contoh: 08123456789" className={INPUT_CLASS}
           />
           {values.noHp.trim().length > 0 && !phoneValid && (
-            <p className="text-[11px] text-[#5D900F] dark:text-[#A1F919]">Format nomor HP tidak valid.</p>
+            <p className="text-[11px] text-[#5D900F] dark:text-[#F5A3AE]">Format nomor HP tidak valid.</p>
           )}
         </motion.div>
       </div>
@@ -224,7 +224,7 @@ export function LengkapiProfilForm() {
         <motion.p
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border-l-4 border-l-[#A1F919] bg-[#000000] px-3 py-2 text-sm font-medium text-white"
+          className="rounded-lg border-l-4 border-l-[#D97706] bg-[#000000] px-3 py-2 text-sm font-medium text-white"
         >
           {error}
         </motion.p>

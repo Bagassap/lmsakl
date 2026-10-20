@@ -57,7 +57,7 @@ export default function SiswaCatatanSayaPage() {
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-white p-3 dark:border-slate-700/50 dark:bg-slate-800">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black" style={{ backgroundColor: "#D7263D1a", color: "#D7263D" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black" style={{ backgroundColor: "#D977061a", color: "#D7263D" }}>
             ±
           </span>
           <div className="leading-tight">
@@ -82,7 +82,7 @@ export default function SiswaCatatanSayaPage() {
                 <div className="mb-1.5 flex items-start justify-between gap-2">
                   <p className="text-sm font-bold text-slate-800 dark:text-white">{c.judul}</p>
                   {c.poin != null && (
-                    <span className="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-[#F6FEE8] dark:bg-[#A1F919]/15 text-[#5D900F] dark:text-[#A1F919]">{c.poin} poin</span>
+                    <span className="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-[#F6FEE8] dark:bg-slate-700 text-[#5D900F] dark:text-[#F5A3AE]">{c.poin} poin</span>
                   )}
                 </div>
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-600 dark:text-slate-300">{c.catatan}</p>

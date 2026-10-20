@@ -80,7 +80,7 @@ export function SiswaLaporDiriPanel() {
     return (
       <div className="flex flex-col items-center rounded-3xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
         <div className={`flex h-16 w-16 items-center justify-center rounded-full ${app ? "" : "bg-[#F6FEE8] dark:bg-[#48700B]/20"}`} style={app ? { background: "#FDECEE" } : undefined}>
-          <AlertCircle size={26} className={app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"} />
+          <AlertCircle size={26} className={app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#F5A3AE]"} />
         </div>
         <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">Belum Ada Penempatan PKL</h2>
         <p className="mt-1.5 max-w-sm text-sm text-slate-400 dark:text-slate-500">
@@ -119,7 +119,7 @@ export function SiswaLaporDiriPanel() {
           </div>
         </motion.div>
       ) : (
-        <div className={`px-4 py-3 text-sm font-semibold ${app ? "rounded-3xl text-[#D7263D]" : "rounded-2xl border border-[#F6FEE8] bg-[#F6FEE8] text-[#5D900F] dark:border-[#48700B]/40 dark:bg-[#48700B]/20 dark:text-[#A1F919]"}`} style={app ? { background: "#FDECEE" } : undefined}>
+        <div className={`px-4 py-3 text-sm font-semibold ${app ? "rounded-3xl text-[#D7263D]" : "rounded-2xl border border-[#F6FEE8] bg-[#F6FEE8] text-[#5D900F] dark:border-[#48700B]/40 dark:bg-[#48700B]/20 dark:text-[#F5A3AE]"}`} style={app ? { background: "#FDECEE" } : undefined}>
           Anda belum lapor diri untuk periode {status?.periode ? periodeLabel(status.periode) : "bulan ini"}.
         </div>
       )}

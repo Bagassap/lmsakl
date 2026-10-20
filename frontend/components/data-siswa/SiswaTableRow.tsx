@@ -129,7 +129,7 @@ export function SiswaTableRow({
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             title="Kirim pesan WhatsApp"
-            className="block truncate text-sm font-medium text-[#5D900F] transition-colors hover:text-[#48700B] hover:underline dark:text-[#A1F919] dark:hover:text-[#A1F919]"
+            className="block truncate text-sm font-medium text-[#5D900F] transition-colors hover:text-[#48700B] hover:underline dark:text-[#F5A3AE] dark:hover:text-[#F5A3AE]"
           >
             {siswa.noHp}
           </a>
@@ -171,7 +171,7 @@ export function SiswaTableRow({
             whileTap={{ scale: 0.92 }}
             onClick={() => onImpersonate(siswa)}
             title="Pantau akun siswa"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#A1F919] text-[#000000] dark:text-[#A1F919] shadow-sm transition-colors hover:brightness-95"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#D7263D] text-[#000000] dark:text-[#F5A3AE] shadow-sm transition-colors hover:brightness-95"
           >
             <ScanEye size={13} />
           </motion.button>
@@ -194,7 +194,7 @@ export function SiswaTableRow({
             whileTap={{ scale: 0.92 }}
             onClick={() => onKeluarkan(siswa)}
             title="Hapus permanen (siswa keluar/pindah sekolah)"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F6FEE8] text-[#5D900F] dark:text-[#A1F919] shadow-sm transition-colors hover:bg-[#F6FEE8] dark:bg-[#48700B]/20"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F6FEE8] text-[#5D900F] dark:text-[#F5A3AE] shadow-sm transition-colors hover:bg-[#F6FEE8] dark:bg-[#48700B]/20"
           >
             <Trash2 size={13} />
           </motion.button>

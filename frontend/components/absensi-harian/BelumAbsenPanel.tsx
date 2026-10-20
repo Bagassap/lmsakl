@@ -223,7 +223,7 @@ function DetailModal({
                           <Clock size={10} className="shrink-0" /> Hadir pukul {formatJam(s.waktuAbsen)}
                         </p>
                       ) : s.status === "ALPA" ? (
-                        <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] font-medium text-[#5D900F] dark:text-[#A1F919]">
+                        <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] font-medium text-[#5D900F] dark:text-[#F5A3AE]">
                           <MinusCircle size={10} className="shrink-0" /> Ditandai alpa
                         </p>
                       ) : (

@@ -83,7 +83,7 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
         style={{ background: app ? "#FDECEE" : "#D97706" }}>
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-white ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-white ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#F5A3AE]"}`}>
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
         <div className="mt-2 min-w-0">
@@ -99,12 +99,12 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
       className="flex h-full w-full items-center gap-2 rounded-2xl border-2 border-transparent bg-[#F6FEE8] px-3 py-2.5 text-left transition-all hover:border-[#F6FEE8] disabled:cursor-default disabled:opacity-50 dark:bg-[#48700B]/15 dark:hover:border-[#48700B]/60">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#A1F919] text-black">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] text-white">
         {sent ? <Check size={14} /> : <Bell size={14} />}
       </span>
       <div className="min-w-0">
-        <p className="truncate text-sm font-bold text-[#48700B] dark:text-[#A1F919]">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
-        <p className="truncate text-[10px] font-semibold text-[#5D900F] dark:text-[#A1F919]/80">
+        <p className="truncate text-sm font-bold text-[#48700B] dark:text-[#F5A3AE]">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
+        <p className="truncate text-[10px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">
           {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
         </p>
       </div>
@@ -155,8 +155,8 @@ function RingkasanKehadiranCard({
       <p className="mt-2.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
         {showComparison ? (
           <>Rata-rata kehadiran <span className="font-bold text-slate-700 dark:text-slate-200">{avgPct}%</span> dari {kelasList.length} kelas hari ini ·
-            tertinggi <span className="font-bold text-[#5D900F] dark:text-[#A1F919]">{terbaik!.kelas.nama} ({terbaik!.pct}%)</span> ·
-            perlu perhatian <span className="font-bold text-[#5D900F] dark:text-[#A1F919]">{terendah!.kelas.nama} ({terendah!.pct}%)</span>
+            tertinggi <span className="font-bold text-[#5D900F] dark:text-[#F5A3AE]">{terbaik!.kelas.nama} ({terbaik!.pct}%)</span> ·
+            perlu perhatian <span className="font-bold text-[#5D900F] dark:text-[#F5A3AE]">{terendah!.kelas.nama} ({terendah!.pct}%)</span>
           </>
         ) : (
           <>Sudah <span className="font-bold text-slate-700 dark:text-slate-200">{sudahAbsen}</span> dari <span className="font-bold text-slate-700 dark:text-slate-200">{total}</span> siswa tercatat absen hari ini

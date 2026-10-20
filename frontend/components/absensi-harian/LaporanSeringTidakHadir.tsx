@@ -113,8 +113,8 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
         </button>
       ) : compact ? (
         <button type="button" onClick={() => setShowModal(true)}
-          className="flex w-full items-center gap-3 rounded-2xl bg-[#F6FEE8] p-3 text-left dark:bg-[#A1F919]/15">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-black" style={{ backgroundColor: "#D97706" }}>
+          className="flex w-full items-center gap-3 rounded-2xl bg-[#F6FEE8] p-3 text-left dark:bg-slate-700">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ backgroundColor: "#D97706" }}>
             <TrendingDown size={14} />
           </span>
           <div className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
       <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-black" style={{ background: "#D97706" }}>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D97706" }}>
               <TrendingDown size={18} />
             </span>
             <div>
@@ -144,7 +144,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
             ] as { key: PeriodeLaporan; label: string }[]).map((opt) => (
               <button key={opt.key} type="button" onClick={() => setPeriode(opt.key)}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${
-                  periode === opt.key ? "bg-[#A1F919] text-black shadow-sm" : "text-slate-500 dark:text-slate-400"
+                  periode === opt.key ? "bg-[#D7263D] text-white shadow-sm" : "text-slate-500 dark:text-slate-400"
                 }`}>
                 {opt.label}
               </button>
@@ -160,7 +160,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
           </div>
         ) : inlineRows.length === 0 ? (
           <div className="mt-4 flex flex-col items-center gap-2 py-6 text-center">
-            <ShieldCheck size={22} className="text-[#5D900F] dark:text-[#A1F919]" />
+            <ShieldCheck size={22} className="text-[#5D900F] dark:text-[#F5A3AE]" />
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Tidak ada siswa dengan catatan alpa pada periode ini
             </p>
@@ -186,7 +186,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
 
         {totalBermasalah > INLINE_LIMIT && (
           <button type="button" onClick={() => setShowModal(true)}
-            className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl bg-[#F6FEE8] px-3 py-2 text-xs font-bold text-[#5D900F] dark:text-[#A1F919] hover:bg-[#F6FEE8] dark:bg-[#48700B]/20">
+            className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl bg-[#F6FEE8] px-3 py-2 text-xs font-bold text-[#5D900F] dark:text-[#F5A3AE] hover:bg-[#F6FEE8] dark:bg-[#48700B]/20">
             Lihat semua {totalBermasalah} siswa <ArrowRight size={12} />
           </button>
         )}
@@ -302,7 +302,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
                 <div className="flex-1 py-10 text-center text-xs font-semibold text-slate-400">Memuat data...</div>
               ) : rows.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center">
-                  <ShieldCheck size={22} className="text-[#5D900F] dark:text-[#A1F919]" />
+                  <ShieldCheck size={22} className="text-[#5D900F] dark:text-[#F5A3AE]" />
                   <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     Tidak ada siswa dengan catatan alpa pada periode ini
                   </p>
@@ -338,7 +338,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
                               <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{r.nama}</p>
                             </div>
                             <p className="truncate text-[11px] text-slate-400">{r.kelasNama} · {r.nis ?? "—"}</p>
-                            <span className="mx-auto rounded-lg bg-[#F6FEE8] px-2.5 py-1 text-[11px] font-extrabold text-[#5D900F] dark:text-[#A1F919] dark:bg-[#48700B]">
+                            <span className="mx-auto rounded-lg bg-[#F6FEE8] px-2.5 py-1 text-[11px] font-extrabold text-[#5D900F] dark:text-[#F5A3AE] dark:bg-[#48700B]">
                               {r.summary.ALPA}x
                             </span>
                             <div className="flex items-center gap-2">

@@ -164,12 +164,12 @@ export function CatatanSiswaClient() {
                 {isNative && (
                   <div className={`flex shrink-0 items-center gap-1.5 ${isAdmin ? "lg:hidden" : ""}`}>
                     <button type="button" onClick={() => handleDownload("pdf")} disabled={!selectedKelasId || downloading !== null} title="Unduh PDF"
-                      className="flex h-10.5 w-10.5 items-center justify-center rounded-lg text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-10.5 w-10.5 items-center justify-center rounded-lg text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
                       style={{ background: "#D97706" }}>
                       {downloading === "pdf" ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />}
                     </button>
                     <button type="button" onClick={() => handleDownload("excel")} disabled={!selectedKelasId || downloading !== null} title="Unduh Excel"
-                      className="flex h-10.5 w-10.5 items-center justify-center rounded-lg text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-10.5 w-10.5 items-center justify-center rounded-lg text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
                       style={{ background: "#D97706" }}>
                       {downloading === "excel" ? <Loader2 size={15} className="animate-spin" /> : <FileSpreadsheet size={15} />}
                     </button>
@@ -229,12 +229,12 @@ export function CatatanSiswaClient() {
               </div>
               <div className="flex gap-2">
                 <button type="button" onClick={() => handleDownload("pdf")} disabled={!selectedKelasId || downloading !== null}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
                   style={{ background: "#D97706" }}>
                   {downloading === "pdf" ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} />} PDF
                 </button>
                 <button type="button" onClick={() => handleDownload("excel")} disabled={!selectedKelasId || downloading !== null}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
                   style={{ background: "#D97706" }}>
                   {downloading === "excel" ? <Loader2 size={13} className="animate-spin" /> : <FileSpreadsheet size={13} />} Excel
                 </button>
@@ -301,7 +301,7 @@ export function CatatanSiswaClient() {
                         </div>
                         <div className="flex justify-center">
                           {s.totalPoin > 0 ? (
-                            <span className="inline-flex items-center justify-center rounded-lg px-2.5 py-1 text-xs font-bold bg-[#F6FEE8] dark:bg-[#A1F919]/15 text-[#5D900F] dark:text-[#A1F919]">{s.totalPoin} poin</span>
+                            <span className="inline-flex items-center justify-center rounded-lg px-2.5 py-1 text-xs font-bold bg-[#F6FEE8] dark:bg-slate-700 text-[#5D900F] dark:text-[#F5A3AE]">{s.totalPoin} poin</span>
                           ) : <span className="text-xs text-slate-300 dark:text-slate-600">—</span>}
                         </div>
                         <div className="flex justify-end">
@@ -410,7 +410,7 @@ export function CatatanSiswaClient() {
                       <div className="flex shrink-0 items-center gap-1.5">
                         <span className="inline-flex items-center justify-center rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">{s.jumlahCatatan}</span>
                         {s.totalPoin > 0 && (
-                          <span className="inline-flex items-center justify-center rounded-lg px-2 py-1 text-[10px] font-bold bg-[#F6FEE8] dark:bg-[#A1F919]/15 text-[#5D900F] dark:text-[#A1F919]">{s.totalPoin}</span>
+                          <span className="inline-flex items-center justify-center rounded-lg px-2 py-1 text-[10px] font-bold bg-[#F6FEE8] dark:bg-slate-700 text-[#5D900F] dark:text-[#F5A3AE]">{s.totalPoin}</span>
                         )}
                       </div>
                       <ChevronRight size={15} className="shrink-0 text-slate-300 dark:text-slate-600" />
@@ -638,7 +638,7 @@ function CatatanDetailModal({
                   <div className="mb-1.5 flex items-start justify-between gap-2">
                     <p className="text-sm font-bold text-slate-800 dark:text-white">{c.judul}</p>
                     {c.poin != null && (
-                      <span className="shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold bg-[#F6FEE8] dark:bg-[#A1F919]/15 text-[#5D900F] dark:text-[#A1F919]">{c.poin} poin</span>
+                      <span className="shrink-0 rounded-lg px-2 py-0.5 text-[10px] font-bold bg-[#F6FEE8] dark:bg-slate-700 text-[#5D900F] dark:text-[#F5A3AE]">{c.poin} poin</span>
                     )}
                   </div>
                   <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-600 dark:text-slate-300">{c.catatan}</p>
@@ -653,7 +653,7 @@ function CatatanDetailModal({
                         <button onClick={() => openEdit(c)} className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
                           <Pencil size={12} />
                         </button>
-                        <button onClick={() => handleDelete(c.id)} className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#A1F919] dark:hover:bg-[#48700B]/20">
+                        <button onClick={() => handleDelete(c.id)} className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#F5A3AE] dark:hover:bg-[#48700B]/20">
                           <Trash2 size={12} />
                         </button>
                       </div>
