@@ -64,7 +64,7 @@ function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; sis
     return (
       <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
         className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: app ? "#FDECEE" : "#D7263D" }}>
+        style={{ background: app ? "#FDECEE" : "#D97706" }}>
         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-white ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"}`}>
           {sent ? <Check size={16} /> : <Bell size={16} />}
         </span>
@@ -602,7 +602,7 @@ export default function AdminMagangAbsensiPage() {
           </div>
 
           <button type="button" onClick={() => setStatusPageOpen(true)}
-            className="relative flex w-full items-center overflow-hidden rounded-3xl px-5 py-6 text-left active:scale-[0.99]" style={{ background: "linear-gradient(135deg, #D7263D 0%, #F0566A 100%)" }}>
+            className="relative flex w-full items-center overflow-hidden rounded-3xl px-5 py-6 text-left active:scale-[0.99]" style={{ background: "linear-gradient(135deg, #D97706 0%, #F59E0B 100%)" }}>
             <div className="relative z-10 min-w-0 flex-1">
               <p className="truncate text-xs font-semibold text-white/80">Kehadiran hari ini{selected?.tempatMagang.namaTempat ? ` · ${selected.tempatMagang.namaTempat}` : ""}</p>
               <p className="mt-0.5 text-[34px] font-extrabold leading-none tabular-nums" style={{ color: "#FFFFFF" }}>{hadirPct}%</p>

@@ -45,7 +45,7 @@ function RekanPicker({ terpilih, onPick, onRemove, excludeIds }: {
         <p className="min-w-0 flex-1 truncate text-sm font-bold text-slate-900 dark:text-slate-100">
           {toTitleCase(terpilih.user?.nama ?? terpilih.nama ?? "Siswa")} <span className="font-medium text-slate-600">· {terpilih.kelas?.nama}</span>
         </p>
-        <button type="button" onClick={onRemove} aria-label="Hapus" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#D97706]"><X size={14} /></button>
+        <button type="button" onClick={onRemove} aria-label="Hapus" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#B45309]"><X size={14} /></button>
       </div>
     );
   }
@@ -147,7 +147,7 @@ export function PengajuanPklPage({ list, onChanged }: { list: PenempatanMagang[]
       {menunggu.length > 0 ? (
         <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF4E0] text-[#D97706]"><Clock size={22} /></span>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF4E0] text-[#B45309]"><Clock size={22} /></span>
             <div className="min-w-0 flex-1">
               <p className="text-base font-extrabold text-slate-900 dark:text-white">Pengajuan terkirim</p>
               <p className="text-xs text-slate-600 dark:text-slate-300">Menunggu admin menetapkan guru pembimbing. Menu PKL lainnya terbuka setelah itu.</p>

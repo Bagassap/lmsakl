@@ -88,10 +88,10 @@ export function PengumumanDetailPage({
           <>
             <button onClick={() => setEditOpen(true)} aria-label="Edit" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FDECEE] text-[#D7263D]"><Pencil size={16} /></button>
             <button onClick={sematkan} disabled={pinning} aria-label="Sematkan"
-              className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#FDECEE] ${p.isPinned ? "text-[#D7263D]" : "text-[#D7263D]"}`}>
+              className={`flex h-10 w-10 items-center justify-center rounded-full bg-[#FDECEE] ${p.isPinned ? "text-[#D97706]" : "text-[#D7263D]"}`}>
               {pinning ? <Loader2 size={16} className="animate-spin" /> : <Pin size={16} />}
             </button>
-            <button onClick={hapus} disabled={deleting} aria-label="Hapus" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FDECEE] text-[#D7263D]">
+            <button onClick={hapus} disabled={deleting} aria-label="Hapus" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF4E0] text-[#D97706]">
               {deleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
             </button>
           </>
@@ -117,10 +117,10 @@ export function PengumumanDetailPage({
         <>
           <article className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
             <div className="mb-2 flex flex-wrap items-center gap-1.5">
-              {p.isPinned && <span className="flex items-center gap-1 rounded-full bg-[#FDECEE] px-2.5 py-0.5 text-[10px] font-bold text-[#D7263D]"><Pin size={9} />Disematkan</span>}
+              {p.isPinned && <span className="flex items-center gap-1 rounded-full bg-[#FFF4E0] px-2.5 py-0.5 text-[10px] font-bold text-[#D97706]"><Pin size={9} />Disematkan</span>}
               <span className="rounded-full bg-[#FDECEE] px-2.5 py-0.5 text-[10px] font-bold text-[#D7263D]">{p.kategori}</span>
               {(p.prioritas === "PENTING" || p.prioritas === "MENDESAK") && (
-                <span className="flex items-center gap-1 rounded-full bg-[#D7263D] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                <span className="flex items-center gap-1 rounded-full bg-[#D97706] px-2.5 py-0.5 text-[10px] font-bold text-white">
                   <AlertCircle size={9} />{p.prioritas === "MENDESAK" ? "Mendesak" : "Penting"}
                 </span>
               )}

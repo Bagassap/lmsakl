@@ -103,7 +103,7 @@ export function TugasListCard({
           <button onClick={() => setTab("completed")}
             className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab === "completed" ? "border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
             Selesai
-            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{ backgroundColor: "#D7263D" }}>{completed.length}</span>}
+            {tab === "completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{ backgroundColor: "#D97706" }}>{completed.length}</span>}
           </button>
         </div>
       </div>
@@ -282,7 +282,7 @@ export function TugasListCard({
             </button>
             <button type="button" onClick={() => setTab("completed")}
               className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab === "completed" ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#94a3b8]"}`}
-              style={{ borderColor: tab === "completed" ? "#D7263D" : "transparent" }}>
+              style={{ borderColor: tab === "completed" ? "#D97706" : "transparent" }}>
               Selesai
               <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab === "completed" ? "text-[#5D900F] dark:text-[#A1F919]" : "text-[#94a3b8]"}`}
                 style={{ background: tab === "completed" ? "#D7263D18" : "#E2E8F0" }}>
@@ -303,7 +303,7 @@ export function TugasListCard({
             {canCreate && (
               <button type="button" onClick={onAddTugas}
                 className="mb-1.5 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-black shadow-sm"
-                style={{ background: "#D7263D", color: "#FFFFFF" }}>
+                style={{ background: "#D97706", color: "#FFFFFF" }}>
                 <Plus size={13} /> Tambah
               </button>
             )}

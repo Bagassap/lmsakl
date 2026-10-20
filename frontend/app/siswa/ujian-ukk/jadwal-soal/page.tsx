@@ -38,9 +38,9 @@ function statusInfo(s: "TERKIRIM"|"DITERIMA"|"REVISI") {
 
 const ROW_PALETTES = [
   { bg:"#FDECEE", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
-  { bg:"#FDECEE", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
-  { bg:"#FDECEE", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
-  { bg:"#FFFFFF", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
+  { bg:"#FDECEE", text:"#D97706",  bar:"#D97706",  gradient:"#D97706" },
+  { bg:"#FDECEE", text:"#D97706",  bar:"#D97706",  gradient:"#D97706" },
+  { bg:"#FFFFFF", text:"#D97706",  bar:"#D97706",  gradient:"#D97706" },
   { bg:"#FDECEE", text:"#0EA5E9",  bar:"#0EA5E9",  gradient:"#D7263D" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
@@ -89,7 +89,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
             className={`bg-white dark:bg-slate-800 w-full max-w-md shadow-2xl overflow-hidden ${app ? "rounded-t-[28px]" : "rounded-2xl"}`}
             onClick={e=>e.stopPropagation()}>
             <div className="relative px-6 py-5 overflow-hidden"
-              style={{background: app ? "#FDECEE" : "#D7263D"}}>
+              style={{background: app ? "#FDECEE" : "#D97706"}}>
               <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-black/10"/>
               <div className="relative flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -158,7 +158,7 @@ function SubmitModal({ open, onClose, soal, onSubmit }: {
                 </button>
                 <button type="submit" disabled={saving || !driveUrl.trim()}
                   className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-full text-white" : "rounded-xl text-black"}`}
-                  style={{background: app ? "#D7263D" : "#D7263D"}}>
+                  style={{background: app ? "#D7263D" : "#D97706"}}>
                   {saving ? <><Loader2 size={14} className="animate-spin"/> Mengirim...</> : <><Send size={14}/> Kirim Project</>}
                 </button>
               </div>
@@ -419,7 +419,7 @@ export default function SiswaJadwalSoalPage() {
 
               <button type="button" onClick={()=>{ setSoalSoalIdx(0); setOpenSoalModal(true); }}
                 className="relative flex h-24 flex-col justify-between overflow-hidden rounded-xl px-3 py-3 text-left transition-all hover:scale-[1.01] active:scale-[0.99] sm:rounded-2xl lg:h-40 lg:px-5 lg:py-5"
-                style={{ background: "#D7263D", color: "#FFFFFF", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
+                style={{ background: "#D97706", color: "#FFFFFF", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10 lg:-right-6 lg:-top-6 lg:h-28 lg:w-28" />
                 <div className="pointer-events-none absolute -bottom-4 right-12 hidden h-20 w-20 rounded-full bg-[#000000]/8 lg:block" />
 
@@ -491,7 +491,7 @@ export default function SiswaJadwalSoalPage() {
                   <button onClick={()=>setTab("completed")}
                     className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed"?"border-[#A1F919] text-[#5D900F] dark:text-[#A1F919]":"text-slate-400 border-transparent hover:text-slate-600"}`}>
                     Completed
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{backgroundColor:"#D7263D"}}>{completed.length}</span>}
+                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-black font-bold" style={{backgroundColor:"#D97706"}}>{completed.length}</span>}
                   </button>
                 </div>
               </div>
@@ -527,19 +527,19 @@ export default function SiswaJadwalSoalPage() {
                         const pct        = myS ? 100 : 0;
 
                         const btn = isDiterima
-                          ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg:"#FDECEE", clr:"#D7263D", border:"#D7263D", onClick:()=>setDetailTarget(myS!) }
+                          ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg:"#FDECEE", clr:"#D7263D", border:"#D97706", onClick:()=>setDetailTarget(myS!) }
                           : isRevisi
                           ? { label:"Revisi", icon:<AlertCircle size={11}/>, bg:"#F2F2F2", clr:"#0F172A", border:"#0F172A", onClick:()=>setRevisiModal(myS!) }
                           : isTerkirim
                           ? { label:"Terkirim", icon:<CheckCircle size={11}/>, bg:"#FDECEE", clr:"#D7263D", border:"#D7263D", onClick:()=>setDetailTarget(myS!) }
-                          : { label:"Kirim", icon:<Send size={11}/>, bg:"#FDECEE", clr:"#D7263D", border:"#D7263D", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
+                          : { label:"Kirim", icon:<Send size={11}/>, bg:"#FDECEE", clr:"#D7263D", border:"#D97706", onClick:()=>globalSoal && setSubmitSoal(globalSoal) };
 
                         return (
                           <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-2.5">
                                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{background: rp.gradient}}>
-                                  <span className="text-xs font-bold" style={{color: rp.gradient === "#D7263D" ? "#0F172A" : "#FFFFFF"}}>{idx+1}</span>
+                                  <span className="text-xs font-bold" style={{color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF"}}>{idx+1}</span>
                                 </div>
                                 <p className="max-w-[160px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
                               </div>
@@ -550,9 +550,9 @@ export default function SiswaJadwalSoalPage() {
                             <td className="whitespace-nowrap px-4 py-3">
                               <div className="flex items-center gap-2">
                                 <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
-                                  <div className="h-full rounded-full" style={{width:`${pct}%`, background: isDiterima?"#D7263D":isRevisi?"#D7263D":rp.gradient}}/>
+                                  <div className="h-full rounded-full" style={{width:`${pct}%`, background: isDiterima?"#D97706":isRevisi?"#D97706":rp.gradient}}/>
                                 </div>
-                                <span className="text-xs font-bold" style={{color: isDiterima?"#D7263D":isRevisi?"#D7263D":rp.bar}}>{pct}%</span>
+                                <span className="text-xs font-bold" style={{color: isDiterima?"#D97706":isRevisi?"#D97706":rp.bar}}>{pct}%</span>
                               </div>
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 text-right">
@@ -695,7 +695,7 @@ export default function SiswaJadwalSoalPage() {
                 </button>
                 <button type="button" onClick={()=>setTab("completed")}
                   className={`-mb-px flex items-center gap-1.5 border-b-2 pb-2.5 text-sm font-bold transition-colors ${tab==="completed"?"text-[#5D900F] dark:text-[#A1F919]":"text-[#94a3b8]"}`}
-                  style={{ borderColor: tab==="completed"?"#D7263D":"transparent" }}>
+                  style={{ borderColor: tab==="completed"?"#D97706":"transparent" }}>
                   Selesai
                   <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${tab==="completed"?"text-[#5D900F] dark:text-[#A1F919]":"text-[#94a3b8]"}`}
                     style={{ background: tab==="completed"?"#D7263D18":"#E2E8F0" }}>
@@ -728,7 +728,7 @@ export default function SiswaJadwalSoalPage() {
                   const isRevisi   = myS?.status === "REVISI";
                   const isTerkirim = myS?.status === "TERKIRIM";
                   const pct        = myS ? 100 : 0;
-                  const barColor   = isDiterima ? "#D7263D" : isRevisi ? "#0F172A" : "#D7263D";
+                  const barColor   = isDiterima ? "#D97706" : isRevisi ? "#0F172A" : "#D7263D";
 
                   const btn = isDiterima
                     ? { label:"Diterima", icon:<CheckCircle size={11}/>, bg: accent ? "rgba(255,255,255,0.2)" : "#FDECEE", clr: accent ? "#fff" : "#D7263D", onClick:()=>setDetailTarget(myS!) }
@@ -798,7 +798,7 @@ export default function SiswaJadwalSoalPage() {
               className={`bg-white dark:bg-slate-800 w-full max-w-md shadow-2xl overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-2xl"}`}
               onClick={e=>e.stopPropagation()}>
               <div className="relative px-6 py-5 overflow-hidden"
-                style={{background: appMode ? "#FDECEE" : detailTarget.status==="DITERIMA" ? "#D7263D" : "#D7263D"}}>
+                style={{background: appMode ? "#FDECEE" : detailTarget.status==="DITERIMA" ? "#D97706" : "#D7263D"}}>
                 <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"/>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -829,7 +829,7 @@ export default function SiswaJadwalSoalPage() {
                     <span className="text-xs text-slate-500">Status</span>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-lg"
                       style={{backgroundColor: detailTarget.status==="DITERIMA"?"#FDECEE":"#FDECEE",
-                              color: detailTarget.status==="DITERIMA"?"#D7263D":"#D7263D"}}>
+                              color: detailTarget.status==="DITERIMA"?"#D97706":"#D7263D"}}>
                       {detailTarget.status==="DITERIMA" ? "Diterima" : "Menunggu Review"}
                     </span>
                   </div>
@@ -868,7 +868,7 @@ export default function SiswaJadwalSoalPage() {
               className={`bg-white dark:bg-slate-800 w-full max-w-md shadow-2xl overflow-hidden ${appMode ? "rounded-t-[28px]" : "rounded-2xl"}`}
               onClick={e=>e.stopPropagation()}>
               <div className="relative px-6 py-5 overflow-hidden"
-                style={{background: appMode ? "#FDECEE" : "#D7263D", color: appMode ? "#0F172A" : "#FFFFFF"}}>
+                style={{background: appMode ? "#FDECEE" : "#D97706", color: appMode ? "#0F172A" : "#FFFFFF"}}>
                 <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-[#000000]/10"/>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -915,7 +915,7 @@ export default function SiswaJadwalSoalPage() {
                 </button>
                 <button onClick={()=>{ setRevisiModal(null); soalFiles[0] && setSubmitSoal(soalFiles[0]); }}
                   className={`flex-1 py-2.5 text-sm font-bold flex items-center justify-center gap-2 ${appMode ? "rounded-full" : "rounded-xl"}`}
-                  style={appMode ? {background: "#D7263D", color: "#fff"} : {background: "#D7263D", color: "#FFFFFF"}}>
+                  style={appMode ? {background: "#D7263D", color: "#fff"} : {background: "#D97706", color: "#FFFFFF"}}>
                   <Send size={13}/> Kirim Ulang Project
                 </button>
               </div>

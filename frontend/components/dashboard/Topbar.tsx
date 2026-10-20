@@ -429,7 +429,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             >
               <Bell size={16} />
               {unreadCount > 0 && (
-                <span className={`absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold ring-2 ${appMode ? "bg-[#D7263D] text-white ring-[#D7263D] lg:ring-white" : "bg-[#A1F919] text-black ring-white dark:ring-slate-900"}`}>
+                <span className={`absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold ring-2 ${appMode ? "bg-[#D97706] text-white ring-[#D7263D] lg:ring-white" : "bg-[#A1F919] text-black ring-white dark:ring-slate-900"}`}>
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
@@ -518,7 +518,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             {appMode && (
               <button ref={appAvatarRef} type="button" onClick={() => setDropdownOpen((v) => !v)} aria-label="Profil"
                 className="flex shrink-0 rounded-full lg:hidden" style={{ boxShadow: "0 0 0 2px #fff" }}>
-                <Avatar src={user.fotoProfil} nama={user.nama} sizePx={36} fallbackBg="#D7263D" textClassName="text-xs font-bold" />
+                <Avatar src={user.fotoProfil} nama={user.nama} sizePx={36} fallbackBg="#D97706" textClassName="text-xs font-bold" />
               </button>
             )}
             <button

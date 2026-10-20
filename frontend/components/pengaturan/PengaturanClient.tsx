@@ -14,7 +14,7 @@ function ToggleSwitch({ checked, onClick, disabled }: { checked: boolean; onClic
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={onClick} disabled={disabled}
       className="relative h-7 w-12 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-      style={{ background: checked ? (app ? "#D7263D" : "#D7263D") : "#CBD5E1" }}>
+      style={{ background: checked ? (app ? "#D7263D" : "#D97706") : "#CBD5E1" }}>
       <span className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-transform"
         style={{ transform: checked ? "translateX(1.25rem)" : "translateX(0.125rem)" }} />
     </button>
@@ -41,7 +41,7 @@ function PengaturanCard({
           </span>
           <div>
             <p className="text-sm font-bold text-slate-800 dark:text-white">{title}</p>
-            <p className="text-[11px] font-semibold" style={{ color: checked ? "#D7263D" : "#94a3b8" }}>
+            <p className="text-[11px] font-semibold" style={{ color: checked ? "#D97706" : "#94a3b8" }}>
               {checked ? "Aktif" : "Nonaktif"}
             </p>
           </div>

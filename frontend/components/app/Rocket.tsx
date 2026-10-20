@@ -10,8 +10,8 @@ export function Rocket() {
           <stop offset="1" stopColor="#E4E7EC" />
         </linearGradient>
         <linearGradient id="rk-red" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#A61B2E" />
-          <stop offset="1" stopColor="#A61B2E" />
+          <stop offset="0" stopColor="#B45309" />
+          <stop offset="1" stopColor="#B45309" />
         </linearGradient>
         <linearGradient id="rk-flame" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#A1F919" />

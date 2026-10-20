@@ -102,7 +102,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
               <ProgressRing percent={pct} size={28} />
               <p className="text-xs font-bold text-slate-800">Data {pct}% lengkap</p>
             </div>
-            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${sudahGanti === null ? "bg-[#FDECEE] text-slate-700" : sudahGanti ? "bg-[#E3F8EF] text-[#059669]" : "bg-[#FDECEE] text-[#D7263D]"}`}>
+            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${sudahGanti === null ? "bg-[#FDECEE] text-slate-700" : sudahGanti ? "bg-[#E3F8EF] text-[#059669]" : "bg-[#FFF4E0] text-[#D97706]"}`}>
               <KeyRound size={11} />
               {sudahGanti === null ? "Belum ada akun" : sudahGanti ? "Password sudah diganti" : "Password masih NIS"}
             </span>
@@ -146,7 +146,7 @@ export function SiswaDetailModal({ siswa, onEdit, onResetPassword, onImpersonate
           )}
           {onKeluarkan && (
             <button type="button" onClick={onKeluarkan}
-              className="flex flex-col items-center gap-1 rounded-2xl bg-[#FDECEE] px-1 py-2.5 text-[11px] font-bold text-[#D7263D]"><Trash2 size={16} /> Keluarkan</button>
+              className="flex flex-col items-center gap-1 rounded-2xl bg-[#FFF4E0] px-1 py-2.5 text-[11px] font-bold text-[#D97706]"><Trash2 size={16} /> Keluarkan</button>
           )}
         </div>
       </AppSheet>

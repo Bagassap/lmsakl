@@ -102,7 +102,7 @@ export function SiswaPasswordTable({
                       <span className="text-xs text-slate-300 dark:text-slate-600">Belum ada akun</span>
                     ) : mustChange ? (
                       <div className="flex flex-col gap-0.5">
-                        <span className="inline-flex w-fit items-center gap-1 rounded-lg bg-[#FDECEE] px-2.5 py-1 text-[11px] font-semibold text-[#D7263D]">
+                        <span className="inline-flex w-fit items-center gap-1 rounded-lg bg-[#FFF4E0] px-2.5 py-1 text-[11px] font-semibold text-[#D97706]">
                           <XCircle size={11} /> Belum Ganti
                         </span>
                         <span className="text-[10px] text-slate-400 dark:text-slate-500">{belumGantiLabel(s.user!.updatedAt)}</span>
@@ -145,7 +145,7 @@ export function SiswaPasswordTable({
                   {!app && (mustChange === null ? (
                     <span className="text-[10px] text-slate-300 dark:text-slate-600">Belum ada akun</span>
                   ) : mustChange ? (
-                    <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-lg bg-[#FDECEE] px-2 py-0.5 text-[10px] font-semibold text-[#D7263D]">
+                    <span className="mt-1 inline-flex w-fit items-center gap-1 rounded-lg bg-[#FFF4E0] px-2 py-0.5 text-[10px] font-semibold text-[#D97706]">
                       <XCircle size={9} /> Belum Ganti
                     </span>
                   ) : (
@@ -155,7 +155,7 @@ export function SiswaPasswordTable({
                   ))}
                 </div>
                 {app && (
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${mustChange === null ? "bg-[#FDECEE] text-slate-600" : mustChange ? "bg-[#FDECEE] text-[#D7263D]" : "bg-[#E3F8EF] text-[#059669]"}`}>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${mustChange === null ? "bg-[#FDECEE] text-slate-600" : mustChange ? "bg-[#FFF4E0] text-[#D97706]" : "bg-[#E3F8EF] text-[#059669]"}`}>
                     {mustChange === null ? "Tanpa akun" : mustChange ? "Belum" : "Sudah"}
                   </span>
                 )}

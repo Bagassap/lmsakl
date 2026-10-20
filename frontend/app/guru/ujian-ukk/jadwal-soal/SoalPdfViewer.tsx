@@ -45,7 +45,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
         {pdfError ? (
           <div className="flex flex-col items-center justify-center gap-4 p-10 text-center" style={{ minHeight: 340 }}>
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFFFFF]">
-              <AlertCircle size={28} className={app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"} />
+              <AlertCircle size={28} className={app ? "text-[#D97706]" : "text-[#5D900F] dark:text-[#A1F919]"} />
             </div>
             <div>
               <p className="font-bold text-gray-700 dark:text-slate-200">PDF tidak dapat dimuat</p>
@@ -89,7 +89,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
         <motion.a href={directUrl} target="_blank" rel="noopener noreferrer"
           whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
           className={`flex items-center gap-2 px-5 py-2.5 text-sm font-bold shadow-md shrink-0 ${app ? "rounded-full" : "rounded-xl"}`}
-          style={app ? { background: "#D7263D", color: "#FFFFFF" } : { background: "#D7263D", color: "#FFFFFF" }}>
+          style={app ? { background: "#D7263D", color: "#FFFFFF" } : { background: "#D97706", color: "#FFFFFF" }}>
           <Download size={14} /> Unduh PDF
         </motion.a>
       </div>

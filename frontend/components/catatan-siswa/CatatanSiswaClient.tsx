@@ -165,12 +165,12 @@ export function CatatanSiswaClient() {
                   <div className={`flex shrink-0 items-center gap-1.5 ${isAdmin ? "lg:hidden" : ""}`}>
                     <button type="button" onClick={() => handleDownload("pdf")} disabled={!selectedKelasId || downloading !== null} title="Unduh PDF"
                       className="flex h-10.5 w-10.5 items-center justify-center rounded-lg text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                      style={{ background: "#D7263D" }}>
+                      style={{ background: "#D97706" }}>
                       {downloading === "pdf" ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />}
                     </button>
                     <button type="button" onClick={() => handleDownload("excel")} disabled={!selectedKelasId || downloading !== null} title="Unduh Excel"
                       className="flex h-10.5 w-10.5 items-center justify-center rounded-lg text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                      style={{ background: "#D7263D" }}>
+                      style={{ background: "#D97706" }}>
                       {downloading === "excel" ? <Loader2 size={15} className="animate-spin" /> : <FileSpreadsheet size={15} />}
                     </button>
                   </div>
@@ -230,12 +230,12 @@ export function CatatanSiswaClient() {
               <div className="flex gap-2">
                 <button type="button" onClick={() => handleDownload("pdf")} disabled={!selectedKelasId || downloading !== null}
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                  style={{ background: "#D7263D" }}>
+                  style={{ background: "#D97706" }}>
                   {downloading === "pdf" ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} />} PDF
                 </button>
                 <button type="button" onClick={() => handleDownload("excel")} disabled={!selectedKelasId || downloading !== null}
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-black shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                  style={{ background: "#D7263D" }}>
+                  style={{ background: "#D97706" }}>
                   {downloading === "excel" ? <Loader2 size={13} className="animate-spin" /> : <FileSpreadsheet size={13} />} Excel
                 </button>
               </div>
@@ -386,7 +386,7 @@ export function CatatanSiswaClient() {
                               {s.catatanTerakhir ? `${s.catatanTerakhir.judul} · ${formatTgl(s.catatanTerakhir.tanggal)}` : "Belum ada catatan"}
                             </p>
                           </div>
-                          <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#FDECEE", color: "#D7263D" }}>{s.jumlahCatatan}</span>
+                          <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#FFF4E0", color: "#D97706" }}>{s.jumlahCatatan}</span>
                           {s.totalPoin > 0 && <span className="shrink-0 rounded-full bg-[#E3F8EF] px-2 py-0.5 text-[10px] font-bold text-[#059669]">{s.totalPoin}p</span>}
                           <ChevronRight size={16} className="shrink-0 text-slate-300" />
                         </button>

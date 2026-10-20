@@ -9,8 +9,8 @@ const TONE_HEX: Record<Tone, string> = {
   blue: "#0284C7",
   navy: "#D7263D",
   green: "#059669",
-  lime: "#E8562B",
-  red: "#E8562B",
+  lime: "#B45309",
+  red: "#B45309",
   ink: "#D7263D",
 };
 

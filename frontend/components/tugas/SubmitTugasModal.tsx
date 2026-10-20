@@ -56,7 +56,7 @@ function SubmitFileModal({
         className="w-full max-w-md overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-2xl"
         style={{ maxHeight: "92vh" }}
         onClick={(e) => e.stopPropagation()}>
-        <div className="relative px-6 py-5 overflow-hidden" style={{ background: app ? "#FDECEE" : "#D7263D" }}>
+        <div className="relative px-6 py-5 overflow-hidden" style={{ background: app ? "#FDECEE" : "#D97706" }}>
           <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-black/10" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ function SubmitFileModal({
             </button>
             <button type="submit" disabled={saving || !file}
               className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-full text-white" : "rounded-xl text-black"}`}
-              style={{ background: app ? "#D7263D" : "#D7263D" }}>
+              style={{ background: app ? "#D7263D" : "#D97706" }}>
               {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kumpulkan</>}
             </button>
           </div>

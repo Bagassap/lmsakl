@@ -17,7 +17,7 @@ export const PULANG_CFG = {
 };
 
 export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
-  HADIR: "#D7263D",
+  HADIR: "#D97706",
   IZIN:  "#0EA5E9",
   SAKIT: "#0EA5E9",
   ALPA:  "#0F172A",
@@ -28,10 +28,10 @@ export const BRAND_GRADIENT = "#D7263D";
 
 // Urutan warna kartu AKL: merah, sky, lime, hitam (berbeda dari PPLG)
 export const CARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
-export const CARD_ACCENT = ["#D7263D", "#A1F919", "#A1F919", "#A1F919", "#00AAFA", "#000000"];
+export const CARD_ACCENT = ["#D7263D", "#D97706", "#D97706", "#D97706", "#00AAFA", "#000000"];
 
 export const DASHBOARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000"];
-export const DASHBOARD_ACCENT = ["#00AAFA", "#A1F919", "#A1F919", "#D7263D"];
+export const DASHBOARD_ACCENT = ["#00AAFA", "#D97706", "#D97706", "#D7263D"];
 export const DASHBOARD_PASTEL = ["#FDECEE", "#F6FEE8", "#F6FEE8", "#FDECEE"];
 
 export const WALLET_ON_TEXT = ["#FFFFFF", "#000000", "#000000", "#FFFFFF"];
@@ -50,7 +50,7 @@ export const RANGE_MODE_CARDS: { key: "harian" | "mingguan" | "bulanan"; label: 
 ];
 
 export function reportCardFg(gradient: string): string {
-  return gradient === "#D7263D" ? "#0F172A" : "#FFFFFF";
+  return gradient === "#D97706" ? "#0F172A" : "#FFFFFF";
 }
 
 export function todayJakarta(): string {

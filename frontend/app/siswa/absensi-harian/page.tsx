@@ -473,7 +473,7 @@ export default function SiswaAbsensiHarianPage() {
               <p className="text-xs font-semibold text-[#FDECEE]">{formatTgl(today)}</p>
               <p className="mt-1 font-digital text-4xl font-bold tracking-wider tabular-nums text-white">{jam}</p>
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold"
-                style={{ color: data?.sudahAbsen && data?.sudahPulang ? "#D7263D" : data?.sudahAbsen ? "#D7263D" : "#94A3B8" }}>
+                style={{ color: data?.sudahAbsen && data?.sudahPulang ? "#D97706" : data?.sudahAbsen ? "#D7263D" : "#94A3B8" }}>
                 <Clock size={12} />
                 {data?.sudahAbsen && data?.sudahPulang
                   ? "Absensi hari ini lengkap"
@@ -1286,7 +1286,7 @@ function RiwayatTabCard({ icon: Icon, label, active, onClick }: {
     <motion.button type="button" whileTap={{ scale: 0.96 }} onClick={onClick}
       className={`flex flex-col items-center gap-2 rounded-3xl p-4 text-center ${active ? "bg-[#A1F919]" : "bg-white dark:bg-slate-800"}`}>
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white">
-        <Icon size={20} style={{ color: active ? "#D7263D" : "#94A3B8" }} />
+        <Icon size={20} style={{ color: active ? "#D97706" : "#94A3B8" }} />
       </span>
       <p className={`text-[11px] font-bold ${active ? "text-black" : "text-slate-500 dark:text-slate-300"}`}>{label}</p>
     </motion.button>

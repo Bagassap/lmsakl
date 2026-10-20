@@ -48,7 +48,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
         {pdfError ? (
           <div className="flex flex-col items-center justify-center gap-4 p-10 text-center" style={{ minHeight: 340 }}>
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFFFFF]">
-              <AlertCircle size={28} className={app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#A1F919]"} />
+              <AlertCircle size={28} className={app ? "text-[#D97706]" : "text-[#5D900F] dark:text-[#A1F919]"} />
             </div>
             <div>
               <p className="font-bold text-gray-700 dark:text-slate-200">PDF tidak dapat dimuat</p>
@@ -98,10 +98,10 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
       <div className={`shrink-0 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 ${app ? "px-4 py-3" : "px-6 py-4 border-t border-gray-100 dark:border-slate-700/60"}`}>
         <p className={`truncate max-w-xs text-xs ${app ? "text-slate-600" : "text-slate-400"}`}>{soal.fileName}</p>
         <motion.a href={directUrl} target="_blank" rel="noopener noreferrer"
-          whileHover={app ? undefined : { scale: 1.04, boxShadow: "0 8px 24px rgba(215,38,61,0.4)" }}
+          whileHover={app ? undefined : { scale: 1.04, boxShadow: "0 8px 24px rgba(217,119,6,0.4)" }}
           whileTap={{ scale: 0.96 }}
           className={`flex items-center gap-2 px-5 py-2.5 text-sm font-bold shadow-md shrink-0 ${app ? "rounded-full" : "rounded-xl"}`}
-          style={app ? { background: "#D7263D", color: "#FFFFFF" } : { background: "#D7263D", color: "#FFFFFF" }}>
+          style={app ? { background: "#D7263D", color: "#FFFFFF" } : { background: "#D97706", color: "#FFFFFF" }}>
           <Download size={14} /> Unduh PDF
         </motion.a>
       </div>

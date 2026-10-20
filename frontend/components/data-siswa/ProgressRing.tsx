@@ -6,7 +6,7 @@ export function ProgressRing({ percent, size = 32 }: { percent: number; size?: n
   const radius = (size - 4) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (percent / 100) * circumference;
-  const color = percent >= 70 ? "#D7263D" : percent >= 40 ? "#D7263D" : "#D7263D";
+  const color = percent >= 70 ? "#D97706" : percent >= 40 ? "#D97706" : "#D97706";
 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>

@@ -203,7 +203,7 @@ export function JadwalAbsenCard() {
                     </p>
                   </div>
                   <button type="button" onClick={() => handleDelete(o.tanggal)} aria-label="Hapus"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#D7263D]">
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#D97706]">
                     <Trash2 size={14} />
                   </button>
                 </div>

@@ -134,7 +134,7 @@ export function AdminAppHome({ data, onOpenPengumuman }: { data: AdminHomeData; 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <p className="truncate text-[15px] font-bold text-slate-900 dark:text-white">{c.kelas}</p>
-                  <span className="shrink-0 text-sm font-extrabold" style={{ color: "#D7263D" }}>{c.persentase}%</span>
+                  <span className="shrink-0 text-sm font-extrabold" style={{ color: "#D97706" }}>{c.persentase}%</span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
                   <div className="h-full rounded-full" style={{ width: `${c.persentase}%`, background: APP_ACCENT }} />

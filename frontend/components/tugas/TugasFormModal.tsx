@@ -569,7 +569,7 @@ export function TugasFormModal({
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <label className="block text-xs font-bold text-gray-700 dark:text-slate-300">
-                      Daftar Soal <span className="text-[#E8562B]">*</span>
+                      Daftar Soal <span className="text-[#B45309]">*</span>
                       <span className="ml-1.5 font-normal text-gray-500">({soalList.filter((x) => !isKosong(x)).length} terisi / {soalList.length})</span>
                     </label>
                     <button type="button" onClick={addSoal}

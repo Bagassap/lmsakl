@@ -148,7 +148,7 @@ export function FilterBarPassword({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {wali.mustChangePassword ? (
-              <span className="inline-flex items-center gap-1 rounded-lg bg-[#FDECEE] px-2.5 py-1 text-[10px] font-semibold text-[#D7263D]">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF4E0] px-2.5 py-1 text-[10px] font-semibold text-[#D97706]">
                 Belum Ganti
               </span>
             ) : (

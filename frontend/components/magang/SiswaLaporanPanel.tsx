@@ -102,7 +102,7 @@ export function SiswaLaporanPanel() {
       {laporan && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           className="overflow-hidden rounded-3xl shadow-lg"
-          style={{ background: app ? "#FDECEE" : laporan.status === "DITERIMA" ? "#D7263D" : laporan.status === "REVISI" ? "#0F172A" : "#0EA5E9" }}>
+          style={{ background: app ? "#FDECEE" : laporan.status === "DITERIMA" ? "#D97706" : laporan.status === "REVISI" ? "#0F172A" : "#0EA5E9" }}>
           <div className="relative px-6 py-8 text-center" style={{ color: app ? "#1E293B" : laporan.status === "DITERIMA" ? "#0F172A" : "#FFFFFF" }}>
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", damping: 10, delay: 0.1 }}
               className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full shadow-lg"

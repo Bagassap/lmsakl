@@ -144,9 +144,9 @@ export function MateriTugasAdminPage() {
               <button type="button" onClick={() => setCategory("tugas")}
                 className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{
-                  background: "#D7263D", color: "#FFFFFF",
-                  boxShadow: category === "tugas" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "tugas" ? "2px solid #D7263D" : "none",
+                  background: "#D97706", color: "#FFFFFF",
+                  boxShadow: category === "tugas" ? "0 8px 24px rgba(217,119,6,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
+                  outline: category === "tugas" ? "2px solid #D97706" : "none",
                   outlineOffset: "3px",
                 }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
@@ -220,7 +220,7 @@ export function MateriTugasAdminPage() {
                   style={{ color: category === "tugas" ? "#0F172A" : "#94a3b8" }}>
                   {category === "tugas" && (
                     <motion.span layoutId="materiTugasAdminTabPill" className="absolute inset-0 rounded-xl"
-                      style={{ background: "#D7263D" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                      style={{ background: "#D97706" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
                   )}
                   <span className="relative z-10 flex items-center gap-1.5"><Send size={15} /> Tugas</span>
                   {perluReview > 0 && (

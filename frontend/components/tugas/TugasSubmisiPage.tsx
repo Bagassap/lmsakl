@@ -156,7 +156,7 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
               { l: "Diterima", v: cnt("DITERIMA"), c: "#059669", bg: "#E3F8EF" },
               { l: "Menunggu", v: cnt("TERKIRIM"), c: "#0284C7", bg: "#E0F2FE" },
               { l: "Revisi", v: cnt("REVISI"), c: "#D97706", bg: "#FFF4E0" },
-              { l: "Belum", v: belumK.length, c: "#D7263D", bg: "#FDECEE" },
+              { l: "Belum", v: belumK.length, c: "#B45309", bg: "#FFF4E0" },
             ].map((t) => (
               <div key={t.l} className="rounded-2xl px-2 py-2.5 text-center" style={{ background: t.bg }}>
                 <p className="text-lg font-extrabold leading-none" style={{ color: t.c }}>{t.v}</p>
@@ -182,9 +182,9 @@ export function TugasSubmisiPage({ tugasId, role }: { tugasId: string; role: "AD
                 const nama = s.user?.nama || s.nama || "Siswa";
                 return (
                   <div key={s.id} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-[0_2px_10px_-3px_rgba(215,38,61,0.14)] dark:bg-slate-800">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDECEE] text-sm font-bold text-[#D7263D]">{nama[0]?.toUpperCase()}</span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF4E0] text-sm font-bold text-[#B45309]">{nama[0]?.toUpperCase()}</span>
                     <p className="min-w-0 flex-1 truncate text-sm font-bold text-slate-900 dark:text-white">{nama}</p>
-                    <span className="shrink-0 rounded-full bg-[#FDECEE] px-2.5 py-1 text-[10px] font-bold text-[#D7263D]">Belum kumpul</span>
+                    <span className="shrink-0 rounded-full bg-[#FFF4E0] px-2.5 py-1 text-[10px] font-bold text-[#B45309]">Belum kumpul</span>
                   </div>
                 );
               })

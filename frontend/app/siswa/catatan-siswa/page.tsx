@@ -124,7 +124,7 @@ export default function SiswaCatatanSayaPage() {
                     <div className="flex items-start justify-between gap-2">
                       <p className="text-[15px] font-bold text-slate-900 dark:text-white">{c.judul}</p>
                       {c.poin != null && (
-                        <span className="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: "#FDECEE", color: "#D7263D" }}>
+                        <span className="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold" style={{ background: "#FFF4E0", color: "#D97706" }}>
                           {c.poin} poin
                         </span>
                       )}
@@ -152,7 +152,7 @@ export default function SiswaCatatanSayaPage() {
                 <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-white/70">Total Catatan</p>
               </div>
             </div>
-            <div className="flex items-center gap-2.5 rounded-2xl p-4" style={{ background: "#D7263D" }}>
+            <div className="flex items-center gap-2.5 rounded-2xl p-4" style={{ background: "#D97706" }}>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-black text-black bg-black/10">
                 ±
               </span>

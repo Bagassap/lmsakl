@@ -29,7 +29,7 @@ function Row({ href, icon: Icon, label, hint, tone, badge, locked, onClick, exte
         {hint && <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{hint}</p>}
       </div>
       {!!badge && badge > 0 && (
-        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#D7263D] px-1.5 text-[10px] font-bold text-white">
+        <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#D97706] px-1.5 text-[10px] font-bold text-white">
           {badge > 99 ? "99+" : badge}
         </span>
       )}

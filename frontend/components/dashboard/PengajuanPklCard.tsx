@@ -23,7 +23,7 @@ export function PengajuanPklCard({ list }: { list: PengajuanPkl[] }) {
           <p className="text-[15px] font-extrabold text-slate-900 dark:text-white">Pengajuan PKL menunggu guru pembimbing</p>
           <p className="text-xs text-slate-600 dark:text-slate-300">{groups.length} pengajuan dari siswa perlu ditetapkan guru pembimbingnya</p>
         </div>
-        <span className="rounded-full bg-[#D97706] px-2.5 py-1 text-xs font-bold text-white">{groups.length}</span>
+        <span className="rounded-full bg-[#B45309] px-2.5 py-1 text-xs font-bold text-white">{groups.length}</span>
       </div>
 
       <div className="mt-3 space-y-2">

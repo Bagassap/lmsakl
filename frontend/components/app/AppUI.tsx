@@ -152,7 +152,7 @@ export function AppPillButton({
 export function AppEmpty({ icon: Icon, title, desc }: { icon: React.ElementType; title: string; desc?: string }) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl bg-white px-6 py-12 text-center shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]">
-      <span className="flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: "#FDECEE", color: APP_ORANGE }}>
+      <span className="flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: "#E0F2FE", color: APP_ORANGE }}>
         <Icon size={24} />
       </span>
       <p className="text-sm font-bold text-slate-800 dark:text-slate-100">{title}</p>
@@ -233,7 +233,7 @@ function ActionPill({ action, primary = false }: { action: SheetAction; primary?
   const cls = `flex flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-sm font-bold transition active:scale-[0.98] ${primary ? "w-full text-white" : ""}`;
   const style = primary
     ? { background: APP_ACCENT, boxShadow: "0 10px 24px -8px rgba(215,38,61,0.7)" }
-    : { background: "#FDECEE", color: APP_ORANGE };
+    : { background: "#E0F2FE", color: APP_ORANGE };
   const inner = <>{Icon && <Icon size={15} />}{action.label}</>;
   if (action.href) return <a href={action.href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{inner}</a>;
   return <button type="button" onClick={action.onClick} className={cls} style={style}>{inner}</button>;

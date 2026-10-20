@@ -69,8 +69,8 @@ export function AppNotifikasiPage() {
     <div className="space-y-3 pb-4">
       {push.state === "off" && (
         <button type="button" onClick={() => push.enable()} disabled={push.busy}
-          className="flex w-full items-center gap-3 rounded-2xl bg-[#FDECEE] px-3 py-3 text-left">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#D7263D] text-white"><Bell size={18} /></span>
+          className="flex w-full items-center gap-3 rounded-2xl bg-[#FFF4E0] px-3 py-3 text-left">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#D97706] text-white"><Bell size={18} /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-extrabold text-slate-900">Aktifkan notifikasi di perangkat</span>
             <span className="block text-xs text-slate-700">Terima pengingat jam absen, tugas, dan pengumuman walau aplikasi ditutup.</span>
@@ -109,7 +109,7 @@ export function AppNotifikasiPage() {
               <div className="min-w-0 flex-1">
                 <div className="flex items-start gap-2">
                   <p className={`flex-1 text-sm leading-snug ${n.isRead ? "font-semibold text-slate-700 dark:text-slate-300" : "font-extrabold text-slate-900 dark:text-white"}`}>{n.title}</p>
-                  {!n.isRead && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#D7263D]" />}
+                  {!n.isRead && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#D97706]" />}
                 </div>
                 <p className="mt-0.5 line-clamp-2 text-xs text-slate-600 dark:text-slate-400">{n.message}</p>
                 <p className="mt-1 text-[11px] font-semibold text-slate-500">{timeAgo(n.createdAt)}</p>

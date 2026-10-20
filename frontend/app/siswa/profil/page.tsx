@@ -38,7 +38,7 @@ type SiswaProfil = {
 };
 
 const ACCENT_VIOLET = "#D7263D";
-const ACCENT_ORANGE = "#D7263D";
+const ACCENT_ORANGE = "#D97706";
 const PROFILE_CARD_GRADIENT = "#D7263D";
 
 function getNama(s: SiswaProfil): string { return s.nama ?? s.user?.nama ?? "—"; }
@@ -280,7 +280,7 @@ function SectionCard({
   children: React.ReactNode;
   action?: React.ReactNode;
 }) {
-  const fg = gradient === "#D7263D" ? "#0F172A" : "#FFFFFF";
+  const fg = gradient === "#D97706" ? "#0F172A" : "#FFFFFF";
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/50 dark:bg-[#1E293B]">
       <div
@@ -303,7 +303,7 @@ function SectionCard({
 function MiniStat({
   label, value, gradient, icon: Icon,
 }: { label: string; value: string; gradient: string; icon: React.ElementType }) {
-  const fg = gradient === "#D7263D" ? "#0F172A" : "#FFFFFF";
+  const fg = gradient === "#D97706" ? "#0F172A" : "#FFFFFF";
   return (
     <div className="relative overflow-hidden rounded-xl p-3 text-center" style={{ background: gradient, color: fg }}>
       <div className="pointer-events-none absolute -right-3 -top-3 h-12 w-12 rounded-full" style={{ backgroundColor: `${fg}1a` }} />

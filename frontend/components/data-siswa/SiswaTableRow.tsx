@@ -12,7 +12,7 @@ import { Avatar } from "@/components/shared/Avatar";
 import { ProgressRing } from "./ProgressRing";
 
 const REF_PRIMARY = "#D7263D";
-const REF_DANGER = "#D7263D";
+const REF_DANGER = "#D97706";
 
 function DownloadSiswaAction({ siswaId, siswaNama }: { siswaId: string; siswaNama: string }) {
   const toast = useToast();

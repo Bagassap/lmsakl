@@ -26,9 +26,9 @@ function chunkOf4<T>(items: T[]): T[][] {
 
 const ROW_PALETTES = [
   { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#D97706", gradient: "#D97706" },
+  { bar: "#D97706", gradient: "#D97706" },
+  { bar: "#D97706", gradient: "#D97706" },
   { bar: "#0EA5E9", gradient: "#0EA5E9" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
@@ -202,7 +202,7 @@ export function MateriListPage({
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                            <FileText size={13} style={{ color: rp.gradient === "#D7263D" ? "#0F172A" : "#FFFFFF" }} />
+                            <FileText size={13} style={{ color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF" }} />
                           </div>
                           <p className="max-w-[220px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
                         </div>

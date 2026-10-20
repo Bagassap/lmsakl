@@ -126,7 +126,7 @@ export function KelolaTempatModal({ tempatList, onClose, onSaved }: {
                     <button onClick={() => startEdit(t)} aria-label="Ubah" className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#D7263D]">
                       <Pencil size={13} />
                     </button>
-                    <button onClick={() => remove(t)} aria-label="Hapus" className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#D7263D]">
+                    <button onClick={() => remove(t)} aria-label="Hapus" className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#D97706]">
                       <Trash2 size={13} />
                     </button>
                   </div>

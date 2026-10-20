@@ -16,7 +16,7 @@ export type KomentarItem = {
 };
 
 const ROLE_LABEL: Record<string, string> = { ADMIN: "Admin", GURU: "Guru", SISWA: "Siswa" };
-const ROLE_COLOR: Record<string, string> = { ADMIN: "#D7263D", GURU: "#D7263D", SISWA: "#059669" };
+const ROLE_COLOR: Record<string, string> = { ADMIN: "#D7263D", GURU: "#D97706", SISWA: "#059669" };
 
 function jam(iso: string): string {
   return new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(".", ":");
@@ -125,8 +125,8 @@ export function KomentarSection({
                     </p>
                   )}
                   {quote && (
-                    <div className={`mb-1 mt-0.5 rounded-lg border-l-[3px] border-[#D7263D] px-2 py-1 text-[11px] ${mine ? "bg-white/15" : "bg-[#FDECEE] dark:bg-slate-600"}`}>
-                      <p className="font-bold" style={{ color: mine ? "#FBD3D9" : "#D7263D" }}>{quote.author.nama}</p>
+                    <div className={`mb-1 mt-0.5 rounded-lg border-l-[3px] border-[#D97706] px-2 py-1 text-[11px] ${mine ? "bg-white/15" : "bg-[#FDECEE] dark:bg-slate-600"}`}>
+                      <p className="font-bold" style={{ color: mine ? "#FDE68A" : "#D97706" }}>{quote.author.nama}</p>
                       <p className="line-clamp-2 opacity-80">{quote.konten}</p>
                     </div>
                   )}
@@ -150,9 +150,9 @@ export function KomentarSection({
 
       <div className="sticky bottom-[6rem] z-10 mt-3 rounded-3xl border border-slate-100 bg-white p-2 shadow-[0_8px_24px_-8px_rgba(215,38,61,0.3)] dark:border-slate-700 dark:bg-slate-900 lg:bottom-3">
         {replyTo && (
-          <div className="mb-2 flex items-center gap-2 rounded-xl border-l-[3px] border-[#D7263D] bg-[#FDECEE] px-3 py-1.5 text-[11px] dark:bg-slate-800">
+          <div className="mb-2 flex items-center gap-2 rounded-xl border-l-[3px] border-[#D97706] bg-[#FDECEE] px-3 py-1.5 text-[11px] dark:bg-slate-800">
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-[#D7263D]">Membalas {replyTo.author.nama}</p>
+              <p className="font-bold text-[#D97706]">Membalas {replyTo.author.nama}</p>
               <p className="truncate text-slate-500 dark:text-slate-400">{replyTo.konten}</p>
             </div>
             <button type="button" onClick={() => setReplyTo(null)} className="text-slate-400" aria-label="Batal balas"><X size={14} /></button>

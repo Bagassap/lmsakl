@@ -259,7 +259,7 @@ export default function AdminDashboardPage() {
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D7263D" }} />Total
+                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D97706" }} />Total
               </span>
             </div>
           </div>

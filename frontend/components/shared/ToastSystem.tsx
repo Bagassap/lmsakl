@@ -160,8 +160,8 @@ function NotificationCard({ toast, onDismiss }: { toast: ToastItem; onDismiss: (
 function ConfirmDialog({ item, onClose }: { item: ConfirmItem; onClose: (val: boolean) => void }) {
   const isDark = useDarkMode();
   const app = useIsAppMode();
-  const tint = (a: number) => (app ? `rgba(215,38,61,${a})` : `rgba(215,38,61,${a})`);
-  const accent = app ? "#D7263D" : "#D7263D";
+  const tint = (a: number) => (app ? `rgba(215,38,61,${a})` : `rgba(217,119,6,${a})`);
+  const accent = app ? "#D7263D" : "#D97706";
 
   const cardBg     = isDark ? "#1E293B" : "#ffffff";
   const titleColor = isDark ? "#FFFFFF" : "#0F172A";

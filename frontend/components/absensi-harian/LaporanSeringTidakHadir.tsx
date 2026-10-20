@@ -114,7 +114,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
       ) : compact ? (
         <button type="button" onClick={() => setShowModal(true)}
           className="flex w-full items-center gap-3 rounded-2xl bg-[#F6FEE8] p-3 text-left dark:bg-[#A1F919]/15">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-black" style={{ backgroundColor: "#D7263D" }}>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-black" style={{ backgroundColor: "#D97706" }}>
             <TrendingDown size={14} />
           </span>
           <div className="min-w-0 flex-1">
@@ -129,7 +129,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
       <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-black" style={{ background: "#D7263D" }}>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-black" style={{ background: "#D97706" }}>
               <TrendingDown size={18} />
             </span>
             <div>
@@ -209,7 +209,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {[
-              { v: String(totalBermasalah), l: "Bermasalah", bg: "#FDECEE", fg: "#D7263D" },
+              { v: String(totalBermasalah), l: "Bermasalah", bg: "#FFF4E0", fg: "#D97706" },
               { v: `${alpaTertinggi}x`, l: "Alpa terbanyak", bg: "#FFF4E0", fg: "#D97706" },
               { v: `${rataKehadiran}%`, l: "Rata hadir", bg: "#E3F8EF", fg: "#059669" },
             ].map((t) => (

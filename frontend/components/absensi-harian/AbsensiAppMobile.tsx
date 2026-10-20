@@ -145,7 +145,7 @@ export function AbsensiAppMobile<R extends RowLite>({
               >
                 {label}
                 {active && (
-                  <motion.span layoutId="app-absen-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-full" style={{ background: "#D7263D" }} />
+                  <motion.span layoutId="app-absen-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-full" style={{ background: "#D97706" }} />
                 )}
               </button>
             );
@@ -183,7 +183,7 @@ export function AbsensiAppMobile<R extends RowLite>({
                     <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                       <span>{label}</span><span>•</span><span>{i === 0 ? "Terbaru" : "Tercatat"}</span>
                     </div>
-                    <p className="mt-1 flex items-center gap-1 text-[13px] font-extrabold" style={{ color: "#D7263D" }}>
+                    <p className="mt-1 flex items-center gap-1 text-[13px] font-extrabold" style={{ color: "#D97706" }}>
                       <Clock size={12} /> <span className="font-digital text-[12px] tracking-wider">{waktu ?? "—"}</span>
                     </p>
                   </div>

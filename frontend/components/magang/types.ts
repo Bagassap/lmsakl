@@ -36,7 +36,7 @@ export type PenempatanMagang = {
 };
 
 export const STATUS_PENEMPATAN_CFG: Record<StatusPenempatan, { label: string; bg: string; clr: string }> = {
-  MENUNGGU: { label: "Menunggu guru", bg: "#FDECEE", clr: "#E8562B" },
+  MENUNGGU: { label: "Menunggu guru", bg: "#FFF4E0", clr: "#B45309" },
   AKTIF: { label: "Aktif", bg: "#FDECEE", clr: "#D7263D" },
   SELESAI: { label: "Selesai", bg: "#FDECEE", clr: "#D7263D" },
   BATAL: { label: "Batal", bg: "#F2F2F2", clr: "#0F172A" },

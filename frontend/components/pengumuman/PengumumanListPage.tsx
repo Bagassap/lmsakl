@@ -25,8 +25,8 @@ const KATEGORI_GRADIENT: Record<string, string> = {
   Umum:     "#D7263D",
   Akademik: "#0EA5E9",
   Magang:   "#D7263D",
-  Ujian:    "#D7263D",
-  Lainnya:  "#D7263D",
+  Ujian:    "#D97706",
+  Lainnya:  "#D97706",
 };
 
 const MONTH_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -168,7 +168,7 @@ function AccordionCard({
   onPin: () => void;
 }) {
   const gradient = p.isPinned
-    ? "#D7263D"
+    ? "#D97706"
     : (KATEGORI_GRADIENT[p.kategori] ?? KATEGORI_GRADIENT.Lainnya);
   const onLime = false;
 
@@ -616,7 +616,7 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        <span className="rounded-full px-2 py-0.5" style={{ background: "#FDECEE", color: "#D7263D" }}>{p.kategori}</span>
+                        <span className="rounded-full px-2 py-0.5" style={{ background: "#FFF4E0", color: "#D97706" }}>{p.kategori}</span>
                         {p.isPinned && <span className="flex items-center gap-0.5"><Pin size={10} /> Disematkan</span>}
                         {p.prioritas === "MENDESAK" && <span className="font-bold" style={{ color: "#D7263D" }}>Mendesak</span>}
                       </div>

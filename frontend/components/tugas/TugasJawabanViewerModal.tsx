@@ -21,7 +21,7 @@ export function TugasJawabanViewerModal({
 }) {
   const app = useIsAppMode();
   const isPg = tipe === "PILIHAN_GANDA";
-  const warna = isPg ? "#D7263D" : "#0EA5E9";
+  const warna = isPg ? "#D97706" : "#0EA5E9";
   const sorted = [...jawaban].sort((a, b) => (a.soal?.urutan ?? 0) - (b.soal?.urutan ?? 0));
   const benar = sorted.filter((j) => j.soal?.jawabanBenar && j.jawabanPilihan === j.soal.jawabanBenar).length;
   const nilaiAkhir = isPg ? nilaiPilihanGanda({ nilai, jawaban: sorted }) : null;

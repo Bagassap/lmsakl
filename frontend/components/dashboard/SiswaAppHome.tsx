@@ -153,7 +153,7 @@ export function SiswaAppHome() {
               >
                 {label}
                 {active && (
-                  <motion.span layoutId="app-home-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-full" style={{ background: "#D7263D" }} />
+                  <motion.span layoutId="app-home-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-full" style={{ background: "#D97706" }} />
                 )}
               </button>
             );
@@ -184,7 +184,7 @@ export function SiswaAppHome() {
                             <span className="truncate">{m.mapel}</span>
                           </span>
                           <span className="flex shrink-0 items-center gap-1.5">
-                            <MetaIcon color="#D7263D"><Clock size={11} /></MetaIcon>
+                            <MetaIcon color="#D97706"><Clock size={11} /></MetaIcon>
                             {formatTgl(m.createdAt)}
                           </span>
                         </div>
@@ -227,7 +227,7 @@ export function SiswaAppHome() {
                             </span>
                           ) : (
                             <span className="flex shrink-0 items-center gap-1.5" style={{ color: aktif ? undefined : "#94a3b8" }}>
-                              <MetaIcon color="#D7263D"><Clock size={11} /></MetaIcon>
+                              <MetaIcon color="#D97706"><Clock size={11} /></MetaIcon>
                               {relDeadline(t.deadline)}
                             </span>
                           )}

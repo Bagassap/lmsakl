@@ -30,7 +30,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const ACT = "#D7263D";
   const ON = ACT;
   const OFF = "#94a3b8";
-  const ORANGE = "#D7263D";
+  const ORANGE = "#D97706";
 
   const dashboardItem = items.find((i) => i.key === "dashboard");
   const side = SIDE_KEYS
@@ -75,7 +75,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
                 }`}>
                 <t.Icon size={20} />
                 {t.active && <span className="truncate text-[12px] font-bold">{t.label}</span>}
-                {t.dot && !t.active && <span className="absolute right-[28%] top-2.5 h-2 w-2 rounded-full bg-[#D7263D]" />}
+                {t.dot && !t.active && <span className="absolute right-[28%] top-2.5 h-2 w-2 rounded-full bg-[#D97706]" />}
               </Link>
             ))}
           </>
@@ -136,7 +136,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
         >
           <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${appMode && moreActive ? "bg-[#FDECEE]" : ""}`}><LayoutGrid size={20} style={{ color: moreActive ? ON : OFF }} /></span>
           {pendingResetCount > 0 && (
-            <span className={`absolute right-[30%] top-1.5 h-2 w-2 rounded-full ${appMode ? "bg-[#D7263D]" : "bg-[#A1F919]"}`} />
+            <span className={`absolute right-[30%] top-1.5 h-2 w-2 rounded-full ${appMode ? "bg-[#D97706]" : "bg-[#A1F919]"}`} />
           )}
           <span className={`text-[10px] font-semibold ${moreActive ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
             Lainnya

@@ -172,7 +172,7 @@ export function ResetPasswordModal({
                 <motion.button type="button" onClick={onClose}
                   whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                   className="flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-black shadow-md"
-                  style={{ backgroundColor: "#D7263D" }}>
+                  style={{ backgroundColor: "#D97706" }}>
                   Selesai
                 </motion.button>
               </div>
@@ -289,7 +289,7 @@ export function ResetPasswordModal({
             <motion.button type="button" onClick={handleReset} disabled={saving}
               whileHover={{ scale: 1.03, boxShadow: "0 8px 24px #D7263D55" }} whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-black shadow-md transition-opacity disabled:opacity-60"
-              style={{ backgroundColor: "#D7263D" }}>
+              style={{ backgroundColor: "#D97706" }}>
               {saving
                 ? <><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />Mereset…</>
                 : <><KeyRound size={14} />Reset Password</>}
@@ -304,7 +304,7 @@ export function ResetPasswordModal({
     )}
 
     <AnimatePresence>
-      <MobileDetailModal onClose={onClose} accent={app ? "#FDECEE" : "#D7263D"} className="lg:hidden">
+      <MobileDetailModal onClose={onClose} accent={app ? "#FDECEE" : "#D97706"} className="lg:hidden">
         {successPassword ? (
           <>
             <div className="relative px-6 pb-6 pt-10 text-center">
@@ -353,7 +353,7 @@ export function ResetPasswordModal({
                 </div>
 
                 <button type="button" onClick={onClose}
-                  className="w-full rounded-xl py-3 text-sm font-bold text-black shadow-sm" style={{ backgroundColor: "#D7263D" }}>
+                  className="w-full rounded-xl py-3 text-sm font-bold text-black shadow-sm" style={{ backgroundColor: "#D97706" }}>
                   Selesai
                 </button>
               </div>
@@ -463,7 +463,7 @@ export function ResetPasswordModal({
                   </button>
                   <button type="button" onClick={handleReset} disabled={saving}
                     className="flex flex-1 items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-black shadow-sm disabled:opacity-60"
-                    style={{ backgroundColor: "#D7263D" }}>
+                    style={{ backgroundColor: "#D97706" }}>
                     {saving
                       ? <><span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/30 border-t-white" />Mereset…</>
                       : <><KeyRound size={14} />Reset Password</>}

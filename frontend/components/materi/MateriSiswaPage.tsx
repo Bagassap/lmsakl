@@ -22,8 +22,8 @@ function formatDate(iso: string): string {
 const ROW_PALETTES = [
   { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
   { bar: "#0EA5E9", gradient: "#0EA5E9", tint: "#FDECEE" },
-  { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
-  { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
+  { bar: "#D97706", gradient: "#D97706", tint: "#FDECEE" },
+  { bar: "#D97706", gradient: "#D97706", tint: "#FDECEE" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -125,7 +125,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
                 return (
                   <div key={m.id} className="flex items-center gap-2.5 px-4 py-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                      <FileText size={14} style={{ color: rp.gradient === "#D7263D" ? "#0F172A" : "#FFFFFF" }} />
+                      <FileText size={14} style={{ color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF" }} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
@@ -171,7 +171,7 @@ export function MateriSiswaPage({ embedded = false, search, onSearchChange }: { 
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-2.5">
                           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
-                            <FileText size={13} style={{ color: rp.gradient === "#D7263D" ? "#0F172A" : "#FFFFFF" }} />
+                            <FileText size={13} style={{ color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF" }} />
                           </div>
                           <p className="max-w-[220px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
                         </div>
