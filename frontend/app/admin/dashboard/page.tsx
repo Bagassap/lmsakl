@@ -19,6 +19,7 @@ import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 import { AdminAppHome } from "@/components/dashboard/AdminAppHome";
+import { PengajuanPklCard, type PengajuanPkl } from "@/components/dashboard/PengajuanPklCard";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
 const P = "#D7263D";   
@@ -43,6 +44,7 @@ interface DashboardData {
   weeklyAbsensi: WeeklyItem[];
   pengumuman: Pengumuman[];
   kehadiranPerKelas: KehadiranKelas[];
+  pengajuanPkl?: PengajuanPkl[];
 }
 
 
@@ -214,6 +216,8 @@ export default function AdminDashboardPage() {
     <div className="hidden space-y-5 lg:block">
 
       <GreetingHero nama={user.nama} role={user.role} />
+
+      <PengajuanPklCard list={data.pengajuanPkl ?? []} />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
         <StatsCard icon={Users}         label="Total Siswa"  value={data.totalSiswa}           sub="Siswa aktif terdaftar" index={0} delay={0.05} />
