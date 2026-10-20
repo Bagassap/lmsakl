@@ -49,7 +49,6 @@ function parseJsonArray<T>(raw: string | undefined, label: string): T[] {
 const NEEDS_SOAL = new Set(['PILIHAN_GANDA', 'ESSAY']);
 const LOCKDOWN_TIPE = new Set(['PILIHAN_GANDA', 'ESSAY', 'SPREADSHEET']);
 const DURASI_OPSIONAL_TIPE = new Set(['SPREADSHEET']);
-const MAKSIMAL_PERCOBAAN = 2;
 
 function parseDurasiMenit(tipe: string, raw: string | undefined): number | null {
   if (!NEEDS_SOAL.has(tipe) && !DURASI_OPSIONAL_TIPE.has(tipe)) return null;
@@ -423,13 +422,10 @@ export class TugasService {
       ? { fileUrl: null, fileName: null, submittedSpreadsheet: null }
       : { fileUrl, fileName, submittedSpreadsheet: null };
 
-    // Pengumpulan otomatis diterima (mengikuti LMS PPLG); tugas lembar pengerjaan AKL tetap TERKIRIM
-    // sampai guru menyimpan nilai, agar batas percobaan (+1 / reset) tetap berlaku.
-    const statusBaru = LOCKDOWN_TIPE.has(tugas.tipe) ? 'TERKIRIM' : 'DITERIMA';
     const submisi = await this.prisma.tugasSubmisi.upsert({
       where: { tugasId_siswaId: { tugasId: dto.tugasId, siswaId: siswa.id } },
-      create: { tugasId: dto.tugasId, siswaId: siswa.id, catatan: dto.catatan, status: statusBaru, ...data },
-      update: { catatan: dto.catatan, status: statusBaru, pesanRevisi: null, updatedAt: new Date(), ...data },
+      create: { tugasId: dto.tugasId, siswaId: siswa.id, catatan: dto.catatan, status: 'DITERIMA', ...data },
+      update: { catatan: dto.catatan, status: 'DITERIMA', pesanRevisi: null, updatedAt: new Date(), ...data },
     });
 
     if (isSoalBased) {
@@ -517,38 +513,24 @@ export class TugasService {
     const existing = await this.prisma.tugasSubmisi.findUnique({
       where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
     });
-    if (existing?.status === 'DITERIMA') {
-      throw new ForbiddenException('Tugas ini sudah diterima, tidak bisa dikerjakan lagi');
-    }
-    const percobaanKe = (existing?.jumlahPercobaan ?? 0) + 1;
-    const maksimalEfektif = MAKSIMAL_PERCOBAAN + (existing?.bonusPercobaan ?? 0);
-    if (existing?.terkunci || percobaanKe > maksimalEfektif) {
-      throw new ForbiddenException(`Percobaan Anda untuk tugas ini sudah habis (maksimal ${maksimalEfektif}x). Hubungi guru untuk mengulang.`);
+    // Sekali kerja seperti LMS PPLG: tugas yang sudah dikumpulkan tidak bisa dikerjakan lagi.
+    if (existing?.status === 'DITERIMA' && !existing.waktuMulai) {
+      throw new ForbiddenException('Tugas ini sudah dikumpulkan, tidak bisa dikerjakan lagi');
     }
 
+    // Lembar yang sudah dibuka tapi belum dikumpulkan (mis. HP mati) dilanjutkan dengan timer yang sama.
     const now = new Date();
-    const deadlineWaktu = tugas.durasiMenit ? new Date(now.getTime() + tugas.durasiMenit * 60_000) : null;
+    const lanjut = !!existing?.waktuMulai;
+    const waktuMulai = lanjut ? existing!.waktuMulai! : now;
+    const deadlineWaktu = lanjut
+      ? existing!.deadlineWaktu
+      : tugas.durasiMenit ? new Date(now.getTime() + tugas.durasiMenit * 60_000) : null;
 
     const submisi = await this.prisma.tugasSubmisi.upsert({
       where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
-      create: {
-        tugasId,
-        siswaId: siswa.id,
-        jumlahPercobaan: 1,
-        waktuMulai: now,
-        deadlineWaktu,
-      },
-      update: {
-        jumlahPercobaan: percobaanKe,
-        waktuMulai: now,
-        deadlineWaktu,
-        dipaksaKeluar: false,
-        status: 'TERKIRIM',
-        pesanRevisi: null,
-        submittedSpreadsheet: null,
-      },
+      create: { tugasId, siswaId: siswa.id, waktuMulai, deadlineWaktu },
+      update: { waktuMulai, deadlineWaktu, dipaksaKeluar: false, status: 'TERKIRIM', pesanRevisi: null },
     });
-    await this.prisma.tugasJawaban.deleteMany({ where: { submisiId: submisi.id } });
 
     let starterSpreadsheet = tugas.starterSpreadsheet;
     if (tugas.tipe === 'SPREADSHEET') {
@@ -561,8 +543,6 @@ export class TugasService {
 
     return {
       submisiId: submisi.id,
-      percobaanKe,
-      maksimalPercobaan: maksimalEfektif,
       waktuMulai: submisi.waktuMulai,
       deadlineWaktu: submisi.deadlineWaktu,
       tugas: {
@@ -587,24 +567,19 @@ export class TugasService {
       where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
     });
     if (!submisi || !submisi.waktuMulai) {
-      throw new BadRequestException('Anda belum memulai percobaan untuk tugas ini');
-    }
-    if (submisi.terkunci) {
-      throw new ForbiddenException('Percobaan Anda untuk tugas ini sudah habis');
+      throw new BadRequestException('Anda belum membuka lembar pengerjaan tugas ini');
     }
 
     const isSpreadsheet = tugas.tipe === 'SPREADSHEET';
     const isSoalBased = NEEDS_SOAL.has(tugas.tipe);
-    const terkunciBaru = submisi.jumlahPercobaan >= MAKSIMAL_PERCOBAAN + submisi.bonusPercobaan;
 
     const updated = await this.prisma.tugasSubmisi.update({
       where: { id: submisi.id },
       data: {
         ...(isSpreadsheet ? { submittedSpreadsheet: dto.submittedSpreadsheet ?? '' } : {}),
         catatan: dto.catatan,
-        status: 'TERKIRIM',
+        status: 'DITERIMA',
         dipaksaKeluar: !!dto.dipaksa,
-        terkunci: terkunciBaru,
         waktuMulai: null,
         deadlineWaktu: null,
       },
@@ -627,26 +602,6 @@ export class TugasService {
     return this.prisma.tugasSubmisi.findUnique({
       where: { id: updated.id },
       include: { tugas: { select: { id: true, judul: true } }, jawaban: { include: { soal: true } } },
-    });
-  }
-
-  async resetPercobaan(id: string, actor: Actor) {
-    const submisi = await this.prisma.tugasSubmisi.findUnique({ where: { id }, include: { tugas: true } });
-    if (!submisi) throw new NotFoundException('Submisi tidak ditemukan');
-    this.assertOwnerOrAdmin(actor, submisi.tugas.createdById);
-    return this.prisma.tugasSubmisi.update({
-      where: { id },
-      data: { jumlahPercobaan: 0, bonusPercobaan: 0, terkunci: false, dipaksaKeluar: false, waktuMulai: null, deadlineWaktu: null },
-    });
-  }
-
-  async tambahPercobaan(id: string, actor: Actor) {
-    const submisi = await this.prisma.tugasSubmisi.findUnique({ where: { id }, include: { tugas: true } });
-    if (!submisi) throw new NotFoundException('Submisi tidak ditemukan');
-    this.assertOwnerOrAdmin(actor, submisi.tugas.createdById);
-    return this.prisma.tugasSubmisi.update({
-      where: { id },
-      data: { bonusPercobaan: { increment: 1 }, terkunci: false },
     });
   }
 

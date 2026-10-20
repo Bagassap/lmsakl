@@ -457,7 +457,7 @@ export function TugasFormModal({
                   <div className="mb-2 flex items-start gap-2">
                     <ShieldAlert size={14} className="mt-0.5 shrink-0 text-[#5D900F] dark:text-[#A1F919]" />
                     <p className="text-[11px] leading-relaxed text-[#48700B] dark:text-[#A1F919]">
-                      Tugas jenis ini dikerjakan siswa di <strong>lembar pengerjaan terkunci</strong> (halaman penuh, anti salin-tempel, siswa otomatis keluar &amp; jawaban tersimpan bila meninggalkan halaman) — maksimal 2 percobaan.
+                      Tugas jenis ini dikerjakan siswa di <strong>lembar pengerjaan terkunci</strong> (halaman penuh, anti salin-tempel, siswa otomatis keluar &amp; jawaban tersimpan bila meninggalkan halaman). Siswa mengerjakan satu kali.
                     </p>
                   </div>
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-slate-300">

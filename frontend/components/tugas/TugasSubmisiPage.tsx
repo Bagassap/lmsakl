@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, X, CalendarClock, CheckCircle, Download, ListChecks, PenLine, Sheet, UserX, ChevronRight, LogOut, PlusCircle, RotateCcw } from "lucide-react";
+import { ArrowLeft, X, CalendarClock, CheckCircle, Download, ListChecks, PenLine, Sheet, UserX, ChevronRight, LogOut } from "lucide-react";
 import type { TugasItem, TugasSubmisiItem } from "./types";
-import { formatTgl, formatTglJam, statusInfo, tipeLabel, LOCKDOWN_TIPE, maksimalPercobaanEfektif } from "./types";
+import { formatTgl, formatTglJam, statusInfo, tipeLabel } from "./types";
 import { TugasSpreadsheetViewerModal } from "./TugasSpreadsheetViewerModal";
 import { TugasJawabanViewerModal } from "./TugasJawabanViewerModal";
 import { TugasFileViewerModal } from "./TugasFileViewerModal";
@@ -19,8 +19,8 @@ const SEMUA = "__semua__";
 
 /**
  * Submisi Tugas, mengikuti LMS PPLG: halaman sendiri di aplikasi mobile, modal besar di web desktop (prop onClose); tiap kelas punya tab sendiri
- * supaya satu tugas untuk beberapa kelas tidak tercampur. Versi AKL tetap memuat penampil Spreadsheet
- * dan kontrol batas percobaan (+1 percobaan / reset) untuk tugas yang dikerjakan di LMS.
+ * supaya satu tugas untuk beberapa kelas tidak tercampur. Versi AKL memuat penampil Spreadsheet
+ * dan penanda siswa yang dipaksa keluar dari lembar pengerjaan.
  */
 export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; role: "ADMIN" | "GURU"; onClose?: () => void }) {
   const asModal = !!onClose;
@@ -76,7 +76,6 @@ export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; 
 
   const isSpreadsheet = tugas?.tipe === "SPREADSHEET";
   const isSoal = tugas?.tipe === "PILIHAN_GANDA" || tugas?.tipe === "ESSAY";
-  const isLockdown = !!tugas && LOCKDOWN_TIPE.has(tugas.tipe);
 
   async function simpanNilai(id: string, nilai: number) {
     const res = await fetch(`/api/tugas/submisi/${id}/nilai`, {
@@ -86,18 +85,6 @@ export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; 
     });
     if (res.ok) { toast.success("Nilai disimpan!", `Nilai ${nilai} tersimpan, tugas otomatis ditandai selesai.`); load(); }
     else toast.error("Gagal menyimpan nilai");
-  }
-  async function resetPercobaan(submisiId: string) {
-    if (!await toast.confirm("Reset percobaan siswa ini?", "Jatah percobaan akan kembali menjadi 0 dan siswa bisa mengerjakan dari awal lagi.")) return;
-    const res = await fetch(`/api/tugas/submisi/${submisiId}/reset-percobaan`, { method: "PUT" });
-    if (res.ok) { toast.success("Percobaan direset", ""); load(); }
-    else toast.error("Gagal mereset percobaan");
-  }
-  async function tambahPercobaan(submisiId: string) {
-    if (!await toast.confirm("Tambah 1x percobaan?", "Siswa akan dapat 1 kesempatan lagi mengerjakan, tanpa menghapus riwayat percobaan sebelumnya. Cocok untuk kasus HP mati/keluar tanpa sengaja.")) return;
-    const res = await fetch(`/api/tugas/submisi/${submisiId}/tambah-percobaan`, { method: "PUT" });
-    if (res.ok) { toast.success("1x percobaan ditambahkan", ""); load(); }
-    else toast.error("Gagal menambah percobaan");
   }
 
   const namaOf = (s: SubmisiRow) => s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
@@ -168,7 +155,6 @@ export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; 
               const nama = namaOf(s);
               const open = () => (isSpreadsheet ? setSheetT(s) : isSoal ? setJawabanT(s) : setFileT(s));
               const Icon = isSpreadsheet ? Sheet : isSoal ? (tugas.tipe === "PILIHAN_GANDA" ? ListChecks : PenLine) : Download;
-              const adaPercobaan = isLockdown && !!s.jumlahPercobaan;
               return (
                 <div key={s.id} className="rounded-2xl bg-white shadow-[0_2px_10px_-3px_rgba(215,38,61,0.14)] dark:bg-slate-800">
                   <button type="button" onClick={open}
@@ -182,28 +168,11 @@ export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; 
                     <span className="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ background: sc.bg, color: sc.color }}>{sc.label}</span>
                     <ChevronRight size={16} className="shrink-0 text-slate-300" />
                   </button>
-                  {(adaPercobaan || s.dipaksaKeluar) && (
+                  {s.dipaksaKeluar && (
                     <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 px-3 py-2 dark:border-slate-700">
-                      {adaPercobaan && (
-                        <span className={`rounded-lg px-2 py-1 text-[10px] font-bold ${s.terkunci ? "bg-[#FFF4E0] text-[#D97706]" : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300"}`}>
-                          Percobaan {s.jumlahPercobaan}/{maksimalPercobaanEfektif(s)}
-                        </span>
-                      )}
                       {s.dipaksaKeluar && (
                         <span className="flex items-center gap-1 rounded-lg bg-[#FDECEE] px-2 py-1 text-[10px] font-bold text-[#A61B2E]">
                           <LogOut size={10} /> Dipaksa keluar
-                        </span>
-                      )}
-                      {adaPercobaan && (
-                        <span className="ml-auto flex gap-1.5">
-                          <button type="button" onClick={() => tambahPercobaan(s.id)} title="Tambah 1x percobaan tanpa reset riwayat"
-                            className="flex items-center gap-1 rounded-lg bg-[#E0F2FE] px-2.5 py-1 text-[10px] font-bold text-[#0284C7]">
-                            <PlusCircle size={11} /> +1 Percobaan
-                          </button>
-                          <button type="button" onClick={() => resetPercobaan(s.id)} title="Reset jatah percobaan siswa"
-                            className="flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                            <RotateCcw size={11} /> Reset
-                          </button>
                         </span>
                       )}
                     </div>

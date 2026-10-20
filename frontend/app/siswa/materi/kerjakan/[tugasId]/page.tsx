@@ -9,7 +9,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
-import { LOCKDOWN_TIPE, MAKSIMAL_PERCOBAAN, maksimalPercobaanEfektif } from "@/components/tugas/types";
+import { LOCKDOWN_TIPE } from "@/components/tugas/types";
 import type { TugasItem, TugasSoalItem } from "@/components/tugas/types";
 import type { UniverSpreadsheetHandle } from "@/components/tugas/UniverSpreadsheet";
 
@@ -22,7 +22,7 @@ const UniverSpreadsheet = dynamic(() => import("@/components/tugas/UniverSpreads
   ),
 });
 
-type Phase = "loading" | "error" | "intro" | "locked" | "diterima" | "active" | "submitted";
+type Phase = "loading" | "error" | "intro" | "diterima" | "active" | "submitted";
 
 type JawabanState = Record<string, string>;
 
@@ -47,8 +47,6 @@ export default function KerjakanTugasPage() {
 
   const [phase, setPhase] = useState<Phase>("loading");
   const [tugas, setTugas] = useState<TugasItem | null>(null);
-  const [percobaanKe, setPercobaanKe] = useState(0);
-  const [maksPercobaan, setMaksPercobaan] = useState(MAKSIMAL_PERCOBAAN);
   const [errorMsg, setErrorMsg] = useState("");
   const [starting, setStarting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -88,24 +86,17 @@ export default function KerjakanTugasPage() {
       }
       setTugas(t);
       const mySubmisi = t.submisi?.[0];
-      setMaksPercobaan(maksimalPercobaanEfektif(mySubmisi));
 
       if (mySubmisi?.status === "DITERIMA") {
         setPhase("diterima");
         return;
       }
       if (mySubmisi?.waktuMulai) {
-        setPercobaanKe(mySubmisi.jumlahPercobaan ?? 1);
         setJawaban({});
         setDeadlineTs(mySubmisi.deadlineWaktu ? new Date(mySubmisi.deadlineWaktu).getTime() : null);
         setPhase("active");
         return;
       }
-      if (mySubmisi?.terkunci) {
-        setPhase("locked");
-        return;
-      }
-      setPercobaanKe((mySubmisi?.jumlahPercobaan ?? 0) + 1);
       setPhase("intro");
     } catch {
       setErrorMsg("Server tidak dapat dijangkau");
@@ -210,8 +201,6 @@ export default function KerjakanTugasPage() {
         return;
       }
       firedRef.current = false;
-      setPercobaanKe(d.percobaanKe);
-      setMaksPercobaan(d.maksimalPercobaan ?? MAKSIMAL_PERCOBAAN);
       setDeadlineTs(d.deadlineWaktu ? new Date(d.deadlineWaktu).getTime() : null);
       setJawaban({});
       setCatatan("");
@@ -302,22 +291,6 @@ export default function KerjakanTugasPage() {
     );
   }
 
-  if (phase === "locked") {
-    return (
-      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-4 bg-white p-6 text-center dark:bg-slate-900">
-        <Lock size={40} className="text-slate-300" />
-        <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-          Percobaan kamu untuk tugas ini sudah habis (maksimal {maksPercobaan}x).
-        </p>
-        <p className="text-xs text-slate-400">Hubungi guru mapel jika butuh kesempatan ulang.</p>
-        <button onClick={() => router.replace("/siswa/materi?tab=tugas")}
-          className="rounded-xl px-5 py-2.5 text-sm font-bold text-white bg-primary">
-          Kembali ke Materi
-        </button>
-      </div>
-    );
-  }
-
   if (!tugas) return null;
 
   const isSpreadsheet = tugas.tipe === "SPREADSHEET";
@@ -345,9 +318,6 @@ export default function KerjakanTugasPage() {
           </p>
         )}
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-            Percobaan ke-{percobaanKe} dari {maksPercobaan}
-          </span>
           {tugas.durasiMenit ? (
             <span className="flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               <Timer size={11} /> {tugas.durasiMenit} menit
@@ -357,7 +327,7 @@ export default function KerjakanTugasPage() {
         <div className="max-w-md rounded-xl border border-blue-200 bg-blue-50/60 p-4 text-left text-[11px] leading-relaxed text-blue-700 dark:border-blue-900/40 dark:bg-blue-900/10 dark:text-blue-400">
           Lembar pengerjaan ini <strong>terkunci</strong>: tidak bisa salin-tempel, dan jika kamu meninggalkan halaman ini
           (pindah tab, menutup jendela, atau menekan tombol kembali) kamu akan <strong>otomatis logout</strong> dan jawaban
-          yang sudah terisi <strong>langsung tersimpan</strong> sebagai jawaban akhir. Kesempatan mengerjakan hanya {maksPercobaan}x.
+          yang sudah terisi <strong>langsung tersimpan</strong> sebagai jawaban akhir. Tugas ini hanya bisa dikerjakan satu kali.
         </div>
         <div className="flex gap-3">
           <button onClick={() => router.replace("/siswa/materi?tab=tugas")}
@@ -386,7 +356,7 @@ export default function KerjakanTugasPage() {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-extrabold">{tugas.judul}</p>
           <p className="flex items-center gap-1.5 text-[11px]" style={{ opacity: 0.75 }}>
-            <Lock size={10} /> Mode terkunci · Percobaan {percobaanKe}/{maksPercobaan}
+            <Lock size={10} /> Mode terkunci
           </p>
         </div>
         {sisaMs != null && (
@@ -411,7 +381,7 @@ export default function KerjakanTugasPage() {
 
         {isSpreadsheet && (
           <div ref={spreadsheetWrapRef} className="mx-auto h-[70vh] max-w-6xl" style={{ userSelect: "text" }}>
-            <UniverSpreadsheet key={`attempt-${percobaanKe}`} ref={spreadsheetRef} initialSnapshot={tugas.starterSpreadsheet} />
+            <UniverSpreadsheet key={tugas.id} ref={spreadsheetRef} initialSnapshot={tugas.starterSpreadsheet} />
           </div>
         )}
 

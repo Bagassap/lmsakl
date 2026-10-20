@@ -91,20 +91,6 @@ export class TugasController {
     return this.service.updateNilaiSubmisi(id, dto.nilai, { id: req.user.id, role: req.user.role });
   }
 
-  @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.GURU)
-  @Put('submisi/:id/reset-percobaan')
-  resetPercobaan(@Param('id') id: string, @Request() req: any) {
-    return this.service.resetPercobaan(id, { id: req.user.id, role: req.user.role });
-  }
-
-  @UseGuards(RolesGuard)
-  @Roles(Role.ADMIN, Role.GURU)
-  @Put('submisi/:id/tambah-percobaan')
-  tambahPercobaan(@Param('id') id: string, @Request() req: any) {
-    return this.service.tambahPercobaan(id, { id: req.user.id, role: req.user.role });
-  }
-
   @Get('submisi/:id/export-spreadsheet')
   async exportSpreadsheetSubmisi(@Param('id') id: string, @Request() req: any, @Res() res: Response) {
     const { snapshotJson, filename } = await this.service.exportSpreadsheetSubmisi(id, { id: req.user.id, role: req.user.role });
