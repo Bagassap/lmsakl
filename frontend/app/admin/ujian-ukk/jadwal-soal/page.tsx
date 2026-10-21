@@ -1,5 +1,6 @@
 "use client";
 
+import { TimeInput24 } from "@/components/shared/TimeInput24";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -217,15 +218,13 @@ function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClo
                     <label className="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2 flex items-center gap-1.5">
                       <Clock size={11}/> Jam Mulai
                     </label>
-                    <input type="time" value={form.jamMulai} onChange={(e) => set("jamMulai", e.target.value)}
-                      className={INPUT_CLS}/>
+                    <TimeInput24 value={form.jamMulai} onChange={(v) => set("jamMulai", v)} className={INPUT_CLS} />
                   </div>
                   <div>
                     <label className="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2 flex items-center gap-1.5">
                       <Clock size={11}/> Jam Selesai
                     </label>
-                    <input type="time" value={form.jamSelesai} onChange={(e) => set("jamSelesai", e.target.value)}
-                      className={INPUT_CLS}/>
+                    <TimeInput24 value={form.jamSelesai} onChange={(v) => set("jamSelesai", v)} className={INPUT_CLS} />
                   </div>
                 </div>
 
@@ -1199,13 +1198,13 @@ export default function AdminJadwalSoalPage() {
                           style={{backgroundColor: sc.bg, color: sc.text}}>
                           ✓ Terkumpul
                         </span>
-                        <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `http://localhost:3001${s.fileUrl}`}
+                        <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`}
                           target="_blank" rel="noopener noreferrer"
                           className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0 bg-[#FDECEE] dark:bg-[#D7263D]/30 text-[#D7263D] dark:text-[#F5A3AE]">
                           <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0">
                             <path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/>
                           </svg>
-                          GDrive
+                          {s.fileUrl.startsWith("http") ? "GDrive" : "Unduh"}
                         </a>
                         </div>
                       </div>
