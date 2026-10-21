@@ -6,19 +6,18 @@ import { motion } from "framer-motion";
 import {
   NotebookPen, Search, X, Loader2, Pencil, Trash2, Plus,
   User as UserIcon, Calendar, School, ChevronDown, ChevronLeft, ChevronRight, Filter,
-  AlertTriangle, FileText, FileSpreadsheet, Download,
+  FileSpreadsheet, FileText, Download, AlertTriangle,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
 import { PageSizeToggle, paginate } from "@/components/shared/PageSizeToggle";
 import { Avatar } from "@/components/shared/Avatar";
 import { avatarColorFor } from "@/components/data-siswa/shared";
-import { useSheetHeader } from "@/components/app/AppUI";
-import { useIsAppMode } from "@/lib/pwaInstall";
-import { iconSoft } from "@/lib/iconPalette";
 import {
   downloadCatatanPdfKelas, downloadCatatanPdfSiswa, downloadCatatanExcelKelas, downloadCatatanExcelSiswa,
 } from "./downloadCatatanPdf";
+import { useSheetHeader } from "@/components/app/AppUI";
+import { useIsAppMode } from "@/lib/pwaInstall";
 
 const GRID_COLS = "28px 40px 1.9fr 1.6fr 90px 110px 120px";
 
@@ -98,21 +97,6 @@ export function CatatanSiswaClient() {
     if (!selectedKelasId && kelasOptions.length > 0) setSelectedKelasId(kelasOptions[0].id);
   }, [kelasOptions, selectedKelasId]);
 
-
-  const inKelas = list.filter((s) => s.kelas?.id === selectedKelasId);
-  const displayed = inKelas.filter((s) =>
-    (s.nama ?? "").toLowerCase().includes(search.trim().toLowerCase()) || s.nis.includes(search.trim())
-  );
-
-  useEffect(() => { setPage(0); }, [selectedKelasId, search]);
-
-  const { pageItems, pageCount, start, end } = paginate(displayed, page, pageSize);
-
-  const kelasTercatat = inKelas.filter((s) => s.jumlahCatatan > 0).length;
-  const kelasTotalPoin = inKelas.reduce((sum, s) => sum + s.totalPoin, 0);
-  const kelasTotalCatatan = inKelas.reduce((sum, s) => sum + s.jumlahCatatan, 0);
-  const selectedKelas = kelasOptions.find((k) => k.id === selectedKelasId);
-
   async function handleDownload(kind: "pdf" | "excel") {
     if (!selectedKelasId || !selectedKelas) return;
     setDownloading(kind);
@@ -123,13 +107,24 @@ export function CatatanSiswaClient() {
     setDownloading(null);
   }
 
+  const inKelas = list.filter((s) => s.kelas?.id === selectedKelasId);
+  const displayed = inKelas.filter((s) =>
+    (s.nama ?? "").toLowerCase().includes(search.trim().toLowerCase()) || s.nis.includes(search.trim())
+  );
+
+  useEffect(() => { setPage(0); }, [selectedKelasId, search]);
+
+  const { pageItems, pageCount, start, end } = paginate(displayed, page, pageSize);
+
+  const selectedKelas = kelasOptions.find((k) => k.id === selectedKelasId);
+
   return (
     <div className={isNative ? "" : "space-y-5"}>
       <DataSiswaHeader title="Catatan Siswa" eyebrow="Catatan Siswa" />
 
       <div className={isNative ? "mt-0 lg:mt-5" : ""}>
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
-        <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+      <div className="grid grid-cols-1 items-start gap-4">
+        <div className={`flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800 ${isNative ? "lg:hidden" : ""}`}>
           <div className="p-4 sm:p-5">
             {!app && (
               <p className="mb-3 flex items-center gap-1.5 text-sm font-bold text-slate-700 dark:text-white">
@@ -185,65 +180,43 @@ export function CatatanSiswaClient() {
             )}
           </div>
 
-          {!isGuru && (
-            <div className={`border-t border-slate-100 p-4 sm:p-5 dark:border-slate-700/50 ${isAdmin ? "hidden lg:block" : ""}`}>
-              <p className="mb-4 text-sm font-bold text-slate-800 dark:text-white">
-                Ringkasan {selectedKelas?.nama ?? "Kelas"}
-              </p>
-              <div className="grid grid-cols-2 gap-2.5">
-                {[
-                  { icon: UserIcon, val: inKelas.length, label: "Total Siswa", color: "#0EA5E9" },
-                  { icon: NotebookPen, val: kelasTercatat, label: "Siswa Tercatat", color: "#D7263D" },
-                  { icon: FileText, val: loading ? "—" : kelasTotalCatatan, label: "Total Catatan", color: "#0EA5E9" },
-                  { icon: AlertTriangle, val: kelasTotalPoin, label: "Total Poin", color: "#D7263D" },
-                ].map((st, i) => (
-                  <div key={i} className="flex items-center gap-2.5 rounded-2xl border border-slate-100 p-3 dark:border-slate-700/50">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                      style={iconSoft(st.color)}>
-                      <st.icon size={15} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-lg font-extrabold leading-none text-slate-800 dark:text-white">{st.val}</p>
-                      <p className="mt-1 truncate text-[10px] font-semibold text-slate-400 dark:text-slate-500">{st.label}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {!isGuru && (
-            <div className={`border-t border-slate-100 p-4 sm:p-5 dark:border-slate-700 ${isAdmin ? "hidden lg:block" : ""}`}>
-              <div className="mb-3 flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#000000]"
-                  style={{
-                    background: "linear-gradient(155deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 55%), #A1F919",
-                    boxShadow: "0 5px 10px -3px #A1F91980, inset 0 2px 2px rgba(255,255,255,0.5), inset 0 -3px 4px rgba(0,0,0,0.18)",
-                  }}>
-                  <Download size={18} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-800 dark:text-white">Unduh Laporan</p>
-                  <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">Rekap {selectedKelas?.nama ?? "kelas ini"} & seluruh catatannya</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <button type="button" onClick={() => handleDownload("pdf")} disabled={!selectedKelasId || downloading !== null}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                  style={{ background: "#D97706" }}>
-                  {downloading === "pdf" ? <Loader2 size={13} className="animate-spin" /> : <FileText size={13} />} PDF
-                </button>
-                <button type="button" onClick={() => handleDownload("excel")} disabled={!selectedKelasId || downloading !== null}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
-                  style={{ background: "#D97706" }}>
-                  {downloading === "excel" ? <Loader2 size={13} className="animate-spin" /> : <FileSpreadsheet size={13} />} Excel
-                </button>
-              </div>
-            </div>
-          )}
         </div>
 
-        <div className={`overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:col-span-2 ${isNative ? "hidden lg:block" : ""}`}>
+        <div className={`overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800 ${isNative ? "hidden lg:block" : ""}`}>
+          {isNative && (
+            <div className="flex items-center gap-3 p-5">
+              {kelasOptions.length > 1 && (
+                <div className="relative w-56 shrink-0">
+                  <School size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <select value={selectedKelasId} onChange={(e) => setSelectedKelasId(e.target.value)}
+                    className="h-10.5 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-sm font-semibold text-slate-700 focus:border-[#D7263D] focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">
+                    {kelasOptions.map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}
+                  </select>
+                  <ChevronDown size={12} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                </div>
+              )}
+              <div className="relative min-w-0 flex-1">
+                <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari nama atau NIS..."
+                  className="h-10.5 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-9 text-sm text-slate-700 placeholder:text-slate-400 focus:border-[#D7263D] focus:outline-none dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+                {search && (
+                  <button type="button" onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+              <button type="button" onClick={() => handleDownload("pdf")} disabled={!selectedKelasId || downloading !== null}
+                className="flex h-10.5 shrink-0 items-center gap-1.5 rounded-lg px-4 text-sm font-bold text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                style={{ background: "#D97706" }}>
+                {downloading === "pdf" ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />} PDF
+              </button>
+              <button type="button" onClick={() => handleDownload("excel")} disabled={!selectedKelasId || downloading !== null}
+                className="flex h-10.5 shrink-0 items-center gap-1.5 rounded-lg px-4 text-sm font-bold text-white shadow-sm transition-all hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
+                style={{ background: "#D97706" }}>
+                {downloading === "excel" ? <Loader2 size={15} className="animate-spin" /> : <FileSpreadsheet size={15} />} Excel
+              </button>
+            </div>
+          )}
           {loading && (
             <div className="space-y-3 p-6">
               {Array.from({ length: 4 }).map((_, i) => (
@@ -306,7 +279,8 @@ export function CatatanSiswaClient() {
                         </div>
                         <div className="flex justify-end">
                           <button onClick={() => setDetailId(s.siswaId)}
-                            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:shadow-md hover:scale-105 active:scale-95">
+                            className="rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:shadow-md hover:scale-105 active:scale-95"
+                            style={{ background: "#D7263D" }}>
                             Lihat &amp; Catat
                           </button>
                         </div>
@@ -335,7 +309,7 @@ export function CatatanSiswaClient() {
                             <button onClick={() => setPage(i)}
                               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                                 i === page
-                                  ? "bg-primary text-white shadow-sm"
+                                  ? "bg-[#D7263D] text-white shadow-sm"
                                   : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
                               }`}>
                               {i + 1}
@@ -487,6 +461,15 @@ function CatatanDetailModal({
 
   useEffect(() => { load(); }, [load]);
 
+  async function handleDownload(kind: "pdf" | "excel") {
+    if (!data) return;
+    setDownloading(kind);
+    const result = kind === "pdf"
+      ? await downloadCatatanPdfSiswa({ siswaId, siswaNama: data.siswa.nama ?? data.siswa.nis })
+      : await downloadCatatanExcelSiswa({ siswaId, siswaNama: data.siswa.nama ?? data.siswa.nis });
+    if (!result.ok) toast.error(result.message, "");
+    setDownloading(null);
+  }
 
   function openAdd() {
     setEditTarget(null);
@@ -534,16 +517,6 @@ function CatatanDetailModal({
     }
   }
 
-  async function handleDownload(kind: "pdf" | "excel") {
-    if (!data) return;
-    setDownloading(kind);
-    const result = kind === "pdf"
-      ? await downloadCatatanPdfSiswa({ siswaId, siswaNama: data.siswa.nama ?? data.siswa.nis })
-      : await downloadCatatanExcelSiswa({ siswaId, siswaNama: data.siswa.nama ?? data.siswa.nis });
-    if (!result.ok) toast.error(result.message, "");
-    setDownloading(null);
-  }
-
   async function handleDelete(id: string) {
     if (!(await toast.confirm("Hapus catatan ini?", ""))) return;
     const res = await fetch(`/api/catatan-siswa/${id}`, { method: "DELETE" });
@@ -558,9 +531,9 @@ function CatatanDetailModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-800" onClick={(e) => e.stopPropagation()}>
-        <div className="relative shrink-0 overflow-hidden bg-primary px-6 py-5">
+    <div className={`fixed inset-0 z-50 flex justify-center bg-black/50 backdrop-blur-sm ${h.app ? "items-end" : "items-center p-4"}`} onClick={onClose}>
+      <div className={`flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-800 ${h.app ? "rounded-t-[28px]" : "rounded-2xl"}`} onClick={(e) => e.stopPropagation()}>
+        <div className="relative shrink-0 overflow-hidden px-6 py-5" style={{ background: h.bg }}>
           <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
           <div className="relative flex items-center justify-between">
             <div className="min-w-0">
@@ -619,7 +592,8 @@ function CatatanDetailModal({
                 <button type="button" onClick={() => setShowForm(false)}
                   className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700">Batal</button>
                 <button type="submit" disabled={saving}
-                  className="flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white shadow-sm disabled:opacity-60">
+                  className={`flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white shadow-sm disabled:opacity-60 ${h.app ? "rounded-full" : "rounded-xl"}`}
+                  style={{ background: h.app ? "#D7263D" : "#D7263D" }}>
                   {saving && <Loader2 size={13} className="animate-spin" />}
                   {editTarget ? "Simpan Perubahan" : "Simpan Catatan"}
                 </button>
