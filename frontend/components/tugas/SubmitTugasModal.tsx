@@ -1,11 +1,22 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, Loader2, Upload, File as FileIcon, CalendarClock, ListChecks, PenLine, Download } from "lucide-react";
+import { X, Send, Loader2, Upload, File as FileIcon, CalendarClock, ListChecks, PenLine, Download, Sheet } from "lucide-react";
 import type { TugasItem } from "./types";
 import { formatTgl } from "./types";
 import { useIsAppMode } from "@/lib/pwaInstall";
+import type { UniverSpreadsheetHandle } from "./UniverSpreadsheet";
+
+const UniverSpreadsheet = dynamic(() => import("./UniverSpreadsheet").then((m) => m.UniverSpreadsheet), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full min-h-[420px] items-center justify-center">
+      <Loader2 size={20} className="animate-spin text-slate-400" />
+    </div>
+  ),
+});
 
 function LampiranGuru({ tugas }: { tugas: TugasItem }) {
   if (!tugas.fileUrl) return null;
@@ -241,6 +252,97 @@ function SubmitSoalModal({
   );
 }
 
+// Tugas Spreadsheet (khas AKL) dikerjakan di modal besar seperti tugas Praktik di LMS PPLG, tanpa mode terkunci.
+function SubmitSpreadsheetModal({
+  tugas, onClose, onSubmit,
+}: {
+  tugas: TugasItem;
+  onClose: () => void;
+  onSubmit: (fd: FormData) => Promise<void>;
+}) {
+  const app = useIsAppMode();
+  const sheetRef = useRef<UniverSpreadsheetHandle>(null);
+  // Starter pribadi siswa (bila guru menyiapkan per siswa) ikut data tugas detail.
+  const [starter, setStarter] = useState<string | null | undefined>(undefined);
+  const [catatan, setCatatan] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    let batal = false;
+    fetch(`/api/tugas/${tugas.id}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: TugasItem | null) => { if (!batal) setStarter(d?.submisi?.[0]?.submittedSpreadsheet ?? d?.starterSpreadsheet ?? tugas.starterSpreadsheet ?? null); })
+      .catch(() => { if (!batal) setStarter(tugas.starterSpreadsheet ?? null); });
+    return () => { batal = true; };
+  }, [tugas.id, tugas.starterSpreadsheet]);
+
+  async function submit() {
+    setSaving(true);
+    try {
+      const fd = new FormData();
+      fd.append("tugasId", tugas.id);
+      fd.append("submittedSpreadsheet", sheetRef.current?.getSnapshot() ?? "");
+      if (catatan.trim()) fd.append("catatan", catatan.trim());
+      await onSubmit(fd);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        onClick={onClose} className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+      <motion.div initial={{ opacity: 0, y: "100%" }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: "100%" }}
+        transition={{ type: "spring", damping: 28, stiffness: 320 }}
+        className="relative flex h-[95dvh] w-full max-w-[1400px] flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
+        <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-4"
+          style={{ background: app ? "#FDECEE" : "#D97706" }}>
+          <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
+            <Sheet size={18} className={app ? "text-[#D7263D]" : "text-white"} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className={`truncate text-base font-extrabold ${app ? "text-slate-900" : "text-white"}`}>{tugas.judul}</h2>
+            <p className={`flex items-center gap-1.5 text-xs ${app ? "text-slate-600" : "text-white/80"}`}>
+              <CalendarClock size={11} /> Deadline {formatTgl(tugas.deadline)}
+            </p>
+          </div>
+          <button onClick={onClose}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${app ? "bg-white text-[#D7263D]" : "bg-white/20 text-white hover:bg-white/30"}`}>
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="flex flex-1 flex-col overflow-y-auto p-5">
+          <LampiranGuru tugas={tugas} />
+          {tugas.deskripsi && (
+            <p className="mb-4 shrink-0 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-700/40 dark:text-slate-300">
+              {tugas.deskripsi}
+            </p>
+          )}
+          <div className="min-h-[420px] flex-1 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-600">
+            {starter !== undefined && <UniverSpreadsheet key={tugas.id} ref={sheetRef} initialSnapshot={starter} />}
+          </div>
+          <div className="mt-4 flex shrink-0 flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="flex-1">
+              <label className="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">Catatan (opsional)</label>
+              <input value={catatan} onChange={(e) => setCatatan(e.target.value)}
+                placeholder="Tambahkan keterangan jika diperlukan..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#D97706] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
+            </div>
+            <button onClick={submit} disabled={saving || starter === undefined}
+              className={`flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white shadow-sm disabled:opacity-60 ${app ? "rounded-full" : "rounded-xl"}`}
+              style={{ background: app ? "#D7263D" : "#D97706" }}>
+              {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kirim Tugas</>}
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 export function SubmitTugasModal({
   tugas, onClose, onSubmit,
 }: {
@@ -251,7 +353,8 @@ export function SubmitTugasModal({
   return (
     <AnimatePresence>
       {tugas && (
-        tugas.tipe === "PILIHAN_GANDA" || tugas.tipe === "ESSAY" ? <SubmitSoalModal tugas={tugas} onClose={onClose} onSubmit={onSubmit} />
+        tugas.tipe === "SPREADSHEET" ? <SubmitSpreadsheetModal tugas={tugas} onClose={onClose} onSubmit={onSubmit} />
+        : tugas.tipe === "PILIHAN_GANDA" || tugas.tipe === "ESSAY" ? <SubmitSoalModal tugas={tugas} onClose={onClose} onSubmit={onSubmit} />
         : <SubmitFileModal tugas={tugas} onClose={onClose} onSubmit={onSubmit} />
       )}
     </AnimatePresence>

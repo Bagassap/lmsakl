@@ -268,7 +268,6 @@ model Tugas {
   fileName       String?
   starterSpreadsheet String?  @db.Text
   starterSpreadsheetSourceUrl String?
-  durasiMenit        Int?
   createdById    String
   createdBy      User     @relation(fields: [createdById], references: [id])
 
@@ -330,13 +329,6 @@ model TugasSubmisi {
   nilai            Int?
   submittedAt      DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
-
-  jumlahPercobaan Int       @default(0)
-  bonusPercobaan  Int       @default(0)
-  terkunci        Boolean   @default(false)
-  dipaksaKeluar   Boolean   @default(false)
-  waktuMulai      DateTime?
-  deadlineWaktu   DateTime?
 
   jawaban TugasJawaban[]
 

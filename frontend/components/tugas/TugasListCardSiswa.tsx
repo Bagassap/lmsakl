@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ClipboardList, Search, Send, CheckCircle, AlertCircle, CalendarClock, GraduationCap, ListChecks, PenLine, Sheet, Download, Lock,
+  ClipboardList, Search, Send, CheckCircle, AlertCircle, CalendarClock, GraduationCap, ListChecks, PenLine, Sheet, Download,
   SlidersHorizontal, X, ChevronRight,
 } from "lucide-react";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
-import { formatTgl, isTugasActive, tipeLabel, LOCKDOWN_TIPE } from "./types";
+import { formatTgl, isTugasActive, tipeLabel } from "./types";
 import type { TugasItem, TugasSubmisiItem } from "./types";
 import { iconColor, iconFg, iconSoft } from "@/lib/iconPalette";
 
@@ -35,23 +35,18 @@ function rowStatus(t: TugasItem, onKumpulkan: (t: TugasItem) => void, onLihatDet
   const isRevisi = mySubmisi?.status === "REVISI";
   const isTerkirim = mySubmisi?.status === "TERKIRIM";
   const overdue = !isTugasActive(t) && !mySubmisi;
-  const isLockdown = LOCKDOWN_TIPE.has(t.tipe);
-  // Lembar pengerjaan yang sudah dibuka tapi belum dikumpulkan (mis. HP mati) bisa dilanjutkan.
-  const bisaLanjut = isLockdown && isTerkirim && !!mySubmisi?.waktuMulai;
 
   const btn = isDiterima
     ? { label: "Diterima", icon: <CheckCircle size={11} />, bg: "#FDECEE", clr: "#D7263D", border: "#D97706", onClick: () => onLihatDetail(mySubmisi!, t) }
     : isRevisi
-    ? { label: isLockdown ? "Kerjakan Ulang" : "Revisi", icon: <AlertCircle size={11} />, bg: "#FDECEE", clr: "#D7263D", border: "#D7263D", onClick: () => (isLockdown ? onKumpulkan(t) : onLihatDetail(mySubmisi!, t)) }
-    : bisaLanjut
-    ? { label: "Lanjutkan", icon: <Send size={11} />, bg: "#F6FEE8", clr: "#5D900F", border: "#A1F919", onClick: () => onKumpulkan(t) }
+    ? { label: "Revisi", icon: <AlertCircle size={11} />, bg: "#FDECEE", clr: "#D7263D", border: "#D7263D", onClick: () => onKumpulkan(t) }
     : isTerkirim
     ? { label: "Terkirim", icon: <CheckCircle size={11} />, bg: "#FDECEE", clr: "#0EA5E9", border: "#0EA5E9", onClick: () => onLihatDetail(mySubmisi!, t) }
     : overdue
     ? { label: "Terlambat", icon: <AlertCircle size={11} />, bg: "#F2F2F2", clr: "#0F172A", border: "#0F172A", onClick: () => onKumpulkan(t) }
     : { label: t.tipe === "PILIHAN_GANDA" || t.tipe === "ESSAY" ? "Kerjakan" : t.tipe === "SPREADSHEET" ? "Buka Spreadsheet" : "Kumpulkan", icon: <Send size={11} />, bg: "#A1F919", clr: "#000000", border: "#A1F919", onClick: () => onKumpulkan(t) };
 
-  return { mySubmisi, isLockdown, isDiterima, btn };
+  return { mySubmisi, isDiterima, btn };
 }
 
 export function TugasListCardSiswa({
@@ -130,7 +125,7 @@ export function TugasListCardSiswa({
             <tbody>
               {shown.map((t, idx) => {
                 const rp = rowPalette(idx);
-                const { mySubmisi, isLockdown, isDiterima, btn } = rowStatus(t, onKumpulkan, onLihatDetail);
+                const { mySubmisi, isDiterima, btn } = rowStatus(t, onKumpulkan, onLihatDetail);
 
                 return (
                   <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">

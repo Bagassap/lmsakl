@@ -5,7 +5,6 @@ import { NotificationType } from '../../generated/prisma/client';
 import { CreateTugasDto } from './dto/create-tugas.dto';
 import { UpdateTugasDto } from './dto/update-tugas.dto';
 import { SubmitTugasDto } from './dto/submit-tugas.dto';
-import { SubmitPercobaanDto } from './dto/percobaan-tugas.dto';
 import { SpreadsheetImportService } from './spreadsheet-import.service';
 
 type Actor = { id: string; role: string };
@@ -47,19 +46,6 @@ function parseJsonArray<T>(raw: string | undefined, label: string): T[] {
 }
 
 const NEEDS_SOAL = new Set(['PILIHAN_GANDA', 'ESSAY']);
-const LOCKDOWN_TIPE = new Set(['PILIHAN_GANDA', 'ESSAY', 'SPREADSHEET']);
-const DURASI_OPSIONAL_TIPE = new Set(['SPREADSHEET']);
-
-function parseDurasiMenit(tipe: string, raw: string | undefined): number | null {
-  if (!NEEDS_SOAL.has(tipe) && !DURASI_OPSIONAL_TIPE.has(tipe)) return null;
-  if (raw === undefined || raw === '') {
-    if (NEEDS_SOAL.has(tipe)) throw new BadRequestException('Durasi pengerjaan wajib diisi untuk tugas Pilihan Ganda/Essay');
-    return null;
-  }
-  const n = Number(raw);
-  if (!Number.isInteger(n) || n < 1) throw new BadRequestException('Durasi pengerjaan harus berupa bilangan menit positif');
-  return n;
-}
 
 @Injectable()
 export class TugasService {
@@ -265,7 +251,18 @@ export class TugasService {
             include: { jawaban: { include: { soal: true } } },
           })
         : [];
-      return { ...tugas, submisi, soal: tugas.soal.map(({ jawabanBenar: _jawabanBenar, ...rest }) => rest) };
+      const personal = siswa && tugas.tipe === 'SPREADSHEET'
+        ? await this.prisma.tugasSpreadsheetStarter.findUnique({
+            where: { tugasId_siswaId: { tugasId: id, siswaId: siswa.id } },
+            select: { snapshot: true },
+          })
+        : null;
+      return {
+        ...tugas,
+        ...(personal ? { starterSpreadsheet: personal.snapshot } : {}),
+        submisi,
+        soal: tugas.soal.map(({ jawabanBenar: _jawabanBenar, ...rest }) => rest),
+      };
     }
     return tugas;
   }
@@ -273,7 +270,6 @@ export class TugasService {
   async create(dto: CreateTugasDto, fileUrl: string | undefined, fileName: string | undefined, actor: Actor) {
     await this.assertGuruMapel(actor, dto.mapel);
     const tipe = dto.tipe || 'SUBMIT';
-    const durasiMenit = parseDurasiMenit(tipe, dto.durasiMenit);
     const kelasIds = dto.kelasIds ?? [];
     const tugas = await this.prisma.tugas.create({
       data: {
@@ -287,7 +283,6 @@ export class TugasService {
         fileName,
         starterSpreadsheet: dto.starterSpreadsheet,
         starterSpreadsheetSourceUrl: dto.starterSpreadsheetSourceUrl,
-        durasiMenit,
         createdById: actor.id,
       },
     });
@@ -307,10 +302,6 @@ export class TugasService {
     this.assertOwnerOrAdmin(actor, existing.createdById);
     if (dto.mapel !== undefined) await this.assertGuruMapel(actor, dto.mapel);
 
-    const effectiveTipe = dto.tipe ?? existing.tipe;
-    const durasiMenit = dto.durasiMenit !== undefined || dto.tipe !== undefined
-      ? parseDurasiMenit(effectiveTipe, dto.durasiMenit ?? (existing.durasiMenit != null ? String(existing.durasiMenit) : undefined))
-      : undefined;
 
     const tugas = await this.prisma.tugas.update({
       where: { id },
@@ -323,7 +314,6 @@ export class TugasService {
         ...(dto.tipe !== undefined ? { tipe: dto.tipe } : {}),
         ...(dto.starterSpreadsheet !== undefined ? { starterSpreadsheet: dto.starterSpreadsheet } : {}),
         ...(dto.starterSpreadsheetSourceUrl !== undefined ? { starterSpreadsheetSourceUrl: dto.starterSpreadsheetSourceUrl } : {}),
-        ...(durasiMenit !== undefined ? { durasiMenit } : {}),
         ...(fileUrl ? { fileUrl, fileName } : {}),
       },
     });
@@ -495,116 +485,6 @@ export class TugasService {
     return updated;
   }
 
-  async mulaiPercobaan(userId: string, tugasId: string) {
-    const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
-    if (!siswa) throw new ForbiddenException('Profil siswa tidak ditemukan');
-    const tugas = await this.prisma.tugas.findUnique({
-      where: { id: tugasId },
-      include: { soal: SOAL_ORDER, kelasList: { select: { id: true } } },
-    });
-    if (!tugas) throw new NotFoundException('Tugas tidak ditemukan');
-    if (!LOCKDOWN_TIPE.has(tugas.tipe)) {
-      throw new BadRequestException('Tugas ini tidak menggunakan mode lembar pengerjaan');
-    }
-    if (tugas.kelasList.length > 0 && !tugas.kelasList.some((k) => k.id === siswa.kelasId)) {
-      throw new ForbiddenException('Tugas ini bukan untuk kelasmu');
-    }
-
-    const existing = await this.prisma.tugasSubmisi.findUnique({
-      where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
-    });
-    // Sekali kerja seperti LMS PPLG: tugas yang sudah dikumpulkan tidak bisa dikerjakan lagi.
-    if (existing?.status === 'DITERIMA' && !existing.waktuMulai) {
-      throw new ForbiddenException('Tugas ini sudah dikumpulkan, tidak bisa dikerjakan lagi');
-    }
-
-    // Lembar yang sudah dibuka tapi belum dikumpulkan (mis. HP mati) dilanjutkan dengan timer yang sama.
-    const now = new Date();
-    const lanjut = !!existing?.waktuMulai;
-    const waktuMulai = lanjut ? existing!.waktuMulai! : now;
-    const deadlineWaktu = lanjut
-      ? existing!.deadlineWaktu
-      : tugas.durasiMenit ? new Date(now.getTime() + tugas.durasiMenit * 60_000) : null;
-
-    const submisi = await this.prisma.tugasSubmisi.upsert({
-      where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
-      create: { tugasId, siswaId: siswa.id, waktuMulai, deadlineWaktu },
-      update: { waktuMulai, deadlineWaktu, dipaksaKeluar: false, status: 'TERKIRIM', pesanRevisi: null },
-    });
-
-    let starterSpreadsheet = tugas.starterSpreadsheet;
-    if (tugas.tipe === 'SPREADSHEET') {
-      const personal = await this.prisma.tugasSpreadsheetStarter.findUnique({
-        where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
-        select: { snapshot: true },
-      });
-      if (personal) starterSpreadsheet = personal.snapshot;
-    }
-
-    return {
-      submisiId: submisi.id,
-      waktuMulai: submisi.waktuMulai,
-      deadlineWaktu: submisi.deadlineWaktu,
-      tugas: {
-        id: tugas.id,
-        judul: tugas.judul,
-        deskripsi: tugas.deskripsi,
-        tipe: tugas.tipe,
-        mapel: tugas.mapel,
-        starterSpreadsheet,
-        soal: tugas.soal.map(({ jawabanBenar: _jawabanBenar, ...rest }) => rest),
-      },
-    };
-  }
-
-  async submitPercobaan(userId: string, tugasId: string, dto: SubmitPercobaanDto) {
-    const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
-    if (!siswa) throw new ForbiddenException('Profil siswa tidak ditemukan');
-    const tugas = await this.prisma.tugas.findUnique({ where: { id: tugasId } });
-    if (!tugas) throw new NotFoundException('Tugas tidak ditemukan');
-
-    const submisi = await this.prisma.tugasSubmisi.findUnique({
-      where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } },
-    });
-    if (!submisi || !submisi.waktuMulai) {
-      throw new BadRequestException('Anda belum membuka lembar pengerjaan tugas ini');
-    }
-
-    const isSpreadsheet = tugas.tipe === 'SPREADSHEET';
-    const isSoalBased = NEEDS_SOAL.has(tugas.tipe);
-
-    const updated = await this.prisma.tugasSubmisi.update({
-      where: { id: submisi.id },
-      data: {
-        ...(isSpreadsheet ? { submittedSpreadsheet: dto.submittedSpreadsheet ?? '' } : {}),
-        catatan: dto.catatan,
-        status: 'DITERIMA',
-        dipaksaKeluar: !!dto.dipaksa,
-        waktuMulai: null,
-        deadlineWaktu: null,
-      },
-    });
-
-    if (isSoalBased) {
-      await this.simpanJawabanSoal(tugas.id, updated.id, tugas.tipe, dto.jawaban);
-    }
-
-    await this.notificationService.create({
-      userId: tugas.createdById,
-      title: dto.dipaksa ? 'Tugas otomatis dikumpulkan' : 'Tugas dikumpulkan',
-      message: dto.dipaksa
-        ? `${siswa.nama ?? 'Siswa'} terdeteksi keluar dari lembar pengerjaan "${tugas.judul}", jawaban otomatis tersimpan`
-        : `${siswa.nama ?? 'Siswa'} mengumpulkan tugas "${tugas.judul}"`,
-      type: NotificationType.TUGAS,
-      link: '/materi?tab=tugas',
-    });
-
-    return this.prisma.tugasSubmisi.findUnique({
-      where: { id: updated.id },
-      include: { tugas: { select: { id: true, judul: true } }, jawaban: { include: { soal: true } } },
-    });
-  }
-
   async exportSpreadsheetSubmisi(id: string, actor: Actor) {
     const submisi = await this.prisma.tugasSubmisi.findUnique({
       where: { id },
@@ -617,7 +497,6 @@ export class TugasService {
     if (submisi.tugas.tipe !== 'SPREADSHEET') throw new BadRequestException('Tugas ini bukan tipe Spreadsheet');
     if (actor.role === 'SISWA') {
       if (submisi.siswa.userId !== actor.id) throw new ForbiddenException('Ini bukan submisi Anda');
-      if (submisi.waktuMulai) throw new ForbiddenException('Tidak bisa mengunduh saat masih dalam sesi pengerjaan');
     } else {
       this.assertOwnerOrAdmin(actor, submisi.tugas.createdById);
     }

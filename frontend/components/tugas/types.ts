@@ -1,7 +1,6 @@
 export type StatusTugas = "TERKIRIM" | "DITERIMA" | "REVISI";
 export type TugasTipe = "SUBMIT" | "PILIHAN_GANDA" | "ESSAY" | "SPREADSHEET";
 
-export const LOCKDOWN_TIPE = new Set<string>(["PILIHAN_GANDA", "ESSAY", "SPREADSHEET"]);
 
 export type TugasKelasRef = { id: string; nama: string };
 
@@ -43,9 +42,6 @@ export type TugasSubmisiItem = {
   tugas?: { id: string; judul: string; tipe?: string; mapel?: string };
   siswa?: { id: string; nama: string | null; user?: { id: string; nama: string } | null };
   jawaban?: TugasJawabanItem[];
-  dipaksaKeluar?: boolean;
-  waktuMulai?: string | null;
-  deadlineWaktu?: string | null;
 };
 
 export type TugasItem = {
@@ -60,7 +56,6 @@ export type TugasItem = {
   fileName: string | null;
   starterSpreadsheet: string | null;
   starterSpreadsheetSourceUrl: string | null;
-  durasiMenit?: number | null;
   createdBy: { id: string; nama: string; role: string };
   createdAt: string;
   updatedAt: string;

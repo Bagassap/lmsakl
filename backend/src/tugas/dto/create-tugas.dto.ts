@@ -58,8 +58,4 @@ export class CreateTugasDto {
   @IsString()
   @IsOptional()
   soal?: string;
-
-  @IsString()
-  @IsOptional()
-  durasiMenit?: string;
 }

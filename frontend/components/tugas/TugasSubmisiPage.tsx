@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowLeft, X, CalendarClock, CheckCircle, Download, ListChecks, PenLine, Sheet, UserX, ChevronRight, LogOut } from "lucide-react";
+import { ArrowLeft, X, CalendarClock, CheckCircle, Download, ListChecks, PenLine, Sheet, UserX, ChevronRight } from "lucide-react";
 import type { TugasItem, TugasSubmisiItem } from "./types";
 import { formatTgl, formatTglJam, statusInfo, tipeLabel } from "./types";
 import { TugasSpreadsheetViewerModal } from "./TugasSpreadsheetViewerModal";
@@ -19,8 +19,7 @@ const SEMUA = "__semua__";
 
 /**
  * Submisi Tugas, mengikuti LMS PPLG: halaman sendiri di aplikasi mobile, modal besar di web desktop (prop onClose); tiap kelas punya tab sendiri
- * supaya satu tugas untuk beberapa kelas tidak tercampur. Versi AKL memuat penampil Spreadsheet
- * dan penanda siswa yang dipaksa keluar dari lembar pengerjaan.
+ * supaya satu tugas untuk beberapa kelas tidak tercampur. Versi AKL memuat penampil Spreadsheet.
  */
 export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; role: "ADMIN" | "GURU"; onClose?: () => void }) {
   const asModal = !!onClose;
@@ -168,15 +167,6 @@ export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; 
                     <span className="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ background: sc.bg, color: sc.color }}>{sc.label}</span>
                     <ChevronRight size={16} className="shrink-0 text-slate-300" />
                   </button>
-                  {s.dipaksaKeluar && (
-                    <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 px-3 py-2 dark:border-slate-700">
-                      {s.dipaksaKeluar && (
-                        <span className="flex items-center gap-1 rounded-lg bg-[#FDECEE] px-2 py-1 text-[10px] font-bold text-[#A61B2E]">
-                          <LogOut size={10} /> Dipaksa keluar
-                        </span>
-                      )}
-                    </div>
-                  )}
                 </div>
               );
             })}

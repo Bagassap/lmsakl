@@ -9,7 +9,7 @@ import { MateriSiswaPage } from "./MateriSiswaPage";
 import { TugasListCardSiswa } from "@/components/tugas/TugasListCardSiswa";
 import { SubmitTugasModal } from "@/components/tugas/SubmitTugasModal";
 import { SubmisiSayaModal } from "@/components/tugas/SubmisiSayaModal";
-import { isTugasActive, LOCKDOWN_TIPE } from "@/components/tugas/types";
+import { isTugasActive } from "@/components/tugas/types";
 import type { TugasItem, TugasSubmisiItem } from "@/components/tugas/types";
 import type { MateriItem } from "./MateriFormModal";
 import { SiswaAppMateriTugas } from "./SiswaAppMateriTugas";
@@ -55,10 +55,6 @@ export function MateriTugasSiswaPage() {
   useEffect(() => { loadAll(); }, [loadAll]);
 
   function handleKumpulkan(t: TugasItem) {
-    if (LOCKDOWN_TIPE.has(t.tipe)) {
-      router.push(`/siswa/materi/kerjakan/${t.id}`);
-      return;
-    }
     setSubmitTarget(t);
   }
 

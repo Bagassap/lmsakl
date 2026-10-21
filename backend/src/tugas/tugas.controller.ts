@@ -13,7 +13,6 @@ import { SpreadsheetImportService } from './spreadsheet-import.service';
 import { CreateTugasDto } from './dto/create-tugas.dto';
 import { UpdateTugasDto } from './dto/update-tugas.dto';
 import { SubmitTugasDto } from './dto/submit-tugas.dto';
-import { SubmitPercobaanDto } from './dto/percobaan-tugas.dto';
 import { UpdateNilaiSubmisiDto } from './dto/update-nilai-submisi.dto';
 import { ImportSpreadsheetLinkDto } from './dto/import-spreadsheet-link.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -65,7 +64,8 @@ export class TugasController {
   @UseGuards(RolesGuard)
   @Roles(Role.SISWA)
   @Post('submisi')
-  @UseInterceptors(FileInterceptor('file', { storage: submisiStorage, ...documentUploadOptions }))
+  // fieldSize dinaikkan: jawaban tugas Spreadsheet dikirim sebagai snapshot JSON di field form.
+  @UseInterceptors(FileInterceptor('file', { storage: submisiStorage, ...documentUploadOptions, limits: { ...documentUploadOptions.limits, fieldSize: 20 * 1024 * 1024 } }))
   submitTugas(@Request() req: any, @Body() dto: SubmitTugasDto, @UploadedFile() file: Express.Multer.File | undefined) {
     const fileUrl = file ? `/uploads/tugas-submisi/${file.filename}` : undefined;
     const fileName = file ? file.originalname : undefined;
@@ -101,27 +101,6 @@ export class TugasController {
       'Content-Length': buffer.length,
     });
     res.send(buffer);
-  }
-
-  @UseGuards(RolesGuard)
-  @Roles(Role.SISWA)
-  @Post(':id/mulai-percobaan')
-  mulaiPercobaan(@Param('id') id: string, @Request() req: any) {
-    return this.service.mulaiPercobaan(req.user.id, id);
-  }
-
-  @UseGuards(RolesGuard)
-  @Roles(Role.SISWA)
-  @Post(':id/submit-percobaan')
-  submitPercobaan(@Param('id') id: string, @Body() dto: SubmitPercobaanDto, @Request() req: any) {
-    return this.service.submitPercobaan(req.user.id, id, { ...dto, dipaksa: false });
-  }
-
-  @UseGuards(RolesGuard)
-  @Roles(Role.SISWA)
-  @Post(':id/paksa-keluar')
-  paksaKeluar(@Param('id') id: string, @Body() dto: SubmitPercobaanDto, @Request() req: any) {
-    return this.service.submitPercobaan(req.user.id, id, { ...dto, dipaksa: true });
   }
 
   @Get()

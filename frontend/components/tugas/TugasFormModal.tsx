@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, ClipboardList, Loader2, Upload, File as FileIcon, CalendarClock, Send,
-  ListChecks, PenLine, Plus, Trash2, CheckCircle2, Timer, ShieldAlert, Check, Sheet, FileDown, FileUp,
+  ListChecks, PenLine, Plus, Trash2, CheckCircle2, Check, Sheet, FileDown, FileUp,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { formatTglJam } from "./types";
@@ -107,12 +107,10 @@ export function TugasFormModal({
   const [perSiswaLinks, setPerSiswaLinks] = useState<Record<string, string>>({});
   const [starterErrors, setStarterErrors] = useState<{ siswaId: string; message: string }[]>([]);
   const [soalList, setSoalList] = useState<SoalDraft[]>([emptySoal()]);
-  const [durasiMenit, setDurasiMenit] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   const isSoalBased = tipe === "PILIHAN_GANDA" || tipe === "ESSAY";
-  const isDurasiOpsional = tipe === "SPREADSHEET";
 
   useEffect(() => {
     if (open) {
@@ -123,7 +121,6 @@ export function TugasFormModal({
       setDeadline(toLocalInputValue(tugas?.deadline));
       setTipe((tugas?.tipe as TugasTipe) ?? "SUBMIT");
       setFile(null);
-      setDurasiMenit(tugas?.durasiMenit ? String(tugas.durasiMenit) : "");
       setStarterSpreadsheet(tugas?.starterSpreadsheet ?? null);
       setSpreadsheetKey((k) => k + 1);
       setImportLinkUrl(tugas?.starterSpreadsheetSourceUrl ?? "");
@@ -256,14 +253,6 @@ export function TugasFormModal({
       setError("Setiap soal essay wajib punya kunci jawaban sebagai acuan penilaian.");
       return;
     }
-    if (isSoalBased && (!durasiMenit.trim() || Number(durasiMenit) < 1)) {
-      setError("Durasi pengerjaan wajib diisi untuk tugas Pilihan Ganda/Essay.");
-      return;
-    }
-    if (isDurasiOpsional && durasiMenit.trim() && Number(durasiMenit) < 1) {
-      setError("Durasi pengerjaan harus berupa bilangan menit positif.");
-      return;
-    }
     if (tipe === "SPREADSHEET" && spreadsheetMode === "PER_SISWA" && selectedKelasIds.length === 0) {
       setError("Pilih minimal 1 kelas dulu untuk memberi starter berbeda per siswa.");
       return;
@@ -279,7 +268,6 @@ export function TugasFormModal({
       fd.append("deskripsi", deskripsi);
       fd.append("deadline", wibInputToIso(deadline));
       fd.append("tipe", tipe);
-      if (tipe !== "SUBMIT" && durasiMenit.trim()) fd.append("durasiMenit", durasiMenit.trim());
       if (tipe === "SPREADSHEET") {
         fd.append("starterSpreadsheet", spreadsheetRef.current?.getSnapshot() ?? starterSpreadsheet ?? "");
         fd.append("starterSpreadsheetSourceUrl", importLinkUrl.trim());
@@ -451,25 +439,6 @@ export function TugasFormModal({
                   {TIPE_OPTIONS.find((o) => o.value === tipe)?.desc}
                 </p>
               </div>
-
-              {tipe !== "SUBMIT" && (
-                <div className="rounded-xl border border-[#F6FEE8] bg-[#F6FEE8]/60 p-3.5 dark:border-[#48700B]/40 dark:bg-[#48700B]/10">
-                  <div className="mb-2 flex items-start gap-2">
-                    <ShieldAlert size={14} className="mt-0.5 shrink-0 text-[#5D900F] dark:text-[#A1F919]" />
-                    <p className="text-[11px] leading-relaxed text-[#48700B] dark:text-[#A1F919]">
-                      Tugas jenis ini dikerjakan siswa di <strong>lembar pengerjaan terkunci</strong> (halaman penuh, anti salin-tempel, siswa otomatis keluar &amp; jawaban tersimpan bila meninggalkan halaman). Siswa mengerjakan satu kali.
-                    </p>
-                  </div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-slate-300">
-                    <Timer size={12} /> Durasi Pengerjaan (menit) {isSoalBased && <span className="text-[#5D900F] dark:text-[#A1F919]">*</span>}
-                  </label>
-                  <input type="number" min={1} value={durasiMenit} onChange={(e) => setDurasiMenit(e.target.value)}
-                    placeholder={isSoalBased ? "Contoh: 60" : "Kosongkan jika tanpa batas waktu"} className={INPUT_CLS} />
-                  <p className="mt-1 text-[10px] text-gray-400 dark:text-slate-500">
-                    {isSoalBased ? "Wajib diisi — timer berjalan otomatis di lembar pengerjaan siswa." : "Opsional — kosongkan untuk tanpa batas waktu (lockdown tetap aktif)."}
-                  </p>
-                </div>
-              )}
 
               <div>
                 <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">Instruksi / Deskripsi</label>
