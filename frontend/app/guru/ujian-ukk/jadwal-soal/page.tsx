@@ -222,6 +222,7 @@ export default function GuruJadwalSoalPage() {
   const router = useRouter();
   const appMode = useIsAppMode();
   const [tahapanList, setTahapanList] = useState<Tahapan[]>([]);
+  const [semuaTahapan, setSemuaTahapan] = useState<Tahapan[]>([]);
   const [submisiList, setSubmisiList] = useState<Submisi[]>([]);
   const [loading, setLoading]         = useState(true);
   const [tab, setTab]                 = useState<"active"|"completed"|"all">("all");
@@ -256,7 +257,9 @@ export default function GuruJadwalSoalPage() {
       fetch("/api/ujian-ukk/tahapan").then(r => r.json()).catch(() => []),
       fetch("/api/ujian-ukk/submisi").then(r => r.json()).catch(() => []),
     ]);
-    const list: Tahapan[] = Array.isArray(t) ? t : [];
+    const all: Tahapan[] = Array.isArray(t) ? t : [];
+    const list = all.filter(x => x.hariKe !== 0);
+    setSemuaTahapan(all);
     setTahapanList(list);
     setSubmisiList(Array.isArray(s) ? s : []);
     setLoading(false);
@@ -289,7 +292,7 @@ export default function GuruJadwalSoalPage() {
   const completed = tahapanList.filter(t => !active.includes(t));
   const shown     = (tab === "all" ? tahapanList : tab === "active" ? active : completed)
     .filter((t) => t.judul.toLowerCase().includes(taskSearch.trim().toLowerCase()));
-  const totalSoal = tahapanList.flatMap(t=>t.soal).filter(s=>!s.deskripsi?.startsWith("__jadwal__:")).length;
+  const totalSoal = semuaTahapan.flatMap(t=>t.soal).filter(s=>!s.deskripsi?.startsWith("__jadwal__:")).length;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 p-6">
@@ -313,7 +316,7 @@ export default function GuruJadwalSoalPage() {
 
           <AnimatePresence>
             {openJadwalModal && (()=>{
-              const allSoal = tahapanList.flatMap(t=>t.soal).filter(s=>s.deskripsi?.startsWith("__jadwal__:"));
+              const allSoal = semuaTahapan.flatMap(t=>t.soal).filter(s=>s.deskripsi?.startsWith("__jadwal__:"));
               const curSoal = allSoal[soalJadwalIdx] ?? null;
               return (
                 <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
@@ -366,7 +369,7 @@ export default function GuruJadwalSoalPage() {
 
           <AnimatePresence>
             {openSoalModal && (()=>{
-              const allSoal = tahapanList.flatMap(t=>t.soal).filter(s=>!s.deskripsi?.startsWith("__jadwal__:"));
+              const allSoal = semuaTahapan.flatMap(t=>t.soal).filter(s=>!s.deskripsi?.startsWith("__jadwal__:"));
               const curSoal = allSoal[soalSoalIdx] ?? null;
               return (
                 <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
@@ -421,7 +424,7 @@ export default function GuruJadwalSoalPage() {
             })()}
           </AnimatePresence>
 
-          {(()=>{ const jadwalFiles = tahapanList.flatMap(t=>t.soal).filter(s=>s.deskripsi?.startsWith("__jadwal__:")); return (
+          {(()=>{ const jadwalFiles = semuaTahapan.flatMap(t=>t.soal).filter(s=>s.deskripsi?.startsWith("__jadwal__:")); return (
           <div className="mb-8 grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[1fr_2.3fr]">
             <div>
             <div className="hidden rounded-3xl border border-slate-100 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:block">
@@ -548,7 +551,7 @@ export default function GuruJadwalSoalPage() {
                 <ul className="space-y-3">
                   {shown.map((t, idx) => {
                     const exp = expanded.has(t.id);
-                    const submisiTahapan = submisiList.filter((s) => t.soal.some((so) => so.id === s.soal?.id));
+                    const submisiTahapan = submisiList;
                     return (
                       <li key={t.id} className="overflow-hidden rounded-3xl bg-white shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]">
                         <button type="button" onClick={() => toggleExpand(t.id)} className="flex w-full items-center gap-4 p-3 text-left active:opacity-80">
@@ -630,6 +633,7 @@ export default function GuruJadwalSoalPage() {
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal</th>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Waktu</th>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Lokasi</th>
+                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Penguji</th>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Terkumpul</th>
                         <th className="whitespace-nowrap px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Aksi</th>
                       </tr>
@@ -638,9 +642,9 @@ export default function GuruJadwalSoalPage() {
                       {shown.map((t, idx) => {
                         const rp  = rowPalette(idx);
                         const exp = expanded.has(t.id);
-                        const submisiTahapan = submisiList.filter(s => t.soal.some(so => so.id === s.soal?.id));
+                        const submisiTahapan = submisiList;
                         const sudahKumpul = submisiTahapan.length;
-                        const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSoal,1))*100),100);
+                        const pct = Math.min(Math.round((sudahKumpul / Math.max(submisiList.length || 12, 1)) * 100), 100);
                         const onLime = rp.gradient === "#A1F919";
                         return (
                           <Fragment key={t.id}>
@@ -656,6 +660,7 @@ export default function GuruJadwalSoalPage() {
                               <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatTgl(t.tanggal)}</td>
                               <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.jamMulai}–{t.jamSelesai}</td>
                               <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.lokasi}</td>
+                              <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.penguji || "—"}</td>
                               <td className="whitespace-nowrap px-4 py-3">
                                 <div className="flex items-center gap-2">
                                   <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
@@ -678,7 +683,7 @@ export default function GuruJadwalSoalPage() {
                             </tr>
                             {exp && (
                               <tr className="border-b border-slate-100 dark:border-slate-700/40">
-                                <td colSpan={6} className="bg-slate-50/50 p-0 dark:bg-slate-700/20">
+                                <td colSpan={7} className="bg-slate-50/50 p-0 dark:bg-slate-700/20">
                                   <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:border-slate-700">
                                     <span>Hasil Kerja Siswa</span>
                                     <span className="text-[10px] normal-case font-semibold">{submisiTahapan.length} pengumpulan</span>
@@ -698,9 +703,9 @@ export default function GuruJadwalSoalPage() {
                     {shown.map((t, idx) => {
                       const rp = rowPalette(idx);
                       const exp = expanded.has(t.id);
-                      const submisiTahapan = submisiList.filter((s) => t.soal.some((so) => so.id === s.soal?.id));
+                      const submisiTahapan = submisiList;
                       const sudahKumpul = submisiTahapan.length;
-                      const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSoal, 1)) * 100), 100);
+                      const pct = Math.min(Math.round((sudahKumpul / Math.max(submisiList.length || 12, 1)) * 100), 100);
                       const onLime = rp.gradient === "#A1F919";
                       return (
                         <div key={t.id}>
