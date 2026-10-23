@@ -332,7 +332,10 @@ export class AbsensiMagangService {
       : [];
     const statusMap = new Map(existing.map((a) => [a.penempatanId, a.status]));
     const belumAbsenUserIds = penempatanList
-      .filter((p) => (statusMap.get(p.id) ?? null) === null)
+      .filter((p) => {
+        const status = statusMap.get(p.id) ?? null;
+        return status === null || status === 'ALPA';
+      })
       .map((p) => p.siswa.userId)
       .filter((id): id is string => !!id);
 

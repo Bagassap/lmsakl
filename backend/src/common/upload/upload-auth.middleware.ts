@@ -43,12 +43,21 @@ export function createUploadAuthMiddleware(
       return;
     }
 
+    // Staff (admin/guru) oversee all attendance/exam evidence — no ownership check needed.
     if (user.role === 'ADMIN' || user.role === 'GURU') {
       next();
       return;
     }
 
-    if (req.path.startsWith('/ukk-soal/')) {
+    // Exam question documents are shared material for every participant of a tahapan.
+    // Materi modules and tugas attachments are likewise shared instructional
+    // material — visibility (kelas/jurusan scope) is already enforced at the
+    // API/DB-query layer, not per-file, so no ownership check applies here.
+    if (
+      req.path.startsWith('/ukk-soal/') ||
+      req.path.startsWith('/materi/') ||
+      req.path.startsWith('/tugas/')
+    ) {
       next();
       return;
     }
@@ -66,6 +75,9 @@ export function createUploadAuthMiddleware(
     let owned = false;
 
     if (req.path.startsWith('/foto-profil/')) {
+      // Every siswa needs to see their own photo (topbar, sidebar, profil
+      // saya) but not classmates' — data-siswa's cross-student photo view is
+      // ADMIN/GURU-only and already short-circuits above.
       owned = user.fotoProfil === requestedUrl;
     } else if (req.path.startsWith('/absensi-harian/')) {
       const row = await prisma.absensiHarian.findFirst({
@@ -77,6 +89,7 @@ export function createUploadAuthMiddleware(
       });
       owned = !!row;
     } else if (req.path.startsWith('/absensi-ukk/')) {
+      // AKL: foto absensi UKK milik siswa sendiri.
       const row = await prisma.absensiUKK.findFirst({
         where: { siswaId: siswa.id, foto: requestedUrl },
         select: { id: true },
@@ -84,6 +97,33 @@ export function createUploadAuthMiddleware(
       owned = !!row;
     } else if (req.path.startsWith('/ukk-submisi/')) {
       const row = await prisma.submisiProjectUKK.findFirst({
+        where: { siswaId: siswa.id, fileUrl: requestedUrl },
+        select: { id: true },
+      });
+      owned = !!row;
+    } else if (req.path.startsWith('/tugas-submisi/')) {
+      const row = await prisma.tugasSubmisi.findFirst({
+        where: { siswaId: siswa.id, fileUrl: requestedUrl },
+        select: { id: true },
+      });
+      owned = !!row;
+    } else if (req.path.startsWith('/absensi-magang/')) {
+      const row = await prisma.absensiMagang.findFirst({
+        where: {
+          siswaId: siswa.id,
+          OR: [{ foto: requestedUrl }, { fotoPulang: requestedUrl }],
+        },
+        select: { id: true },
+      });
+      owned = !!row;
+    } else if (req.path.startsWith('/lapor-diri-magang/')) {
+      const row = await prisma.laporDiriMagang.findFirst({
+        where: { siswaId: siswa.id, fileUrl: requestedUrl },
+        select: { id: true },
+      });
+      owned = !!row;
+    } else if (req.path.startsWith('/laporan-akhir-magang/')) {
+      const row = await prisma.laporanAkhirMagang.findFirst({
         where: { siswaId: siswa.id, fileUrl: requestedUrl },
         select: { id: true },
       });

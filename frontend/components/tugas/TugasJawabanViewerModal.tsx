@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ListChecks, PenLine, CheckCircle, XCircle, Save, Loader2 } from "lucide-react";
+import { X, ListChecks, PenLine, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import type { TugasJawabanItem } from "./types";
 import { nilaiPilihanGanda } from "./types";
 import { icon3dStyle } from "@/components/shared/Icon3D";
@@ -23,13 +23,14 @@ export function TugasJawabanViewerModal({
   const sorted = [...jawaban].sort((a, b) => (a.soal?.urutan ?? 0) - (b.soal?.urutan ?? 0));
   const benar = sorted.filter((j) => j.soal?.jawabanBenar && j.jawabanPilihan === j.soal.jawabanBenar).length;
   const nilaiAkhir = isPg ? nilaiPilihanGanda({ nilai, jawaban: sorted }) : null;
+  const nilaiAwal = nilai ?? nilaiAkhir;
 
-  const [nilaiInput, setNilaiInput] = useState(nilai != null ? String(nilai) : "");
+  const [nilaiInput, setNilaiInput] = useState(nilaiAwal != null ? String(nilaiAwal) : "");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (open) setNilaiInput(nilai != null ? String(nilai) : "");
-  }, [open, nilai]);
+    if (open) setNilaiInput(nilaiAwal != null ? String(nilaiAwal) : "");
+  }, [open, nilaiAwal]);
 
   async function handleSaveNilai() {
     if (nilaiInput === "" || saving) return;

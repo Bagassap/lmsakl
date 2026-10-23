@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, ChevronLeft, Users } from "lucide-react";
+import { Briefcase, ChevronLeft } from "lucide-react";
 import { PenempatanTable } from "@/components/magang/PenempatanTable";
 import type { PenempatanMagang } from "@/components/magang/types";
 import { AppEmpty } from "@/components/app/AppUI";
@@ -62,13 +62,13 @@ export default function GuruMagangPenempatanPage() {
         ) : !loading && list.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-slate-100 bg-white py-16 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-700">
-              <Users size={24} className="text-slate-300 dark:text-slate-500" />
+              <Briefcase size={24} className="text-slate-300 dark:text-slate-500" />
             </div>
             <p className="text-sm font-semibold text-slate-500 dark:text-slate-300">Belum ada siswa bimbingan PKL</p>
             <p className="max-w-sm text-xs text-slate-400">Admin akan menetapkan Anda sebagai pembimbing saat menempatkan siswa ke tempat magang.</p>
           </div>
         ) : (
-          <PenempatanTable loading={loading} list={list} busyId={null} canManage={false} mobileNative />
+          <PenempatanTable loading={loading} list={list} canManage={false} mobileNative />
         )}
       </div>
     </div>

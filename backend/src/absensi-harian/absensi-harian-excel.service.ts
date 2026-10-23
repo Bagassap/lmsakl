@@ -64,6 +64,7 @@ function formatTanggalFull(tanggal: string): string {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
+      timeZone: 'Asia/Jakarta',
     });
   } catch {
     return tanggal;

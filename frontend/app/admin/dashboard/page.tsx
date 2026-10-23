@@ -21,7 +21,6 @@ import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 import { AdminAppHome } from "@/components/dashboard/AdminAppHome";
 import { PengajuanPklCard, type PengajuanPkl } from "@/components/dashboard/PengajuanPklCard";
 import { useIsAppMode } from "@/lib/pwaInstall";
-import { iconColor, iconSoft } from "@/lib/iconPalette";
 const P = "#D7263D";   
 const R = "#D7263D";   
 const B = "#D7263D";   
@@ -77,8 +76,8 @@ function SectionCard({
         <div className="flex items-center gap-2.5">
           {Icon && (
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-              style={iconSoft(iconColor)}>
-              <Icon size={14} />
+              style={{ background: `${iconColor}20` }}>
+              <Icon size={14} style={{ color: iconColor }} />
             </div>
           )}
           <span className="text-sm font-semibold text-slate-800 dark:text-white">{title}</span>
@@ -167,10 +166,9 @@ export default function AdminDashboardPage() {
       value: data.kehadiran.hadir,
       prefix: "",
       suffix: " hadir",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: "Admin AKL",
       gradient: "#0284C7",
-      onLime: false,
       icon: Calendar,
     },
     {
@@ -179,10 +177,9 @@ export default function AdminDashboardPage() {
       value: data.pengumuman.length,
       prefix: "",
       suffix: " item",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: "Admin AKL",
       gradient: "#059669",
-      onLime: true,
       icon: Megaphone,
     },
     {
@@ -191,22 +188,20 @@ export default function AdminDashboardPage() {
       value: data.totalSiswa,
       prefix: "",
       suffix: " siswa",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: "Admin AKL",
       gradient: "#D97706",
-      onLime: false,
       icon: Briefcase,
     },
     {
       href: "/admin/ujian-ukk",
-      label: "Ujian UKK",
+      label: "UKK",
       value: data.totalKelas,
       prefix: "",
       suffix: " kelas",
-      validThru: "2024/2025",
+      validThru: "2026/2027",
       holder: "Admin AKL",
       gradient: "#D7263D",
-      onLime: false,
       icon: FileText,
     },
   ];
@@ -215,7 +210,9 @@ export default function AdminDashboardPage() {
     <>
     <div className="hidden space-y-5 lg:block">
 
-      <GreetingHero nama={user.nama} role={user.role} />
+      <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+        <GreetingHero nama={user.nama} role={user.role} />
+      </motion.div>
 
       <PengajuanPklCard list={data.pengajuanPkl ?? []} />
 
@@ -277,12 +274,12 @@ export default function AdminDashboardPage() {
 
       <div className="grid grid-cols-12 gap-4 md:gap-5">
 
-        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={G}
+        <SectionCard title="Pengumuman Terbaru" icon={Megaphone} iconColor={R}
           action={
             <div className="flex items-center gap-2">
               {data.pengumuman.length > 0 &&
                 <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
-                  style={iconSoft(G)}>{data.pengumuman.length}</span>
+                  style={{ background: R + "18", color: R }}>{data.pengumuman.length}</span>
               }
               <ViewAll href="/admin/pengumuman" />
             </div>
@@ -297,10 +294,10 @@ export default function AdminDashboardPage() {
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                   transition={{ delay: 0.6 + i * 0.05 }}
                   onClick={() => setSelectedSlug(p.slug)}
-                  className="group flex cursor-pointer items-center gap-3 px-5 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-700/30">
+                  className="group flex cursor-pointer items-center gap-3 px-6 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-700/30">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={iconSoft(iconColor(i))}>
-                    <Bell size={14} />
+                    style={{ background: kColor(p.kategori) + "18" }}>
+                    <Bell size={14} style={{ color: kColor(p.kategori) }} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1">
@@ -313,7 +310,7 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
                   <span className="shrink-0 rounded-lg px-2 py-0.5 text-[9px] font-bold"
-                    style={iconSoft(kColor(p.kategori))}>{p.kategori}</span>
+                    style={{ background: kColor(p.kategori) + "18", color: kColor(p.kategori) }}>{p.kategori}</span>
                 </motion.li>
               ))}
             </ul>
@@ -324,8 +321,8 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-12 gap-4 md:gap-5">
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.65 }}
-          className="col-span-12 rounded-3xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1c2434]"
+          transition={{ duration: 0.4, delay: 0.6 }}
+          className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-7"
         >
           <h2 className="mb-1 text-base font-bold text-slate-800 dark:text-white">Kehadiran Per Kelas</h2>
           <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">Hadir vs tidak hadir per kelas</p>
@@ -335,6 +332,50 @@ export default function AdminDashboardPage() {
             <KehadiranBarChart data={kelasData.map((k) => ({ kelas: k.kelas, hadir: k.hadir, tidakHadir: k.tidakHadir }))} />
           )}
         </motion.div>
+
+        <SectionCard title="Detail Per Kelas" icon={BookOpen} iconColor={B}
+          action={
+            <div className="flex items-center gap-2">
+              <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
+                style={{ background: B + "18", color: B }}>{kelasData.length} kelas</span>
+              <ViewAll href="/admin/magang/absensi" />
+            </div>
+          }
+          delay={0.65} className="col-span-12 xl:col-span-5">
+          {kelasData.length === 0 ? (
+            <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada data</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-slate-100 text-[11px] font-semibold uppercase text-slate-400 dark:border-slate-700/40 dark:text-slate-500">
+                    <th className="py-3 pl-7.5 text-left">Kelas</th>
+                    <th className="py-3 text-center">Hadir</th>
+                    <th className="py-3 text-center" style={{ color: G }}>%</th>
+                    <th className="py-3 pr-7.5 text-center" style={{ color: R }}>Tidak</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {kelasData.map((row, i) => (
+                    <motion.tr key={row.kelas}
+                      initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                      transition={{ delay: 0.7 + i * 0.04 }}
+                      className="border-b border-slate-100 last:border-0 dark:border-slate-700/40">
+                      <td className="py-3 pl-7.5 font-semibold text-slate-800 dark:text-white">{row.kelas}</td>
+                      <td className="py-3 text-center text-slate-600 dark:text-slate-300">{row.hadir}</td>
+                      <td className="py-3 text-center">
+                        <span className="font-bold" style={{ color: row.persentase >= 75 ? G : R }}>
+                          {row.persentase}%
+                        </span>
+                      </td>
+                      <td className="py-3 pr-7.5 text-center font-medium" style={{ color: R }}>{row.tidakHadir}</td>
+                    </motion.tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </SectionCard>
       </div>
 
     </div>
@@ -345,7 +386,7 @@ export default function AdminDashboardPage() {
       </div>
     ) : (
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
-      <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px] bg-primary" />
+      <div className="absolute inset-x-0 top-0 h-40 rounded-b-[32px]" style={{ background: "#D7263D" }} />
 
       <div className="relative z-10 space-y-5 p-4">
 
@@ -494,12 +535,12 @@ export default function AdminDashboardPage() {
           <p className="px-5 py-8 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada pengumuman</p>
         ) : (
           <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-700/40">
-            {data.pengumuman.slice(0, 3).map((p, i) => (
+            {data.pengumuman.slice(0, 3).map((p) => (
               <li key={p.id}
                 onClick={() => setSelectedSlug(p.slug)}
                 className="flex cursor-pointer items-center gap-3 px-5 py-3.5 active:bg-slate-50 dark:active:bg-slate-700/20">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={iconSoft(iconColor(i))}>
-                  <Bell size={14} />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${kColor(p.kategori)}18` }}>
+                  <Bell size={14} style={{ color: kColor(p.kategori) }} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>

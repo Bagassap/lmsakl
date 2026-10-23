@@ -32,12 +32,6 @@ export function MateriTugasSiswaPage() {
 
   const [submitTarget, setSubmitTarget] = useState<TugasItem | null>(null);
   const [detailTarget, setDetailTarget] = useState<{ s: TugasSubmisiItem; t: TugasItem } | null>(null);
-  const [currentUserNama, setCurrentUserNama] = useState<string>("");
-
-  useEffect(() => {
-    fetch("/api/auth/me").then((r) => r.json()).then((d) => setCurrentUserNama(d?.nama ?? "")).catch(() => {});
-  }, []);
-
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {

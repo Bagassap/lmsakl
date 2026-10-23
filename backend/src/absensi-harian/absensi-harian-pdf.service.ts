@@ -119,6 +119,7 @@ function formatTanggal(tanggal: string): string {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
+      timeZone: 'Asia/Jakarta',
     });
   } catch {
     return tanggal;
@@ -131,6 +132,7 @@ function formatTanggalShort(tanggal: string): string {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
+      timeZone: 'Asia/Jakarta',
     });
   } catch {
     return tanggal;

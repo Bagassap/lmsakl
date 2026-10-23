@@ -10,8 +10,9 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const tipe = searchParams.get("tipe") ?? "HADIR";
+  const limit = searchParams.get("limit") ?? "4";
 
-  const qs = new URLSearchParams({ tipe });
+  const qs = new URLSearchParams({ tipe, limit });
 
   try {
     const res = await fetch(`${BACKEND}/api/absensi-harian/saya/riwayat?${qs}`, {
