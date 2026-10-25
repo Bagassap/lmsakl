@@ -286,7 +286,8 @@ html[data-app-mode] [style*="background: rgb(215, 38, 61)"]:has(> .app-header-ro
 /* ---- Semua modal/sheet: gaya aplikasi seragam (form, tombol, header polos, teks terbaca, tanpa transparansi) ---- */
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > .absolute.inset-0 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.5) !important; }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
-  background-color: #fdecee !important; border: 0 !important; border-radius: 16px !important; color: #0f172a;
+  background-color: #ffffff !important; border: 0 !important; border-radius: 16px !important; color: #0f172a;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
 }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) :is(input, select, textarea):focus { outline: 2px solid #d7263d !important; outline-offset: 0 !important; box-shadow: none !important; }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) :is(input, textarea)::placeholder { color: #64748b; }
@@ -350,6 +351,9 @@ html [class*="ring-[#A1F919]"] { --tw-ring-color: #d97706 !important; }
   }
   html:not(.dark) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
     background-color: #fdecee !important;
+  }
+  html:not(.dark) .fixed.inset-0:not([data-plain]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
+    background-color: #ffffff !important; box-shadow: inset 0 0 0 1px #cbd5e1;
   }
   html.dark :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
     background-color: #334155 !important;
@@ -421,3 +425,6 @@ html [data-row-act]:disabled { opacity: 0.5; }
 /* ---- Layar mobile: tahan tampilan sampai hidrasi selesai (maks. 2,5 dtk) agar tidak berkedip tampilan lama ---- */
 @keyframes boot-reveal { to { visibility: visible; } }
 html[data-boot-mobile]:not([data-hydrated]) body { visibility: hidden; animation: boot-reveal 0s 2.5s forwards; }
+
+html:not(.dark) .card-pisah { box-shadow: 0 0 0 1px #f5cdd2, 0 6px 18px -8px rgba(215,38,61,0.18) !important; }
+html.dark .card-pisah { box-shadow: 0 0 0 1px #475569 !important; }

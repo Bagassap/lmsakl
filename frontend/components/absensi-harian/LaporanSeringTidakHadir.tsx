@@ -126,7 +126,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
           <ArrowRight size={14} className="shrink-0" style={{ color: "#D7263D" }} />
         </button>
       ) : (
-      <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+      <div className="card-pisah rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D97706" }}>
