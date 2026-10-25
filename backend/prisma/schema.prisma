@@ -604,6 +604,7 @@ model TahapanUKK {
   hariKe     Int
   judul      String
   tanggal    DateTime @db.Date
+  tanggalSelesai DateTime? @db.Date
   jamMulai   String
   jamSelesai String
   lokasi     String
