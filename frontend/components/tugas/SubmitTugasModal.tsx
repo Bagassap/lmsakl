@@ -68,7 +68,6 @@ function SubmitFileModal({
         style={{ maxHeight: "92vh" }}
         onClick={(e) => e.stopPropagation()}>
         <div className="relative px-6 py-5 overflow-hidden" style={{ background: app ? "#FDECEE" : "#D97706" }}>
-          <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-slate-200" />
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-slate-200 flex items-center justify-center shrink-0">

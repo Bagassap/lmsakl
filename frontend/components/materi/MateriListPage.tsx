@@ -26,10 +26,10 @@ function chunkOf4<T>(items: T[]): T[][] {
 
 const ROW_PALETTES = [
   { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D97706", gradient: "#D97706" },
-  { bar: "#D97706", gradient: "#D97706" },
-  { bar: "#D97706", gradient: "#D97706" },
-  { bar: "#0EA5E9", gradient: "#0EA5E9" },
+  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#D7263D", gradient: "#D7263D" },
+  { bar: "#D7263D", gradient: "#D7263D" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 

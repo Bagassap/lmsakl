@@ -38,11 +38,11 @@ function statusInfo(s: "TERKIRIM"|"DITERIMA"|"REVISI") {
 }
 
 const ROW_PALETTES = [
-  { bg:"#FDECEE", text:"#D7263D",  bar:"#D7263D",  gradient:"#D7263D" },
-  { bg:"#FDECEE", text:"#D97706",  bar:"#D97706",  gradient:"#D97706" },
-  { bg:"#FDECEE", text:"#D97706",  bar:"#D97706",  gradient:"#D97706" },
-  { bg:"#FFFFFF", text:"#D97706",  bar:"#D97706",  gradient:"#D97706" },
-  { bg:"#FDECEE", text:"#0EA5E9",  bar:"#0EA5E9",  gradient:"#D7263D" },
+  { bg: "#FDECEE", text: "#D7263D",  bar: "#D7263D",  gradient: "#D7263D" },
+  { bg: "#FDECEE", text: "#D7263D",  bar: "#D7263D",  gradient: "#D7263D" },
+  { bg: "#FDECEE", text: "#D7263D",  bar: "#D7263D",  gradient: "#D7263D" },
+  { bg: "#FDECEE", text: "#D7263D",  bar: "#D7263D",  gradient: "#D7263D" },
+  { bg: "#FDECEE", text: "#D7263D",  bar: "#D7263D",  gradient: "#D7263D" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -593,7 +593,7 @@ export default function SiswaJadwalSoalPage() {
                       : { label: "Kirim", icon: <Send size={12} />, bg: APP_ACCENT, clr: "#FFFFFF", onClick: () => openSubmit(t) };
                     return (
                       <li key={t.id} className="flex items-center gap-4 rounded-3xl bg-white p-3 shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]">
-                        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-extrabold text-white" style={icon3dStyle(toneAt(idx))}>
+                        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-extrabold text-white" style={icon3dStyle("violet")}>
                           {idx + 1}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -821,7 +821,6 @@ export default function SiswaJadwalSoalPage() {
               onClick={e=>e.stopPropagation()}>
               <div className="relative px-6 py-5 overflow-hidden"
                 style={{background: appMode ? "#FDECEE" : "#D97706", color: appMode ? "#0F172A" : "#FFFFFF"}}>
-                <div className="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-slate-100"/>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">

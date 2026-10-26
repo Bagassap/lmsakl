@@ -21,9 +21,9 @@ function formatDate(iso: string): string {
 
 const ROW_PALETTES = [
   { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
-  { bar: "#0EA5E9", gradient: "#0EA5E9", tint: "#FDECEE" },
-  { bar: "#D97706", gradient: "#D97706", tint: "#FDECEE" },
-  { bar: "#D97706", gradient: "#D97706", tint: "#FDECEE" },
+  { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
+  { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
+  { bar: "#D7263D", gradient: "#D7263D", tint: "#FDECEE" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 

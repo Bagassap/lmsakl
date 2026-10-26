@@ -33,7 +33,7 @@ function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", {
 
 const ROW_PALETTES = [
   { bg: "#FDECEE", text: "#D7263D", bar: "#D7263D", gradient: "#D7263D" },
-  { bg: "#F6FEE8", text: "#000000", bar: "#000000", gradient: "#A1F919" },
+  { bg: "#FDECEE", text: "#D7263D", bar: "#D7263D", gradient: "#D7263D" },
 ];
 function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
 
@@ -554,7 +554,7 @@ export default function GuruJadwalSoalPage() {
                     return (
                       <li key={t.id} className="overflow-hidden rounded-3xl bg-white shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]">
                         <button type="button" onClick={() => toggleExpand(t.id)} className="flex w-full items-center gap-4 p-3 text-left active:opacity-80">
-                          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-extrabold text-white" style={icon3dStyle(toneAt(idx))}>{idx + 1}</span>
+                          <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-extrabold text-white" style={icon3dStyle("violet")}>{idx + 1}</span>
                           <div className="min-w-0 flex-1">
                             <p className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 dark:text-white">{t.judul}</p>
                             <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{formatRentang(t)} · {t.jamMulai}–{t.jamSelesai} · {t.lokasi}</p>

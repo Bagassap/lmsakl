@@ -416,10 +416,9 @@ html:not(.dark) [style*="color: rgb(148, 163, 184)"] { color: #64748b !important
   color: #ffffff !important;
 }
 
-/* ---- Tombol aksi di baris tabel: satu warna ungu, teks & ikon putih ---- */
-html [data-row-act] { background: #d7263d !important; color: #ffffff !important; border-color: transparent !important; box-shadow: none !important; }
-html [data-row-act] * { color: #ffffff !important; }
-html [data-row-act]:hover:not(:disabled) { background: #a61b2e !important; }
+html [data-row-act] { background: #e2e8f0 !important; color: #475569 !important; border-color: transparent !important; box-shadow: none !important; }
+html [data-row-act] * { color: #475569 !important; }
+html [data-row-act]:hover:not(:disabled) { background: #cbd5e1 !important; }
 html [data-row-act]:disabled { opacity: 0.5; }
 
 /* ---- Layar mobile: tahan tampilan sampai hidrasi selesai (maks. 2,5 dtk) agar tidak berkedip tampilan lama ---- */
@@ -444,3 +443,19 @@ html [class*="bg-white/"]:not(.fixed):not([class*="inset-0"]):not([class*="point
 }
 html [class*="bg-white/"]:not(.fixed):not([class*="inset-0"]):not([class*="pointer-events-none"]):not([class*="blur-"]):not(thead *) * { color: #d7263d !important; }
 html [class*="backdrop-blur"]:not(.fixed):not([class*="inset-0"]) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+html.dark [data-row-act] { background: #334155 !important; color: #cbd5e1 !important; }
+html.dark [data-row-act] * { color: #cbd5e1 !important; }
+html.dark [data-row-act]:hover:not(:disabled) { background: #475569 !important; }
+html.dark [class*="bg-white/"]:not(.fixed):not([class*="inset-0"]):not([class*="pointer-events-none"]):not([class*="blur-"]):not(thead *) {
+  background-color: #334155 !important; color: #e2e8f0 !important;
+}
+html.dark [class*="bg-white/"]:not(.fixed):not([class*="inset-0"]):not([class*="pointer-events-none"]):not([class*="blur-"]):not(thead *) * { color: #e2e8f0 !important; }
+html.dark :is([class~="bg-[#FDECEE]"], [class~="bg-[#FFF4E0]"], [class~="bg-[#F1F5F9]"], [class~="bg-[#E2E8F0]"], [class~="bg-slate-50"], [class~="bg-slate-100"], [class~="bg-slate-200"], [class~="bg-gray-50"], [class~="bg-gray-100"], [class~="bg-gray-200"]):not([class*="dark:bg-"]):not([class*="bg-[#D7263D]"]) {
+  background-color: #334155 !important;
+}
+html.dark [style*="background: rgb(241, 245, 249)"], html.dark [style*="background-color: rgb(241, 245, 249)"],
+html.dark [style*="background: rgb(253, 236, 238)"], html.dark [style*="background-color: rgb(253, 236, 238)"],
+html.dark [style*="background: rgb(255, 244, 224)"], html.dark [style*="background-color: rgb(255, 244, 224)"] { background: #273449 !important; }
+html.dark [style*="background: rgb(226, 232, 240)"], html.dark [style*="background-color: rgb(226, 232, 240)"] { background: #334155 !important; }
+html.dark :is(button, a)[class*="bg-[#FDECEE]"]:not([class*="dark:bg-"]) { color: #f5a3ae !important; }
