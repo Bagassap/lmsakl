@@ -6,27 +6,16 @@ import { Copy, Download, Smartphone, Trash2 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 
 export const PWA_VERSION = "2";
-const KEY = "lms_pwa_gate";
-
-function isInstalledApp() {
-  return window.matchMedia("(display-mode: standalone)").matches;
-}
+export const PWA_KEY = "lms_pwa_ok";
 
 export function PwaReinstallGate() {
   const toast = useToast();
   const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
-    let hasil: string | null = null;
-    try { hasil = sessionStorage.getItem(KEY); } catch { }
-    if (hasil === null) {
-      const lama = isInstalledApp()
-        && window.location.pathname === "/"
-        && new URLSearchParams(window.location.search).get("pwa") !== PWA_VERSION;
-      hasil = lama ? "old" : "ok";
-      try { sessionStorage.setItem(KEY, hasil); } catch { }
-    }
-    if (hasil === "old") setBlocked(true);
+    let ok = false;
+    try { ok = localStorage.getItem(PWA_KEY) === PWA_VERSION; } catch { ok = true; }
+    if (window.matchMedia("(display-mode: standalone)").matches && !ok) setBlocked(true);
   }, []);
 
   if (!blocked) return null;
