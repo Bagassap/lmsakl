@@ -795,26 +795,26 @@ export default function AdminJadwalSoalPage() {
               <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kategori</p>
                 <div className="flex flex-col gap-4">
               <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
-                className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
+                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{ background: "#D7263D", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-white/20">
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
                   <CalendarDays size={16} />
                 </div>
-                <div className="relative min-w-0">
+                <div className="relative min-w-0 flex-1">
                   <p className="truncate text-xl font-black leading-tight">Jadwal<span className="text-white/70"> UKK</span></p>
                   <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{jadwalFiles.length} file jadwal · TA 2026/2027</p>
                 </div>
               </button>
 
               <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
-                className="relative flex h-32 flex-col justify-between overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
+                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
                 style={{ background: "#D97706", color: "#FFFFFF", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
                 <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 items-center justify-center rounded-2xl bg-white/20">
+                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
                   <FileText size={16} />
                 </div>
-                <div className="relative min-w-0">
+                <div className="relative min-w-0 flex-1">
                   <p className="truncate text-xl font-black leading-tight">Soal<span className="text-white/70"> UKK</span></p>
                   <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{totalSoal} soal diunggah · TA 2026/2027</p>
                 </div>
@@ -860,25 +860,25 @@ export default function AdminJadwalSoalPage() {
                 <div className="rounded-t-[28px] bg-[#FFFFFF] px-4 pb-1 pt-3 dark:bg-[#1E293B]">
                   <div className="grid grid-cols-2 gap-2.5">
                     <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
-                      className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left text-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
+                      className="relative flex h-20 items-center gap-3 overflow-hidden rounded-2xl px-3 py-3 text-left text-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
                       style={{ background: "#D7263D" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10" />
-                      <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
+                      <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/20">
                         <CalendarDays size={14} />
                       </div>
-                      <div className="relative min-w-0">
+                      <div className="relative min-w-0 flex-1">
                         <p className="truncate text-sm font-black leading-tight">Jadwal UKK</p>
                         <p className="mt-0.5 truncate text-[9px] font-medium text-white/75">{jadwalFiles.length} file jadwal</p>
                       </div>
                     </button>
                     <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
-                      className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
+                      className="relative flex h-20 items-center gap-3 overflow-hidden rounded-2xl px-3 py-3 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
                       style={{ background: "#D97706", color: "#FFFFFF" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10" />
-                      <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
+                      <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/20">
                         <FileText size={14} />
                       </div>
-                      <div className="relative min-w-0">
+                      <div className="relative min-w-0 flex-1">
                         <p className="truncate text-sm font-black leading-tight">Soal UKK</p>
                         <p className="mt-0.5 truncate text-[9px] font-medium text-white/75">{totalSoal} soal diunggah</p>
                       </div>
