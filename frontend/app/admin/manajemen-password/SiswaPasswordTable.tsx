@@ -155,13 +155,13 @@ export function SiswaPasswordTable({
                   ))}
                 </div>
                 {app && (
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${mustChange === null ? "bg-[#FDECEE] text-slate-600" : mustChange ? "bg-[#FFF4E0] text-[#D97706]" : "bg-[#E3F8EF] text-[#059669]"}`}>
+                  <span className={`shrink-0 rounded-xl px-2 py-0.5 text-[10px] font-bold ${mustChange === null ? "bg-[#FDECEE] text-slate-600" : mustChange ? "bg-[#FFF4E0] text-[#D97706]" : "bg-[#E3F8EF] text-[#059669]"}`}>
                     {mustChange === null ? "Tanpa akun" : mustChange ? "Belum" : "Sudah"}
                   </span>
                 )}
                 {s.user && (
                   <button onClick={() => onReset(s)}
-                    className={`flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs font-bold text-white shadow-sm ${app ? "rounded-full" : "rounded-lg"}`}
+                    className={`flex shrink-0 items-center gap-1 px-3 py-1.5 text-xs font-bold text-white shadow-sm ${app ? "rounded-xl" : "rounded-lg"}`}
                     style={{ backgroundColor: REF_PRIMARY }}>
                     <KeyRound size={12} /> Reset
                   </button>
@@ -179,7 +179,7 @@ export function SiswaPasswordTable({
           {pageCount > 1 && (
             <div className="flex items-center gap-1">
               <button onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={page === 0}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30 dark:text-slate-500 dark:hover:bg-slate-700">
+                className="flex h-7 w-7 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30 dark:text-slate-500 dark:hover:bg-slate-700">
                 <ChevronLeft size={14} />
               </button>
               {Array.from({ length: pageCount }, (_, i) => i)
@@ -190,7 +190,7 @@ export function SiswaPasswordTable({
                       <span className="px-1 text-xs font-semibold text-slate-300 dark:text-slate-600">…</span>
                     )}
                     <button onClick={() => setPage(i)}
-                      className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+                      className={`flex h-7 w-7 items-center justify-center rounded-xl text-xs font-bold transition-colors ${
                         i === page
                           ? "bg-[#D7263D] text-white shadow-sm"
                           : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
@@ -200,7 +200,7 @@ export function SiswaPasswordTable({
                   </span>
                 ))}
               <button onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))} disabled={page >= pageCount - 1}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30 dark:text-slate-500 dark:hover:bg-slate-700">
+                className="flex h-7 w-7 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-30 dark:text-slate-500 dark:hover:bg-slate-700">
                 <ChevronRight size={14} />
               </button>
             </div>

@@ -132,7 +132,7 @@ export function PengumumanFormModal({
               </div>
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#D7263D] transition-colors hover:bg-[#FDECEE]"
+                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#D7263D] transition-colors hover:bg-[#FDECEE]"
               >
                 <X size={15} />
               </button>

@@ -23,7 +23,7 @@ const ROLE_LABEL: Record<string, string> = {
 const SIDEBAR_ACCENT = "#D7263D";
 
 const TOGGLE_BTN_CLASS =
-  "flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 shadow-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary dark:border-white/10 dark:bg-slate-700 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-slate-600 dark:hover:text-white";
+  "flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 shadow-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary dark:border-white/10 dark:bg-slate-700 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-slate-600 dark:hover:text-white";
 
 const GREETINGS = [
   "Semoga harimu menyenangkan!",
@@ -145,7 +145,7 @@ export function Sidebar({
         ) : (
           <div className="flex flex-col items-center px-5 pb-5 pt-6">
             <div
-              className="mb-3 rounded-full ring-4 ring-offset-2 dark:ring-offset-[#000000]"
+              className="mb-3 rounded-xl ring-4 ring-offset-2 dark:ring-offset-[#000000]"
               style={{ "--tw-ring-color": `${PRIMARY}40` } as React.CSSProperties}
             >
               <Avatar
@@ -202,7 +202,7 @@ export function Sidebar({
                       >
                         <item.icon size={16} style={{ color: active ? "#fff" : "#94a3b8" }} />
                         {item.key === "manajemen-password" && pendingResetCount > 0 && (
-                          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#D7263D] ring-2 ring-white dark:ring-[#1E293B]" />
+                          <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-xl bg-[#D7263D] ring-2 ring-white dark:ring-[#1E293B]" />
                         )}
                       </span>
                     </Link>
@@ -390,7 +390,7 @@ export function Sidebar({
                   </span>
 
                   {item.key === "manajemen-password" && pendingResetCount > 0 && (
-                    <span className="relative flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#D7263D] px-1.5 text-[10px] font-bold text-white">
+                    <span className="relative flex h-5 min-w-5 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] px-1.5 text-[10px] font-bold text-white">
                       {pendingResetCount > 99 ? "99+" : pendingResetCount}
                     </span>
                   )}

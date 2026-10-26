@@ -54,11 +54,11 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
             <div className="flex shrink-0 items-center gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8">
               <Avatar src={row.siswa.fotoProfil} nama={nama} sizePx={56} fallbackBg={avatarColorFor(nama)} textClassName="text-lg font-extrabold" />
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">{nama}</h2>
+                <h2 className="truncate text-base font-extrabold text-slate-900 dark:text-white">{nama}</h2>
                 <p className="truncate text-sm text-slate-500 dark:text-slate-400">{row.tempatMagang.namaTempat}</p>
               </div>
               <button onClick={handleClose} aria-label="Tutup"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDECEE] text-[#D7263D]">
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDECEE] text-[#D7263D]">
                 <X size={18} />
               </button>
             </div>
@@ -109,11 +109,11 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
                 {showRevisiForm ? (
                   <>
                     <button type="button" onClick={() => setShowRevisiForm(false)}
-                      className="h-12 flex-1 rounded-full bg-[#FDECEE] text-base font-bold text-[#D7263D]">
+                      className="h-12 flex-1 rounded-xl bg-[#FDECEE] text-base font-bold text-[#D7263D]">
                       Batal
                     </button>
                     <button type="button" onClick={handleKirimRevisi} disabled={!pesanRevisi.trim() || !!busy}
-                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-base font-bold disabled:opacity-50"
+                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-base font-bold disabled:opacity-50"
                       style={{ background: "#D97706", color: "#FFFFFF" }}>
                       {busy === "revisi" ? <Loader2 size={18} className="animate-spin" /> : <AlertTriangle size={18} />}
                       Kirim Revisi
@@ -122,12 +122,12 @@ export function LaporanAkhirReviewModal({ row, onClose, onReview }: {
                 ) : (
                   <>
                     <button type="button" onClick={() => setShowRevisiForm(true)} disabled={!!busy}
-                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-base font-bold disabled:opacity-50"
+                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-base font-bold disabled:opacity-50"
                       style={{ background: "#D97706", color: "#FFFFFF" }}>
                       <AlertTriangle size={18} /> Minta Revisi
                     </button>
                     <button type="button" onClick={handleTerima} disabled={!!busy}
-                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-base font-bold disabled:opacity-50"
+                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-base font-bold disabled:opacity-50"
                       style={{ background: "#D7263D", color: "#FFFFFF" }}>
                       {busy === "terima" ? <Loader2 size={18} className="animate-spin" /> : <CheckCircle2 size={18} />}
                       Terima

@@ -174,7 +174,7 @@ export function Splash() {
       >
         <motion.div variants={logoReveal} className="relative mb-10 flex items-center justify-center">
           <motion.div
-            className="absolute rounded-full"
+            className="absolute rounded-xl"
             style={{
               width: 200,
               height: 200,
@@ -186,7 +186,7 @@ export function Splash() {
             transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute rounded-full"
+            className="absolute rounded-xl"
             style={{
               width: 136,
               height: 136,
@@ -197,7 +197,7 @@ export function Splash() {
             animate={{ scale: [1, 1.1, 1], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
           />
-          <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#F07A8A]/50 bg-white/95 p-3 shadow-[0_0_40px_rgba(215,38,61,0.5)] sm:h-32 sm:w-32">
+          <div className="relative flex h-28 w-28 items-center justify-center rounded-xl border-2 border-[#F07A8A]/50 bg-white/95 p-3 shadow-[0_0_40px_rgba(215,38,61,0.5)] sm:h-32 sm:w-32">
             <Image
               src="/faviconakl.png"
               alt="Logo AKL"
@@ -238,7 +238,7 @@ export function Splash() {
             style={{ background: "rgba(255,255,255,0.08)", backdropFilter: "blur(10px)" }}
           >
             <span
-              className="h-1.25 w-1.25 shrink-0 rounded-full"
+              className="h-1.25 w-1.25 shrink-0 rounded-xl"
               style={{ background: "#D7263D", boxShadow: "0 0 6px #D7263D" }}
             />
             SMK Ma&apos;arif NU 01 Limpung
@@ -250,7 +250,7 @@ export function Splash() {
             {DOT_COLORS.map((color, i) => (
               <motion.span
                 key={i}
-                className="rounded-full"
+                className="rounded-xl"
                 style={{
                   width: 8,
                   height: 8,

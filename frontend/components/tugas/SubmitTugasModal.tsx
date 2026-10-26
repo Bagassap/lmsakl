@@ -117,7 +117,7 @@ function SubmitFileModal({
               Batal
             </button>
             <button type="submit" disabled={saving || !file}
-              className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-full text-white" : "rounded-xl text-white"}`}
+              className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-xl text-white" : "rounded-xl text-white"}`}
               style={{ background: app ? "#D7263D" : "#D97706" }}>
               {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kumpulkan</>}
             </button>
@@ -182,7 +182,7 @@ function SubmitSoalModal({
             </p>
           </div>
           <button onClick={onClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25">
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition-colors hover:bg-white/25">
             <X size={16} />
           </button>
         </div>
@@ -213,7 +213,7 @@ function SubmitSoalModal({
                             className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-sm transition-all ${
                               active ? "border-[#D97706] bg-[#FFFFFF] dark:bg-slate-700" : "border-slate-200 hover:border-[#FFFFFF] dark:border-slate-600"
                             }`}>
-                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
                               active ? "bg-[#D7263D] text-[#000000] dark:text-[#F5A3AE]" : "bg-slate-100 text-slate-500 dark:bg-slate-700"
                             }`}>{huruf}</span>
                             <span className="text-slate-700 dark:text-slate-200">{teks}</span>
@@ -308,7 +308,7 @@ function SubmitSpreadsheetModal({
             </p>
           </div>
           <button onClick={onClose}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${app ? "bg-white text-[#D7263D]" : "bg-white/20 text-white hover:bg-white/30"}`}>
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${app ? "bg-white text-[#D7263D]" : "bg-white/20 text-white hover:bg-white/30"}`}>
             <X size={16} />
           </button>
         </div>
@@ -331,7 +331,7 @@ function SubmitSpreadsheetModal({
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-[#D97706] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
             </div>
             <button onClick={submit} disabled={saving || starter === undefined}
-              className={`flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white shadow-sm disabled:opacity-60 ${app ? "rounded-full" : "rounded-xl"}`}
+              className={`flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white shadow-sm disabled:opacity-60 rounded-xl`}
               style={{ background: app ? "#D7263D" : "#D97706" }}>
               {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kirim Tugas</>}
             </button>

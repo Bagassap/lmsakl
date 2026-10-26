@@ -292,7 +292,7 @@ export default function GuruJadwalSoalPage() {
                         <CalendarDays size={26}/>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
+                        <h2 className={`text-base font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
                           {curSoal ? curSoal.judul : "Jadwal UKK"}
                         </h2>
                         <p className={`mt-0.5 text-sm text-slate-500`}>{curSoal?.fileName ?? (allSoal.length===0 ? "Belum ada file jadwal" : `${allSoal.length} info UKK`)}</p>
@@ -300,16 +300,16 @@ export default function GuruJadwalSoalPage() {
                       <div className="flex items-center gap-2 shrink-0">
                         {allSoal.length > 1 && (<>
                           <button onClick={()=>setSoalJadwalIdx(i=>Math.max(0,i-1))} disabled={soalJadwalIdx===0}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
                             <ChevronLeft size={18}/>
                           </button>
                           <button onClick={()=>setSoalJadwalIdx(i=>Math.min(allSoal.length-1,i+1))} disabled={soalJadwalIdx===allSoal.length-1}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
                             <ChevronRight size={18}/>
                           </button>
                         </>)}
                         <button onClick={()=>setOpenJadwalModal(false)}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}>
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}>
                           <X size={18}/>
                         </button>
                       </div>
@@ -345,7 +345,7 @@ export default function GuruJadwalSoalPage() {
                         <FileText size={22}/>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
+                        <h2 className={`text-base font-extrabold leading-snug line-clamp-2 text-slate-900 dark:text-white`}>
                           {curSoal ? curSoal.judul : "Soal UKK"}
                         </h2>
                         <p className={`mt-0.5 text-sm text-slate-500`}>{curSoal?.fileName ?? `${totalSoal} soal tersedia`}</p>
@@ -353,11 +353,11 @@ export default function GuruJadwalSoalPage() {
                       <div className="flex items-center gap-2 shrink-0">
                         {allSoal.length > 1 && (<>
                           <button onClick={()=>setSoalSoalIdx(i=>Math.max(0,i-1))} disabled={soalSoalIdx===0}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
                             <ChevronLeft size={18}/>
                           </button>
                           <button onClick={()=>setSoalSoalIdx(i=>Math.min(allSoal.length-1,i+1))} disabled={soalSoalIdx===allSoal.length-1}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center disabled:opacity-40 bg-[#FDECEE] text-[#D7263D]`}>
                             <ChevronRight size={18}/>
                           </button>
                         </>)}
@@ -366,7 +366,7 @@ export default function GuruJadwalSoalPage() {
                           <CloudUpload size={13}/> Tambah
                         </button>
                         <button onClick={()=>setOpenSoalModal(false)}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}>
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center bg-[#FDECEE] text-[#D7263D]`}>
                           <X size={18}/>
                         </button>
                       </div>
@@ -449,7 +449,7 @@ export default function GuruJadwalSoalPage() {
               <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
                 <div className="relative flex items-center px-4 pb-3 pt-4">
                   <button type="button" onClick={() => router.push("/guru/dashboard")}
-                    className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white active:bg-white/25">
+                    className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white active:bg-white/25">
                     <ChevronLeft size={18} />
                   </button>
                   <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">UKK</h1>
@@ -457,25 +457,25 @@ export default function GuruJadwalSoalPage() {
                 <div className="rounded-t-[28px] bg-[#FFFFFF] px-4 pb-1 pt-3 dark:bg-[#1E293B]">
                   <div className="grid grid-cols-2 gap-2.5">
                     <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
-                      className="relative flex h-20 items-center gap-3 overflow-hidden rounded-2xl px-3 py-3 text-left text-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
+                      className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left text-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
                       style={{ background: "#D7263D" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10" />
-                      <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                      <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
                         <CalendarDays size={14} />
                       </div>
-                      <div className="relative min-w-0 flex-1">
+                      <div className="relative min-w-0">
                         <p className="truncate text-sm font-black leading-tight">Jadwal UKK</p>
                         <p className="mt-0.5 truncate text-[9px] font-medium text-white/75">{jadwalFiles.length} file jadwal</p>
                       </div>
                     </button>
                     <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
-                      className="relative flex h-20 items-center gap-3 overflow-hidden rounded-2xl px-3 py-3 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
+                      className="relative flex h-24 flex-col justify-between overflow-hidden rounded-2xl px-3 py-3 text-left shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-transform active:scale-[0.98]"
                       style={{ background: "#D97706", color: "#FFFFFF" }}>
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10" />
-                      <div className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                      <div className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-white/20">
                         <FileText size={14} />
                       </div>
-                      <div className="relative min-w-0 flex-1">
+                      <div className="relative min-w-0">
                         <p className="truncate text-sm font-black leading-tight">Soal UKK</p>
                         <p className="mt-0.5 truncate text-[9px] font-medium text-white/75">{totalSoal} soal diunggah</p>
                       </div>
@@ -494,7 +494,7 @@ export default function GuruJadwalSoalPage() {
               <div className="relative">
                 <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input value={taskSearch} onChange={(e) => setTaskSearch(e.target.value)} placeholder="Cari task..."
-                  className="w-full rounded-full bg-slate-100 py-3.5 pl-11 pr-4 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-[#D7263D]/30 dark:bg-slate-800 dark:text-slate-200" />
+                  className="w-full rounded-xl bg-slate-100 py-3.5 pl-11 pr-4 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-[#D7263D]/30 dark:bg-slate-800 dark:text-slate-200" />
               </div>
               <AppTabs
                 tabs={[["all", "Semua"], ["active", "Aktif"], ["completed", "Selesai"]] as const}
@@ -520,7 +520,7 @@ export default function GuruJadwalSoalPage() {
                           <div className="min-w-0 flex-1">
                             <p className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 dark:text-white">{t.judul}</p>
                             <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{formatRentang(t)} · {t.jamMulai}–{t.jamSelesai} · {t.lokasi}</p>
-                            <span className="mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold" style={{ background: "#FFF4E0", color: "#D97706" }}>
+                            <span className="mt-1.5 inline-block rounded-xl px-2.5 py-0.5 text-[10px] font-bold" style={{ background: "#FFF4E0", color: "#D97706" }}>
                               {submisiTahapan.length} pengumpulan
                             </span>
                           </div>
@@ -612,7 +612,7 @@ export default function GuruJadwalSoalPage() {
                             <tr className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
                               <td className="px-4 py-3">
                                 <div className="flex items-center gap-2.5">
-                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{background:rp.gradient}}>
+                                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{background:rp.gradient}}>
                                     <span className={`text-xs font-bold ${onLime ? "text-black" : "text-white"}`}>{idx+1}</span>
                                   </div>
                                   <p className="max-w-[160px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
@@ -624,8 +624,8 @@ export default function GuruJadwalSoalPage() {
                               <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.penguji || "—"}</td>
                               <td className="whitespace-nowrap px-4 py-3">
                                 <div className="flex items-center gap-2">
-                                  <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
-                                    <div className="h-full rounded-full" style={{width:`${pct}%`, background:rp.gradient}}/>
+                                  <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
+                                    <div className="h-full rounded-xl" style={{width:`${pct}%`, background:rp.gradient}}/>
                                   </div>
                                   <span className="text-xs font-bold" style={{color:rp.bar}}>{pct}%</span>
                                 </div>
@@ -671,15 +671,15 @@ export default function GuruJadwalSoalPage() {
                       return (
                         <div key={t.id}>
                           <button type="button" onClick={() => toggleExpand(t.id)} className="flex w-full items-center gap-3 p-3 text-left">
-                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{ background: rp.gradient }}>
+                            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{ background: rp.gradient }}>
                               <span className={`text-xs font-bold ${onLime ? "text-black" : "text-white"}`}>{idx + 1}</span>
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
                               <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">{formatRentang(t)} · {t.jamMulai}–{t.jamSelesai} · {t.lokasi}</p>
                               <div className="mt-1.5 flex items-center gap-2">
-                                <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
-                                  <div className="h-full rounded-full" style={{ width: `${pct}%`, background: rp.gradient }} />
+                                <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
+                                  <div className="h-full rounded-xl" style={{ width: `${pct}%`, background: rp.gradient }} />
                                 </div>
                                 <span className="text-[11px] font-bold" style={{ color: rp.bar }}>{pct}%</span>
                               </div>

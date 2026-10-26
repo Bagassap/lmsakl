@@ -54,11 +54,11 @@ export function TugasJawabanViewerModal({
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
             className="relative flex h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
             <div className="flex shrink-0 items-center gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" style={icon3dStyle(isPg ? "amber" : "sky")}>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={icon3dStyle(isPg ? "amber" : "sky")}>
                 {isPg ? <ListChecks size={26} color="#fff" /> : <PenLine size={26} color="#fff" />}
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="truncate text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">{judul}</h2>
+                <h2 className="truncate text-base font-extrabold text-slate-900 dark:text-white">{judul}</h2>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   {isPg ? `${benar} dari ${sorted.length} soal benar` : `${sorted.length} soal esai`}
                 </p>
@@ -66,11 +66,11 @@ export function TugasJawabanViewerModal({
               {(isPg ? nilaiAkhir : nilai) != null && (
                 <div className="shrink-0 rounded-2xl bg-[#FDECEE] px-5 py-2 text-center">
                   <p className="text-[11px] font-bold text-slate-600">Nilai</p>
-                  <p className="text-2xl font-black leading-none text-[#D7263D]">{isPg ? nilaiAkhir : nilai}</p>
+                  <p className="text-lg font-black leading-none text-[#D7263D]">{isPg ? nilaiAkhir : nilai}</p>
                 </div>
               )}
               <button onClick={onClose} aria-label="Tutup"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDECEE] text-[#D7263D]">
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDECEE] text-[#D7263D]">
                 <X size={18} />
               </button>
             </div>
@@ -106,7 +106,7 @@ export function TugasJawabanViewerModal({
                                     : isSelected ? "bg-[#FFF4E0]"
                                     : "bg-white dark:bg-slate-800"
                                   }`}>
-                                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
                                     isKey ? "bg-[#5D900F] text-white" : isSelected ? "bg-[#B45309] text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-700"
                                   }`}>{huruf}</span>
                                   <span className="text-slate-800 dark:text-slate-100">{teks}</span>
@@ -149,7 +149,7 @@ export function TugasJawabanViewerModal({
                     onBlur={handleSaveNilai}
                     onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
                     placeholder="0-100"
-                    className="h-12 w-32 rounded-full border-0 bg-[#FDECEE] px-5 text-center text-lg font-bold text-[#D7263D] outline-none focus:ring-2 focus:ring-[#D7263D] disabled:opacity-60" />
+                    className="h-12 w-32 rounded-xl border-0 bg-[#FDECEE] px-5 text-center text-lg font-bold text-[#D7263D] outline-none focus:ring-2 focus:ring-[#D7263D] disabled:opacity-60" />
                   {saving && (
                     <Loader2 size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-slate-400" />
                   )}

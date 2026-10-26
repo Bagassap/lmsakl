@@ -253,10 +253,10 @@ export default function AdminDashboardPage() {
             </div>
             <div className="flex items-center gap-3 rounded-lg border border-slate-100 px-3 py-1.5 text-[11px] dark:border-slate-700/40">
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: P }} />Hadir
+                <span className="inline-block h-2 w-2 rounded-xl" style={{ backgroundColor: P }} />Hadir
               </span>
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: "#D97706" }} />Total
+                <span className="inline-block h-2 w-2 rounded-xl" style={{ backgroundColor: "#D97706" }} />Total
               </span>
             </div>
           </div>
@@ -402,7 +402,7 @@ export default function AdminDashboardPage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
               <Calendar size={17} />
             </div>
-            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-wide">
+            <span className="rounded-xl bg-white/20 px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-wide">
               Absensi Harian
             </span>
           </div>
@@ -435,7 +435,7 @@ export default function AdminDashboardPage() {
                   style={icon3dStyle(s.tone)}>
                   <s.icon size={19} style={{ color: "#fff" }} />
                   {!!s.badge && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D7263D] px-1 text-[9px] font-bold text-white shadow-sm">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-xl bg-[#D7263D] px-1 text-[9px] font-bold text-white shadow-sm">
                       {s.badge}
                     </span>
                   )}
@@ -491,7 +491,7 @@ export default function AdminDashboardPage() {
             <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{kelasData.length} kelas · ketuk untuk lihat rincian</p>
           </div>
           <motion.span animate={{ rotate: kelasExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-300">
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-300">
             <ChevronDown size={15} />
           </motion.span>
         </button>
@@ -505,7 +505,7 @@ export default function AdminDashboardPage() {
                 <ul className="divide-y divide-slate-100 pb-1 dark:divide-slate-700/40">
                   {kelasData.map((row) => (
                     <li key={row.kelas} className="flex items-center gap-3 px-5 py-3.5">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold text-white"
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[11px] font-extrabold text-white"
                         style={{ background: "#D7263D" }}>
                         {row.kelas.charAt(0)}
                       </div>
