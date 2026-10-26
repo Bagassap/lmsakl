@@ -22,11 +22,11 @@ export type PengumumanItem = {
 const KATEGORI_OPTIONS = ["Umum", "Akademik", "Magang", "Ujian", "Lainnya"];
 const PRIORITAS_OPTIONS = [
   { value: "NORMAL",   label: "Normal",   cls: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300" },
-  { value: "PENTING",  label: "Penting",  cls: "bg-[#FFFFFF] text-[#000000] dark:bg-[#000000]/40 dark:text-[#F5A3AE]" },
-  { value: "MENDESAK", label: "Mendesak", cls: "bg-[#F6FEE8] text-[#48700B] dark:bg-[#48700B]/40 dark:text-[#F5A3AE]" },
+  { value: "PENTING",  label: "Penting",  cls: "bg-[#FFFFFF] text-[#000000] dark:bg-slate-700 dark:text-[#F5A3AE]" },
+  { value: "MENDESAK", label: "Mendesak", cls: "bg-[#F6FEE8] text-[#48700B] dark:bg-slate-700 dark:text-[#F5A3AE]" },
 ];
 
-const INPUT_CLS = "w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition-all focus:border-[#D7263D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-700/60 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#D7263D] dark:focus:bg-slate-700";
+const INPUT_CLS = "w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition-all focus:border-[#D7263D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#D7263D] dark:focus:bg-slate-700";
 
 export function PengumumanFormModal({
   open,
@@ -121,19 +121,18 @@ export function PengumumanFormModal({
               className="app-sheet-header relative flex items-center gap-3 overflow-hidden px-6 py-5"
               style={{ background: "#D7263D" }}
             >
-              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#D7263D]">
                 <Megaphone size={18} className="text-white" />
               </div>
               <div>
                 <h2 className="text-base font-extrabold text-white">
                   {isEdit ? "Edit Pengumuman" : "Buat Pengumuman"}
                 </h2>
-                <p className="text-xs text-white/60">{isEdit ? "Ubah isi pengumuman" : "Tulis pengumuman baru untuk semua civitas"}</p>
+                <p className="text-xs text-white">{isEdit ? "Ubah isi pengumuman" : "Tulis pengumuman baru untuk semua civitas"}</p>
               </div>
               <button
                 onClick={onClose}
-                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#D7263D] transition-colors hover:bg-[#FDECEE]"
               >
                 <X size={15} />
               </button>
@@ -198,7 +197,7 @@ export function PengumumanFormModal({
                 />
               </div>
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:bg-[#D7263D]/5 dark:border-slate-600 dark:bg-slate-700/40 dark:hover:bg-[#00AAFA]/20">
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600">
                 <input
                   type="checkbox"
                   checked={isPinned}
@@ -213,7 +212,7 @@ export function PengumumanFormModal({
               </label>
 
               {error && (
-                <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-[#48700B]/30 dark:text-[#F5A3AE]">
+                <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-slate-700 dark:text-[#F5A3AE]">
                   {error}
                 </p>
               )}

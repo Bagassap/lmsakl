@@ -137,7 +137,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
               <p className="text-[11px] text-slate-400 dark:text-slate-500">Jarang absen{kelasNama ? ` di ${kelasNama}` : ""}</p>
             </div>
           </div>
-          <div className="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-700/50">
+          <div className="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-700">
             {([
               { key: "mingguan", label: "7 Hari" },
               { key: "bulanan", label: "30 Hari" },
@@ -170,7 +170,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
             {inlineRows.map((r, i) => {
               const bar = severityColor(r.summary.persentaseKehadiran);
               return (
-                <div key={r.siswaId} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-700/40">
+                <div key={r.siswaId} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-700">
                   <RankBadge index={i} />
                   <Avatar src={r.fotoProfil} nama={r.nama ?? "-"} sizePx={32} fallbackBg={avatarColorFor(r.nama ?? "-")} textClassName="text-[10px] font-extrabold" />
                   <div className="min-w-0 flex-1">
@@ -186,7 +186,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
 
         {totalBermasalah > INLINE_LIMIT && (
           <button type="button" onClick={() => setShowModal(true)}
-            className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl bg-[#F6FEE8] px-3 py-2 text-xs font-bold text-[#5D900F] dark:text-[#F5A3AE] hover:bg-[#F6FEE8] dark:bg-[#48700B]/20">
+            className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl bg-[#F6FEE8] px-3 py-2 text-xs font-bold text-[#5D900F] dark:text-[#F5A3AE] hover:bg-[#F6FEE8] dark:bg-slate-700">
             Lihat semua {totalBermasalah} siswa <ArrowRight size={12} />
           </button>
         )}

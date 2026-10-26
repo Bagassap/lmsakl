@@ -119,9 +119,9 @@ export function LengkapiFotoProfilForm() {
           onClick={() => inputRef.current?.click()}
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.99 }}
-          className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-blue/25 bg-blue/5 px-6 py-14 text-center transition-colors hover:border-blue/45 hover:bg-blue/8"
+          className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-blue/25 bg-slate-100 px-6 py-14 text-center transition-colors hover:border-blue/45 hover:bg-blue/8"
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue/10">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
             <ImagePlus size={24} className="text-blue" />
           </div>
           <div>
@@ -154,7 +154,7 @@ export function LengkapiFotoProfilForm() {
               step={0.01}
               value={zoom}
               onChange={(e) => setZoom(Number(e.target.value))}
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-black/10 accent-[#D7263D]"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-[#D7263D]"
             />
           </div>
 
@@ -162,7 +162,7 @@ export function LengkapiFotoProfilForm() {
             <button
               type="button"
               onClick={reset}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/60 transition-colors hover:bg-black/5"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-black/10 px-4 py-3 text-sm font-semibold text-black/60 transition-colors hover:bg-slate-200"
             >
               <RotateCcw size={15} />
               Pilih Ulang

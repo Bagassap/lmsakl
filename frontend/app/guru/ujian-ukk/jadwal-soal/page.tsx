@@ -27,7 +27,7 @@ const SoalPdfViewer = dynamic(() => import("./SoalPdfViewer"), {
 
 interface Soal { id: string; judul: string; deskripsi?: string; fileUrl: string; fileName: string; }
 interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; tanggalSelesai?: string | null; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; soal: Soal[]; }
-interface Submisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; status: "TERKIRIM"|"DITERIMA"|"REVISI"; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; nama: string; user: { id: string; nama: string } }; }
+interface Submisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; status: "TERKIRIM"|"DITERIMA"|"REVISI"; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; kelasId?: string | null; kelas?: { id: string; nama: string } | null; nama: string; user: { id: string; nama: string } }; }
 
 function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }); }
 
@@ -188,9 +188,18 @@ function SubmisiList({ items }: { items: Submisi[] }) {
   if (items.length === 0) {
     return <div className="px-4 py-6 text-center text-xs text-slate-400">Belum ada siswa yang mengumpulkan</div>;
   }
+  const groups = new Map<string, Submisi[]>();
+  [...items].sort((a, b) => (a.siswa?.kelas?.nama ?? "~").localeCompare(b.siswa?.kelas?.nama ?? "~", "id")).forEach((x) => {
+    const k = x.siswa?.kelas?.nama ?? "Tanpa kelas";
+    groups.set(k, [...(groups.get(k) ?? []), x]);
+  });
   return (
-    <div className="divide-y divide-slate-100 dark:divide-slate-700/30">
-      {items.map((s) => {
+    <div>
+      {[...groups.entries()].map(([kelasNama, list]) => (
+      <div key={kelasNama}>
+      <p className="bg-slate-100 px-4 py-2 text-[11px] font-extrabold uppercase tracking-wide text-slate-700 dark:bg-slate-700 dark:text-slate-200">{kelasNama} <span className="font-semibold normal-case text-slate-500">· {list.length} siswa</span></p>
+      <div className="divide-y divide-slate-100 dark:divide-slate-700/30">
+      {list.map((s) => {
         const cfg = SUBMISI_STATUS_CFG[s.status];
         return (
           <div key={s.id} className="flex items-center gap-3 px-4 py-3">
@@ -208,13 +217,16 @@ function SubmisiList({ items }: { items: Submisi[] }) {
               style={{ color: cfg.color, backgroundColor: cfg.bg }}>{cfg.label}</span>
             <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`}
               target="_blank" rel="noopener noreferrer"
-              className="flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold bg-[#FDECEE] dark:bg-[#D7263D]/30 text-[#D7263D] dark:text-[#F5A3AE]">
+              className="flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold bg-[#FDECEE] dark:bg-slate-700 text-[#D7263D] dark:text-[#F5A3AE]">
               <svg viewBox="0 0 24 24" className="h-3 w-3 shrink-0 fill-current"><path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/></svg>
               {s.fileUrl.startsWith("http") ? "GDrive" : "Unduh"}
             </a>
           </div>
         );
       })}
+      </div>
+      </div>
+      ))}
     </div>
   );
 }
@@ -553,7 +565,7 @@ export default function GuruJadwalSoalPage() {
                           <ChevronRight size={18} className={`shrink-0 text-slate-300 transition-transform ${exp ? "rotate-90" : ""}`} />
                         </button>
                         {exp && (
-                          <div className="border-t border-slate-100 bg-slate-50/60 dark:border-slate-700/40 dark:bg-slate-700/20">
+                          <div className="border-t border-slate-100 bg-slate-100 dark:border-slate-700/40 dark:bg-slate-700">
                             <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Hasil Kerja Siswa</div>
                             <SubmisiList items={submisiTahapan} />
                           </div>
@@ -567,7 +579,7 @@ export default function GuruJadwalSoalPage() {
           )}
 
           <div className={`flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden ${appMode ? "max-lg:hidden" : ""}`}>
-              <div className="px-5 pt-5 pb-0" style={{background:"rgba(215,38,61,0.05)"}}>
+              <div className="px-5 pt-5 pb-0" style={{background: "#F1F5F9"}}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
@@ -580,7 +592,7 @@ export default function GuruJadwalSoalPage() {
                   <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
                   <input value={taskSearch} onChange={(e) => setTaskSearch(e.target.value)}
                     placeholder="Cari nama task..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#F07A8A] focus:ring-2 focus:ring-[#FDECEE] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#F07A8A] focus:ring-2 focus:ring-[#FDECEE] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
                 </div>
                 <div className="flex gap-5 border-b border-slate-100 dark:border-slate-700">
                   <button onClick={()=>setTab("all")}
@@ -614,7 +626,7 @@ export default function GuruJadwalSoalPage() {
                 <>
                   <div className="hidden overflow-x-auto lg:block">
                   <table className="w-full min-w-170 text-left text-sm">
-                    <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700/60">
+                    <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700">
                       <tr>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Task</th>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal</th>
@@ -635,7 +647,7 @@ export default function GuruJadwalSoalPage() {
                         const onLime = rp.gradient === "#A1F919";
                         return (
                           <Fragment key={t.id}>
-                            <tr className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
+                            <tr className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
                               <td className="px-4 py-3">
                                 <div className="flex items-center gap-2.5">
                                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-sm" style={{background:rp.gradient}}>
@@ -670,7 +682,7 @@ export default function GuruJadwalSoalPage() {
                             </tr>
                             {exp && (
                               <tr className="border-b border-slate-100 dark:border-slate-700/40">
-                                <td colSpan={7} className="bg-slate-50/50 p-0 dark:bg-slate-700/20">
+                                <td colSpan={7} className="bg-slate-100 p-0 dark:bg-slate-700">
                                   <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:border-slate-700">
                                     <span>Hasil Kerja Siswa</span>
                                     <span className="text-[10px] normal-case font-semibold">{submisiTahapan.length} pengumpulan</span>
@@ -717,7 +729,7 @@ export default function GuruJadwalSoalPage() {
                             </span>
                           </button>
                           {exp && (
-                            <div className="border-t border-slate-100 bg-slate-50/50 dark:border-slate-700/40 dark:bg-slate-700/20">
+                            <div className="border-t border-slate-100 bg-slate-100 dark:border-slate-700/40 dark:bg-slate-700">
                               <div className="flex items-center justify-between px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                 <span>Hasil Kerja Siswa</span>
                                 <span className="text-[10px] normal-case font-semibold">{submisiTahapan.length} pengumpulan</span>

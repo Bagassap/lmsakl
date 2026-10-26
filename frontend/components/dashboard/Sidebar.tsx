@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -22,7 +23,7 @@ const ROLE_LABEL: Record<string, string> = {
 const SIDEBAR_ACCENT = "#D7263D";
 
 const TOGGLE_BTN_CLASS =
-  "flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 shadow-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/15 dark:hover:text-white";
+  "flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 shadow-sm transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary dark:border-white/10 dark:bg-slate-700 dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-slate-600 dark:hover:text-white";
 
 const GREETINGS = [
   "Semoga harimu menyenangkan!",
@@ -62,6 +63,9 @@ export function Sidebar({
     return s;
   });
 
+  const [flyout, setFlyout] = useState<{ key: string; top: number } | null>(null);
+  useEffect(() => { setFlyout(null); }, [pathname]);
+
   function toggleExpand(key: string) {
     setExpanded((prev) => {
       const next = new Set(prev);
@@ -93,13 +97,13 @@ export function Sidebar({
         ].join(" ")}
       >
         {collapsed ? (
-          <button
-            onClick={onToggleCollapse}
-            title="Buka sidebar"
-            className={`h-9 w-9 ${TOGGLE_BTN_CLASS}`}
+          <div
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_3px_6px_rgba(215,38,61,0.35)]"
+            style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}
+            title="LMS AKL"
           >
-            <ChevronsRight size={18} />
-          </button>
+            <Image src="/AKL.png" alt="AKL" width={18} height={22} className="h-4.5 w-auto drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]" />
+          </div>
         ) : (
           <>
             <div className="flex items-center gap-2.5">
@@ -169,7 +173,7 @@ export function Sidebar({
             <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-300">
               {ROLE_LABEL[user.role]} · SMK Ma&apos;arif
             </p>
-            <p className="mt-2 rounded-lg bg-[#D7263D]/[0.08] px-3 py-1 text-[10px] font-medium italic text-[#D7263D] dark:bg-white/10 dark:text-[#F5A3AE]">
+            <p className="mt-2 rounded-lg bg-[#D7263D]/[0.08] px-3 py-1 text-[10px] font-medium italic text-[#D7263D] dark:bg-slate-700 dark:text-[#F5A3AE]">
               &ldquo;{greeting}&rdquo;
             </p>
           </div>
@@ -194,7 +198,7 @@ export function Sidebar({
                       {active && (
                         <motion.div
                           layoutId="c-pill"
-                          className="absolute inset-0 rounded-xl bg-primary/10"
+                          className="absolute inset-0 rounded-xl bg-slate-100"
                           transition={{ type: "spring", stiffness: 400, damping: 32 }}
                         />
                       )}
@@ -215,14 +219,17 @@ export function Sidebar({
                     </Link>
                   ) : (
                     <button
-                      onClick={() => toggleExpand(item.key)}
+                      onClick={(e) => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setFlyout((f) => (f?.key === item.key ? null : { key: item.key, top: r.top }));
+                      }}
                       title={item.label}
                       className="relative flex h-11 w-full items-center justify-center rounded-xl transition-all duration-200"
                     >
                       {active && (
                         <motion.div
                           layoutId="c-pill"
-                          className="absolute inset-0 rounded-xl bg-primary/10"
+                          className="absolute inset-0 rounded-xl bg-slate-100"
                           transition={{ type: "spring", stiffness: 400, damping: 32 }}
                         />
                       )}
@@ -249,12 +256,12 @@ export function Sidebar({
                   {active && (
                     <motion.div
                       layoutId="e-pill"
-                      className="absolute inset-0 rounded-xl bg-primary/10"
+                      className="absolute inset-0 rounded-xl bg-slate-100"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}
                   {!active && (
-                    <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-50 dark:hover:bg-white/5" />
+                    <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-50 dark:hover:bg-slate-600" />
                   )}
                   <span
                     className={[
@@ -328,14 +335,14 @@ export function Sidebar({
                                   className={[
                                     "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] transition-all duration-150",
                                     subActive
-                                      ? "bg-primary/10 font-semibold text-[#D7263D] dark:text-white"
+                                      ? "bg-slate-100 font-semibold text-[#D7263D] dark:text-white"
                                       : "font-normal text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200",
                                   ].join(" ")}
                                 >
                                   <span
                                     className={[
                                       "flex h-5 w-5 shrink-0 items-center justify-center rounded-md",
-                                      subActive ? "bg-[#D7263D]/20" : "",
+                                      subActive ? "bg-slate-100" : "",
                                     ].join(" ")}
                                   >
                                     <sub.icon
@@ -366,12 +373,12 @@ export function Sidebar({
                   {active && (
                     <motion.div
                       layoutId="e-pill"
-                      className="absolute inset-0 rounded-xl bg-primary/10"
+                      className="absolute inset-0 rounded-xl bg-slate-100"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
                     />
                   )}
                   {!active && (
-                    <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-50 dark:hover:bg-white/5" />
+                    <span className="absolute inset-0 rounded-xl transition-colors hover:bg-slate-50 dark:hover:bg-slate-600" />
                   )}
 
                   <span
@@ -420,6 +427,27 @@ export function Sidebar({
           </p>
         </div>
       )}
+      {flyout && typeof document !== "undefined" && createPortal((() => {
+        const it = items.find((x) => x.key === flyout.key);
+        if (!it?.submenu) return null;
+        return (
+          <>
+            <div className="fixed inset-0 z-40" onClick={() => setFlyout(null)} />
+            <div className="fixed left-19.5 z-50 w-56 rounded-2xl bg-white p-2 shadow-2xl dark:bg-[#1E293B]" style={{ top: Math.max(8, flyout.top - 4) }}>
+              <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wide text-slate-400">{it.label}</p>
+              {it.submenu.map((sub) => {
+                const on = pathname.startsWith(sub.href);
+                return (
+                  <Link key={sub.href} href={sub.href} onClick={() => setFlyout(null)}
+                    className={`block rounded-xl px-3 py-2 text-[13px] font-semibold ${on ? "bg-[#D7263D] text-white" : "text-slate-700 hover:bg-[#FDECEE] dark:text-slate-200 dark:hover:bg-slate-600"}`}>
+                    {sub.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </>
+        );
+      })(), document.body)}
     </aside>
   );
 }

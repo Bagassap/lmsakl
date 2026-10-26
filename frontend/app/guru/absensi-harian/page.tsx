@@ -35,7 +35,7 @@ import { AppStatusSheet } from "@/components/app/AppUI";
 
 function MiniStat({ icon: Icon, value, label }: { icon: React.ElementType; value: string | number; label: string }) {
   return (
-    <div className="flex h-full w-full items-center gap-2 rounded-2xl border-2 border-transparent bg-slate-50 px-3 py-2.5 dark:bg-slate-700/30">
+    <div className="flex h-full w-full items-center gap-2 rounded-2xl border-2 border-transparent bg-slate-50 px-3 py-2.5 dark:bg-slate-700">
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-slate-400 dark:bg-slate-800 dark:text-slate-500">
         <Icon size={14} />
       </span>
@@ -99,13 +99,13 @@ function KirimPengingatCard({ kelasId, tanggal, siswaList, bold }: { kelasId: st
 
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
-      className="flex h-full w-full items-center gap-2 rounded-2xl border-2 border-transparent bg-[#F6FEE8] px-3 py-2.5 text-left transition-all hover:border-[#F6FEE8] disabled:cursor-default disabled:opacity-50 dark:bg-[#48700B]/15 dark:hover:border-[#48700B]/60">
+      className="flex h-full w-full items-center gap-2 rounded-2xl bg-slate-100 px-3 py-2.5 text-left transition-all hover:bg-slate-200 disabled:cursor-default disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600">
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] text-white">
         {sent ? <Check size={14} /> : <Bell size={14} />}
       </span>
       <div className="min-w-0">
-        <p className="truncate text-sm font-bold text-[#48700B] dark:text-[#F5A3AE]">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
-        <p className="truncate text-[10px] font-semibold text-[#5D900F] dark:text-[#F5A3AE]">
+        <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
+        <p className="truncate text-[11px] font-semibold text-slate-600 dark:text-slate-300">
           {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
         </p>
       </div>
@@ -122,10 +122,10 @@ function RingkasanKehadiranCard({
   rekap: RekapKelas["rekap"]; hadirPct: number; total: number; pulangCount: number; belumAbsen: number; kelasNama?: string;
 }) {
   const segments = [
-    { key: "HADIR", value: rekap.HADIR, color: STATUS_CFG.HADIR.clr, label: STATUS_CFG.HADIR.label },
-    { key: "IZIN", value: rekap.IZIN, color: STATUS_CFG.IZIN.clr, label: STATUS_CFG.IZIN.label },
-    { key: "SAKIT", value: rekap.SAKIT, color: STATUS_CFG.SAKIT.clr, label: STATUS_CFG.SAKIT.label },
-    { key: "ALPA", value: rekap.ALPA, color: STATUS_CFG.ALPA.clr, label: STATUS_CFG.ALPA.label },
+    { key: "HADIR", value: rekap.HADIR, color: "#D7263D", label: STATUS_CFG.HADIR.label },
+    { key: "IZIN", value: rekap.IZIN, color: "#0EA5E9", label: STATUS_CFG.IZIN.label },
+    { key: "SAKIT", value: rekap.SAKIT, color: "#10B981", label: STATUS_CFG.SAKIT.label },
+    { key: "ALPA", value: rekap.ALPA, color: "#D97706", label: STATUS_CFG.ALPA.label },
   ];
   const r = 40;
   const circumference = 2 * Math.PI * r;
@@ -176,8 +176,8 @@ function RingkasanKehadiranCard({
                 <button type="button" key={k.id} onClick={() => onSelectKelas(k.id)}
                   className={`flex h-full w-full items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-left transition-all ${
                     isSelected
-                      ? "border-[#D7263D] bg-[#FDECEE] dark:border-[#F07A8A] dark:bg-[#000000]/20"
-                      : "border-transparent bg-slate-50 hover:border-slate-200 dark:bg-slate-700/40 dark:hover:border-slate-600"
+                      ? "border-[#D7263D] bg-[#FDECEE] dark:border-[#F07A8A] dark:bg-slate-700"
+                      : "border-transparent bg-slate-50 hover:border-slate-200 dark:bg-slate-700 dark:hover:border-slate-600"
                   }`}>
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                     isSelected ? "bg-[#D7263D] text-white" : "bg-white text-slate-400 dark:bg-slate-800 dark:text-slate-500"
@@ -211,39 +211,34 @@ function RingkasanKehadiranCard({
           <div className="flex flex-col gap-2.5">
             {segments.map((s) => (
               <div key={s.key} className="flex items-center gap-2 text-left">
-                <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
-                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{s.label} <span className="text-slate-700 dark:text-slate-200">{s.value}</span></span>
+                <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: s.color }} />
+                <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">{s.label} <span className="font-extrabold text-slate-900 dark:text-white">{s.value}</span> <span className="text-xs text-slate-400">({total > 0 ? Math.round((s.value / total) * 100) : 0}%)</span></span>
               </div>
             ))}
           </div>
-          <div className="relative flex h-40 w-40 shrink-0 items-center justify-center">
-            <svg viewBox="0 0 100 100" className="h-40 w-40 -rotate-90">
-              <circle cx="50" cy="50" r={r} stroke="#FFFFFF" strokeWidth="12" fill="none" />
+          <div className="relative flex h-44 w-44 shrink-0 items-center justify-center">
+            <svg viewBox="0 0 100 100" className="h-44 w-44 -rotate-90">
+              <circle cx="50" cy="50" r={r} stroke="#E2E8F0" strokeWidth="14" fill="none" />
               {total > 0 && segments.filter((s) => s.value > 0).map((s) => {
                 const pct = s.value / total;
-                const dash = pct * circumference;
+                const gap = segments.filter((x) => x.value > 0).length > 1 ? 1.2 : 0;
+                const dash = Math.max(pct * circumference - gap, 0);
                 const offset = circumference * (1 - cumulative);
                 cumulative += pct;
                 return (
-                  <circle key={s.key} cx="50" cy="50" r={r} stroke={s.color} strokeWidth="12" fill="none"
-                    strokeDasharray={`${dash} ${circumference - dash}`} strokeDashoffset={offset} strokeLinecap="round" />
+                  <circle key={s.key} cx="50" cy="50" r={r} stroke={s.color} strokeWidth="14" fill="none"
+                    strokeDasharray={`${dash} ${circumference - dash}`} strokeDashoffset={offset} strokeLinecap="butt" />
                 );
               })}
             </svg>
             <div className="absolute flex flex-col items-center">
-              <span className="text-2xl font-extrabold text-slate-800 dark:text-white">{hadirPct}%</span>
-              <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">Hadir</span>
+              <span className="text-3xl font-black text-slate-900 dark:text-white">{hadirPct}%</span>
+              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Hadir</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-[11px] dark:border-slate-700">
-        <span className="flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-500 dark:bg-slate-700 dark:text-slate-300">
-          <Users size={12} className="text-[#D7263D]" />
-          Total {total} siswa
-        </span>
-      </div>
     </div>
   );
 }
@@ -624,7 +619,7 @@ export default function GuruAbsensiHarianPage() {
                 </p>
                 <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">{formatTgl(tanggal)}</p>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700/50 sm:w-full sm:max-w-xs">
+              <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-600 dark:bg-slate-700 sm:w-full sm:max-w-xs">
                 <CalendarDays size={14} className="shrink-0 text-slate-400" />
                 <DateInputID value={tanggal} onChange={(v) => setTanggal(v)} className="w-full min-w-0 bg-transparent text-sm font-semibold text-slate-700 focus:outline-none dark:text-slate-200" />
               </div>
@@ -699,25 +694,25 @@ export default function GuruAbsensiHarianPage() {
                   <p className="text-[11px] text-slate-400 dark:text-slate-500">Ekspor rekap absensi ke PDF/Excel</p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 {RANGE_MODE_CARDS.map((opt) => (
-                  <OptionCard3D key={opt.key} icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
+                  <OptionCard3D key={opt.key} stack icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
                     active={exportRange.rangeMode === opt.key} onClick={() => exportRange.setRangeMode(opt.key)} />
                 ))}
               </div>
 
               {exportRange.rangeMode === "mingguan" && (
-                <DateInputID value={exportRange.weekAnchor} onChange={(v) => exportRange.setWeekAnchor(v)} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
+                <DateInputID value={exportRange.weekAnchor} onChange={(v) => exportRange.setWeekAnchor(v)} className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
               )}
 
               {exportRange.rangeMode === "bulanan" && (
                 <div className="mt-2 flex items-center gap-1.5">
                   <select value={exportRange.bulan} onChange={(e) => exportRange.setBulan(Number(e.target.value))}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">
                     {MONTH_NAMES.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
                   </select>
                   <select value={exportRange.tahun} onChange={(e) => exportRange.setTahun(Number(e.target.value))}
-                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">
                     {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map((y) => <option key={y} value={y}>{y}</option>)}
                   </select>
                 </div>
@@ -983,25 +978,25 @@ export default function GuruAbsensiHarianPage() {
                 </div>
 
                 <div className="overflow-y-auto px-5 pb-6 pt-4">
-                  <div className="grid grid-cols-1 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {RANGE_MODE_CARDS.map((opt) => (
-                      <OptionCard3D key={opt.key} icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
+                      <OptionCard3D key={opt.key} stack icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
                         active={exportRange.rangeMode === opt.key} onClick={() => exportRange.setRangeMode(opt.key)} />
                     ))}
                   </div>
 
                   {exportRange.rangeMode === "mingguan" && (
-                    <DateInputID value={exportRange.weekAnchor} onChange={(v) => exportRange.setWeekAnchor(v)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
+                    <DateInputID value={exportRange.weekAnchor} onChange={(v) => exportRange.setWeekAnchor(v)} className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200" />
                   )}
 
                   {exportRange.rangeMode === "bulanan" && (
                     <div className="mt-3 flex items-center gap-1.5">
                       <select value={exportRange.bulan} onChange={(e) => exportRange.setBulan(Number(e.target.value))}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">
                         {MONTH_NAMES.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
                       </select>
                       <select value={exportRange.tahun} onChange={(e) => exportRange.setTahun(Number(e.target.value))}
-                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200">
+                        className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">
                         {[new Date().getFullYear() - 1, new Date().getFullYear(), new Date().getFullYear() + 1].map((y) => <option key={y} value={y}>{y}</option>)}
                       </select>
                     </div>

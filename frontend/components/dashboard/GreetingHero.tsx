@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 
 const ROLE_BADGE: Record<string, { label: string; cls: string }> = {
-  ADMIN: { label: "Admin",  cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-[#000000]/30 dark:text-[#F07A8A]" },
-  GURU:  { label: "Guru",   cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-[#000000]/30 dark:text-[#F07A8A]" },
-  SISWA: { label: "Siswa",  cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-[#000000]/30 dark:text-[#F07A8A]" },
+  ADMIN: { label: "Admin",  cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700 dark:text-[#F07A8A]" },
+  GURU:  { label: "Guru",   cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700 dark:text-[#F07A8A]" },
+  SISWA: { label: "Siswa",  cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700 dark:text-[#F07A8A]" },
 };
 
 function jakartaHour(): number {

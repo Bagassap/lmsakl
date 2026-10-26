@@ -39,7 +39,7 @@ type StatusSubmisi = "TERKIRIM" | "DITERIMA" | "REVISI";
 
 interface Soal { id: string; judul: string; deskripsi?: string; fileUrl: string; fileName: string; _count?: { submisi: number }; }
 interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; tanggalSelesai?: string | null; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; soal: Soal[]; }
-interface Submisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; catatan?: string; pesanRevisi?: string; status: StatusSubmisi; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; nama: string; user: { id: string; nama: string } }; }
+interface Submisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; catatan?: string; pesanRevisi?: string; status: StatusSubmisi; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; nama: string; kelasId?: string | null; kelas?: { id: string; nama: string } | null; user: { id: string; nama: string } }; }
 function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }); }
 function isValidDriveUrl(url: string) {
   return url.startsWith("https://drive.google.com/") || url.startsWith("https://docs.google.com/");
@@ -515,6 +515,8 @@ export default function AdminJadwalSoalPage() {
   const [filePool,    setFilePool]    = useState<Tahapan | null>(null); 
   const [submisiList, setSubmisiList] = useState<Submisi[]>([]);
   const [totalSiswaAll, setTotalSiswaAll] = useState(0);
+  const [kelasUkk, setKelasUkk] = useState<{ id: string; nama: string; _count?: { siswa: number } }[]>([]);
+  const [kelasTab, setKelasTab] = useState("");
   const [loading, setLoading]         = useState(true);
   const [openTahapan, setOpenTahapan]               = useState(false);
   const [openSoal, setOpenSoal]                     = useState(false);
@@ -550,6 +552,7 @@ export default function AdminJadwalSoalPage() {
 
   useEffect(() => { loadAll(); }, [loadAll]);
   useEffect(() => {
+    fetch("/api/kelas", { cache: "no-store" }).then((r) => r.json()).then((d) => setKelasUkk(Array.isArray(d) ? [...d].sort((a, b) => a.nama.localeCompare(b.nama, "id")) : [])).catch(() => {});
     fetch("/api/dashboard/admin", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => setTotalSiswaAll(Number(d?.totalSiswa) || 0))
@@ -945,7 +948,7 @@ export default function AdminJadwalSoalPage() {
           )}
 
             <div className={`flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden ${appMode ? "max-lg:hidden" : ""}`}>
-              <div className="px-5 pt-5 pb-0" style={{background:"rgba(215,38,61,0.05)"}}>
+              <div className="px-5 pt-5 pb-0" style={{background: "#F1F5F9"}}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
@@ -993,7 +996,7 @@ export default function AdminJadwalSoalPage() {
                   <>
                   <div className="hidden overflow-x-auto lg:block">
                   <table className="w-full min-w-170 text-left text-sm">
-                    <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700/60">
+                    <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700">
                       <tr>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Task</th>
                         <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal</th>
@@ -1113,8 +1116,12 @@ export default function AdminJadwalSoalPage() {
       <AnimatePresence>
         {submisiModalTahapan && (() => {
           const sm = submisiModalTahapan;
-          const rows = submisiList.filter((x) => x.tahapan?.id === sm.id);
+          const rowsTask = submisiList.filter((x) => x.tahapan?.id === sm.id);
+          const kelasAktifId = kelasUkk.some((k) => k.id === kelasTab) ? kelasTab : (kelasUkk.find((k) => rowsTask.some((x) => (x.siswa?.kelas?.id ?? x.siswa?.kelasId) === k.id)) ?? kelasUkk[0])?.id ?? "";
+          const kelasAktif = kelasUkk.find((k) => k.id === kelasAktifId);
+          const rows = kelasUkk.length > 0 ? rowsTask.filter((x) => (x.siswa?.kelas?.id ?? x.siswa?.kelasId) === kelasAktifId) : rowsTask;
           const sudahSiswa = new Set(rows.map((x) => x.siswa?.id ?? x.id)).size;
+          const belumSiswa = kelasAktif?._count ? Math.max(0, kelasAktif._count.siswa - sudahSiswa) : Math.max(0, totalSiswaAll - sudahSiswa);
           return (
             <motion.div key="submisi-modal-overlay"
               initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
@@ -1157,10 +1164,26 @@ export default function AdminJadwalSoalPage() {
                   </div>
                 </div>
 
+                {kelasUkk.length > 0 && (
+                  <div className="flex shrink-0 gap-2 overflow-x-auto px-6 pb-3 pt-4">
+                    {kelasUkk.map((k) => {
+                      const on = k.id === kelasAktifId;
+                      const n = new Set(rowsTask.filter((x) => (x.siswa?.kelas?.id ?? x.siswa?.kelasId) === k.id).map((x) => x.siswa?.id ?? x.id)).size;
+                      return (
+                        <button key={k.id} type="button" onClick={() => setKelasTab(k.id)}
+                          className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold ${on ? "bg-[#D7263D] text-white" : "bg-slate-100 text-[#D7263D] dark:bg-slate-700"}`}>
+                          {k.nama}
+                          <span className={`rounded-full px-1.5 text-[11px] ${on ? "bg-white text-[#D7263D]" : "bg-white text-slate-600"}`}>{n}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <div className="grid grid-cols-2 shrink-0 divide-x divide-y divide-slate-100 border-b border-slate-100 dark:divide-slate-700 dark:border-slate-700 sm:divide-y-0">
                   {[
                     { label: "Sudah mengumpulkan", val: sudahSiswa, color: "#D7263D" },
-                    { label: "Belum mengumpulkan", val: Math.max(0, totalSiswaAll - sudahSiswa), color: "#B45309" },
+                    { label: "Belum mengumpulkan", val: belumSiswa, color: "#B45309" },
                   ].map((st, i) => (
                     <div key={i} className="p-4 text-center">
                       <p className="text-3xl font-extrabold" style={{color:st.color}}>{st.val}</p>
@@ -1181,7 +1204,7 @@ export default function AdminJadwalSoalPage() {
                     const nama  = s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
                     const isDone = s.status === "DITERIMA";
                     return (
-                      <div key={s.id} className="flex flex-col gap-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-700/20 transition-colors sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+                      <div key={s.id} className="flex flex-col gap-3 px-4 py-4 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors sm:flex-row sm:items-center sm:gap-4 sm:px-6">
                         <div className="flex items-center gap-3 sm:contents">
                           <div className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
                             style={{backgroundColor: isDone ? "#D97706" : sc.text}}>
@@ -1199,7 +1222,7 @@ export default function AdminJadwalSoalPage() {
                         </span>
                         <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`}
                           target="_blank" rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0 bg-[#FDECEE] dark:bg-[#D7263D]/30 text-[#D7263D] dark:text-[#F5A3AE]">
+                          className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl shrink-0 bg-[#FDECEE] dark:bg-slate-700 text-[#D7263D] dark:text-[#F5A3AE]">
                           <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current shrink-0">
                             <path d="M6.18 15L3.12 9.72 9.24 0h5.51L8.63 9.72 6.18 15zm5.82 0H7.76l2.45-4.28h7.13L14.89 15h-2.89zM12 7.5l2.89-5h2.89L21 7.5h-5.78L12 7.5zM20.88 15l-2.45-4.28h2.01L24 15h-3.12z"/>
                           </svg>
@@ -1211,7 +1234,7 @@ export default function AdminJadwalSoalPage() {
                   })}
                 </div>
 
-                <div className="px-6 py-4 shrink-0 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/60">
+                <div className="px-6 py-4 shrink-0 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-4 bg-slate-50 dark:bg-slate-700">
                   <p className="text-sm text-slate-500">Project yang dikumpulkan siswa otomatis tercatat selesai.</p>
                   <button onClick={() => setSubmisiModalTahapan(null)}
                     className="px-5 py-2 text-sm font-semibold rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600 shrink-0 transition-colors">

@@ -43,5 +43,5 @@ export function glossyIcon(clr: string): CSSProperties {
 export function iconSoft(clr: string): CSSProperties {
   return clr.toUpperCase() === ICON_YELLOW
     ? { background: ICON_YELLOW, color: "#000000" }
-    : { background: `${clr}18`, color: clr };
+    : { background: "#F1F5F9", color: clr };
 }

@@ -59,7 +59,7 @@ export function MobileDatePicker({ value, onChange, light, flat }: { value: stri
       <button type="button" onClick={openPicker}
         className={`relative z-10 flex shrink-0 items-center gap-1.5 ${
           flat
-            ? "h-11 rounded-xl bg-slate-50 px-3 text-slate-700 dark:bg-slate-700/40 dark:text-slate-200"
+            ? "h-11 rounded-xl bg-slate-50 px-3 text-slate-700 dark:bg-slate-700 dark:text-slate-200"
             : `rounded-full ${app && !light ? "h-11 bg-[#FDECEE] px-4 text-[#D7263D]" : `px-3 py-1.5 ${light ? "bg-white text-[#D7263D]" : "border border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}`
         }`}>
         <CalendarDays size={13} className={light || app ? "text-[#D7263D]" : "text-slate-400"} />

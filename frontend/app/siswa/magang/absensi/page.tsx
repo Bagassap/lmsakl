@@ -243,7 +243,7 @@ export default function SiswaMagangAbsensiPage() {
       ) : !hasPenempatan ? (
         <>
           <div className="hidden flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-14 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:flex">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6FEE8] dark:bg-[#48700B]/20">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6FEE8] dark:bg-slate-700">
               <AlertCircle size={26} className="text-[#5D900F] dark:text-[#F5A3AE]" />
             </div>
             <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">Belum Ada Penempatan PKL</h2>
@@ -271,7 +271,7 @@ export default function SiswaMagangAbsensiPage() {
             </div>
             <div className="rounded-t-[28px] bg-[#FFFFFF] p-4 dark:bg-[#1E293B]">
               <div className="flex flex-col items-center rounded-3xl bg-white px-6 py-14 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6FEE8] dark:bg-[#48700B]/20">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6FEE8] dark:bg-slate-700">
                   <AlertCircle size={26} className="text-[#5D900F] dark:text-[#F5A3AE]" />
                 </div>
                 <h2 className="mt-4 text-lg font-extrabold text-slate-800 dark:text-white">Belum Ada Penempatan PKL</h2>
@@ -297,7 +297,7 @@ export default function SiswaMagangAbsensiPage() {
           <div className="hidden grid-cols-12 gap-4 md:gap-5 lg:grid">
 
             <div className="col-span-12 xl:col-span-7">
-              <div className="mb-4 flex gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-800/60">
+              <div className="mb-4 flex gap-2 rounded-2xl bg-slate-100 p-1.5 dark:bg-slate-700">
                 {TABS.map((t) => {
                   const active = activeTab === t.key;
                   const Icon = t.icon;
@@ -388,7 +388,7 @@ export default function SiswaMagangAbsensiPage() {
                 <h2 className="text-base font-bold text-slate-800 dark:text-white">Tempat PKL</h2>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Lokasi penempatan magangmu saat ini</p>
                 <div className="mt-4 flex items-center gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-900/40">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FDECEE] dark:bg-[#D7263D]/30">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FDECEE] dark:bg-slate-700">
                     <Briefcase size={18} style={{ color: "#D7263D" }} />
                   </div>
                   <div className="min-w-0">
@@ -510,7 +510,7 @@ export default function SiswaMagangAbsensiPage() {
                 <h2 className="text-sm font-bold text-slate-800 dark:text-white">Tempat PKL</h2>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Lokasi penempatan magangmu saat ini</p>
                 <div className="mt-4 flex items-center gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-900/40">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FDECEE] dark:bg-[#D7263D]/30">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FDECEE] dark:bg-slate-700">
                     <Briefcase size={18} style={{ color: "#D7263D" }} />
                   </div>
                   <div className="min-w-0">
@@ -1016,7 +1016,7 @@ function MobileFormAbsen({
                               </>
                             ) : (
                               <>
-                                <div className="flex h-16 w-16 items-center justify-center rounded-full" style={{ backgroundColor: `${accentColor}18` }}>
+                                <div className="flex h-16 w-16 items-center justify-center rounded-full" style={{ backgroundColor: "#F1F5F9" }}>
                                   <Camera size={26} style={{ color: accentColor }} />
                                 </div>
                                 <span className="text-xs font-bold">{isIzinSakit ? "Ketuk untuk unggah foto" : "Ketuk untuk ambil foto"}</span>
@@ -1077,7 +1077,7 @@ function MobileFormAbsen({
                             <button key={s} type="button" onClick={() => setStatusPilihan(s)}
                               className="flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left transition-colors"
                               style={active ? { borderColor: c.clr, background: c.bg } : { borderColor: "#FFFFFF", background: "transparent" }}>
-                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${c.clr}18` }}>
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: "#F1F5F9" }}>
                                 <Icon size={18} style={{ color: c.clr }} />
                               </span>
                               <div className="min-w-0 flex-1">

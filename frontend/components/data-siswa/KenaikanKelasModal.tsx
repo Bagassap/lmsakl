@@ -7,7 +7,7 @@ import { useToast } from "@/components/shared/ToastSystem";
 import type { KelasRef } from "./shared";
 import { useIsAppMode } from "@/lib/pwaInstall";
 
-const SELECT_CLS = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-700/60 dark:text-slate-100 dark:[color-scheme:dark]";
+const SELECT_CLS = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-700 outline-none focus:border-[#D7263D] focus:bg-white focus:ring-2 focus:ring-[#D7263D]/15 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 dark:[color-scheme:dark]";
 
 function useJumlahSiswaAktif(kelasId: string) {
   const [jumlah, setJumlah] = useState<number | null>(null);
@@ -82,7 +82,7 @@ function NaikkanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone:
       </div>
 
       {dariKelasId && (
-        <div className="flex items-center gap-2 rounded-xl bg-[#FDECEE] px-4 py-2.5 text-sm font-semibold text-[#A61B2E] dark:bg-[#000000]/20 dark:text-[#F07A8A]">
+        <div className="flex items-center gap-2 rounded-xl bg-[#FDECEE] px-4 py-2.5 text-sm font-semibold text-[#A61B2E] dark:bg-slate-700 dark:text-[#F07A8A]">
           <Users size={14} />
           {jumlah === null ? "Menghitung…" : jumlah === 0 ? "Tidak ada siswa aktif di kelas ini" : `${jumlah} siswa aktif akan dipindahkan`}
         </div>
@@ -135,7 +135,7 @@ function LuluskanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone
 
   return (
     <div className="space-y-4">
-      <div className={`flex items-start gap-2 rounded-xl px-4 py-3 text-xs ${app ? "bg-[#FFF4E0] text-slate-800" : "bg-[#F6FEE8] text-[#48700B] dark:bg-[#48700B]/20 dark:text-[#F5A3AE]"}`}>
+      <div className={`flex items-start gap-2 rounded-xl px-4 py-3 text-xs ${app ? "bg-[#FFF4E0] text-slate-800" : "bg-[#F6FEE8] text-[#48700B] dark:bg-slate-700 dark:text-[#F5A3AE]"}`}>
         <AlertTriangle size={14} className="mt-0.5 shrink-0" />
         <span>Aksi ini menghapus PERMANEN seluruh data (absensi, tugas, PKL, UKK) dan akun login semua siswa di kelas terpilih — tidak bisa dibatalkan. Pastikan ini benar-benar kelas yang sudah menyelesaikan sekolah (biasanya kelas XII).</span>
       </div>
@@ -148,7 +148,7 @@ function LuluskanKelasTab({ kelasList, onDone }: { kelasList: KelasRef[]; onDone
       </div>
 
       {kelasId && (
-        <div className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${app ? "bg-[#FFF4E0] text-slate-800" : "bg-[#F6FEE8] text-[#48700B] dark:bg-[#48700B]/20 dark:text-[#F5A3AE]"}`}>
+        <div className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${app ? "bg-[#FFF4E0] text-slate-800" : "bg-[#F6FEE8] text-[#48700B] dark:bg-slate-700 dark:text-[#F5A3AE]"}`}>
           <Users size={14} />
           {jumlah === null ? "Menghitung…" : jumlah === 0 ? "Tidak ada siswa aktif di kelas ini" : `${jumlah} siswa aktif akan diluluskan`}
         </div>
@@ -197,11 +197,11 @@ export function KenaikanKelasModal({
 
             <div className="flex shrink-0 gap-1 border-b border-slate-100 px-5 pt-3 dark:border-slate-700">
               <button onClick={() => setTab("naik")}
-                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "naik" ? "bg-[#FDECEE] text-[#D7263D] dark:bg-[#000000]/20" : "text-slate-400 hover:text-slate-600"}`}>
+                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "naik" ? "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700" : "text-slate-400 hover:text-slate-600"}`}>
                 <ArrowUpCircle size={13} /> Naikkan Kelas
               </button>
               <button onClick={() => setTab("lulus")}
-                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "lulus" ? (app ? "bg-[#FFF4E0] text-[#D97706]" : "bg-[#F6FEE8] text-[#5D900F] dark:text-[#F5A3AE] dark:bg-[#48700B]/20") : "text-slate-400 hover:text-slate-600"}`}>
+                className={`flex items-center gap-1.5 rounded-t-xl px-4 py-2.5 text-xs font-bold transition-colors ${tab === "lulus" ? (app ? "bg-[#FFF4E0] text-[#D97706]" : "bg-[#F6FEE8] text-[#5D900F] dark:text-[#F5A3AE] dark:bg-slate-700") : "text-slate-400 hover:text-slate-600"}`}>
                 <GraduationCap size={13} /> Luluskan Kelas
               </button>
             </div>

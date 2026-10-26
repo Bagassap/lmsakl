@@ -99,7 +99,7 @@ export function KelolaKelasModal({ kelasList, guruList, onClose, onSaved }: {
 
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
           {editing ? (
-            <div className="space-y-3 rounded-2xl border border-[#FDECEE] bg-[#FDECEE]/50 p-4 dark:border-[#000000]/40 dark:bg-[#000000]/10">
+            <div className="space-y-3 rounded-2xl border border-[#FDECEE] bg-slate-100 p-4 dark:border-[#000000]/40 dark:bg-slate-700">
               <div>
                 <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400">Nama Kelas</label>
                 <input value={nama} onChange={(e) => setNama(e.target.value)} placeholder="Contoh: XII Akuntansi 1"
@@ -129,14 +129,14 @@ export function KelolaKelasModal({ kelasList, guruList, onClose, onSaved }: {
           ) : (
             <motion.button onClick={startCreate}
               whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}
-              className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 py-2.5 text-xs font-bold text-slate-500 transition-colors hover:border-[#D7263D] hover:bg-[#FDECEE]/50 hover:text-[#D7263D] dark:border-slate-600 dark:hover:bg-[#000000]/10">
+              className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 py-2.5 text-xs font-bold text-slate-500 transition-colors hover:border-[#D7263D] hover:bg-slate-100 hover:text-[#D7263D] dark:border-slate-600 dark:hover:bg-slate-600">
               <Plus size={14} /> Tambah Kelas
             </motion.button>
           )}
 
           <div className="mt-3 space-y-2">
             {kelasList.map((k) => (
-              <div key={k.id} className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 px-3.5 py-2.5 transition-colors hover:border-[#FDECEE] hover:bg-[#FDECEE]/30 dark:border-slate-700/50 dark:hover:bg-[#000000]/10">
+              <div key={k.id} className="flex items-center justify-between gap-2 rounded-xl border border-slate-100 px-3.5 py-2.5 transition-colors hover:border-[#FDECEE] hover:bg-slate-100 dark:border-slate-700/50 dark:hover:bg-slate-600">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: avatarColor(k.nama) }}>
                     <School size={15} />
@@ -153,11 +153,11 @@ export function KelolaKelasModal({ kelasList, guruList, onClose, onSaved }: {
                     <Users size={10} /> {k._count?.siswa ?? 0}
                   </span>
                   <button onClick={() => startEdit(k)}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FDECEE] text-[#D7263D] hover:bg-[#FDECEE] dark:bg-[#000000]/20">
+                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FDECEE] text-[#D7263D] hover:bg-[#FDECEE] dark:bg-slate-700">
                     <Pencil size={12} />
                   </button>
                   <button onClick={() => remove(k)} disabled={busyId === k.id}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F6FEE8] text-[#5D900F] dark:text-[#F5A3AE] hover:bg-[#F6FEE8] disabled:opacity-40 dark:bg-[#48700B]/20">
+                    className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F6FEE8] text-[#5D900F] dark:text-[#F5A3AE] hover:bg-[#F6FEE8] disabled:opacity-40 dark:bg-slate-700">
                     <Trash2 size={12} />
                   </button>
                 </div>

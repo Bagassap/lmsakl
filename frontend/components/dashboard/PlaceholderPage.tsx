@@ -11,10 +11,10 @@ export function PlaceholderPage({
 }) {
   const badgeStyle =
     badgeVariant === "kelola"
-      ? "bg-[#D7263D]/15 text-[#D7263D]"
+      ? "bg-slate-100 text-[#D7263D]"
       : badgeVariant === "lihat"
-        ? "bg-[#D7263D]/10 text-[#D7263D]"
-        : "bg-[#00AAFA]/15 text-[#00AAFA]";
+        ? "bg-slate-100 text-[#D7263D]"
+        : "bg-slate-100 text-[#00AAFA]";
 
   return (
     <div>
@@ -32,8 +32,8 @@ export function PlaceholderPage({
           <p className="max-w-sm text-xs text-slate-500 dark:text-slate-400">Halaman ini akan segera tersedia.</p>
         </div>
       </div>
-      <div className="app-hide flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 py-20 text-center dark:border-slate-700/50 dark:bg-slate-800/40">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+      <div className="app-hide flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 py-20 text-center dark:border-slate-700/50 dark:bg-slate-700">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100">
           <Icon size={26} className="text-primary" />
         </div>
         <p className="font-medium text-slate-500 dark:text-slate-400">{title}</p>

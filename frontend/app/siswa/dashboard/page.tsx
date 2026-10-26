@@ -42,7 +42,7 @@ const R = ICON_RED;
 const G = ICON_YELLOW;
 
 function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700/60 ${className}`} />;
+  return <div className={`animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700 ${className}`} />;
 }
 
 const KATEGORI_COLOR: Record<string, string> = {
@@ -358,7 +358,7 @@ export default function SiswaDashboardPage() {
               total={absensi.total}
             />
             <div className="mt-4 flex items-center gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-700/40">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `${P}18` }}>
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "#F1F5F9" }}>
                 <Calendar size={16} style={{ color: P }} />
               </div>
               <div className="min-w-0">
@@ -388,7 +388,7 @@ export default function SiswaDashboardPage() {
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                     transition={{ delay: 0.35 + i * 0.06 }}
                     onClick={() => setSelectedSlug(p.slug)}
-                    className="group relative flex cursor-pointer items-center gap-3 overflow-hidden px-6 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-700/20">
+                    className="group relative flex cursor-pointer items-center gap-3 overflow-hidden px-6 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-600">
                     <div className="absolute inset-y-0 left-0 w-0.5 rounded-r" style={{ backgroundColor: kColor(p.kategori) }} />
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
                       style={iconSoft(iconColor(i))}>

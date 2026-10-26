@@ -16,7 +16,7 @@ export function DashboardShell({
   user: UserPayload;
   children: React.ReactNode;
 }) {
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const sidebarCollapsed = true;
   const pathname = usePathname();
   const appMode = useIsAppMode();
 
@@ -39,7 +39,7 @@ export function DashboardShell({
         open={false}
         collapsed={sidebarCollapsed}
         onClose={() => {}}
-        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+        onToggleCollapse={() => {}}
       />
 
       <div
