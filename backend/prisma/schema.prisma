@@ -475,6 +475,8 @@ model PenempatanMagang {
   guruPembimbing   Guru?            @relation(fields: [guruPembimbingId], references: [id])
   // siswa yang mengajukan bersama-sama ke satu tempat memakai kelompokId yang sama
   kelompokId       String?
+  suratKeteranganUrl  String?
+  suratKeteranganNama String?
   tanggalMulai     DateTime         @db.Date
   tanggalSelesai   DateTime?        @db.Date
   status           StatusPenempatan @default(MENUNGGU)
@@ -678,6 +680,9 @@ model SubmisiProjectUKK {
   siswa       Siswa            @relation(fields: [siswaId], references: [id])
   fileUrl     String
   fileName    String
+  driveFileId    String?
+  driveUrl       String?
+  driveFolderUrl String?
   catatan     String?
   pesanRevisi String?
   status      StatusSubmisiUKK @default(TERKIRIM)

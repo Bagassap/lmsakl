@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Clock, Building2, UserCheck, Users } from "lucide-react";
+import { Clock, Building2, FileText, UserCheck, Users, X } from "lucide-react";
 import { toTitleCase } from "@/components/data-siswa/shared";
 import type { PenempatanMagang } from "./types";
 
@@ -28,7 +28,7 @@ export function PengajuanMenungguPanel({ list, onTetapkan, onTolak }: {
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF4E0] text-[#B45309]"><Clock size={17} /></span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-extrabold text-slate-900 dark:text-white">Pengajuan Menunggu Guru Pembimbing</p>
-          <p className="text-xs text-slate-600 dark:text-slate-300">Siswa sudah memilih tempat PKL. Tetapkan guru pembimbing agar PKL aktif.</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300">Periksa surat keterangan siswa, lalu terima (tetapkan guru pembimbing) atau tolak.</p>
         </div>
         <span className="rounded-full bg-[#B45309] px-2.5 py-1 text-xs font-bold text-white">{groups.length}</span>
       </div>
@@ -50,14 +50,22 @@ export function PengajuanMenungguPanel({ list, onTetapkan, onTolak }: {
                 <Users size={13} className="mt-0.5 shrink-0 text-[#D7263D]" />
                 <span>{rows.map((r) => `${toTitleCase(r.siswa.nama ?? r.siswa.user?.nama ?? "—")} (${r.siswa.kelas?.nama ?? "-"})`).join(", ")}</span>
               </p>
+              {rows[0].suratKeteranganUrl ? (
+                <a href={`/api/uploads${rows[0].suratKeteranganUrl}`} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-xs font-bold text-[#D7263D] underline dark:text-[#F5A3AE]">
+                  <FileText size={13} className="shrink-0" /> <span className="truncate">Surat keterangan: {rows[0].suratKeteranganNama ?? "Lihat berkas"}</span>
+                </a>
+              ) : (
+                <p className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300"><FileText size={13} className="shrink-0" /> Tidak ada surat keterangan</p>
+              )}
               <div className="mt-1 flex gap-2">
                 <button type="button" onClick={() => onTetapkan(rows)}
                   className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#D7263D] text-xs font-bold text-white">
-                  <UserCheck size={14} /> Tetapkan guru
+                  <UserCheck size={14} /> Terima &amp; tetapkan guru
                 </button>
                 <button type="button" onClick={() => onTolak(rows)}
-                  className="h-10 rounded-full bg-white px-4 text-xs font-bold text-[#B45309] dark:bg-slate-700">
-                  Tolak
+                  className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-[#B45309] dark:bg-slate-800">
+                  <X size={14} /> Tolak
                 </button>
               </div>
             </div>

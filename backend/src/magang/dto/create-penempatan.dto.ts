@@ -45,6 +45,12 @@ export class AjukanPenempatanDto {
   rekanSiswaIds?: string[];
 }
 
+export class TolakPenempatanDto {
+  @IsString()
+  @IsOptional()
+  alasan?: string;
+}
+
 // Admin menetapkan guru pembimbing setelah siswa mengajukan.
 export class TetapkanGuruDto {
   @IsString()

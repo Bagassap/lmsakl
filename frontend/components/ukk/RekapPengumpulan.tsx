@@ -1,18 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight, UserX } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Copy, Download, FolderOpen, UserX } from "lucide-react";
+import { useToast } from "@/components/shared/ToastSystem";
 
 type SubmisiRow = {
   id: string;
   fileUrl: string;
   fileName: string;
   submittedAt: string;
+  driveUrl?: string | null;
+  driveFolderUrl?: string | null;
   siswa?: { id: string; nama?: string | null; kelasId?: string | null; kelas?: { id: string; nama: string } | null; user?: { nama?: string } | null } | null;
 };
 type KelasXII = { id: string; nama: string; siswa: { id: string; nama: string | null; nis: string; user?: { nama: string } | null }[] };
 
 const PER_PAGE = 10;
+
+function urlZip(o: { tahapanId?: string; kelasId?: string }) {
+  const qs = new URLSearchParams();
+  if (o.tahapanId) qs.set("tahapanId", o.tahapanId);
+  if (o.kelasId) qs.set("kelasId", o.kelasId);
+  return `/api/ujian-ukk/submisi/unduh-semua?${qs.toString()}`;
+}
 
 function tgl(s: string) {
   return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
@@ -22,7 +32,12 @@ function labelBerkas(url: string) {
   return /\.(pdf|png|jpe?g|webp|gif)$/i.test(url) ? "Buka" : "Unduh";
 }
 
-export function RekapPengumpulan({ submisi }: { submisi: SubmisiRow[] }) {
+export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]; tahapanId?: string }) {
+  const toast = useToast();
+  async function salin(teks: string, pesan: string) {
+    try { await navigator.clipboard.writeText(teks); toast.success(pesan, ""); }
+    catch { toast.error("Tidak bisa menyalin", teks); }
+  }
   const [kelasList, setKelasList] = useState<KelasXII[]>([]);
   const [kelasId, setKelasId] = useState("");
   const [tab, setTab] = useState<"sudah" | "belum">("sudah");
@@ -46,6 +61,7 @@ export function RekapPengumpulan({ submisi }: { submisi: SubmisiRow[] }) {
     [submisi, aktifId],
   );
   const sudahIds = useMemo(() => new Set(sudahRows.map((s) => s.siswa?.id)), [sudahRows]);
+  const folderKelas = sudahRows.find((s) => s.driveFolderUrl)?.driveFolderUrl ?? null;
   const belumList = useMemo(() => (aktif?.siswa ?? []).filter((s) => !sudahIds.has(s.id)), [aktif, sudahIds]);
 
   useEffect(() => { setPage(0); }, [aktifId, tab]);
@@ -91,6 +107,34 @@ export function RekapPengumpulan({ submisi }: { submisi: SubmisiRow[] }) {
         })}
       </div>
 
+      {submisi.length > 0 && (
+        <div className="flex shrink-0 flex-wrap items-center gap-2 px-6 pb-3 sm:px-8">
+          <a href={urlZip({ tahapanId })} download
+            className="flex items-center gap-2 rounded-full bg-[#D7263D] px-4 py-2 text-xs font-bold text-white">
+            <Download size={14} /> Unduh semua (ZIP)
+          </a>
+          {aktif && (
+            <a href={urlZip({ tahapanId, kelasId: aktif.id })} download
+              className="flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-bold text-[#D7263D] dark:bg-slate-700">
+              <Download size={14} /> Unduh {aktif.nama}
+            </a>
+          )}
+          <button type="button" onClick={() => salin(`${window.location.origin}${urlZip({ tahapanId, kelasId: aktif?.id })}`, "Alamat unduh disalin (harus login admin/guru)")}
+            className="flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-bold text-[#D7263D] dark:bg-slate-700">
+            <Copy size={14} /> Salin alamat unduh
+          </button>
+        </div>
+      )}
+
+      {tab === "sudah" && folderKelas && (
+        <div className="flex shrink-0 items-center gap-3 px-6 pb-3 sm:px-8">
+          <button type="button" onClick={() => salin(folderKelas, `Link folder ${aktif?.nama ?? "kelas"} disalin`)}
+            className="flex items-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-xs font-bold text-[#D7263D] dark:bg-slate-700">
+            <FolderOpen size={14} /> Salin link folder {aktif?.nama} (Google Drive)
+          </button>
+        </div>
+      )}
+
       <div className="flex-1 space-y-2.5 overflow-y-auto px-6 pb-4 sm:px-8">
         {total === 0 ? (
           <p className="py-14 text-center text-sm font-semibold text-slate-500">
@@ -107,9 +151,15 @@ export function RekapPengumpulan({ submisi }: { submisi: SubmisiRow[] }) {
                   <p className="truncate text-sm text-slate-600 dark:text-slate-300">{tgl(s.submittedAt)}</p>
                 </div>
                 <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#D7263D] dark:bg-slate-800">Terkumpul</span>
-                <a href={s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`} target="_blank" rel="noopener noreferrer"
+                {s.driveUrl && (
+                  <button type="button" onClick={() => salin(s.driveUrl!, "Link Google Drive disalin")} title="Salin link Google Drive"
+                    className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-bold text-[#D7263D] dark:bg-slate-800">
+                    <Copy size={13} /> Salin link
+                  </button>
+                )}
+                <a href={s.driveUrl ?? (s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`)} target="_blank" rel="noopener noreferrer"
                   className="shrink-0 rounded-full bg-[#D7263D] px-4 py-2 text-xs font-bold text-white">
-                  {labelBerkas(s.fileUrl)}
+                  {s.driveUrl ? "Drive" : labelBerkas(s.fileUrl)}
                 </a>
               </div>
             );
