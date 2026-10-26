@@ -179,6 +179,19 @@ export class UjianUkkService {
     const task = await this.prisma.tahapanUKK.findUnique({ where: { id: dto.tahapanId } });
     if (!task || task.hariKe === 0) throw new NotFoundException('Task tidak ditemukan');
 
+    const ymd = (d: Date) => d.toISOString().slice(0, 10);
+    const buka = new Date(`${ymd(task.tanggal)}T${task.jamMulai}:00+07:00`);
+    const tutup = new Date(`${ymd(task.tanggalSelesai ?? task.tanggal)}T${task.jamSelesai}:00+07:00`);
+    const label = (d: Date) =>
+      new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d) + ' WIB';
+    const sekarang = new Date();
+    if (!Number.isNaN(buka.getTime()) && sekarang < buka) {
+      throw new BadRequestException(`Pengumpulan task "${task.judul}" belum dibuka. Dibuka ${label(buka)}.`);
+    }
+    if (!Number.isNaN(tutup.getTime()) && sekarang > tutup) {
+      throw new BadRequestException(`Waktu pengumpulan task "${task.judul}" sudah berakhir (${label(tutup)}).`);
+    }
+
     const akhir = task.tanggalSelesai ?? task.tanggal;
     const kembar = await this.prisma.submisiProjectUKK.findFirst({
       where: {

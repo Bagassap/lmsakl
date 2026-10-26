@@ -376,7 +376,7 @@ html.dark [class*="bg-[#FFF4E0]"]:not([class*="dark:bg-"]), html.dark [style*="b
 html.dark [style*="background: rgb(255, 255, 255)"], html.dark [style*="background-color: rgb(255, 255, 255)"] { background-color: #1e293b !important; }
 
 /* transparan -> solid (di luar header/topbar ungu & backdrop modal) */
-html.dark :is([class*="bg-white/"], [class*="bg-black/"], [class*="bg-slate-"][class*="/"], [class*="bg-gray-"][class*="/"], [class*="bg-[#FDECEE]/"], [class*="bg-[#D7263D]/"], [class*="bg-[#D97706]/"]):not([class*="dark:bg-"]):not(.absolute.inset-0):not(.pointer-events-none):not(header *):not([class*="bg-[#D7263D]"] *):not(.app-sheet-header *):not([style*="linear-gradient"] *) { background-color: #273449 !important; }
+html.dark :is([class*="bg-white/"], [class*="bg-black/"], [class*="bg-slate-"][class*="/"], [class*="bg-gray-"][class*="/"], [class*="bg-[#FDECEE]/"], [class*="bg-[#D7263D]/"], [class*="bg-[#D97706]/"]):not([class*="dark:bg-"]):not(.fixed.inset-0):not(.absolute.inset-0):not(.pointer-events-none):not(header *):not([class*="bg-[#D7263D]"] *):not(.app-sheet-header *):not([style*="linear-gradient"] *) { background-color: #273449 !important; }
 html.dark [class*="opacity-"]:is(.bg-white, [class*="bg-slate-"]) { opacity: 1; }
 
 /* teks */
