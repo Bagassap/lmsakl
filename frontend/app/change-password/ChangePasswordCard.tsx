@@ -64,10 +64,10 @@ export function ChangePasswordCard({ profileCompleted, bypassIdentityVerificatio
               }}
             />
             <Image
-              src="/AKL.png"
+              src="/faviconakl.png"
               alt="Logo AKL"
-              width={676}
-              height={904}
+              width={1144}
+              height={1143}
               priority
               className="relative h-12 w-auto sm:h-27.5"
               style={{

@@ -63,10 +63,10 @@ export function PwaInstallScreen({ onDone }: { onDone: () => void }) {
       >
         <div className="w-full rounded-3xl bg-white p-6 text-center shadow-2xl">
           <Image
-            src="/AKL.png"
+            src="/faviconakl.png"
             alt="Logo AKL"
-            width={676}
-            height={904}
+            width={1144}
+            height={1143}
             priority
             className="mx-auto mb-4 h-24 w-auto sm:h-28"
             style={{ filter: "drop-shadow(0 6px 16px rgba(215,38,61,0.35))" }}

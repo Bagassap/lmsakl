@@ -199,7 +199,7 @@ export function Splash() {
           />
           <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#F07A8A]/50 bg-white/95 p-3 shadow-[0_0_40px_rgba(215,38,61,0.5)] sm:h-32 sm:w-32">
             <Image
-              src="/AKL.png"
+              src="/faviconakl.png"
               alt="Logo AKL"
               width={628}
               height={810}

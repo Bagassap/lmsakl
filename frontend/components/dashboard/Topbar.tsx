@@ -341,21 +341,14 @@ export function Topbar({ user }: { user: UserPayload }) {
       >
         {appMode && (
           <div className="flex min-w-0 items-center gap-3 lg:hidden">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#A61B2E" }}>
-              <Image src="/AKL.png" alt="LMS AKL" width={18} height={22} className="h-5 w-auto" />
-            </div>
+            <Image src="/faviconakl.png" alt="LMS AKL" width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl" />
             <span className="truncate text-base font-bold text-white">
               {appHome ? `Hi, ${user.nama.split(" ")[0]} 👋` : title}
             </span>
           </div>
         )}
         <div className={`min-w-0 items-center gap-2 lg:hidden ${appMode ? "hidden" : "flex"}`}>
-          <div
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm ${purpleMobile ? "" : "bg-primary"}`}
-            style={purpleMobile ? { background: "rgba(255,255,255,0.2)" } : undefined}
-          >
-            <Image src="/AKL.png" alt="LMS AKL" width={16} height={20} className="h-4 w-auto object-contain" />
-          </div>
+          <Image src="/faviconakl.png" alt="LMS AKL" width={32} height={32} className="h-8 w-8 shrink-0 rounded-xl" />
           <div className="min-w-0">
             <span className="flex items-baseline gap-1">
               <span className={`text-[15px] font-black tracking-tight ${purpleMobile ? "text-white" : "text-slate-800 dark:text-white"}`}>LMS</span>
