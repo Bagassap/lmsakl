@@ -140,6 +140,23 @@ export class UjianUkkService {
     });
   }
 
+  async pesertaKelasXII() {
+    const kelas = await this.prisma.kelas.findMany({
+      where: { nama: { startsWith: 'XII', mode: 'insensitive' } },
+      orderBy: { nama: 'asc' },
+      select: {
+        id: true,
+        nama: true,
+        siswa: {
+          where: { status: 'AKTIF' },
+          orderBy: { nama: 'asc' },
+          select: { id: true, nama: true, nis: true, user: { select: { nama: true } } },
+        },
+      },
+    });
+    return kelas.filter((k) => /^XII(\s|$)/i.test(k.nama));
+  }
+
   async findMySubmisi(userId: string) {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
     if (!siswa) return [];
