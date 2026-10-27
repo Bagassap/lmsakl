@@ -465,19 +465,6 @@ export function PengumumanListPage({ canManage }: { canManage: boolean }) {
   return (
     <div className="space-y-5">
 
-      <div className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
-        <div className="relative flex items-center gap-3 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
-            style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
-            <Megaphone size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden"/>
-            <Megaphone size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block"/>
-          </div>
-          <div>
-            <span className="text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase">Papan Informasi</span>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white leading-tight">Pengumuman</h1>
-          </div>
-        </div>
-      </div>
 
       <div className="hidden gap-5 lg:grid lg:grid-cols-[280px_1fr]">
 

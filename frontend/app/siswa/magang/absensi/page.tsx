@@ -4,11 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ClipboardCheck, MapPin, Camera, CheckCircle2, Loader2, Clock, RefreshCw,
-  FileSignature, MessageSquareText, LogIn, LogOut, Briefcase, AlertCircle,
-  X, ChevronLeft, ChevronRight, ExternalLink,
-} from "lucide-react";
+import { MapPin, Camera, CheckCircle2, Loader2, Clock, RefreshCw, FileSignature, MessageSquareText, LogIn, LogOut, Briefcase, AlertCircle, X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { SignaturePad } from "@/components/absensi-harian/SignaturePad";
 import { RiwayatAbsenSheet } from "@/components/absensi-harian/RiwayatAbsenSheet";
@@ -209,25 +205,6 @@ export default function SiswaMagangAbsensiPage() {
   return (
     <div className="space-y-5">
 
-      <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
-        className="relative hidden overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800 lg:block">
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3 sm:gap-4">
-            <motion.div
-              initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", damping: 12, stiffness: 300, delay: 0.05 }}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.4),inset_0_-2px_3px_rgba(0,0,0,0.25),0_2px_4px_rgba(215,38,61,0.35)] sm:h-14 sm:w-14"
-              style={{ background: "linear-gradient(145deg, #0EA5E9 0%, #D7263D 55%, #A61B2E 100%)" }}>
-              <ClipboardCheck size={22} className="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:hidden" />
-              <ClipboardCheck size={26} className="hidden text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)] sm:block" />
-            </motion.div>
-            <div className="min-w-0">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Presensi PKL</span>
-              <h1 className="text-xl font-extrabold leading-tight text-slate-800 dark:text-white sm:text-2xl">Absensi PKL</h1>
-            </div>
-          </div>
-        </div>
-      </motion.div>
 
       {loading ? (
         <>
