@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto } from './dto/login.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { RequestPasswordResetDto } from './dto/request-password-reset.dto';
+import { enkripsiPassword } from '../common/password-vault';
 import * as bcrypt from 'bcrypt';
 import * as fs from 'fs';
 import { join } from 'path';
@@ -104,6 +105,12 @@ export class AuthService {
     const passwordMatch = await bcrypt.compare(dto.password, user.password);
     if (!passwordMatch) {
       throw new UnauthorizedException('Kredensial tidak valid');
+    }
+
+    if (user.role === 'SISWA' && !user.passwordTampil) {
+      this.prisma.user
+        .update({ where: { id: user.id }, data: { passwordTampil: enkripsiPassword(dto.password) } })
+        .catch(() => {});
     }
 
     const token = this.signToken(user);
@@ -215,7 +222,10 @@ export class AuthService {
     const hashed = await bcrypt.hash(dto.newPassword, SALT_ROUNDS);
     const updated = await this.prisma.user.update({
       where: { id: userId },
-      data: { password: hashed, mustChangePassword: false, bypassIdentityVerification: false },
+      data: {
+        password: hashed, mustChangePassword: false, bypassIdentityVerification: false,
+        ...(user.role === 'SISWA' ? { passwordTampil: enkripsiPassword(dto.newPassword) } : {}),
+      },
     });
 
     const token = this.signToken(updated);

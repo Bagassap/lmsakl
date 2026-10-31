@@ -64,6 +64,7 @@ model User {
   profileCompleted           Boolean  @default(false)
   bypassIdentityVerification Boolean  @default(false)
   fotoProfil                 String?
+  passwordTampil             String?
   createdAt                  DateTime @default(now())
   updatedAt                  DateTime @updatedAt
 

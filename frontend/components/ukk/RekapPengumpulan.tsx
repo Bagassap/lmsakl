@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight, Copy, Download, FolderOpen, UserX } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Copy, Download, Eye, FolderOpen, UserX } from "lucide-react";
+import { ArsipViewer } from "@/components/ukk/ArsipViewer";
 import { useToast } from "@/components/shared/ToastSystem";
 
 type SubmisiRow = {
@@ -27,6 +28,13 @@ function urlZip(o: { tahapanId?: string; kelasId?: string }) {
 function tgl(s: string) {
   return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
 }
+function tglJam(s: string) {
+  const d = new Date(s);
+  const t = d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  const j = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).replace(".", ":");
+  return `${t}, ${j} WIB`;
+}
+const adalahArsip = (s: SubmisiRow) => s.fileUrl.startsWith("/uploads/") && /\.(zip|rar)$/i.test(s.fileName || s.fileUrl);
 function labelBerkas(url: string) {
   if (url.startsWith("http")) return "GDrive";
   return /\.(pdf|png|jpe?g|webp|gif)$/i.test(url) ? "Buka" : "Unduh";
@@ -42,6 +50,7 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
   const [kelasId, setKelasId] = useState("");
   const [tab, setTab] = useState<"sudah" | "belum">("sudah");
   const [page, setPage] = useState(0);
+  const [arsip, setArsip] = useState<{ id: string; nama: string; siswa: string } | null>(null);
 
   useEffect(() => {
     fetch("/api/ujian-ukk/peserta-xii", { cache: "no-store" })
@@ -78,9 +87,9 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
 
   return (
     <>
-      <div className="flex shrink-0 items-center gap-3 px-6 pb-3 sm:px-8">
+      <div className="flex shrink-0 flex-col gap-2 px-4 pb-3 sm:flex-row sm:items-center sm:gap-3 sm:px-8">
       {kelasList.length > 0 && (
-        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto">
+        <div className="flex min-w-0 gap-2 overflow-x-auto pb-1 sm:flex-1 sm:pb-0">
           {kelasList.map((k) => {
             const on = k.id === aktifId;
             const n = new Set(submisi.filter((s) => kelasOf(s) === k.id).map((s) => s.siswa?.id)).size;
@@ -95,14 +104,14 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
         </div>
       )}
 
-      <div className="flex shrink-0 gap-2">
+      <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
         {tiles.map((t) => {
           const on = tab === t.key;
           const Icon = t.key === "sudah" ? CheckCircle2 : UserX;
           return (
             <button key={t.key} type="button" onClick={() => setTab(t.key)}
-              className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${on ? "bg-[#D97706] text-white" : "bg-[#FFF4E0] text-[#B45309] dark:bg-slate-700"}`}>
-              <Icon size={14} /> {t.label} ({t.val})
+              className={`flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[11px] font-bold transition-colors sm:gap-2 sm:px-4 sm:text-xs ${on ? "bg-[#D97706] text-white" : "bg-[#FFF4E0] text-[#B45309] dark:bg-slate-700"}`}>
+              <Icon size={14} className="shrink-0" /> <span className="truncate">{t.label} ({t.val})</span>
             </button>
           );
         })}
@@ -110,7 +119,7 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
       </div>
 
       {tab === "sudah" && folderKelas && (
-        <div className="flex shrink-0 items-center gap-3 px-6 pb-3 sm:px-8">
+        <div className="flex shrink-0 items-center gap-3 px-4 pb-3 sm:px-8">
           <button type="button" onClick={() => salin(folderKelas, `Link folder ${aktif?.nama ?? "kelas"} disalin`)}
             className="flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-[#D7263D] dark:bg-slate-700">
             <FolderOpen size={13} /> Salin link folder {aktif?.nama} (Google Drive)
@@ -118,7 +127,7 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
         </div>
       )}
 
-      <div className="flex-1 space-y-2.5 overflow-y-auto px-6 pb-4 sm:px-8">
+      <div className="flex-1 space-y-2.5 overflow-y-auto px-4 pb-4 sm:px-8">
         {total === 0 ? (
           <p className="py-14 text-center text-xs font-semibold text-slate-500">
             {tab === "sudah" ? "Belum ada siswa di kelas ini yang mengumpulkan" : "Semua siswa di kelas ini sudah mengumpulkan"}
@@ -127,23 +136,31 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
           sudahRows.slice(from, to).map((s) => {
             const nama = s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
             return (
-              <div key={s.id} className="flex items-center gap-3 rounded-2xl bg-slate-100 px-4 py-2.5 dark:bg-slate-700/60">
+              <div key={s.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-slate-100 px-4 py-2.5 dark:bg-slate-700/60">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] text-xs font-bold text-white">{nama[0]?.toUpperCase()}</span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 basis-40">
                   <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{nama}</p>
-                  <p className="truncate text-xs text-slate-600 dark:text-slate-300">{tgl(s.submittedAt)}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">Dikirim {tglJam(s.submittedAt)}</p>
                 </div>
                 <span className="shrink-0 rounded-xl bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#D7263D] dark:bg-slate-800">Terkumpul</span>
-                {s.driveUrl && (
-                  <button type="button" onClick={() => salin(s.driveUrl!, "Link Google Drive disalin")} title="Salin link Google Drive"
-                    className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#D7263D] dark:bg-slate-800">
-                    <Copy size={13} /> Salin link
-                  </button>
-                )}
-                <a href={s.driveUrl ?? (s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`)} target="_blank" rel="noopener noreferrer"
-                  className="shrink-0 rounded-xl bg-[#D7263D] px-3 py-1.5 text-[11px] font-bold text-white">
-                  {s.driveUrl ? "Drive" : labelBerkas(s.fileUrl)}
-                </a>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {s.driveUrl && (
+                    <button type="button" onClick={() => salin(s.driveUrl!, "Link Google Drive disalin")} title="Salin link Google Drive"
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold text-[#D7263D] dark:bg-slate-800">
+                      <Copy size={13} /> Salin link
+                    </button>
+                  )}
+                  {adalahArsip(s) && (
+                    <button type="button" onClick={() => setArsip({ id: s.id, nama: s.fileName, siswa: nama })}
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#D97706] px-3 py-1.5 text-[11px] font-bold text-white">
+                      <Eye size={13} /> Lihat isi
+                    </button>
+                  )}
+                  <a href={s.driveUrl ?? (s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`)} target="_blank" rel="noopener noreferrer"
+                    className="shrink-0 rounded-xl bg-[#D7263D] px-3 py-1.5 text-[11px] font-bold text-white">
+                    {s.driveUrl ? "Drive" : labelBerkas(s.fileUrl)}
+                  </a>
+                </div>
               </div>
             );
           })
@@ -165,7 +182,7 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
       </div>
 
       {(total > 0 || submisi.length > 0) && (
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-6 pb-6 pt-1 sm:px-8 sm:pb-8">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 pb-6 pt-1 sm:px-8 sm:pb-8">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             {total > 0 && <span className="mr-1 text-xs font-semibold text-slate-600">{from + 1}–{to} dari {total} siswa</span>}
             {submisi.length > 0 && (
@@ -198,6 +215,7 @@ export function RekapPengumpulan({ submisi, tahapanId }: { submisi: SubmisiRow[]
           )}
         </div>
       )}
+      {arsip && <ArsipViewer submisiId={arsip.id} nama={arsip.nama} siswa={arsip.siswa} onClose={() => setArsip(null)} />}
     </>
   );
 }

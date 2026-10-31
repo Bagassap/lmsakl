@@ -141,6 +141,12 @@ export class UjianUkkService {
     });
   }
 
+  async findSubmisiById(id: string) {
+    const row = await this.prisma.submisiProjectUKK.findUnique({ where: { id }, select: { id: true, fileUrl: true, fileName: true } });
+    if (!row) throw new NotFoundException('Pengumpulan tidak ditemukan');
+    return row;
+  }
+
   submisiUntukZip(filter: { tahapanId?: string; kelasId?: string }) {
     return this.prisma.submisiProjectUKK.findMany({
       where: {
