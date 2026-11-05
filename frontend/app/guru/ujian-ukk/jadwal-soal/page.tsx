@@ -261,8 +261,7 @@ export default function GuruJadwalSoalPage() {
 
         <div className="flex-1 min-w-0 space-y-6">
 
-
-          <AnimatePresence>
+      <AnimatePresence>
             {openJadwalModal && (()=>{
               const allSoal = semuaTahapan.flatMap(t=>t.soal).filter(s=>s.deskripsi?.startsWith("__jadwal__:"));
               const curSoal = allSoal[soalJadwalIdx] ?? null;
@@ -531,7 +530,7 @@ export default function GuruJadwalSoalPage() {
               <div className="px-5 pt-5 pb-0" style={{background: "#F1F5F9"}}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"#D7263D"}}>
+                    <div className="icon-tile w-8 h-8 rounded-xl flex items-center justify-center" style={{background: "#FDECEE"}}>
                       <BookOpen size={14} className="text-white"/>
                     </div>
                     <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>

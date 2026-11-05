@@ -24,7 +24,6 @@ const satoshi = localFont({
   display: "swap",
 });
 
-// Font jam digital (tujuh segmen, SIL OFL) untuk tampilan jam di menu Absensi.
 const digital = localFont({
   src: "./fonts/DSEG7Classic-Bold.woff2",
   weight: "700",
@@ -56,7 +55,6 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning className={`${satoshi.variable} ${digital.variable} h-full antialiased`}>
       <head>
-        {/* Layar sempit memakai tampilan aplikasi: sembunyikan halaman sampai hidrasi selesai agar tidak sempat terlihat tampilan mobile lama. */}
         <script dangerouslySetInnerHTML={{ __html: 'try{if(window.matchMedia("(max-width:1023px)").matches)document.documentElement.setAttribute("data-boot-mobile","1")}catch(e){}' }} />
         <script dangerouslySetInnerHTML={{ __html: 'try{var m=function(){try{localStorage.setItem("lms_pwa_ok","2")}catch(e){}};addEventListener("appinstalled",m);if(matchMedia("(display-mode: standalone)").matches&&new URLSearchParams(location.search).get("pwa")==="2")m()}catch(e){}' }} />
       </head>

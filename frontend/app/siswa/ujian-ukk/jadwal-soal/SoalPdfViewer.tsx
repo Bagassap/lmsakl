@@ -39,7 +39,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
 
   return (
     <>
-      <div ref={containerRef} onContextMenu={(e) => e.preventDefault()} className={`relative flex-1 overflow-y-auto dark:bg-slate-800 ${app ? "bg-[#FDECEE]" : "bg-gray-100"}`} style={{ minHeight: 340 }}>
+      <div ref={containerRef} onContextMenu={(e) => e.preventDefault()} className={`relative flex-1 overflow-y-auto dark:bg-slate-800 ${app ? "bg-primary-light" : "bg-gray-100"}`} style={{ minHeight: 340 }}>
         {pdfError ? (
           <div className="flex flex-col items-center justify-center gap-4 p-10 text-center" style={{ minHeight: 340 }}>
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFFFFF]">
@@ -52,7 +52,7 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
           </div>
         ) : !blobUrl ? (
           <div className="flex items-center justify-center gap-3 py-20">
-            <Loader2 size={28} className={`animate-spin ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#F5A3AE]"}`} />
+            <Loader2 size={28} className={`animate-spin ${app ? "text-primary" : "text-[#5D900F] dark:text-[#F5A3AE]"}`} />
             <span className="text-sm text-gray-500 dark:text-slate-400">Memuat PDF…</span>
           </div>
         ) : (
@@ -60,10 +60,10 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
             <Document file={blobUrl}
               onLoadSuccess={({ numPages: n }) => { setNumPages(n); setPdfError(false); }}
               onLoadError={() => setPdfError(true)}
-              loading={<div className="flex items-center justify-center gap-3 py-20"><Loader2 size={28} className={`animate-spin ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#F5A3AE]"}`} /></div>}>
+              loading={<div className="flex items-center justify-center gap-3 py-20"><Loader2 size={28} className={`animate-spin ${app ? "text-primary" : "text-[#5D900F] dark:text-[#F5A3AE]"}`} /></div>}>
               <Page pageNumber={pageNumber} width={pageWidth > 0 ? pageWidth : 640}
                 renderAnnotationLayer={false} renderTextLayer={false}
-                loading={<div className="flex justify-center py-12"><Loader2 size={22} className={`animate-spin ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#F5A3AE]"}`} /></div>}
+                loading={<div className="flex justify-center py-12"><Loader2 size={22} className={`animate-spin ${app ? "text-primary" : "text-[#5D900F] dark:text-[#F5A3AE]"}`} /></div>}
                 className="shadow-xl" />
             </Document>
           </div>
@@ -72,12 +72,12 @@ export default function SoalPdfViewer({ soal, onClose }: { soal: Soal; onClose: 
       {numPages > 1 && (
         <div className={`flex shrink-0 items-center justify-center gap-3 py-2.5 dark:border-slate-700/60 dark:bg-slate-800 ${app ? "bg-white" : "border-t border-gray-100 bg-gray-50"}`}>
           <button onClick={() => setPageNumber(p => Math.max(1, p - 1))} disabled={pageNumber <= 1}
-            className={`flex h-8 w-8 items-center justify-center disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300 ${app ? "rounded-xl bg-[#FDECEE] text-[#D7263D]" : "rounded-lg bg-white text-gray-600 shadow-sm hover:bg-gray-100"}`}>
+            className={`flex h-8 w-8 items-center justify-center disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300 ${app ? "rounded-xl bg-primary-light text-primary" : "rounded-lg bg-white text-gray-600 shadow-sm hover:bg-gray-100"}`}>
             <ChevronLeft size={16} />
           </button>
           <span className="text-xs font-semibold text-gray-600 dark:text-slate-300">Halaman {pageNumber} / {numPages}</span>
           <button onClick={() => setPageNumber(p => Math.min(numPages, p + 1))} disabled={pageNumber >= numPages}
-            className={`flex h-8 w-8 items-center justify-center disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300 ${app ? "rounded-xl bg-[#FDECEE] text-[#D7263D]" : "rounded-lg bg-white text-gray-600 shadow-sm hover:bg-gray-100"}`}>
+            className={`flex h-8 w-8 items-center justify-center disabled:opacity-40 dark:bg-slate-700 dark:text-slate-300 ${app ? "rounded-xl bg-primary-light text-primary" : "rounded-lg bg-white text-gray-600 shadow-sm hover:bg-gray-100"}`}>
             <ChevronRight size={16} />
           </button>
         </div>

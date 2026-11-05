@@ -17,10 +17,6 @@ type SubmisiRow = TugasSubmisiItem & { siswa?: TugasSubmisiItem["siswa"] & { kel
 
 const SEMUA = "__semua__";
 
-/**
- * Submisi Tugas, mengikuti LMS PPLG: halaman sendiri di aplikasi mobile, modal besar di web desktop (prop onClose); tiap kelas punya tab sendiri
- * supaya satu tugas untuk beberapa kelas tidak tercampur. Versi AKL memuat penampil Spreadsheet.
- */
 export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; role: "ADMIN" | "GURU"; onClose?: () => void }) {
   const asModal = !!onClose;
   const toast = useToast();
@@ -54,7 +50,6 @@ export function TugasSubmisiPage({ tugasId, role, onClose }: { tugasId: string; 
 
   useEffect(() => { load(); }, [load]);
 
-  // Daftar kelas: dari target tugas; kalau "semua kelas", dari siswa yang muncul di data.
   const kelasList: Kelas[] = useMemo(() => {
     if (tugas?.kelasList?.length) return tugas.kelasList;
     const map = new Map<string, Kelas>();

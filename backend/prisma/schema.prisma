@@ -452,7 +452,6 @@ model TempatMagang {
   kabupaten   String?
   namaPimpinan String?
   noWaUsaha   String?
-  // true bila tempat ditambahkan sendiri oleh siswa lewat pengajuan PKL
   dibuatSiswa Boolean @default(false)
 
   createdAt DateTime @default(now())
@@ -474,7 +473,6 @@ model PenempatanMagang {
   tempatMagang     TempatMagang     @relation(fields: [tempatMagangId], references: [id])
   guruPembimbingId String?
   guruPembimbing   Guru?            @relation(fields: [guruPembimbingId], references: [id])
-  // siswa yang mengajukan bersama-sama ke satu tempat memakai kelompokId yang sama
   kelompokId       String?
   suratKeteranganUrl  String?
   suratKeteranganNama String?
@@ -674,7 +672,6 @@ model SubmisiProjectUKK {
   id          String           @id @default(cuid())
   soalId      String
   soal        SoalTahapanUKK   @relation(fields: [soalId], references: [id], onDelete: Cascade)
-  // Tiap task (TahapanUKK) punya pengiriman sendiri; soalId menunjuk berkas soal umum.
   tahapanId   String?
   tahapan     TahapanUKK?      @relation(fields: [tahapanId], references: [id], onDelete: Cascade)
   siswaId     String

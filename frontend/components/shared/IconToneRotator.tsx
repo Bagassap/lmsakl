@@ -3,10 +3,8 @@
 import { useEffect } from "react";
 import { TONE_3D, TONE_ORDER, icon3dStyle } from "@/components/shared/Icon3D";
 
-// Warna utama AKL (merah); PPLG memakai ungu rgb(215, 38, 61)
 const PURPLE = "rgb(215, 38, 61)";
 
-/** Kotak ikon: persegi kecil bermotif merah polos (warna utama AKL) yang membungkus satu ikon svg. */
 function isPurpleIconBox(el: HTMLElement | null): el is HTMLElement {
   if (!el || el.dataset.tone === "1") return false;
   const w = el.offsetWidth;
@@ -24,11 +22,6 @@ function sig(el: HTMLElement): string {
   return `${el.tagName}|${el.className}`;
 }
 
-/**
- * Kartu yang sejajar (grid/daftar) dengan kotak ikon merah polos diberi warna ikon
- * bergantian: merah, sky, oranye, hijau (palet 4 ikon AKL), supaya tidak monoton merah.
- * Kotak ikon tunggal (tidak punya saudara sejenis) tetap merah.
- */
 function rotate(root: ParentNode) {
   const seen = new Set<HTMLElement>();
   root.querySelectorAll("svg").forEach((svg) => {
@@ -56,9 +49,10 @@ function rotate(root: ParentNode) {
         const tone = TONE_ORDER[order % TONE_ORDER.length];
         const st = icon3dStyle(tone);
         b.dataset.tone = "1";
-        b.style.background = String(st.background ?? `linear-gradient(135deg, ${TONE_3D[tone][0]}, ${TONE_3D[tone][1]})`);
-        if (st.boxShadow) b.style.boxShadow = String(st.boxShadow);
-        b.style.color = "#fff";
+        b.style.background = String(st.background);
+        b.style.boxShadow = "none";
+        b.style.color = TONE_3D[tone][0];
+        b.style.setProperty("--icon-tile-color", TONE_3D[tone][0]);
       });
       return;
     }

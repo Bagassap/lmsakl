@@ -12,7 +12,6 @@ type ApiNotification = {
 };
 
 const META: Record<ApiNotifType, { icon: React.ElementType; tone: Tone3D }> = {
-  // Penempatan warna khas AKL (berbeda dari PPLG)
   PENGUMUMAN: { icon: Megaphone, tone: "red" },
   ABSENSI: { icon: ClipboardCheck, tone: "emerald" },
   TUGAS: { icon: BookOpen, tone: "sky" },
@@ -29,7 +28,6 @@ function timeAgo(iso: string): string {
   return `${Math.floor(diff / 86400)} hari lalu`;
 }
 
-/** Halaman Notifikasi (menu sendiri, bukan dropdown): daftar kartu ringkas, yang belum dibaca ditandai titik oranye. */
 export function AppNotifikasiPage() {
   const router = useRouter();
   const pathname = usePathname();

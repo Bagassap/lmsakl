@@ -96,7 +96,7 @@ function KirimPengingatCard({ tempatMagangId, tanggal, siswaList, bold }: { temp
   return (
     <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
       className="flex h-full w-full items-center gap-2 rounded-2xl bg-slate-100 px-3 py-2.5 text-left transition-all hover:bg-slate-200 disabled:cursor-default disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] text-white">
+      <span className="icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FDECEE]">
         {sent ? <Check size={14} /> : <Bell size={14} />}
       </span>
       <div className="min-w-0">
@@ -134,7 +134,7 @@ function RingkasanKehadiranCard({
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="flex items-center gap-2.5">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
+        <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FDECEE" }}>
           <PieChart size={18} />
         </span>
         <div className="min-w-0">
@@ -164,7 +164,7 @@ function RingkasanKehadiranCard({
                       : "border-transparent bg-slate-50 hover:border-slate-200 dark:bg-slate-700 dark:hover:border-slate-600"
                   }`}>
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
-                    isSelected ? "bg-[#D7263D] text-white" : "bg-white text-slate-400 dark:bg-slate-800 dark:text-slate-500"
+                    isSelected ? "bg-[#FDECEE] icon-tile " : "bg-white text-slate-400 dark:bg-slate-800 dark:text-slate-500"
                   }`}>
                     <Briefcase size={14} />
                   </span>
@@ -239,7 +239,7 @@ function KehadiranSlimCard({ hadirPct, tempatNama, onClick }: { hadirPct: number
           <p className="mt-0.5 text-2xl font-black text-slate-800 dark:text-white">{hadirPct}%</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-white" style={{ background: "#D7263D" }}>
+          <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-2xl" style={{ background: "#FDECEE" }}>
             <TrendingUp size={18} />
           </span>
           <ArrowRight size={16} className="text-slate-300" />
@@ -627,7 +627,7 @@ export default function GuruMagangAbsensiPage() {
 
           <div className="card-pisah rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="mb-3 flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
+              <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FDECEE" }}>
                 <FileText size={18} />
               </span>
               <div>
@@ -715,27 +715,6 @@ export default function GuruMagangAbsensiPage() {
                 </div>
               </div>
               <KirimPengingatCard tempatMagangId={selectedId} tanggal={tanggal} siswaList={siswaList} bold />
-            </div>
-          </section>
-
-          <section>
-            <AppSectionTitle>Rincian Status</AppSectionTitle>
-            <div className="mt-4 grid grid-cols-4 gap-3">
-              {([
-                { key: "HADIR" as const, label: "Hadir", value: rekap.HADIR, tone: "sky" as const, icon: STATUS_CFG.HADIR.icon },
-                { key: "IZIN" as const, label: "Izin", value: rekap.IZIN, tone: "emerald" as const, icon: STATUS_CFG.IZIN.icon },
-                { key: "SAKIT" as const, label: "Sakit", value: rekap.SAKIT, tone: "amber" as const, icon: STATUS_CFG.SAKIT.icon },
-                { key: "ALPA" as const, label: "Alpa", value: rekap.ALPA, tone: "red" as const, icon: STATUS_CFG.ALPA.icon },
-              ]).map((r) => (
-                <button key={r.key} type="button" onClick={() => { setActiveFilter(r.key); setStatusPageOpen(true); }}
-                  className="flex flex-col items-center gap-2 active:scale-95">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-[22px]" style={icon3dStyle(r.tone)}>
-                    <r.icon size={26} color="#fff" />
-                  </span>
-                  <span className="text-lg font-extrabold leading-none text-slate-900 dark:text-white">{r.value}</span>
-                  <span className="-mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{r.label}</span>
-                </button>
-              ))}
             </div>
           </section>
 

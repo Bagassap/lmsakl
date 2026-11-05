@@ -140,7 +140,6 @@ function TempatBaruModal({ awal, onClose, onSimpan }: { awal: TempatBaru; onClos
   );
 }
 
-/** Halaman PKL siswa sebelum penempatan aktif: formulir pengajuan, atau status menunggu guru pembimbing. */
 export function PengajuanPklPage({ list, onChanged }: { list: PenempatanMagang[]; onChanged: () => void }) {
   const toast = useToast();
   const [me, setMe] = useState<Me | null>(null);
@@ -309,7 +308,7 @@ export function PengajuanPklPage({ list, onChanged }: { list: PenempatanMagang[]
 
             {modeBaru && baruLengkap && (
               <div className="flex items-start gap-3 rounded-2xl bg-[#FDECEE] p-3.5 dark:bg-slate-700">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] text-white"><Building2 size={16} /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDECEE] icon-tile"><Building2 size={16} /></span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{baru.namaTempat}</p>
                   <p className="text-xs text-slate-600 dark:text-slate-300">Dukuh {baru.dukuh}, Desa {baru.desa}, Kec. {baru.kecamatan}, Kab. {baru.kabupaten}</p>

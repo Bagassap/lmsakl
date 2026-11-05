@@ -120,7 +120,6 @@ export function AbsensiHarianTable({
           <div className="divide-y divide-slate-50 dark:divide-slate-700/30">
             {pagedSiswa.map((s, idx) => {
               const ac = avatarColor(s.nama);
-              // Siswa yang hanya absen pulang (tanpa status datang) tetap ditampilkan sebagai "Pulang" di tampilan Semua
               const pulangOnly = !activeFilter && !s.status && !!s.waktuPulang;
               const isPulangView = activeFilter === "PULANG" || pulangOnly;
               const waktu = isPulangView ? s.waktuPulang : s.waktuAbsen;

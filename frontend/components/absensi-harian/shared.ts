@@ -26,7 +26,6 @@ export const PULANG_GRADIENT = "#D7263D";
 
 export const BRAND_GRADIENT = "#D7263D";
 
-// Urutan warna kartu AKL: merah, sky, lime, hitam (berbeda dari PPLG)
 export const CARD_GRADIENTS = ["#D7263D", "#00AAFA", "#A1F919", "#000000", "#D7263D", "#00AAFA"];
 export const CARD_ACCENT = ["#D7263D", "#D97706", "#D97706", "#D97706", "#00AAFA", "#000000"];
 
@@ -117,8 +116,6 @@ export function parseLokasi(raw: string | null | undefined) {
 
 export { API_BASE, resolveMediaSrc } from "@/lib/media";
 
-/* Palet status & kartu khas AKL, berlaku di aplikasi maupun desktop/browser (mengikuti PPLG yang kini menyeragamkan palet).
-   AKL: Hadir/Pulang sky, Izin hijau, Sakit oranye, Alpa merah; kartu merah-sky-oranye-hijau (PPLG: ungu/oranye). */
 if (typeof window !== "undefined") {
   Object.assign(STATUS_CFG.HADIR, { bg: "#E0F2FE", clr: "#0284C7", darkBg: "#0284C733" });
   Object.assign(STATUS_CFG.IZIN, { bg: "#E3F8EF", clr: "#059669", darkBg: "#05966933" });

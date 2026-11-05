@@ -46,7 +46,6 @@ export class UpsertAbsensiHarianDto {
 }
 
 export class KirimPengingatAbsenDto {
-  // Kosong dari ADMIN = semua kelas sekaligus; GURU wajib mengisi kelas walinya
   @IsString()
   @IsOptional()
   kelasId?: string;

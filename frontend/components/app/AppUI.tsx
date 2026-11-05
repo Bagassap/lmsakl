@@ -8,23 +8,14 @@ import { useIsAppMode } from "@/lib/pwaInstall";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
 import { icon3dStyle, type Tone3D } from "@/components/shared/Icon3D";
 
-// Mode aplikasi AKL: merah khas AKL sebagai warna utama (PPLG: ungu).
 export const APP_ACCENT = "#D7263D";
 export const APP_SOFT = "#FDECEE";
 export const APP_PURPLE = "#D7263D";
 export const APP_HEADER = "#D7263D";
-/** Warna kedua (aksen kecil: roket, lencana, tombol tengah). PPLG memakai oranye, AKL memakai sky. */
 export const APP_ORANGE = "#0EA5E9";
-/** Latar banner kartu roket: sky (warna kedua AKL). */
 export const APP_HERO = "linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%)";
-/** Banner merah (identitas/akun). */
 export const APP_HERO_PURPLE = "linear-gradient(135deg, #D7263D 0%, #F0566A 100%)";
 
-/**
- * Rangka halaman mobile. Di aplikasi terpasang: judul besar tanpa header berwarna
- * (pola dashboard/Materi & Tugas). Di browser biasa: header merah lama dengan
- * tombol kembali, jadi halaman lama tidak berubah.
- */
 export function AppMobileFrame({
   eyebrow, title, legacyTitle, backHref = "/siswa/dashboard", children, legacyBodyClass = "space-y-4",
 }: {
@@ -161,7 +152,6 @@ export function AppEmpty({ icon: Icon, title, desc }: { icon: React.ElementType;
   );
 }
 
-/** Kelas warna header modal: lavender di aplikasi terpasang, gaya lama di browser. */
 export function useSheetHeader(defaultBg: string) {
   const app = useIsAppMode();
   return app
@@ -171,11 +161,6 @@ export function useSheetHeader(defaultBg: string) {
 
 type SheetAction = { label: string; icon?: React.ElementType; onClick?: () => void; href?: string; danger?: boolean };
 
-/**
- * Panel detail dari bawah untuk aplikasi terpasang (pola detail Materi/Tugas):
- * ikon besar, judul, baris info abu-abu, satu tombol utama ungu, dan tombol
- * sekunder (Edit/Hapus/Unduh).
- */
 export function AppDetailSheet({
   onClose, icon: Icon, tone = "indigo", title, subtitle, rows, chips, primary, secondary = [],
 }: {
@@ -241,7 +226,6 @@ function ActionPill({ action, primary = false }: { action: SheetAction; primary?
 
 type StatusOption = { key: string; label: string; desc: string; icon: React.ElementType; tone: Tone3D };
 
-/** Panel dari bawah untuk mengubah status kehadiran satu siswa (pengganti chip kecil di baris). */
 export function AppStatusSheet({
   nama, current, saving, options, onPick, onClose,
 }: {
@@ -281,7 +265,6 @@ export function AppStatusSheet({
   );
 }
 
-/** Di mode aplikasi: isi disembunyikan di balik satu baris judul yang bisa dibuka (supaya layar tidak ramai). Di browser: tampil biasa. */
 export function AppFold({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   const app = useIsAppMode();
   const [open, setOpen] = useState(false);

@@ -19,7 +19,6 @@ import { KARTU_PELAJAR_URL } from "@/components/shared/KartuPelajarBanner";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
 
-
 const PAGE_TITLES: Record<string, [string, string]> = {
   dashboard:      ["Dashboard",          "Ringkasan aktivitas Anda"],
   "absensi-harian": ["Absensi Harian",   "Presensi kehadiran harian siswa"],
@@ -63,7 +62,6 @@ function getPageInfo(pathname: string) {
       };
 }
 
-
 type SearchItem = {
   href: string;
   label: string;
@@ -97,7 +95,6 @@ const SEARCH_ITEMS: SearchItem[] = [
   { href: "/siswa/magang/absensi",       label: "Absensi Magang",     desc: "Data kehadiran magang",         icon: CheckCircle2,    roles: ["SISWA"] },
   { href: "/siswa/ujian-ukk/nilai-saya", label: "Nilai Saya",         desc: "Hasil ujian kompetensi",        icon: FileText,        roles: ["SISWA"] },
 ];
-
 
 type NotifType = "info" | "success" | "warning" | "error";
 type ApiNotifType = "PENGUMUMAN" | "ABSENSI" | "TUGAS" | "MAGANG" | "UKK" | "SISTEM";
@@ -158,14 +155,11 @@ function hasPurpleMobileHeader(pathname: string): boolean {
   return PURPLE_MOBILE_HEADER_PATHS.has(pathname.replace(/^\/(admin|guru|siswa)/, ""));
 }
 
-
 export function Topbar({ user }: { user: UserPayload }) {
   const router   = useRouter();
   const pathname = usePathname();
   const { title, subtitle } = getPageInfo(pathname);
   const appMode = useIsAppMode();
-  // Di aplikasi terpasang, dashboard siswa memakai header ala aplikasi:
-  // avatar + sapaan di kiri, lonceng di kanan (tanpa latar ungu).
   const appHome = appMode && (pathname === "/siswa/dashboard" || pathname === "/guru/dashboard" || pathname === "/admin/dashboard");
   const purpleMobile = hasPurpleMobileHeader(pathname) || appMode;
 
@@ -173,7 +167,6 @@ export function Topbar({ user }: { user: UserPayload }) {
   const [darkMounted, setDarkMounted] = useState(false);
   const darkRef = useRef(false);
 
-  // Dark mode hanya berlaku di desktop; tampilan mobile selalu terang
   useEffect(() => {
     const saved       = localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -247,7 +240,6 @@ export function Topbar({ user }: { user: UserPayload }) {
   const [notifLoading,   setNotifLoading]   = useState(false);
   const [unreadCount,    setUnreadCount]    = useState(0);
   const notifRef = useRef<HTMLDivElement>(null);
-
 
   function handleSessionExpired() {
     window.location.href = "/login";
@@ -330,7 +322,6 @@ export function Topbar({ user }: { user: UserPayload }) {
     await fetch("/api/auth/logout", { method: "POST" });
     window.location.replace("/login");
   }
-
 
   return (
     <>

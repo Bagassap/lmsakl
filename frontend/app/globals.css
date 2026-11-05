@@ -109,15 +109,6 @@ html.dark .text-\[\#D7263D\]:not(.bg-white):not([class*="dark:text-"]) {
   color: #f5a3ae !important;
 }
 
-/* =====================================================================
-   Mode aplikasi terpasang (PWA). Atribut data-app-mode dipasang di <html>
-   oleh <AppModeFlag />. Warna utama tetap ungu brand (#D7263D) seperti
-   halaman login; lapisan ini hanya merapikan komponen lama agar mengikuti
-   pola tampilan aplikasi.
-   ===================================================================== */
-
-/* Header modal/panel berlatar ungu -> lavender dengan teks gelap (pola aplikasi).
-   Pasang class "app-sheet-header" pada kontainer header. */
 html[data-app-mode] .app-sheet-header { background: #fdecee !important; }
 html[data-app-mode] .app-sheet-header [class*="text-white"] { color: #0f172a !important; }
 html[data-app-mode] .app-sheet-header [class*="text-white/5"],
@@ -128,8 +119,6 @@ html[data-app-mode] .app-sheet-header [class*="bg-white/"] { background: #ffffff
 html[data-app-mode] .app-sheet-header button[class*="bg-white/"],
 html[data-app-mode] .app-sheet-header button[class*="bg-white/"] svg { color: #475569 !important; }
 
-/* Strip judul mobile berlatar ungu (tombol kembali + judul tengah) -> judul besar
-   rata kiri tanpa latar. Pasang class "app-header-row" pada baris header. */
 html[data-app-mode] [style*="background: rgb(215, 38, 61)"]:has(> .app-header-row) { background: transparent !important; }
 html[data-app-mode] .app-header-row { padding-bottom: 0.25rem !important; }
 html[data-app-mode] .app-header-row > button { display: none !important; }
@@ -139,7 +128,6 @@ html[data-app-mode] .app-header-row h1 {
 }
 html.dark[data-app-mode] .app-header-row h1 { color: #ffffff !important; }
 
-/* Tombol/latar lime di komponen lama -> ungu brand dengan teks putih. */
 html [style*="background: rgb(161, 249, 25)"]:not(button):not(a),
 html [style*="background-color: rgb(161, 249, 25)"]:not(button):not(a) { background: #d7263d !important; color: #ffffff !important; }
 html [style*="background: rgb(161, 249, 25)"]:not(button):not(a) *,
@@ -155,12 +143,10 @@ html button[style*="background: rgb(161, 249, 25)"] *,
 html a[style*="background: rgb(161, 249, 25)"] *,
 html button[style*="background-color: rgb(161, 249, 25)"] * { color: #ffffff !important; }
 
-/* Biru muda lama -> ungu brand. */
 html .bg-\[\#00AAFA\] { background-color: #d7263d !important; }
 html [style*="background: rgb(0, 170, 250)"],
 html [style*="background-color: rgb(0, 170, 250)"] { background: #d7263d !important; }
 
-/* ---- Dialog tengah -> panel dari bawah (bottom sheet) ---- */
 html[data-app-mode] .fixed.inset-0.items-center.justify-center:not(.flex-col):not(.pointer-events-none):not([data-plain]) {
   align-items: flex-end !important;
   padding: 0 !important;
@@ -170,19 +156,14 @@ html[data-app-mode] .fixed.inset-0.items-center.justify-center:not(.flex-col):no
   max-height: 92vh;
 }
 
-/* Konten khusus mode aplikasi (komponen server tidak bisa memakai hook). */
 .app-only { display: none; }
 html[data-app-mode] .app-only { display: block; }
 html[data-app-mode] .app-hide { display: none !important; }
 
-/* Variasi warna ikon baris info (ungu dominan, selang-seling oranye/hijau/biru). */
 html[data-app-mode] .app-info-row:nth-of-type(4n+2) .app-info-icon { background: #fff4e0 !important; color: #d97706 !important; }
 html[data-app-mode] .app-info-row:nth-of-type(4n+3) .app-info-icon { background: #e3f8ef !important; color: #059669 !important; }
 html[data-app-mode] .app-info-row:nth-of-type(4n+4) .app-info-icon { background: #e0f2fe !important; color: #0284c7 !important; }
 
-/* ================= PALET 5 WARNA (mode aplikasi) =================
-   Ungu #D7263D utama; ikon: hijau, biru, oranye, ungu. Warna lain
-   (lime, hijau tua, hitam, biru langit lama, merah) dipetakan ke palet. */
 html {
   --color-red-50: #fdecee; --color-red-100: #fdecee; --color-red-200: #fbd3d9; --color-red-300: #f5a3ae;
   --color-red-400: #f0566a; --color-red-500: #d7263d; --color-red-600: #d7263d; --color-red-700: #c21f35; --color-red-800: #a61b2e; --color-red-900: #7a1220;
@@ -196,7 +177,6 @@ html {
   --color-lime-50: #e3f8ef; --color-lime-100: #e3f8ef; --color-lime-500: #10b981; --color-lime-600: #059669;
   --color-green-50: #e3f8ef; --color-green-100: #d1f4e4; --color-green-500: #10b981; --color-green-600: #059669; --color-green-700: #047857;
 }
-/* lime / hijau tua lama -> ungu */
 html [class*="text-[#5D900F]"], html [class*="text-[#48700B]"],
 html [class*="text-[#A1F919]"], html [class*="text-[#F07A8A]"] { color: #d7263d !important; }
 html.dark [class*="text-[#5D900F]"], html.dark [class*="text-[#A1F919]"],
@@ -210,7 +190,6 @@ html [class*="hover:bg-[#F6FEE8]"]:hover { background-color: #e2e8f0 !important;
 html [class*="from-[#A1F919]"], html [class*="to-[#A1F919]"] { --tw-gradient-from: #d7263d; --tw-gradient-to: #f0566a; }
 html .text-black { color: #0f172a !important; }
 html .bg-\[\#A1F919\] .text-black, html .bg-\[\#A1F919\].text-black { color: #ffffff !important; }
-/* gaya inline: warna lime / hijau tua / biru lama / hitam */
 html [style*="color: rgb(93, 144, 15)"], html [style*="color: rgb(72, 112, 11)"],
 html [style*="color: rgb(161, 249, 25)"] { color: #d7263d !important; }
 html [style*="color: rgb(0, 170, 250)"] { color: #0284c7 !important; }
@@ -224,9 +203,6 @@ html [style*="color: rgb(0, 0, 0)"] { color: #0f172a !important; }
 html [style*="background: rgb(0, 0, 0)"], html [style*="background-color: rgb(0, 0, 0)"] { background: #d7263d !important; color: #fff !important; }
 html [style*="border-color: rgb(0, 0, 0)"] { border-color: #d97706 !important; }
 
-/* ---- Tabel -> kartu ringkas (tabel asli aplikasi native) ----
-   Kolom pertama = judul kartu; kolom lain = pasangan "label: nilai" kecil;
-   kolom Aksi/File di baris bawah. data-* diisi otomatis oleh AppModeFlag. */
 @media (max-width: 1023px) {
   html[data-app-mode] table { display: block !important; width: 100% !important; min-width: 0 !important; }
   html[data-app-mode] table.hidden { display: none !important; }
@@ -263,7 +239,6 @@ html [style*="border-color: rgb(0, 0, 0)"] { border-color: #d97706 !important; }
   html[data-app-mode] table tbody td[colspan]::before { display: none; }
 }
 
-/* Sisa warna di luar palet (hitam, biru lama, tepi lime) */
 html [class*="text-[#000000]"] { color: #0f172a !important; }
 html [class*="bg-[#000000]/"] { background-color: rgba(215,38,61,0.10) !important; }
 html [class*="bg-[#000000]"]:not([class*="bg-[#000000]/"]) { background-color: #d7263d !important; color: #fff !important; }
@@ -277,13 +252,11 @@ html [class*="bg-[#EEF2FF]"], html [style*="background: rgb(238, 242, 255)"] { b
 html [class*="text-[#F6FEE8]"] { color: #fdecee !important; }
 html [style*="rgba(161, 249, 25"][style*="box-shadow"] { box-shadow: 0 6px 18px rgba(215,38,61,0.25) !important; }
 
-/* ---- Tanpa judul ganda: nama menu sudah ada di topbar, judul besar di bawahnya disembunyikan ---- */
 html[data-app-mode] div:not(:has(button, a, input, select, textarea)):has(> h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight)) { display: none !important; }
 html[data-app-mode] h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight) { display: none !important; }
 html[data-app-mode] p:has(+ h1.text-2xl.font-extrabold.text-slate-900:not(.leading-tight)) { display: none !important; }
 html[data-app-mode] [style*="background: rgb(215, 38, 61)"]:has(> .app-header-row) { display: none !important; }
 
-/* ---- Semua modal/sheet: gaya aplikasi seragam (form, tombol, header polos, teks terbaca, tanpa transparansi) ---- */
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > .absolute.inset-0 { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(0,0,0,0.5) !important; }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
   background-color: #ffffff !important; border: 0 !important; border-radius: 16px !important; color: #0f172a;
@@ -303,10 +276,8 @@ html[data-app-mode] .app-plain-header > button:last-child, html[data-app-mode] .
   background: #fdecee !important; color: #d7263d !important; border-radius: 12px;
 }
 
-/* Modal polos: tanpa lingkaran/logo hiasan di latar */
 html[data-app-mode] .fixed.inset-0:not([data-plain]) .pointer-events-none.absolute:is([class*="-right-"], [class*="-top-"], [class*="-bottom-"], [class*="-left-"]) { display: none !important; }
 
-/* Kartu tabel maksimal 2 baris: judul + aksi sebaris, lalu <=3 pasangan label:nilai sebaris */
 @media (max-width: 1023px) {
   html[data-app-mode] table tbody td[data-extra] { display: none !important; }
   html[data-app-mode] table tbody td[data-title] { flex: 1 1 0 !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; display: block !important; }
@@ -318,7 +289,6 @@ html[data-app-mode] .fixed.inset-0:not([data-plain]) .pointer-events-none.absolu
   }
 }
 
-/* ---- Modal tanpa transparansi: panel dan isi memakai warna solid ---- */
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute):not(.pointer-events-none) { background-color: #ffffff; opacity: 1 !important; }
 html.dark[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute):not(.pointer-events-none) { background-color: #1e293b; }
 html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) > :not(.absolute) [class*="bg-white/"]:not(.app-sheet-header *) { background-color: #f1f5f9 !important; }
@@ -332,19 +302,15 @@ html[data-app-mode] .fixed.inset-0:not([class*="bg-black/9"]):not([data-plain]) 
 html[data-app-mode] .app-sheet-header [class*="bg-white/"], html[data-app-mode] .app-sheet-header [class*="bg-black/"] { background-color: #ffffff !important; }
 html[data-app-mode] .app-sheet-header [class*="bg-[#A1F919]"] { background-color: #fff4e0 !important; color: #d97706 !important; }
 
-/* Header sheet UKK (jadwal/soal): tanpa kotak ikon besar & lencana, ringkas */
 html[data-app-mode] .app-sheet-header > .w-12.h-12 { display: none !important; }
 html[data-app-mode] .app-sheet-header > .flex-1 span.rounded-lg { display: none !important; }
 html[data-app-mode] .app-sheet-header:has(> .w-12.h-12) { padding: 14px 16px !important; gap: 10px !important; align-items: center !important; }
 html[data-app-mode] .app-sheet-header:has(> .w-12.h-12) h2 { font-size: 15px !important; margin-top: 0 !important; }
 
-/* Penanda "wajib diisi"/error di formulir absensi -> oranye */
 html [class*="text-[#5D900F]"][class*="text-[11px]"], html [class*="text-[#5D900F]"].normal-case { color: #b45309 !important; }
 html [class*="border-[#A1F919]"], html [class*="border-[#48700B]"] { border-color: #d97706 !important; }
 html [class*="ring-[#A1F919]"] { --tw-ring-color: #d97706 !important; }
 
-/* ---- Desktop: tanpa border di komponen mana pun (kecuali tabel, yang tampil dengan gayanya sendiri) ----
-   Pengecualian: spinner (animate-spin) dan kotak kecil (kotak centang, penanda) agar tidak hilang. */
 @media (min-width: 1024px) {
   *:not(.animate-spin):not(.h-3):not(.h-4):not(.h-5):not(.h-6):not(.size-3):not(.size-4):not(.size-5):not(.size-6):not(table):not(thead):not(tbody):not(tfoot):not(tr):not(th):not(td):not([style*="grid-template-columns"]):not([style*="grid-template-columns"] > *) {
     border-width: 0 !important;
@@ -360,11 +326,6 @@ html [class*="ring-[#A1F919]"] { --tw-ring-color: #d97706 !important; }
   }
 }
 
-/* =====================================================================
-   TEMA GELAP: permukaan & teks yang tidak punya varian dark: dipaksa solid
-   dan terbaca (kartu transparan/pastel, filter, kolom isian). Berlaku di
-   desktop dan mode aplikasi.
-   ===================================================================== */
 html.dark :is(.bg-white, .bg-\[\#FFFFFF\], .bg-\[\#ffffff\]):not([class*="dark:bg-"]):not([class*="dark:from-"]):not([class*="bg-[#D7263D]"] *):not([class*="bg-[#D97706]"] *):not([style*="background: rgb(215, 38, 61)"] *):not([style*="background: rgb(217, 119, 6)"] *):not([style*="linear-gradient"] *) { background-color: #1e293b; }
 html.dark :is(.bg-slate-50, .bg-gray-50, .bg-slate-100, .bg-gray-100):not([class*="dark:bg-"]) { background-color: #273449; }
 html.dark :is(.bg-slate-200, .bg-gray-200):not([class*="dark:bg-"]) { background-color: #334155; }
@@ -375,11 +336,9 @@ html.dark [class*="bg-[#E0F2FE]"]:not([class*="dark:bg-"]), html.dark [style*="b
 html.dark [class*="bg-[#FFF4E0]"]:not([class*="dark:bg-"]), html.dark [style*="background: rgb(255, 244, 224)"], html.dark [style*="background-color: rgb(255, 244, 224)"] { background-color: #4a3a17 !important; }
 html.dark [style*="background: rgb(255, 255, 255)"], html.dark [style*="background-color: rgb(255, 255, 255)"] { background-color: #1e293b !important; }
 
-/* transparan -> solid (di luar header/topbar ungu & backdrop modal) */
 html.dark :is([class*="bg-white/"], [class*="bg-black/"], [class*="bg-slate-"][class*="/"], [class*="bg-gray-"][class*="/"], [class*="bg-[#FDECEE]/"], [class*="bg-[#D7263D]/"], [class*="bg-[#D97706]/"]):not([class*="dark:bg-"]):not(.fixed.inset-0):not(.absolute.inset-0):not(.pointer-events-none):not(header *):not([class*="bg-[#D7263D]"] *):not(.app-sheet-header *):not([style*="linear-gradient"] *) { background-color: #273449 !important; }
 html.dark [class*="opacity-"]:is(.bg-white, [class*="bg-slate-"]) { opacity: 1; }
 
-/* teks */
 html.dark :is(.text-black, .text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, [class*="text-[#0F172A]"], [class*="text-[#000000]"]):not([class*="dark:text-"]) { color: #f1f5f9; }
 html.dark :is(.text-slate-700, .text-gray-700, .text-slate-600, .text-gray-600):not([class*="dark:text-"]) { color: #cbd5e1; }
 html.dark :is(.text-slate-500, .text-gray-500, .text-slate-400, .text-gray-400):not([class*="dark:text-"]) { color: #94a3b8; }
@@ -391,14 +350,12 @@ html.dark :is(input, textarea, select) { color: #f1f5f9; }
 html.dark :is(input, textarea)::placeholder { color: #94a3b8; }
 html.dark :is(select option) { background-color: #1e293b; color: #f1f5f9; }
 
-/* Kontras teks: abu terang (slate-400) di latar terang dinaikkan; label grafik di tema gelap */
 html:not(.dark) :is(.text-slate-400, .text-gray-400):not([class*="dark:text-"]):not([class*="text-white"]) { color: #64748b; }
 html.dark :is(.apexcharts-text, .apexcharts-xaxis-label, .apexcharts-yaxis-label, .apexcharts-legend-text) { fill: #94a3b8 !important; color: #94a3b8 !important; }
 html.dark .apexcharts-gridline { stroke: #334155; }
 html.dark [style*="color: rgb(215, 38, 61)"]:not([style*="background: rgb(215, 38, 61)"]):not([style*="background-color: rgb(215, 38, 61)"]):not([style*="linear-gradient"]) { color: #f5a3ae !important; }
 html:not(.dark) [style*="color: rgb(148, 163, 184)"] { color: #64748b !important; }
 
-/* ---- Latar oranye: teks dan ikon selalu putih ---- */
 :is(
   [class~="bg-[#D97706]"], [class~="bg-[#B45309]"],
   [style*="background: rgb(217, 119, 6)"], [style*="background-color: rgb(217, 119, 6)"],
@@ -421,7 +378,6 @@ html [data-row-act] * { color: #475569 !important; }
 html [data-row-act]:hover:not(:disabled) { background: #cbd5e1 !important; }
 html [data-row-act]:disabled { opacity: 0.5; }
 
-/* ---- Layar mobile: tahan tampilan sampai hidrasi selesai (maks. 2,5 dtk) agar tidak berkedip tampilan lama ---- */
 @keyframes boot-reveal { to { visibility: visible; } }
 html[data-boot-mobile]:not([data-hydrated]) body { visibility: hidden; animation: boot-reveal 0s 2.5s forwards; }
 
@@ -516,3 +472,18 @@ html.dark [class*="dark:text-white"] { color: #ffffff !important; }
 html.dark :is([style*="color:#D7263D" i], [style*="color: #D7263D" i], [style*="color: rgb(215, 38, 61)"]):not([style*="background"]):not(.bg-white):not([class*="bg-[#D7263D]"]) { color: #f5a3ae !important; }
 
 html.dark [style*="color:#D7263D" i][style*="#FDECEE" i], html.dark [style*="color:#D7263D" i][style*="#F1F5F9" i], html.dark [style*="color:#D7263D" i][style*="#FFF4E0" i], html.dark [style*="color:#D7263D" i][style*="#E2E8F0" i], html.dark [style*="color: #D7263D" i][style*="#FDECEE" i], html.dark [style*="color: #D7263D" i][style*="#F1F5F9" i], html.dark [style*="color: #D7263D" i][style*="#FFF4E0" i], html.dark [style*="color: #D7263D" i][style*="#E2E8F0" i] { color: #f5a3ae !important; }
+
+[style*="--icon-tile-color"] svg {
+  stroke: var(--icon-tile-color) !important;
+  color: var(--icon-tile-color) !important;
+  stroke-width: 1.75;
+}
+
+.icon-tile {
+  color: #F0566A;
+}
+.icon-tile svg {
+  stroke: #F0566A !important;
+  color: #F0566A !important;
+  stroke-width: 1.75;
+}

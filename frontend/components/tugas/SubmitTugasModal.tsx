@@ -251,7 +251,6 @@ function SubmitSoalModal({
   );
 }
 
-// Tugas Spreadsheet (khas AKL) dikerjakan di modal besar seperti tugas Praktik di LMS PPLG, tanpa mode terkunci.
 function SubmitSpreadsheetModal({
   tugas, onClose, onSubmit,
 }: {
@@ -261,7 +260,6 @@ function SubmitSpreadsheetModal({
 }) {
   const app = useIsAppMode();
   const sheetRef = useRef<UniverSpreadsheetHandle>(null);
-  // Starter pribadi siswa (bila guru menyiapkan per siswa) ikut data tugas detail.
   const [starter, setStarter] = useState<string | null | undefined>(undefined);
   const [catatan, setCatatan] = useState("");
   const [saving, setSaving] = useState(false);

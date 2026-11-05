@@ -31,7 +31,6 @@ export default function SiswaMagangPenempatanPage() {
   const aktif = list.find((p) => p.status === "AKTIF");
   const riwayat = list.filter((p) => p.status !== "AKTIF");
 
-  // Belum ada penempatan aktif: siswa mengajukan sendiri / menunggu guru pembimbing ditetapkan admin.
   if (!loading && !aktif) return <PengajuanPklPage list={list} onChanged={reload} />;
 
   return (
@@ -52,7 +51,7 @@ export default function SiswaMagangPenempatanPage() {
           <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: "#D7263D" }}>
+                <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FDECEE" }}>
                   <Building2 size={18} />
                 </span>
                 <div>

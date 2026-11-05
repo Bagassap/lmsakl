@@ -1,17 +1,24 @@
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateTahapanDto } from './dto/create-tahapan.dto';
-import { TipeUKK } from '../../generated/prisma/client';
+import { NotificationType, TipeUKK } from '../../generated/prisma/client';
 import { CreateSoalDto } from './dto/create-soal.dto';
 import { SubmitProjectDto } from './dto/submit-project.dto';
 import { CreateDiskusiDto } from './dto/create-diskusi.dto';
 import { GoogleDriveService } from '../google-drive/google-drive.service';
+import { NotificationService } from '../notification/notification.service';
+import { unlink } from 'fs';
+import { join } from 'path';
 
 const INCLUDE_USER = { select: { id: true, nama: true, role: true } };
 
 @Injectable()
 export class UjianUkkService {
-  constructor(private readonly prisma: PrismaService, private readonly drive: GoogleDriveService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly drive: GoogleDriveService,
+    private readonly notificationService: NotificationService,
+  ) {}
 
   findAllTahapan() {
     return this.prisma.tahapanUKK.findMany({
@@ -42,7 +49,6 @@ export class UjianUkkService {
       taskList = peserta.map(p => p.tahapan);
     }
 
-    // Belum ada pembagian peserta khusus: semua siswa melihat seluruh task UKK.
     if (taskList.length === 0) {
       taskList = await this.prisma.tahapanUKK.findMany({
         where: { hariKe: { gt: 0 } },
@@ -132,6 +138,7 @@ export class UjianUkkService {
 
   findAllSubmisi() {
     return this.prisma.submisiProjectUKK.findMany({
+      where: { status: { not: 'REVISI' } },
       orderBy: { submittedAt: 'desc' },
       include: {
         soal:  { select: { id: true, judul: true } },
@@ -150,6 +157,7 @@ export class UjianUkkService {
   submisiUntukZip(filter: { tahapanId?: string; kelasId?: string }) {
     return this.prisma.submisiProjectUKK.findMany({
       where: {
+        status: { not: 'REVISI' },
         ...(filter.tahapanId ? { tahapanId: filter.tahapanId } : {}),
         ...(filter.kelasId ? { siswa: { kelasId: filter.kelasId } } : {}),
       },
@@ -182,7 +190,7 @@ export class UjianUkkService {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
     if (!siswa) return [];
     return this.prisma.submisiProjectUKK.findMany({
-      where: { siswaId: siswa.id },
+      where: { siswaId: siswa.id, status: { not: 'REVISI' } },
       orderBy: { submittedAt: 'desc' },
       include: {
         soal: { select: { id: true, judul: true } },
@@ -218,6 +226,7 @@ export class UjianUkkService {
       where: {
         siswaId: siswa.id,
         tahapanId: { not: task.id },
+        status: { not: 'REVISI' },
         tahapan: { tanggal: { lte: akhir }, OR: [{ tanggalSelesai: { gte: task.tanggal } }, { tanggalSelesai: null, tanggal: { gte: task.tanggal } }] },
       },
       include: { tahapan: { select: { judul: true } } },
@@ -233,10 +242,16 @@ export class UjianUkkService {
       tahapan: { select: { id: true, judul: true } },
     };
     const ada = await this.prisma.submisiProjectUKK.findFirst({ where: { tahapanId: task.id, siswaId: siswa.id } });
+    if (ada && ada.status === 'TERKIRIM') {
+      throw new BadRequestException(`Pengiriman task "${task.judul}" masih menunggu persetujuan admin. Kamu bisa mengirim lagi jika file ditolak.`);
+    }
+    if (ada && ada.status === 'DITERIMA') {
+      throw new BadRequestException(`Pengiriman task "${task.judul}" sudah diterima admin.`);
+    }
     const simpan = ada
       ? await this.prisma.submisiProjectUKK.update({
           where: { id: ada.id },
-          data: { soalId: dto.soalId, fileUrl, fileName, catatan: dto.catatan, status: 'TERKIRIM', updatedAt: new Date(), driveFileId: null, driveUrl: null, driveFolderUrl: null },
+          data: { soalId: dto.soalId, fileUrl, fileName, catatan: dto.catatan, status: 'TERKIRIM', pesanRevisi: null, submittedAt: new Date(), updatedAt: new Date(), driveFileId: null, driveUrl: null, driveFolderUrl: null },
           include,
         })
       : await this.prisma.submisiProjectUKK.create({
@@ -267,15 +282,43 @@ export class UjianUkkService {
   }
 
   async updateStatusSubmisi(id: string, status: 'TERKIRIM' | 'DITERIMA' | 'REVISI', pesanRevisi?: string) {
-    const submisi = await this.prisma.submisiProjectUKK.findUnique({ where: { id } });
-    if (!submisi) throw new NotFoundException('Submisi tidak ditemukan');
-    return this.prisma.submisiProjectUKK.update({
+    if (status !== 'DITERIMA' && status !== 'REVISI') throw new BadRequestException('Status harus DITERIMA atau REVISI');
+    const submisi = await this.prisma.submisiProjectUKK.findUnique({
       where: { id },
-      data: {
-        status,
-        pesanRevisi: status === 'REVISI' ? (pesanRevisi ?? null) : null,
-      },
+      include: { tahapan: { select: { judul: true } }, siswa: { select: { userId: true } } },
     });
+    if (!submisi) throw new NotFoundException('Submisi tidak ditemukan');
+    if (submisi.status === 'DITERIMA' && status === 'REVISI') throw new BadRequestException('Pengiriman yang sudah diterima tidak bisa ditolak');
+    if (submisi.status === 'REVISI' && status === 'DITERIMA') throw new BadRequestException('Pengiriman yang sudah ditolak tidak bisa diterima, tunggu siswa mengirim ulang');
+    const alasan = status === 'REVISI' ? (pesanRevisi ?? '').trim() : '';
+    if (status === 'REVISI' && !alasan) throw new BadRequestException('Alasan penolakan wajib diisi');
+    const hasil = status === 'REVISI'
+      ? await this.prisma.submisiProjectUKK.delete({ where: { id } })
+      : await this.prisma.submisiProjectUKK.update({ where: { id }, data: { status, pesanRevisi: null } });
+    if (status === 'REVISI' && submisi.fileUrl.startsWith('/uploads/')) {
+      unlink(join(process.cwd(), submisi.fileUrl), () => undefined);
+    }
+    const judul = submisi.tahapan?.judul ?? 'UKK';
+    if (submisi.siswa?.userId) {
+      void this.notificationService.create(
+        status === 'DITERIMA'
+          ? {
+              userId: submisi.siswa.userId,
+              title: 'Project UKK diterima',
+              message: `Pengiriman task "${judul}" telah diterima admin.`,
+              type: NotificationType.UKK,
+              link: '/ujian-ukk/jadwal-soal',
+            }
+          : {
+              userId: submisi.siswa.userId,
+              title: 'Project UKK ditolak',
+              message: `Pengiriman task "${judul}" ditolak. Alasan: ${alasan}. Silakan kirim ulang.`,
+              type: NotificationType.UKK,
+              link: '/ujian-ukk/jadwal-soal',
+            },
+      ).catch(() => undefined);
+    }
+    return hasil;
   }
 
   findAllDiskusi() {

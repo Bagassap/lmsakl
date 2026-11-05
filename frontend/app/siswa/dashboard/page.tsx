@@ -21,7 +21,6 @@ import { useIsAppMode } from "@/lib/pwaInstall";
 import { useSiswaFitur } from "@/components/dashboard/useDashboardMenu";
 import { ICON_BLUE, ICON_RED, ICON_YELLOW, iconColor, iconSoft } from "@/lib/iconPalette";
 
-
 interface Pengumuman {
   id: string; judul: string; slug: string; kategori: string;
   isPinned: boolean; createdAt: string;
@@ -35,7 +34,6 @@ interface DashboardData {
   magang: { status: "BELUM_MAGANG" | "AKTIF" | "SELESAI"; tempat?: string; hadir?: number };
   pengumuman: Pengumuman[];
 }
-
 
 const P = ICON_BLUE;
 const R = ICON_RED;
@@ -89,7 +87,6 @@ function ViewAll({ href }: { href: string }) {
     </Link>
   );
 }
-
 
 export default function SiswaDashboardPage() {
   const appMode = useIsAppMode();

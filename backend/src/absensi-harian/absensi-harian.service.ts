@@ -189,12 +189,6 @@ export class AbsensiHarianService {
     return this.getAllRekap(tanggal, userId, role);
   }
 
-  // Dipanggil dari tombol "Kirim Pengingat" — mengirim notifikasi in-app
-  // (muncul di lonceng notifikasi siswa) ke siswa yang belum tercatat hadir
-  // (status kosong atau ALPA) hari ini. ADMIN sengaja tidak perlu memilih
-  // kelas — kelasId kosong dari ADMIN berarti "semua kelas sekaligus".
-  // GURU tetap wajib mengisi kelasId dan dibatasi ke kelas yang benar-benar
-  // diwalikannya.
   async kirimPengingatBelumAbsen(
     kelasId: string | undefined,
     tanggal: string,
@@ -245,15 +239,6 @@ export class AbsensiHarianService {
     return { count: belumAbsenUserIds.length };
   }
 
-  // Pengingat otomatis sesuai jadwal absen (termasuk penyesuaian jadwal oleh
-  // admin). Jalan tiap menit, tapi hanya bertindak tepat pada 4 titik waktu:
-  //  1. jam buka absen datang        -> semua siswa
-  //  2. 15 menit sebelum datang tutup -> siswa yang belum tercatat hadir
-  //  3. jam buka absen pulang        -> siswa hadir yang belum absen pulang
-  //  4. 15 menit sebelum pulang tutup -> siswa hadir yang belum absen pulang
-  // Notifikasi masuk ke lonceng dan, kalau perangkat sudah mengaktifkan
-  // notifikasi, juga muncul sebagai push di HP.
-  @Cron('* * * * *', { timeZone: 'Asia/Jakarta' })
   async kirimPengingatAbsen(kelasId: string, tanggal: string, userId: string, role: string) {
     if (role === 'GURU') {
       const myKelasIds = await this.kelasService.getGuruKelasIds(userId);
@@ -691,14 +676,6 @@ export class AbsensiHarianService {
     return result;
   }
 
-  // Pengingat otomatis sesuai jadwal absen (termasuk penyesuaian jadwal oleh
-  // admin). Jalan tiap menit, tapi hanya bertindak tepat pada 4 titik waktu:
-  //  1. jam buka absen datang        -> semua siswa
-  //  2. 15 menit sebelum datang tutup -> siswa yang belum tercatat hadir
-  //  3. jam buka absen pulang        -> siswa hadir yang belum absen pulang
-  //  4. 15 menit sebelum pulang tutup -> siswa hadir yang belum absen pulang
-  // Notifikasi masuk ke lonceng dan, kalau perangkat sudah mengaktifkan
-  // notifikasi, juga muncul sebagai push di HP.
   @Cron('* * * * *', { timeZone: 'Asia/Jakarta' })
   async pengingatJadwalAbsen() {
     const { hour, minute, dayOfWeek } = jakartaParts();
@@ -734,12 +711,9 @@ export class AbsensiHarianService {
         await kirim(belum, 'Absen pulang segera ditutup', `Kamu belum absen pulang. Ditutup pukul ${minutesLabel(pulangEnd)} WIB.`);
       }
     } catch {
-      // Pengingat tidak boleh mengganggu proses lain; gagal sekali tidak apa-apa.
     }
   }
 
-  // Siswa yang sedang PKL absen lewat Absensi PKL, jadi tidak ikut pengingat
-  // absen harian. Pengingat PKL sengaja belum ada sampai admin menetapkan jam.
   private async siswaPklAktifIds(tanggal: string): Promise<string[]> {
     const rows = await this.prisma.penempatanMagang.findMany({
       where: { status: 'AKTIF', tanggalMulai: { lte: new Date(`${tanggal}T00:00:00.000Z`) } },

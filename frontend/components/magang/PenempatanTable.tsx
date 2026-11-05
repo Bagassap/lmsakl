@@ -33,7 +33,6 @@ export function PenempatanTable({
   const start = list.length ? page * PAGE_SIZE + 1 : 0;
   const end = Math.min((page + 1) * PAGE_SIZE, list.length);
 
-  // Baris judul per tempat: tampil di awal tiap kelompok tempat pada halaman ini.
   const barisTempat = (p: PenempatanMagang) => list.filter((x) => x.tempatMagang.id === p.tempatMagang.id && (x.status === "MENUNGGU" || x.status === "AKTIF"));
   const judulTempat = (p: PenempatanMagang, i: number, colSpan?: number) => {
     if (i > 0 && pageItems[i - 1].tempatMagang.id === p.tempatMagang.id) return null;
@@ -42,7 +41,7 @@ export function PenempatanTable({
     const tanpaGuru = target.filter((x) => !x.guruPembimbing).length;
     const isi = (
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] text-white"><Building2 size={16} /></span>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDECEE] icon-tile"><Building2 size={16} /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">{p.tempatMagang.namaTempat}</p>
           <p className="truncate text-[11px] text-slate-600 dark:text-slate-300">{semua.length} siswa · {tanpaGuru > 0 ? `${tanpaGuru} belum punya pembimbing` : "semua sudah punya pembimbing"}</p>

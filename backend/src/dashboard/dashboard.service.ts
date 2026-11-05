@@ -43,7 +43,6 @@ export class DashboardService {
       this.prisma.kelas.findMany({ select: { id: true, nama: true } }),
     ]);
 
-    // Pengajuan PKL dari siswa yang menunggu guru pembimbing (ditetapkan admin)
     const pengajuanPklRaw = await this.prisma.penempatanMagang.findMany({
       where: { status: 'MENUNGGU' },
       orderBy: { createdAt: 'desc' },

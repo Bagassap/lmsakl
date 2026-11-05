@@ -41,7 +41,7 @@ function parseCSVLine(line: string): string[] {
 const VALID_ROLES: Row['role'][] = ['SISWA', 'GURU', 'ADMIN'];
 
 const ADMIN_LOGIN_OVERRIDES: Record<string, { loginId: string; mustChangePassword: boolean }> = {
-  'bagas saputra': { loginId: 'bagas', mustChangePassword: false }, // superadmin
+  'bagas saputra': { loginId: 'bagas', mustChangePassword: false },
   'wahyu hidayat': { loginId: '19082013040', mustChangePassword: true },
   'muhammad syukron': { loginId: '13072015051', mustChangePassword: true },
 };
