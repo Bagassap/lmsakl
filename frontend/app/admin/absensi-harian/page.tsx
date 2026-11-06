@@ -277,7 +277,7 @@ function MobileSiswaCard({
   );
 }
 
-const KELAS_WARNA = ["#0EA5E9", "#10B981", "#D7263D", "#F59E0B"];
+const KELAS_WARNA = ["#D7263D", "#D97706"];
 
 export default function AdminAbsensiHarianPage() {
   const router = useRouter();
@@ -384,10 +384,10 @@ export default function AdminAbsensiHarianPage() {
   return (
     <>
       <div className="hidden space-y-5 p-1 lg:block">
-        <div id="status-kehadiran-hari-ini" className="mb-4 grid items-start gap-4 lg:grid-cols-3">
-          <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+        <div id="status-kehadiran-hari-ini" className="mb-4 grid items-start gap-4 lg:grid-cols-[15rem_minmax(0,1fr)_17rem] xl:grid-cols-[17rem_minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-4">
             <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kelas</p>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setShowKelola(true)}
@@ -409,45 +409,44 @@ export default function AdminAbsensiHarianPage() {
               </div>
 
               {kelasList.length === 0 ? (
-                <div className="grid grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="h-16 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700" />
+                    <div key={i} className="h-24 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-700" />
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-4 gap-2.5">
+                <div className="flex flex-col gap-3">
                   {kelasPageSlice.map((k, i) => {
                     const s = kelasStat(k);
-                    const isSelected = k.id === selectedId;
                     const warna = KELAS_WARNA[i % KELAS_WARNA.length];
+                    const isSelected = k.id === selectedId;
                     return (
                       <button type="button" key={k.id} onClick={() => setSelectedId(k.id)}
-                        style={{ borderColor: warna, backgroundColor: `${warna}1F`, ...(isSelected ? { boxShadow: `0 0 0 3px ${warna}55` } : {}) }}
-                        className="relative flex w-full items-center gap-2.5 overflow-hidden rounded-2xl border-2 bg-white px-3 py-3 text-left shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] dark:bg-slate-800">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: warna }}>
-                          <BookOpen size={17} className="text-white" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-black leading-tight text-slate-800 dark:text-white">{k.nama}</span>
-                          <span className="block truncate text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                            {s.hd}/{s.tt} hadir · Izin {s.iz} · Sakit {s.sk} · Alpa {s.al}
-                          </span>
-                        </span>
+                        className="relative flex h-20 items-center gap-3 overflow-hidden rounded-2xl px-4 py-4 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
+                        style={{
+                          background: warna,
+                          boxShadow: isSelected ? `0 8px 24px ${warna}59` : "0 8px 24px rgba(0,0,0,0.15)",
+                          outline: isSelected ? `2px solid ${warna}` : "none",
+                          outlineOffset: "3px",
+                        }}>
+                        <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
+                        <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
+                          <BookOpen size={16} />
+                        </div>
+                        <div className="relative min-w-0 flex-1">
+                          <p className="truncate text-base font-black leading-tight">{k.nama}</p>
+                          <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{s.hd}/{s.tt} hadir</p>
+                        </div>
                       </button>
                     );
                   })}
                 </div>
               )}
-
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                {rekapAll.length > 0 ? (
-                  <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} />
-                ) : <span />}
-                <BelumAbsenPanel siswaList={siswaList} inline />
-              </div>
             </div>
+            <JadwalAbsenCard />
+          </div>
 
-          <div id="status-kehadiran-hari-ini" className="flex flex-col self-start rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+          <div className="flex min-w-0 flex-col self-start rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="text-sm font-bold text-slate-800 dark:text-white">
@@ -464,7 +463,12 @@ export default function AdminAbsensiHarianPage() {
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
               </div>
             </div>
-
+            <div className="mt-3 grid grid-cols-3 gap-3">
+              {rekapAll.length > 0 ? (
+                <KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} />
+              ) : <span />}
+              <BelumAbsenPanel siswaList={siswaList} inline />
+            </div>
             <div className="mt-3 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1">
               {filterOptions.map((opt) => {
                 const active = activeFilter === opt.key;
@@ -506,9 +510,9 @@ export default function AdminAbsensiHarianPage() {
               />
             </div>
           </div>
-          </div>
 
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
+            <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.kelas.nama} />
             <div className="card-pisah rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
               <div className="mb-3 flex items-center gap-2.5">
                 <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FDECEE" }}>
@@ -518,9 +522,9 @@ export default function AdminAbsensiHarianPage() {
                   <p className="text-sm font-bold text-slate-800 dark:text-white">Unduh Laporan</p>
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="flex flex-col gap-2">
                 {RANGE_MODE_CARDS.map((opt) => (
-                  <OptionCard3D key={opt.key} stack icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
+                  <OptionCard3D key={opt.key} icon={opt.icon} tone={opt.tone} label={opt.label} caption={opt.caption}
                     active={exportRange.rangeMode === opt.key} onClick={() => exportRange.setRangeMode(opt.key)} />
                 ))}
               </div>
@@ -550,10 +554,6 @@ export default function AdminAbsensiHarianPage() {
                 Pilih Harian, Mingguan, atau Bulanan, lalu klik PDF atau Excel — per kelas (semua siswa) atau per siswa.
               </p>
             </div>
-
-            <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.kelas.nama} />
-
-            <JadwalAbsenCard />
           </div>
         </div>
       </div>
@@ -829,7 +829,7 @@ export default function AdminAbsensiHarianPage() {
                 style={{ maxHeight: "88vh" }}>
                 <div className="flex items-center justify-between px-5 pt-5">
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: appMode ? "#D7263D" : "#D7263D" }}>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-primary" style={{ background: "#FDECEE" }}>
                       <FileText size={16} />
                     </span>
                     <div>

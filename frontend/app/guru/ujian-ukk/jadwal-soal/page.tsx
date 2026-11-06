@@ -200,6 +200,7 @@ export default function GuruJadwalSoalPage() {
   const [semuaTahapan, setSemuaTahapan] = useState<Tahapan[]>([]);
   const [submisiList, setSubmisiList] = useState<Submisi[]>([]);
   const [loading, setLoading]         = useState(true);
+  const [totalXII, setTotalXII]       = useState(0);
   const [tab, setTab]                 = useState<"active"|"completed"|"all">("all");
   const [taskSearch, setTaskSearch]   = useState("");
   const [expanded, setExpanded]       = useState<Set<string>>(new Set());
@@ -244,6 +245,12 @@ export default function GuruJadwalSoalPage() {
     if (!hasActive && list.length > 0) setTab("completed");
   }, []);
   useEffect(() => { loadAll(); }, [loadAll]);
+  useEffect(() => {
+    fetch("/api/kelas", { cache: "no-store" }).then(r => r.json()).then(d => {
+      const xii = Array.isArray(d) ? d.filter((k: { nama: string }) => /^XII(\s|$)/i.test(k.nama)) : [];
+      setTotalXII(xii.reduce((n: number, k: { _count?: { siswa: number } }) => n + (k._count?.siswa ?? 0), 0));
+    }).catch(() => {});
+  }, []);
 
   function toggleExpand(id: string) { setExpanded(p=>{ const n=new Set(p); n.has(id)?n.delete(id):n.add(id); return n; }); }
 
@@ -591,7 +598,7 @@ export default function GuruJadwalSoalPage() {
                         const exp = expanded.has(t.id);
                         const submisiTahapan = submisiList.filter((x) => x.tahapan?.id === t.id);
                         const sudahKumpul = submisiTahapan.length;
-                        const pct = Math.min(Math.round((sudahKumpul / Math.max(submisiList.length || 12, 1)) * 100), 100);
+                        const pct = Math.min(Math.round((sudahKumpul / Math.max(totalXII, 1)) * 100), 100);
                         const onLime = rp.gradient === "#A1F919";
                         return (
                           <Fragment key={t.id}>
@@ -623,7 +630,7 @@ export default function GuruJadwalSoalPage() {
                                   <BookOpen size={11}/>
                                   Lihat
                                   {sudahKumpul > 0 && (
-                                    <span className="rounded-lg px-1.5 py-0.5 text-[9px] font-bold text-white" style={{backgroundColor:rp.bar}}>{sudahKumpul}</span>
+                                    <span className="rounded-lg px-1.5 py-0.5 text-[10px] font-bold" style={{backgroundColor:rp.bar, color:"#FFFFFF"}}>{sudahKumpul}</span>
                                   )}
                                 </button>
                               </td>
@@ -652,7 +659,7 @@ export default function GuruJadwalSoalPage() {
                       const exp = expanded.has(t.id);
                       const submisiTahapan = submisiList.filter((x) => x.tahapan?.id === t.id);
                       const sudahKumpul = submisiTahapan.length;
-                      const pct = Math.min(Math.round((sudahKumpul / Math.max(submisiList.length || 12, 1)) * 100), 100);
+                      const pct = Math.min(Math.round((sudahKumpul / Math.max(totalXII, 1)) * 100), 100);
                       const onLime = rp.gradient === "#A1F919";
                       return (
                         <div key={t.id}>

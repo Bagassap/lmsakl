@@ -487,3 +487,5 @@ html.dark [style*="color:#D7263D" i][style*="#FDECEE" i], html.dark [style*="col
   color: #F0566A !important;
   stroke-width: 1.75;
 }
+
+html body [class*="text-white"][style*="background-color"]:not(#x):not(#y) { color: #ffffff !important; }
