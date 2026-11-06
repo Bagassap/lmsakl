@@ -85,11 +85,11 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
             className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
             onClick={(e)=>e.stopPropagation()}>
 
-            <div className="relative px-6 py-5 overflow-hidden" style={{background: "#A1F919"}}>
-              <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-black/5 pointer-events-none"/>
+            <div className="app-sheet-header relative px-6 py-5 overflow-hidden" style={{background: "#D7263D", color: "#FFFFFF"}}>
+              <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full pointer-events-none" style={{backgroundColor: "#FFFFFF1A"}}/>
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-extrabold text-black">Tambah Soal</h2>
-                <button onClick={onClose} className="w-7 h-7 rounded-lg bg-black/10 flex items-center justify-center text-black hover:bg-black/20">
+                <h2 className="text-base font-extrabold">Tambah Soal</h2>
+                <button onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center hover:opacity-80" style={{backgroundColor: "#FFFFFF26"}}>
                   <X size={14}/>
                 </button>
               </div>
@@ -130,7 +130,7 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
 
               {mode === "file" ? (
                 <div onClick={()=>fileRef.current?.click()}
-                  className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-5 text-center cursor-pointer hover:border-primary transition-colors">
+                  className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-5 text-center cursor-pointer hover:border-[#F07A8A] transition-colors">
                   <input ref={fileRef} type="file" accept=".pdf" className="hidden"
                     onChange={(e)=>setFile(e.target.files?.[0]??null)}/>
                   {file ? (
@@ -166,8 +166,8 @@ function TambahSoalModal({ open, onClose, onUpload, tahapanList }: {
                   Batal
                 </button>
                 <button type="submit" disabled={saving || !canSubmit || !tahapanId}
-                  className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-black disabled:opacity-60"
-                  style={{background: "#A1F919"}}>
+                  className="flex-1 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60"
+                  style={{background: "#D7263D", color: "#FFFFFF"}}>
                   {saving ? "Mengupload..." : "Upload"}
                 </button>
               </div>
@@ -263,10 +263,7 @@ export default function GuruJadwalSoalPage() {
   const totalSoal = semuaTahapan.flatMap(t=>t.soal).filter(s=>!s.deskripsi?.startsWith("__jadwal__:")).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 p-6">
-      <div className="flex flex-col xl:flex-row gap-6">
-
-        <div className="flex-1 min-w-0 space-y-6">
+    <div className="space-y-6">
 
       <AnimatePresence>
             {openJadwalModal && (()=>{
@@ -355,7 +352,7 @@ export default function GuruJadwalSoalPage() {
                           </button>
                         </>)}
                         <button onClick={()=>{ setOpenSoalModal(false); setOpenTambahSoal(true); }}
-                          className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-black/10 text-black hover:bg-black/20 transition-colors">
+                          className="flex items-center gap-1.5 text-sm font-bold px-5 h-10 rounded-xl bg-[#D7263D] text-white transition-colors">
                           <CloudUpload size={13}/> Tambah
                         </button>
                         <button onClick={()=>setOpenSoalModal(false)}
@@ -379,7 +376,7 @@ export default function GuruJadwalSoalPage() {
           </AnimatePresence>
 
           {(()=>{ const jadwalFiles = semuaTahapan.flatMap(t=>t.soal).filter(s=>s.deskripsi?.startsWith("__jadwal__:")); return (
-          <div className="mb-8 grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[1fr_2.3fr]">
+          <div className="mb-8 grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[280px_1fr]">
             <div>
             <div className="hidden rounded-3xl border border-slate-100 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:block">
               <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kategori</p>
@@ -599,14 +596,13 @@ export default function GuruJadwalSoalPage() {
                         const submisiTahapan = submisiList.filter((x) => x.tahapan?.id === t.id);
                         const sudahKumpul = submisiTahapan.length;
                         const pct = Math.min(Math.round((sudahKumpul / Math.max(totalXII, 1)) * 100), 100);
-                        const onLime = rp.gradient === "#A1F919";
                         return (
                           <Fragment key={t.id}>
                             <tr className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
                               <td className="px-4 py-3">
                                 <div className="flex items-center gap-2.5">
                                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{background:rp.gradient}}>
-                                    <span className={`text-xs font-bold ${onLime ? "text-black" : "text-white"}`}>{idx+1}</span>
+                                    <span className="text-xs font-bold" style={{color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF"}}>{idx+1}</span>
                                   </div>
                                   <p className="max-w-[160px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
                                 </div>
@@ -660,12 +656,11 @@ export default function GuruJadwalSoalPage() {
                       const submisiTahapan = submisiList.filter((x) => x.tahapan?.id === t.id);
                       const sudahKumpul = submisiTahapan.length;
                       const pct = Math.min(Math.round((sudahKumpul / Math.max(totalXII, 1)) * 100), 100);
-                      const onLime = rp.gradient === "#A1F919";
                       return (
                         <div key={t.id}>
                           <button type="button" onClick={() => toggleExpand(t.id)} className="flex w-full items-center gap-3 p-3 text-left">
                             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{ background: rp.gradient }}>
-                              <span className={`text-xs font-bold ${onLime ? "text-black" : "text-white"}`}>{idx + 1}</span>
+                              <span className="text-xs font-bold" style={{ color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF" }}>{idx + 1}</span>
                             </div>
                             <div className="min-w-0 flex-1">
                               <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
@@ -703,9 +698,6 @@ export default function GuruJadwalSoalPage() {
             </div>
           </div>
           )})()}
-
-        </div>
-      </div>
 
       <TambahSoalModal open={openTambahSoal} onClose={() => setOpenTambahSoal(false)} onUpload={uploadSoal} tahapanList={tahapanList} />
     </div>

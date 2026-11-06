@@ -1,16 +1,16 @@
 "use client";
 
 import { RekapPengumpulan } from "@/components/ukk/RekapPengumpulan";
-import { LinkSpreadsheetModal } from "@/components/ukk/LinkSpreadsheetModal";
 import { DateInputID } from "@/components/shared/DateInputID";
 import { isTaskAktif, formatRentang, daftarTanggal } from "@/lib/ukkWaktu";
 import { TimeInput24 } from "@/components/shared/TimeInput24";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { LinkSpreadsheetModal } from "@/components/ukk/LinkSpreadsheetModal";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  CalendarDays, FileText, Download, Trash2, Plus, Clock,
-  MapPin, User, ChevronDown, ChevronUp, Send, CheckCircle,
+  CalendarDays, FileText, Trash2, Plus, Clock,
+  MapPin, User, Send, CheckCircle,
   AlertCircle, X, Pencil, Upload, BookOpen, ChevronLeft,
   ChevronRight, CloudUpload, Loader2, Search, Link2, Sheet,
 } from "lucide-react";
@@ -46,6 +46,7 @@ function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", {
 function isValidDriveUrl(url: string) {
   return url.startsWith("https://drive.google.com/") || url.startsWith("https://docs.google.com/");
 }
+
 function statusBadge(s: StatusSubmisi) {
   if (s === "DITERIMA") return { bg: "#FDECEE", text: "#D7263D", icon: <CheckCircle size={10} /> };
   if (s === "REVISI")   return { bg: "#F2F2F2", text: "#0F172A", icon: <AlertCircle size={10} /> };
@@ -174,8 +175,7 @@ function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClo
             className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden"
             style={{ maxHeight: "92vh" }}>
 
-            <div className="relative flex items-center gap-4 px-6 py-5 overflow-hidden"
-              style={{ background: "#000000" }}>
+            <div className="app-sheet-header relative flex items-center gap-4 overflow-hidden bg-[#D7263D] px-6 py-5">
               <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/10 pointer-events-none"/>
               <div className="absolute -bottom-6 right-20 w-28 h-28 rounded-full bg-white/7 pointer-events-none"/>
               <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0 shadow-sm">
@@ -296,9 +296,9 @@ function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClo
   );
 }
 
-function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient, showTahapan }: {
+function TambahFileModal({ open, onClose, onUpload, tahapanList, title, warna, showTahapan }: {
   open: boolean; onClose: () => void; onUpload: (fd: FormData) => Promise<void>;
-  tahapanList: Tahapan[]; title: string; gradient: string; showTahapan?: boolean;
+  tahapanList: Tahapan[]; title: string; warna: string; showTahapan?: boolean;
 }) {
   const [judul, setJudul]           = useState("");
   const [keterangan, setKeterangan] = useState("");
@@ -308,7 +308,6 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
   const [driveUrl, setDriveUrl]     = useState("");
   const [saving, setSaving]         = useState(false);
   const fileRef                     = useRef<HTMLInputElement>(null);
-  const onLime                      = gradient === "#A1F919";
 
   useEffect(() => {
     if (open) { setJudul(""); setKeterangan(""); setFile(null); setMode("file"); setDriveUrl(""); setTahapanId(tahapanList[0]?.id ?? ""); }
@@ -342,11 +341,11 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
             className="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
             onClick={(e)=>e.stopPropagation()}>
 
-            <div className="relative px-6 py-5 overflow-hidden" style={{background: gradient}}>
-              <div className={`absolute -right-6 -top-6 w-24 h-24 rounded-full pointer-events-none ${onLime ? "bg-black/5" : "bg-white/10"}`}/>
+            <div className="app-sheet-header relative px-6 py-5 overflow-hidden" style={{background: warna, color: "#FFFFFF"}}>
+              <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full pointer-events-none" style={{backgroundColor: warna === "#D97706" ? "#FFFFFF1A" : "#FFFFFF1A"}}/>
               <div className="flex items-center justify-between">
-                <h2 className={`text-base font-extrabold ${onLime ? "text-black" : "text-white"}`}>{title}</h2>
-                <button onClick={onClose} className={`w-7 h-7 rounded-lg flex items-center justify-center ${onLime ? "bg-black/10 text-black hover:bg-black/20" : "bg-white/15 text-white hover:bg-white/25"}`}>
+                <h2 className="text-base font-extrabold">{title}</h2>
+                <button onClick={onClose} className="w-7 h-7 rounded-lg flex items-center justify-center hover:opacity-80" style={{backgroundColor: warna === "#D97706" ? "#FFFFFF26" : "#FFFFFF26"}}>
                   <X size={14}/>
                 </button>
               </div>
@@ -388,7 +387,7 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
 
               {mode === "file" ? (
                 <div onClick={()=>fileRef.current?.click()}
-                  className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-5 text-center cursor-pointer hover:border-primary transition-colors">
+                  className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-5 text-center cursor-pointer hover:border-[#F07A8A] transition-colors">
                   <input ref={fileRef} type="file" accept=".pdf" className="hidden"
                     onChange={(e)=>setFile(e.target.files?.[0]??null)}/>
                   {file ? (
@@ -423,8 +422,8 @@ function TambahFileModal({ open, onClose, onUpload, tahapanList, title, gradient
                   Batal
                 </button>
                 <button type="submit" disabled={saving || !canSubmit || (showTahapan ? !tahapanId : false)}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60 ${onLime ? "text-black" : "text-white"}`}
-                  style={{background: gradient}}>
+                  className="flex-1 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60"
+                  style={{background: warna, color: "#FFFFFF"}}>
                   {saving ? "Mengupload..." : "Upload"}
                 </button>
               </div>
@@ -630,7 +629,7 @@ export default function AdminJadwalSoalPage() {
               const curSoal = allSoal[soalJadwalIdx] ?? null;
               return (
               <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
-                className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+                className={`fixed inset-0 z-50 flex justify-center bg-black/50 backdrop-blur-sm ${appMode ? "items-end" : "items-center p-4"}`}
                 onClick={(e)=>{if(e.target===e.currentTarget)setOpenJadwalModal(false)}}>
                 <motion.div initial={{scale:0.93,opacity:0,y:24}} animate={{scale:1,opacity:1,y:0}} exit={{scale:0.93,opacity:0,y:24}}
                   transition={{type:"spring",damping:26,stiffness:340}}
@@ -702,7 +701,7 @@ export default function AdminJadwalSoalPage() {
           <AnimatePresence>
             {openSoalModal && (
               <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
-                className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+                className={`fixed inset-0 z-50 flex justify-center bg-black/50 backdrop-blur-sm ${appMode ? "items-end" : "items-center p-4"}`}
                 onClick={(e)=>{if(e.target===e.currentTarget)setOpenSoalModal(false)}}>
                 <motion.div initial={{scale:0.93,opacity:0,y:24}} animate={{scale:1,opacity:1,y:0}} exit={{scale:0.93,opacity:0,y:24}}
                   transition={{type:"spring",damping:26,stiffness:340}}
@@ -809,6 +808,7 @@ export default function AdminJadwalSoalPage() {
               </button>
                 </div>
               </div>
+
               {appMode && (
                 <div className="space-y-5 lg:hidden">
                   <div>
@@ -836,9 +836,8 @@ export default function AdminJadwalSoalPage() {
                 </div>
               )}
               <div className={appMode ? "hidden" : "contents"}>
-
-              <div className="relative -mx-4 -mt-4 bg-primary lg:hidden">
-                <div className="relative flex items-center px-4 pb-3 pt-4">
+              <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
+                <div className="app-header-row relative flex items-center px-4 pb-3 pt-4">
                   <button type="button" onClick={() => router.push("/admin/dashboard")}
                     className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white active:bg-white/25">
                     <ChevronLeft size={18} />
@@ -940,179 +939,177 @@ export default function AdminJadwalSoalPage() {
             </div>
           )}
 
-            <div className={`flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden ${appMode ? "max-lg:hidden" : ""}`}>
-              <div className="px-5 pt-5 pb-0" style={{background: "#F1F5F9"}}>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="icon-tile w-8 h-8 rounded-xl flex items-center justify-center" style={{background: "#FDECEE"}}>
-                      <BookOpen size={14} className="text-white"/>
-                    </div>
-                    <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
+          <div className={`flex flex-col bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden ${appMode ? "max-lg:hidden" : ""}`}>
+            <div className="px-5 pt-5 pb-0" style={{background: "#F1F5F9"}}>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="icon-tile w-8 h-8 rounded-xl flex items-center justify-center" style={{background: "#FDECEE"}}>
+                    <BookOpen size={14} className="text-white"/>
                   </div>
-                  <button onClick={() => { setEditTarget(null); setOpenTahapan(true); }}
-                    className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-white shadow-sm sm:px-4"
-                    style={{background:"#D7263D"}}>
-                    <Plus size={13} /> <span className="hidden sm:inline">Tambah Task</span>
-                  </button>
+                  <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
                 </div>
-                <div className="relative mb-3">
-                  <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
-                  <input value={taskSearch} onChange={(e) => setTaskSearch(e.target.value)}
-                    placeholder="Cari nama task..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200" />
-                </div>
-                <div className="flex gap-6 border-b border-slate-100 dark:border-slate-700">
-                  <button onClick={() => setTab("active")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active" ? "border-primary" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="active"?{color:"#D7263D"}:{}}>
-                    Active Task
-                    {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
-                  </button>
-                  <button onClick={() => setTab("completed")}
-                    className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#5D900F]" : "text-slate-400 border-transparent hover:text-slate-600"}`}
-                    style={tab==="completed"?{color:"#5D900F"}:{}}>
-                    Completed
-                    {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#5D900F"}}>{completed.length}</span>}
-                  </button>
-                </div>
+                <button onClick={() => { setEditTarget(null); setOpenTahapan(true); }}
+                  className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-white shadow-sm sm:px-4"
+                  style={{background:"#D7263D"}}>
+                  <Plus size={13} /> <span className="hidden sm:inline">Tambah Task</span>
+                </button>
               </div>
+              <div className="relative mb-3">
+                <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
+                <input value={taskSearch} onChange={(e) => setTaskSearch(e.target.value)}
+                  placeholder="Cari nama task..."
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-700 outline-none focus:border-[#F07A8A] focus:ring-2 focus:ring-[#FDECEE] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:focus:ring-[#000000]/30" />
+              </div>
+              <div className="flex gap-6 border-b border-slate-100 dark:border-slate-700">
+                <button onClick={() => setTab("active")}
+                  className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="active" ? "border-[#00AAFA] text-[#D7263D] dark:text-[#F07A8A]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
+                  Active Task
+                  {tab==="active" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D7263D"}}>{active.length}</span>}
+                </button>
+                <button onClick={() => setTab("completed")}
+                  className={`pb-3 text-sm font-semibold border-b-2 -mb-px transition-all ${tab==="completed" ? "border-[#D97706] text-[#5D900F] dark:text-[#F5A3AE]" : "text-slate-400 border-transparent hover:text-slate-600"}`}>
+                  Completed
+                  {tab==="completed" && <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-lg text-white font-bold" style={{backgroundColor:"#D97706"}}>{completed.length}</span>}
+                </button>
+              </div>
+            </div>
 
-              <div className="max-h-[330px] overflow-auto">
-                {loading && <div className="px-5 py-10 text-center text-sm text-slate-400">Memuat data...</div>}
-                {!loading && shown.length === 0 && (
-                  <div className="px-5 py-12 text-center">
-                    <CalendarDays size={32} className="mx-auto mb-3 text-slate-200"/>
-                    <p className="text-sm text-slate-400">{taskSearch.trim() ? `Tidak ada task dengan nama "${taskSearch.trim()}"` : tab==="active" ? "Tidak ada task aktif" : "Tidak ada task selesai"}</p>
-                  </div>
-                )}
-                {!loading && shown.length > 0 && (
-                  <>
-                  <div className="hidden overflow-x-auto lg:block">
-                  <table className="w-full min-w-170 text-left text-sm">
-                    <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700">
-                      <tr>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Task</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Waktu</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Lokasi</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Penguji</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Terkumpul</th>
-                        <th className="whitespace-nowrap px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {shown.map((t, idx) => {
-                        const rp  = rowPalette(idx);
-                        const sudahKumpul = submisiList.filter((x) => x.tahapan?.id === t.id).length;
-                        const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSiswaAll, 1)) * 100), 100);
-                        const onLime = rp.gradient === "#A1F919";
-                        return (
-                          <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-700/20">
-                            <td className="px-4 py-3">
-                              <div className="flex items-center gap-2.5">
-                                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{background:rp.gradient}}>
-                                  <span className={`text-xs font-bold ${onLime ? "text-black" : "text-white"}`}>{idx+1}</span>
-                                </div>
-                                <p className="max-w-[160px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
-                              </div>
-                            </td>
-                            <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatRentang(t)}</td>
-                            <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.jamMulai}–{t.jamSelesai}</td>
-                            <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.lokasi}</td>
-                            <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.penguji || "—"}</td>
-                            <td className="whitespace-nowrap px-4 py-3">
-                              <div className="flex items-center gap-2">
-                                <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
-                                  <div className="h-full rounded-xl" style={{width:`${pct}%`, background:rp.gradient}}/>
-                                </div>
-                                <span className="text-xs font-bold" style={{color:rp.bar}}>{pct}%</span>
-                              </div>
-                            </td>
-                            <td className="whitespace-nowrap px-4 py-3">
-                              <div className="flex items-center justify-end gap-1">
-                                <button onClick={() => setSubmisiModalTahapan(t)}
-                                  className="flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all"
-                                  style={{borderColor:rp.bar, color:rp.bar, backgroundColor:rp.bg}}>
-                                  <BookOpen size={11}/>
-                                  Lihat
-                                  {sudahKumpul > 0 && (
-                                    <span className="rounded-lg px-1.5 py-0.5 text-[9px] font-bold text-white" style={{backgroundColor:rp.bar}}>{sudahKumpul}</span>
-                                  )}
-                                </button>
-                                <button onClick={() => setLinkTarget(t)} title="Link spreadsheet siswa"
-                                  className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-all hover:border-[#D7263D] hover:text-[#D7263D] dark:border-slate-600 dark:text-slate-300">
-                                  <Sheet size={11}/>
-                                  Link
-                                </button>
-                                <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
-                                  className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
-                                  <Pencil size={12}/>
-                                </button>
-                                <button onClick={() => deleteTahapan(t.id)}
-                                  className="rounded-lg p-1.5 text-slate-300 hover:bg-[#FDECEE] hover:text-[#D7263D] dark:hover:bg-[#A61B2E]/20">
-                                  <Trash2 size={12}/>
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                  </div>
-
-                  <div className="divide-y divide-slate-100 lg:hidden dark:divide-slate-700/40">
+            <div className="max-h-[330px] overflow-auto">
+              {loading && <div className="px-5 py-10 text-center text-sm text-slate-400">Memuat data...</div>}
+              {!loading && shown.length === 0 && (
+                <div className="px-5 py-12 text-center">
+                  <CalendarDays size={32} className="mx-auto mb-3 text-slate-200"/>
+                  <p className="text-sm text-slate-400">{taskSearch.trim() ? `Tidak ada task dengan nama "${taskSearch.trim()}"` : tab==="active" ? "Tidak ada task aktif" : "Tidak ada task selesai"}</p>
+                </div>
+              )}
+              {!loading && shown.length > 0 && (
+                <>
+                <div className="hidden overflow-x-auto lg:block">
+                <table className="w-full min-w-170 text-left text-sm">
+                  <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700">
+                    <tr>
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Task</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Waktu</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Lokasi</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Penguji</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Terkumpul</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
                     {shown.map((t, idx) => {
                       const rp  = rowPalette(idx);
                       const sudahKumpul = submisiList.filter((x) => x.tahapan?.id === t.id).length;
                       const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSiswaAll, 1)) * 100), 100);
                       return (
-                        <div key={t.id} className="flex items-center gap-3 p-3">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{ background: rp.gradient }}>
-                            <span className="text-xs font-bold" style={{ color: rp.gradient === "#A1F919" ? "#1c2434" : "#FFFFFF" }}>{idx + 1}</span>
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
-                            <div className="space-y-0.5 text-[11px] text-slate-400 dark:text-slate-500"><p className="truncate"><MapPin size={10} className="mr-1 inline -mt-0.5" />{t.lokasi}</p><p className="truncate"><User size={10} className="mr-1 inline -mt-0.5" />{t.penguji || "—"}</p></div>
-                            <div className="mt-1.5 flex items-center gap-2">
-                              <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
-                                <div className="h-full rounded-xl" style={{ width: `${pct}%`, background: rp.gradient }} />
+                        <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
+                          <td className="px-4 py-3">
+                            <div className="flex items-center gap-2.5">
+                              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{background:rp.gradient}}>
+                                <span className="text-xs font-bold" style={{color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF"}}>{idx+1}</span>
                               </div>
-                              <span className="text-[11px] font-bold" style={{ color: rp.bar }}>{pct}%</span>
+                              <p className="max-w-[160px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
                             </div>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-1">
-                            <button onClick={() => setSubmisiModalTahapan(t)}
-                              className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold"
-                              style={{ color: rp.bar, backgroundColor: rp.bg }}>
-                              <BookOpen size={11} />
-                              {sudahKumpul > 0 && sudahKumpul}
-                            </button>
-                            <button onClick={() => setLinkTarget(t)} aria-label="Link spreadsheet siswa"
-                              className="rounded-lg p-1.5 text-slate-400 hover:bg-[#FDECEE] hover:text-[#D7263D] dark:hover:bg-slate-700">
-                              <Sheet size={12} />
-                            </button>
-                            <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
-                              className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
-                              <Pencil size={12} />
-                            </button>
-                            <button onClick={() => deleteTahapan(t.id)}
-                              className="rounded-lg p-1.5 text-slate-300 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20">
-                              <Trash2 size={12} />
-                            </button>
-                          </div>
-                        </div>
+                          </td>
+                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatRentang(t)}</td>
+                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.jamMulai}–{t.jamSelesai}</td>
+                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.lokasi}</td>
+                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.penguji || "—"}</td>
+                          <td className="whitespace-nowrap px-4 py-3">
+                            <div className="flex items-center gap-2">
+                              <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
+                                <div className="h-full rounded-xl" style={{width:`${pct}%`, background:rp.gradient}}/>
+                              </div>
+                              <span className="text-xs font-bold" style={{color:rp.bar}}>{pct}%</span>
+                            </div>
+                          </td>
+                          <td className="whitespace-nowrap px-4 py-3">
+                            <div className="flex items-center justify-end gap-1">
+                              <button onClick={() => setSubmisiModalTahapan(t)}
+                                className="flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all"
+                                style={{borderColor:rp.bar, color:rp.bar, backgroundColor:rp.bg}}>
+                                <BookOpen size={11}/>
+                                Lihat
+                                {sudahKumpul > 0 && (
+                                  <span className="rounded-lg px-1.5 py-0.5 text-[10px] font-bold" style={{backgroundColor:rp.bar, color:"#FFFFFF"}}>{sudahKumpul}</span>
+                                )}
+                              </button>
+                              <button onClick={() => setLinkTarget(t)} title="Link spreadsheet siswa"
+                                className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-all hover:border-[#D7263D] hover:text-[#D7263D] dark:border-slate-600 dark:text-slate-300">
+                                <Sheet size={11}/>
+                                Link
+                              </button>
+                              <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
+                                className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
+                                <Pencil size={12}/>
+                              </button>
+                              <button onClick={() => deleteTahapan(t.id)}
+                                className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#F5A3AE] dark:hover:bg-slate-600">
+                                <Trash2 size={12}/>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
                       );
                     })}
-                  </div>
-                  </>
-                )}
-              </div>
+                  </tbody>
+                </table>
+                </div>
+
+                <div className="divide-y divide-slate-100 lg:hidden dark:divide-slate-700/40">
+                  {shown.map((t, idx) => {
+                    const rp = rowPalette(idx);
+                    const sudahKumpul = submisiList.filter((x) => x.tahapan?.id === t.id).length;
+                    const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSiswaAll, 1)) * 100), 100);
+                    return (
+                      <div key={t.id} className="flex items-center gap-3 p-3">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{ background: rp.gradient }}>
+                          <span className="text-xs font-bold" style={{ color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF" }}>{idx + 1}</span>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
+                          <div className="space-y-0.5 text-[11px] text-slate-400 dark:text-slate-500"><p className="truncate"><MapPin size={10} className="mr-1 inline -mt-0.5" />{t.lokasi}</p><p className="truncate"><User size={10} className="mr-1 inline -mt-0.5" />{t.penguji || "—"}</p></div>
+                          <div className="mt-1.5 flex items-center gap-2">
+                            <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
+                              <div className="h-full rounded-xl" style={{ width: `${pct}%`, background: rp.gradient }} />
+                            </div>
+                            <span className="text-[11px] font-bold" style={{ color: rp.bar }}>{pct}%</span>
+                          </div>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button onClick={() => setSubmisiModalTahapan(t)}
+                            className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[10px] font-bold"
+                            style={{ color: rp.bar, backgroundColor: rp.bg }}>
+                            <BookOpen size={11} />
+                            {sudahKumpul > 0 && sudahKumpul}
+                          </button>
+                          <button onClick={() => setLinkTarget(t)} aria-label="Link spreadsheet siswa"
+                            className="rounded-lg p-1.5 text-slate-400 hover:bg-[#FDECEE] hover:text-[#D7263D] dark:hover:bg-slate-700">
+                            <Sheet size={12} />
+                          </button>
+                          <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
+                            className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
+                            <Pencil size={12} />
+                          </button>
+                          <button onClick={() => deleteTahapan(t.id)}
+                            className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#F5A3AE] dark:hover:bg-slate-600">
+                            <Trash2 size={12} />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                </>
+              )}
             </div>
-              </div>
+          </div>
+          </div>
           </div>
 
         </div>
+
       </div>
 
       <AnimatePresence>
@@ -1122,10 +1119,10 @@ export default function AdminJadwalSoalPage() {
           return (
             <motion.div key="submisi-modal-overlay"
               initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+              className={`fixed inset-0 z-50 flex justify-center bg-black/50 backdrop-blur-sm ${appMode ? "items-end" : "items-center p-4"}`}
               onClick={(e) => { if (e.target === e.currentTarget) setSubmisiModalTahapan(null); }}>
               <motion.div initial={{scale:0.95,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:0.95,opacity:0}}
-                className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+                className={`bg-white dark:bg-slate-800 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden ${appMode ? "rounded-t-3xl" : "rounded-3xl"}`}>
 
                 <div className="flex shrink-0 items-start gap-4 px-6 pb-4 pt-6 sm:px-8 sm:pt-8">
                   <button type="button" onClick={() => setSubmisiModalTahapan(null)} aria-label="Tutup"
@@ -1169,7 +1166,7 @@ export default function AdminJadwalSoalPage() {
         }}
         tahapanList={filePool ? [filePool] : []}
         title="Tambah Jadwal"
-        gradient="#D7263D"
+        warna="#D7263D"
         showTahapan={false}
       />
 
@@ -1183,7 +1180,7 @@ export default function AdminJadwalSoalPage() {
         }}
         tahapanList={filePool ? [filePool] : []}
         title="Upload Soal"
-        gradient="#A1F919"
+        warna="#D7263D"
         showTahapan={false}
       />
 
