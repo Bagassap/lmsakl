@@ -122,9 +122,9 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
 
   return (
     <>
-      <div className="flex shrink-0 flex-col gap-2 px-4 pb-3 sm:flex-row sm:items-center sm:gap-3 sm:px-8">
+      <div className="flex shrink-0 flex-col gap-2.5 px-4 pb-3 sm:px-8">
       {kelasList.length > 0 && (
-        <div className="flex min-w-0 gap-2 overflow-x-auto pb-1 sm:flex-1 sm:pb-0">
+        <div className="flex w-full min-w-0 gap-2 overflow-x-auto pb-1">
           {kelasList.map((k) => {
             const on = k.id === aktifId;
             const n = new Set(submisi.filter((s) => kelasOf(s) === k.id).map((s) => s.siswa?.id)).size;
@@ -139,7 +139,7 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
         </div>
       )}
 
-      <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+      <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:max-w-md">
         {tiles.map((t) => {
           const on = tab === t.key;
           const Icon = t.key === "sudah" ? CheckCircle2 : UserX;
