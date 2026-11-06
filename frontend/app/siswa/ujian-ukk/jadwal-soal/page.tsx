@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import dynamic from "next/dynamic";
-import { CalendarDays, FileText, Send, BookOpen, Loader2, ChevronLeft, ChevronRight, X, Search, MapPin, User, Clock, CheckCircle, AlertCircle, Link2, ExternalLink } from "lucide-react";
+import { CalendarDays, FileText, Send, BookOpen, Loader2, ChevronLeft, ChevronRight, X, Search, MapPin, User, Clock, CheckCircle, AlertCircle, Link2, ExternalLink, Sheet } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { todayJakarta } from "@/components/absensi-harian/shared";
 import { AppTabs, APP_ACCENT, APP_SOFT } from "@/components/app/AppUI";
@@ -50,8 +50,9 @@ function isValidDriveUrl(url: string) {
   return url.startsWith("https://drive.google.com/") || url.startsWith("https://docs.google.com/");
 }
 
-function SubmitModal({ open, onClose, soal, task, onSubmit }: {
+function SubmitModal({ open, onClose, soal, task, onSubmit, pakaiLink, linkSaya }: {
   open: boolean; onClose: () => void; soal: Soal | null; task: Tahapan | null; onSubmit: (fd: FormData) => Promise<void>;
+  pakaiLink: boolean; linkSaya: string | null;
 }) {
   const app = useIsAppMode();
   const [driveUrl, setDriveUrl] = useState("");
@@ -64,6 +65,20 @@ function SubmitModal({ open, onClose, soal, task, onSubmit }: {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (pakaiLink) {
+      if (!linkSaya || !task) return;
+      setSaving(true);
+      try {
+        const fd = new FormData();
+        if (soal) fd.append("soalId", soal.id);
+        fd.append("tahapanId", task.id);
+        if (catatan.trim()) fd.append("catatan", catatan.trim());
+        await onSubmit(fd);
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
     if (!soal) return;
     if (!berkas) {
       if (!driveUrl.trim()) { setUrlError("Upload file ZIP/RAR atau isi link Google Drive"); return; }
@@ -82,7 +97,7 @@ function SubmitModal({ open, onClose, soal, task, onSubmit }: {
       setSaving(false);
     }
   }
-  if (!soal) return null;
+  if (!soal && !pakaiLink) return null;
 
   return (
     <AnimatePresence>
@@ -103,7 +118,7 @@ function SubmitModal({ open, onClose, soal, task, onSubmit }: {
                   </div>
                   <div>
                     <p className="text-[10px] font-bold text-white uppercase tracking-widest">Kirim Project</p>
-                    <p className="text-base font-extrabold text-white leading-tight line-clamp-1">{task ? task.judul : soal.judul}</p>
+                    <p className="text-base font-extrabold text-white leading-tight line-clamp-1">{task ? task.judul : soal?.judul}</p>
                   </div>
                 </div>
                 <button onClick={onClose} className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white hover:bg-white/30">
@@ -111,6 +126,48 @@ function SubmitModal({ open, onClose, soal, task, onSubmit }: {
                 </button>
               </div>
             </div>
+            {pakaiLink ? (
+            <form onSubmit={submit} className="p-6 space-y-4">
+              {linkSaya ? (
+                <>
+                  <div className="flex items-start gap-3 bg-primary-light dark:bg-slate-700 rounded-xl p-3.5">
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-white text-primary"><Sheet size={16}/></div>
+                    <div>
+                      <p className="text-xs font-bold text-black dark:text-white">Kerjakan di spreadsheet milikmu</p>
+                      <p className="text-[11px] text-black dark:text-slate-200 mt-0.5">Admin sudah menyiapkan satu spreadsheet khusus untukmu. Kerjakan di sana, lalu tekan Kirim jika sudah selesai.</p>
+                    </div>
+                  </div>
+                  <a href={linkSaya} target="_blank" rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-sm font-bold text-primary ring-2 ring-primary/20 dark:bg-slate-700">
+                    <ExternalLink size={14}/> Buka Spreadsheet Saya
+                  </a>
+                </>
+              ) : (
+                <div className="rounded-xl bg-[#FFF4E0] p-3.5 text-xs font-semibold text-[#B45309]">
+                  Link spreadsheet kamu untuk task ini belum disiapkan admin. Hubungi admin atau pengawas.
+                </div>
+              )}
+
+              <div>
+                <label className="text-xs font-semibold text-slate-500 mb-1 block">Catatan (opsional)</label>
+                <textarea value={catatan} onChange={e=>setCatatan(e.target.value)} rows={2}
+                  placeholder="Tambahkan keterangan jika diperlukan..."
+                  className="w-full text-sm px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 outline-none resize-none placeholder:text-slate-400 focus:border-primary"/>
+              </div>
+
+              <div className="flex gap-3">
+                <button type="button" onClick={onClose}
+                  className="flex-1 py-2.5 border border-slate-200 dark:border-slate-600 text-sm font-semibold text-slate-600 dark:text-slate-300 rounded-xl">
+                  Batal
+                </button>
+                <button type="submit" disabled={saving || !linkSaya}
+                  className="flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 rounded-xl text-white"
+                  style={{background: "#D7263D"}}>
+                  {saving ? <><Loader2 size={14} className="animate-spin"/> Mengirim...</> : <><Send size={14}/> Kirim</>}
+                </button>
+              </div>
+            </form>
+            ) : (
             <form onSubmit={submit} className="p-6 space-y-4">
               <div className="flex items-start gap-3 bg-primary-light dark:bg-slate-700 rounded-xl p-3.5">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{background: app ? "#D7263D" : "#D7263D"}}>
@@ -181,6 +238,7 @@ function SubmitModal({ open, onClose, soal, task, onSubmit }: {
                 </button>
               </div>
             </form>
+            )}
           </motion.div>
         </motion.div>
       )}
@@ -199,6 +257,7 @@ export default function SiswaJadwalSoalPage() {
   const [taskSearch,   setTaskSearch]  = useState("");
   const [submitSoal,   setSubmitSoal]  = useState<Soal | null>(null);
   const [submitTask,   setSubmitTask]  = useState<Tahapan | null>(null);
+  const [linkInfo,     setLinkInfo]    = useState<{ pakai: string[]; link: Record<string, string> }>({ pakai: [], link: {} });
   const [detailTarget, setDetailTarget] = useState<MySubmisi | null>(null);
   const [revisiModal,  setRevisiModal]  = useState<MySubmisi | null>(null);
   const [openJadwalModal, setOpenJadwalModal] = useState(false);
@@ -209,10 +268,15 @@ export default function SiswaJadwalSoalPage() {
 
   const loadAll = useCallback(async () => {
     setLoading(true);
-    const [t, s] = await Promise.all([
+    const [t, s, l] = await Promise.all([
       fetch("/api/ujian-ukk/tahapan").then(r => r.json()).catch(() => []),
       fetch("/api/ujian-ukk/submisi/saya").then(r => r.json()).catch(() => []),
+      fetch("/api/ujian-ukk/link-spreadsheet/saya", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
     ]);
+    setLinkInfo({
+      pakai: Array.isArray(l?.tahapanPakaiLink) ? l.tahapanPakaiLink : [],
+      link: l?.link && typeof l.link === "object" ? l.link : {},
+    });
     const all: Tahapan[]  = Array.isArray(t) ? t : [];
     setFilePool(all.find(x => x.hariKe === 0) ?? null);
     const tasks = all.filter(x => x.hariKe !== 0);
@@ -246,14 +310,17 @@ export default function SiswaJadwalSoalPage() {
   const soalFiles   = (filePool?.soal ?? []).filter(s => !s.deskripsi?.startsWith("__jadwal__:"));
   const totalSoal   = soalFiles.length;
   const submisiMap = new Map(mySubmisi.filter(s=>s.tahapan?.id).map(s=>[s.tahapan!.id, s]));
+  const pakaiLink = (t: Tahapan) => linkInfo.pakai.includes(t.id);
   const openSubmit = (t: Tahapan) => {
     const w = statusPengumpulan(t);
     if (w === "belum") { toast.error("Pengumpulan belum dibuka", `Dibuka ${formatRentang(t)} pukul ${t.jamMulai} WIB.`); return; }
     if (w === "tutup") { toast.error("Pengumpulan sudah ditutup", `Batas akhir ${formatRentang({ ...t, tanggal: t.tanggalSelesai || t.tanggal })} pukul ${t.jamSelesai} WIB.`); return; }
     const g = soalFiles[0] ?? null;
+    if (pakaiLink(t)) { setSubmitTask(t); setSubmitSoal(g); return; }
     if (!g) { toast.error("Project belum bisa dikirim", "Soal UKK belum diunggah oleh admin/guru."); return; }
     setSubmitTask(t); setSubmitSoal(g);
   };
+  const linkSheet = (t: Tahapan) => linkInfo.link[t.id] ?? null;
   const diterima   = mySubmisi.filter(s=>s.status==="DITERIMA").length;
   const revisiCnt  = mySubmisi.filter(s=>s.status==="REVISI").length;
   const menungguCnt = mySubmisi.filter(s=>s.status==="TERKIRIM").length;
@@ -493,6 +560,12 @@ export default function SiswaJadwalSoalPage() {
                               </div>
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 text-right">
+                              {linkSheet(t) && (
+                                <a href={linkSheet(t)!} target="_blank" rel="noopener noreferrer"
+                                  className="mr-2 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary-light dark:border-slate-600">
+                                  <Sheet size={11}/>Spreadsheet
+                                </a>
+                              )}
                               <button onClick={btn.onClick}
                                 className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all hover:brightness-95"
                                 style={{borderColor:btn.border, color:btn.clr, backgroundColor:btn.bg}}>
@@ -587,6 +660,12 @@ export default function SiswaJadwalSoalPage() {
                             <span className="flex items-center gap-1"><MapPin size={10} />{t.lokasi}</span>
                             <span className="flex items-center gap-1"><User size={10} />{t.penguji || "—"}</span>
                           </div>
+                          {linkSheet(t) && (
+                            <a href={linkSheet(t)!} target="_blank" rel="noopener noreferrer"
+                              className="mr-2 mt-2 inline-flex items-center gap-1.5 rounded-xl bg-primary-light px-4 py-1.5 text-xs font-bold text-primary active:scale-95">
+                              <Sheet size={12}/>Spreadsheet
+                            </a>
+                          )}
                           <button onClick={btn.onClick}
                             className="mt-2 inline-flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-bold active:scale-95"
                             style={{ backgroundColor: btn.bg, color: btn.clr }}>
@@ -703,6 +782,13 @@ export default function SiswaJadwalSoalPage() {
                           </div>
                           <span className={`text-[10px] font-bold ${accent ? "text-white" : ""}`} style={accent ? undefined : { color: barColor }}>{pct}%</span>
                         </div>
+                        {linkSheet(t) && (
+                          <a href={linkSheet(t)!} target="_blank" rel="noopener noreferrer" aria-label="Buka spreadsheet"
+                            className="inline-flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-[10.5px] font-bold transition-all active:scale-95"
+                            style={{ backgroundColor: accent ? "#A61B2E" : "#FDECEE", color: accent ? "#fff" : "#D7263D" }}>
+                            <Sheet size={11}/>Sheet
+                          </a>
+                        )}
                         <button onClick={btn.onClick}
                           className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[10.5px] font-bold transition-all active:scale-95"
                           style={{ backgroundColor: btn.bg, color: btn.clr }}>
@@ -722,7 +808,8 @@ export default function SiswaJadwalSoalPage() {
         </div>
       </div>
 
-      <SubmitModal open={!!submitSoal} onClose={()=>{ setSubmitSoal(null); setSubmitTask(null); }} soal={submitSoal} task={submitTask} onSubmit={doSubmit}/>
+      <SubmitModal open={!!submitTask && (!!submitSoal || pakaiLink(submitTask))} onClose={()=>{ setSubmitSoal(null); setSubmitTask(null); }} soal={submitSoal} task={submitTask} onSubmit={doSubmit}
+        pakaiLink={!!submitTask && pakaiLink(submitTask)} linkSaya={submitTask ? linkSheet(submitTask) : null}/>
 
       <AnimatePresence>
         {detailTarget && (

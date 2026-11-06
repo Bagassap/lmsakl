@@ -202,8 +202,18 @@ export class UjianUkkService {
   async submitProject(userId: string, dto: SubmitProjectDto, fileUrl: string, fileName: string, localPath?: string) {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId }, include: { kelas: { select: { nama: true } } } });
     if (!siswa) throw new ForbiddenException('Profil siswa tidak ditemukan');
-    const soal = await this.prisma.soalTahapanUKK.findUnique({ where: { id: dto.soalId } });
-    if (!soal) throw new NotFoundException('Soal tidak ditemukan');
+    const soal = dto.soalId
+      ? await this.prisma.soalTahapanUKK.findUnique({ where: { id: dto.soalId } })
+      : await this.prisma.soalTahapanUKK.findFirst({
+          where: {
+            AND: [
+              { OR: [{ tahapanId: dto.tahapanId }, { tahapan: { hariKe: 0 } }] },
+              { OR: [{ deskripsi: null }, { NOT: { deskripsi: { startsWith: '__jadwal__:' } } }] },
+            ],
+          },
+          orderBy: { createdAt: 'asc' },
+        });
+    if (!soal) throw new NotFoundException(dto.soalId ? 'Soal tidak ditemukan' : 'Soal UKK belum diunggah oleh admin/guru');
 
     const task = await this.prisma.tahapanUKK.findUnique({ where: { id: dto.tahapanId } });
     if (!task || task.hariKe === 0) throw new NotFoundException('Task tidak ditemukan');
@@ -251,11 +261,11 @@ export class UjianUkkService {
     const simpan = ada
       ? await this.prisma.submisiProjectUKK.update({
           where: { id: ada.id },
-          data: { soalId: dto.soalId, fileUrl, fileName, catatan: dto.catatan, status: 'TERKIRIM', pesanRevisi: null, submittedAt: new Date(), updatedAt: new Date(), driveFileId: null, driveUrl: null, driveFolderUrl: null },
+          data: { soalId: soal.id, fileUrl, fileName, catatan: dto.catatan, status: 'TERKIRIM', pesanRevisi: null, submittedAt: new Date(), updatedAt: new Date(), driveFileId: null, driveUrl: null, driveFolderUrl: null },
           include,
         })
       : await this.prisma.submisiProjectUKK.create({
-          data: { soalId: dto.soalId, tahapanId: task.id, siswaId: siswa.id, fileUrl, fileName, catatan: dto.catatan },
+          data: { soalId: soal.id, tahapanId: task.id, siswaId: siswa.id, fileUrl, fileName, catatan: dto.catatan },
           include,
         });
 

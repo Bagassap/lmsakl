@@ -11,6 +11,7 @@ import archiver from 'archiver';
 import { UjianUkkService } from './ujian-ukk.service';
 import { jenisArsip, daftarArsip, bacaEntri, jenisTayang } from './arsip.util';
 import { UjianUkkExcelService } from './ujian-ukk-excel.service';
+import { LinkSpreadsheetService } from './link-spreadsheet.service';
 import { CreateTahapanDto } from './dto/create-tahapan.dto';
 import { CreateSoalDto } from './dto/create-soal.dto';
 import { SubmitProjectDto } from './dto/submit-project.dto';
@@ -51,6 +52,7 @@ export class UjianUkkController {
   constructor(
     private readonly service: UjianUkkService,
     private readonly excelService: UjianUkkExcelService,
+    private readonly linkService: LinkSpreadsheetService,
   ) {}
 
   @Get('tahapan')
@@ -112,11 +114,17 @@ export class UjianUkkController {
   @Roles(Role.SISWA)
   @Post('submisi')
   @UseInterceptors(FileInterceptor('file', { storage: submitStorage, ...documentUploadOptions }))
-  submitProject(
+  async submitProject(
     @Request() req: any,
     @Body() dto: SubmitProjectDto,
     @UploadedFile() file?: Express.Multer.File,
   ) {
+    const linkSpreadsheet = await this.linkService.linkUntukSubmit(req.user.id, dto.tahapanId);
+    if (linkSpreadsheet) {
+      if (file) fs.unlink(file.path, () => undefined);
+      return this.service.submitProject(req.user.id, dto, linkSpreadsheet, 'Google Spreadsheet');
+    }
+
     const fileUrl  = file ? `/uploads/ukk-submisi/${file.filename}` : (dto.driveUrl ?? '').trim();
     const fileName = file ? file.originalname : 'Google Drive';
 
@@ -232,6 +240,44 @@ export class UjianUkkController {
       'Content-Length': buffer.length,
     });
     res.send(buffer);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.SISWA)
+  @Get('link-spreadsheet/saya')
+  linkSpreadsheetSaya(@Request() req: any) { return this.linkService.milikSaya(req.user.id); }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('tahapan/:id/link-spreadsheet')
+  daftarLinkSpreadsheet(@Param('id') id: string) { return this.linkService.daftar(id); }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  @Get('tahapan/:id/link-spreadsheet/template')
+  async templateLinkSpreadsheet(@Param('id') id: string, @Res() res: Response) {
+    const { buffer, namaFile } = await this.linkService.template(id);
+    res.set({
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="${namaFile}"`,
+      'Content-Length': buffer.length,
+    });
+    res.send(buffer);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  @Post('tahapan/:id/link-spreadsheet/impor')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
+  imporLinkSpreadsheet(@Param('id') id: string, @UploadedFile() file?: Express.Multer.File) {
+    return this.linkService.impor(id, file?.buffer);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  @Put('tahapan/:id/link-spreadsheet/:siswaId')
+  simpanLinkSpreadsheet(@Param('id') id: string, @Param('siswaId') siswaId: string, @Body('url') url?: string) {
+    return this.linkService.simpan(id, siswaId, url);
   }
 
   @Get('diskusi')

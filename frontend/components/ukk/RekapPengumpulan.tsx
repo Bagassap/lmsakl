@@ -211,7 +211,7 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
                   )}
                   <a href={s.driveUrl ?? (s.fileUrl.startsWith("http") ? s.fileUrl : `/api${s.fileUrl}`)} target="_blank" rel="noopener noreferrer"
                     className="shrink-0 rounded-xl bg-primary px-3 py-1.5 text-[11px] font-bold text-white">
-                    {s.driveUrl ? "Drive" : labelBerkas(s.fileUrl)}
+                    {s.driveUrl ? "Drive" : s.fileName === "Google Spreadsheet" ? "Spreadsheet" : labelBerkas(s.fileUrl)}
                   </a>
                 </div>
               </div>

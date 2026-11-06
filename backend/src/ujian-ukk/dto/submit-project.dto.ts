@@ -2,7 +2,8 @@ import { IsString, IsOptional, IsUrl } from 'class-validator';
 
 export class SubmitProjectDto {
   @IsString()
-  soalId: string;
+  @IsOptional()
+  soalId?: string;
 
   @IsString()
   tahapanId: string;

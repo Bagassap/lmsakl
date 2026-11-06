@@ -1,6 +1,7 @@
 "use client";
 
 import { RekapPengumpulan } from "@/components/ukk/RekapPengumpulan";
+import { LinkSpreadsheetModal } from "@/components/ukk/LinkSpreadsheetModal";
 import { DateInputID } from "@/components/shared/DateInputID";
 import { isTaskAktif, formatRentang, daftarTanggal } from "@/lib/ukkWaktu";
 import { TimeInput24 } from "@/components/shared/TimeInput24";
@@ -11,7 +12,7 @@ import {
   CalendarDays, FileText, Download, Trash2, Plus, Clock,
   MapPin, User, ChevronDown, ChevronUp, Send, CheckCircle,
   AlertCircle, X, Pencil, Upload, BookOpen, ChevronLeft,
-  ChevronRight, CloudUpload, Loader2, Search, Link2,
+  ChevronRight, CloudUpload, Loader2, Search, Link2, Sheet,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useToast } from "@/components/shared/ToastSystem";
@@ -529,6 +530,7 @@ export default function AdminJadwalSoalPage() {
   const [tab, setTab]                               = useState<"active"|"completed">("active");
   const [taskSearch, setTaskSearch]                 = useState("");
   const [submisiModalTahapan, setSubmisiModalTahapan] = useState<Tahapan | null>(null);
+  const [linkTarget, setLinkTarget] = useState<Tahapan | null>(null);
   const [soalJadwalIdx, setSoalJadwalIdx]           = useState(0);
   const [soalSoalIdx,   setSoalSoalIdx]             = useState(0);
   const toast = useToast();
@@ -918,6 +920,10 @@ export default function AdminJadwalSoalPage() {
                         </div>
                       </button>
                       <div className="mt-3 flex gap-2">
+                        <button type="button" onClick={() => setLinkTarget(t)}
+                          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#FDECEE] py-2.5 text-xs font-bold text-[#D7263D]">
+                          <Sheet size={12} /> Link
+                        </button>
                         <button type="button" onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
                           className="flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold" style={{ background: "#FFF4E0", color: "#D97706" }}>
                           <Pencil size={12} /> Edit
@@ -1033,6 +1039,11 @@ export default function AdminJadwalSoalPage() {
                                     <span className="rounded-lg px-1.5 py-0.5 text-[9px] font-bold text-white" style={{backgroundColor:rp.bar}}>{sudahKumpul}</span>
                                   )}
                                 </button>
+                                <button onClick={() => setLinkTarget(t)} title="Link spreadsheet siswa"
+                                  className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-all hover:border-[#D7263D] hover:text-[#D7263D] dark:border-slate-600 dark:text-slate-300">
+                                  <Sheet size={11}/>
+                                  Link
+                                </button>
                                 <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
                                   className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
                                   <Pencil size={12}/>
@@ -1076,6 +1087,10 @@ export default function AdminJadwalSoalPage() {
                               style={{ color: rp.bar, backgroundColor: rp.bg }}>
                               <BookOpen size={11} />
                               {sudahKumpul > 0 && sudahKumpul}
+                            </button>
+                            <button onClick={() => setLinkTarget(t)} aria-label="Link spreadsheet siswa"
+                              className="rounded-lg p-1.5 text-slate-400 hover:bg-[#FDECEE] hover:text-[#D7263D] dark:hover:bg-slate-700">
+                              <Sheet size={12} />
                             </button>
                             <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
                               className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
@@ -1135,6 +1150,8 @@ export default function AdminJadwalSoalPage() {
           );
         })()}
       </AnimatePresence>
+
+      <LinkSpreadsheetModal tahapan={linkTarget} onClose={() => setLinkTarget(null)} />
 
       <TahapanModal open={openTahapan} onClose={() => { setOpenTahapan(false); setEditTarget(null); }} onSave={saveTahapan}
         initial={editTarget ? { hariKe: editTarget.hariKe, judul: editTarget.judul, tanggal: editTarget.tanggal.slice(0, 10), tanggalSelesai: editTarget.tanggalSelesai ? editTarget.tanggalSelesai.slice(0, 10) : "", jamMulai: editTarget.jamMulai, jamSelesai: editTarget.jamSelesai, lokasi: editTarget.lokasi, penguji: editTarget.penguji ?? "", keterangan: editTarget.keterangan ?? "" } : undefined} />

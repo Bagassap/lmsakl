@@ -158,6 +158,7 @@ model Siswa {
   berkasJawaban     BerkasJawabanUKK[]
   nilaiUkk          NilaiUKK[]
   submisiProjectUkk SubmisiProjectUKK[]
+  linkSpreadsheetUkk LinkSpreadsheetUKK[]
   pesertaUkk        PesertaUKK[]
   absensiTahapanUkk AbsensiUKK[]        @relation("AbsensiTahapanUkk")
   absensiHarian     AbsensiHarian[]
@@ -618,6 +619,7 @@ model TahapanUKK {
   peserta PesertaUKK[]
   absensi AbsensiUKK[]
   submisi SubmisiProjectUKK[]
+  linkSpreadsheet LinkSpreadsheetUKK[]
 
   @@map("tahapan_ukk")
 }
@@ -690,6 +692,21 @@ model SubmisiProjectUKK {
   @@unique([tahapanId, siswaId])
   @@index([soalId])
   @@map("submisi_project_ukk")
+}
+
+model LinkSpreadsheetUKK {
+  id        String     @id @default(cuid())
+  tahapanId String
+  tahapan   TahapanUKK @relation(fields: [tahapanId], references: [id], onDelete: Cascade)
+  siswaId   String
+  siswa     Siswa      @relation(fields: [siswaId], references: [id], onDelete: Cascade)
+  url       String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@unique([tahapanId, siswaId])
+  @@index([siswaId])
+  @@map("link_spreadsheet_ukk")
 }
 
 model DiskusiUKK {
