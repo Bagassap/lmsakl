@@ -5,8 +5,8 @@
  *   npm run pkl:import -- [file.csv] --password-guru=<password awal> [--mulai=YYYY-MM-DD] [--selesai=YYYY-MM-DD]
  *                         [--dry-run] [--pindahkan] [--tanpa-akun-guru]
  *
- * Default file: csv/penempatan-pkl-2026-2027.csv (folder csv/ di-gitignore karena berisi data pribadi siswa,
- * pindahkan ke server lewat scp, jangan di-commit).
+ * Default file: ../data-pkl/penempatan-pkl-2026-2027.csv (folder data-pkl/ di root repo, berisi data
+ * pribadi siswa; hapus folder itu setelah import selesai).
  *
  * Kolom CSV: instansi,alamat,pembimbing,nama_siswa,kelas,telp
  *
@@ -124,7 +124,7 @@ async function main() {
   const dryRun = args.includes('--dry-run');
   const pindahkan = args.includes('--pindahkan');
   const fileArg = args.find((a) => !a.startsWith('--'));
-  const file = path.resolve(process.cwd(), fileArg ?? 'csv/penempatan-pkl-2026-2027.csv');
+  const file = path.resolve(process.cwd(), fileArg ?? '../data-pkl/penempatan-pkl-2026-2027.csv');
   const tanggalMulai = tanggalArg('mulai') ?? hariIniJakarta();
   const tanggalSelesai = tanggalArg('selesai');
   const buatAkunGuru = !args.includes('--tanpa-akun-guru');
@@ -136,7 +136,7 @@ async function main() {
 
   if (!fs.existsSync(file)) {
     console.error(`File tidak ditemukan: ${file}`);
-    console.error('Salin file CSV ke server (mis. scp) ke backend/csv/ lalu jalankan ulang.');
+    console.error('Taruh file CSV di folder data-pkl/ (root repo) atau berikan path-nya sebagai argumen.');
     process.exit(1);
   }
 

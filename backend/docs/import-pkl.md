@@ -9,13 +9,9 @@ Skrip `scripts/import-penempatan-pkl.ts` mengisi menu PKL sekaligus:
   lewat `--password-guru` dan wajib diganti saat login pertama. Nama akun bisa dirapikan admin setelahnya.
 - **No HP siswa**: diisi dari data bila masih kosong.
 
-Data siswa berisi informasi pribadi dan repo ini publik, jadi CSV-nya **tidak ada di git**
-(`backend/csv/*.csv` di-gitignore). Salin manual ke server:
-
-```bash
-# dari laptop (folder project)
-scp backend/csv/penempatan-pkl-2026-2027.csv user@<ip-proxmox>:~/<folder-project>/backend/csv/
-```
+Data ada di folder `data-pkl/` (root repo). Isinya data pribadi siswa dan repo ini publik:
+**hapus folder `data-pkl/` setelah import di server berhasil** (`git rm -r data-pkl`, commit, push).
+Import tidak akan diulang setelahnya karena ada file penanda di server.
 
 Format kolom: `instansi,alamat,pembimbing,nama_siswa,kelas,telp`
 
