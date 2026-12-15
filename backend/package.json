@@ -20,6 +20,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "seed:users": "tsx prisma/import-users-csv.ts",
     "siswa:pindah-kelas": "tsx scripts/pindah-kelas-siswa.ts",
+    "pkl:import": "tsx scripts/import-penempatan-pkl.ts",
     "create:admin": "tsx scripts/create-local-admin.ts",
     "storage:report": "tsx scripts/storage-report.ts"
   },
