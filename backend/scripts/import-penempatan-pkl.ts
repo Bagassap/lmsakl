@@ -158,7 +158,13 @@ async function main() {
   const [semuaSiswa, semuaGuru, semuaTempat] = await Promise.all([
     prisma.siswa.findMany({
       where: { status: 'AKTIF' },
-      select: { id: true, nis: true, nama: true, noHp: true, kelas: { select: { nama: true } }, user: { select: { nama: true } } },
+      select: {
+        id: true, nis: true, nama: true, noHp: true,
+        dukuh: true, rt: true, rw: true, desa: true, kecamatan: true, kabupaten: true,
+        kelas: { select: { nama: true } },
+        user: { select: { nama: true } },
+        pendaftaranMagang: { select: { status: true } },
+      },
     }),
     prisma.guru.findMany({ select: { id: true, user: { select: { nama: true, isActive: true } } } }),
     prisma.tempatMagang.findMany({ select: { id: true, namaTempat: true, alamat: true, kuota: true } }),
@@ -255,13 +261,16 @@ async function main() {
     siswaTakDitemukan: [] as string[],
     siswaGanda: [] as string[],
     mirip: [] as string[],
+    multiInstansi: [] as string[],
+    pendaftaran: 0,
     bentrok: [] as string[],
     dipindah: [] as string[],
     tanpaGuru: new Map<string, number>(),
     guruCocok: new Map<string, string>(),
   };
 
-  const sudahDiproses = new Set<string>();
+  /** siswaId → instansi yang tercantum untuknya di CSV ini */
+  const sudahDiproses = new Map<string, Set<string>>();
 
   for (const r of rows) {
     // 1) Instansi
@@ -290,12 +299,18 @@ async function main() {
       continue;
     }
     const siswa = cocok[0];
-    if (sudahDiproses.has(siswa.id)) {
-      lap.siswaGanda.push(`${r.nama}: muncul lebih dari sekali di CSV (baris ${r.baris}), baris ini dilewati`);
+    // Siswa boleh tercantum di lebih dari satu instansi (mis. PKL di dua tempat); baris persis sama dilewati.
+    const tempatSiswaIni = sudahDiproses.get(siswa.id);
+    if (tempatSiswaIni?.has(tempat.id)) {
+      lap.siswaGanda.push(`${r.nama}: baris ${r.baris} duplikat (instansi sama), dilewati`);
       continue;
     }
-    sudahDiproses.add(siswa.id);
-    if (mirip) lap.mirip.push(`"${r.nama}" (${r.kelas}) → "${siswa.nama ?? siswa.user?.nama}" [${siswa.kelas.nama}, NIS ${siswa.nis}]`);
+    const pertamaKali = !tempatSiswaIni;
+    if (tempatSiswaIni) {
+      tempatSiswaIni.add(tempat.id);
+      lap.multiInstansi.push(`${r.nama}: juga ditempatkan di ${r.instansi}`);
+    } else sudahDiproses.set(siswa.id, new Set([tempat.id]));
+    if (mirip && pertamaKali) lap.mirip.push(`"${r.nama}" (${r.kelas}) → "${siswa.nama ?? siswa.user?.nama}" [${siswa.kelas.nama}, NIS ${siswa.nis}]`);
 
     // 3) Guru pembimbing
     const guru = cariGuru(r.pembimbing);
@@ -304,9 +319,31 @@ async function main() {
 
     // 4) No HP siswa (hanya bila masih kosong)
     const telp = rapikanTelp(r.telp);
-    if (telp && !siswa.noHp) {
+    if (telp && !siswa.noHp && pertamaKali) {
       if (!dryRun) await prisma.siswa.update({ where: { id: siswa.id }, data: { noHp: telp } });
       lap.hpDiisi++;
+    }
+
+    // 4b) Pendaftaran PKL (menu "Pendaftaran PKL" admin) → DITERIMA di instansi pertama siswa
+    if (pertamaKali && siswa.pendaftaranMagang?.status !== 'DITERIMA') {
+      const isi = (v: string | null | undefined) => (v && v.trim() ? v.trim() : '-');
+      const data = {
+        tempatMagangId: tempat.id.startsWith('baru:') ? null : tempat.id,
+        noWa: telp || isi(siswa.noHp),
+        dukuh: isi(siswa.dukuh),
+        rt: isi(siswa.rt),
+        rw: isi(siswa.rw),
+        desa: isi(siswa.desa),
+        kecamatan: isi(siswa.kecamatan),
+        kabupaten: isi(siswa.kabupaten),
+        status: 'DITERIMA' as const,
+        alasanTolak: null,
+        diverifikasiAt: new Date(),
+      };
+      if (!dryRun) {
+        await prisma.pendaftaranMagang.upsert({ where: { siswaId: siswa.id }, create: { siswaId: siswa.id, ...data }, update: data });
+      }
+      lap.pendaftaran++;
     }
 
     // 5) Penempatan
@@ -320,7 +357,8 @@ async function main() {
       },
     });
     const diSini = milik.find((p) => p.tempatMagangId === tempat!.id);
-    const lainBerjalan = milik.filter((p) => p.tempatMagangId !== tempat!.id && (p.status === 'AKTIF' || p.status === 'MENUNGGU'));
+    const tempatDiCsv = sudahDiproses.get(siswa.id)!;
+    const lainBerjalan = milik.filter((p) => !tempatDiCsv.has(p.tempatMagangId) && (p.status === 'AKTIF' || p.status === 'MENUNGGU'));
 
     if (lainBerjalan.length > 0) {
       const adaRiwayat = lainBerjalan.some((p) => p._count.absensi + p._count.izin + p._count.laporDiri > 0 || p.laporanAkhir);
@@ -389,6 +427,7 @@ async function main() {
   console.log(`  Penempatan diperbarui     : ${lap.diperbarui}`);
   console.log(`  Penempatan sudah sesuai   : ${lap.tetap}`);
   console.log(`  No HP siswa diisi         : ${lap.hpDiisi}`);
+  console.log(`  Pendaftaran diterima      : ${lap.pendaftaran}`);
   if (akunGuruBaru.length) {
     console.log(`\nAkun guru pembimbing BARU${dryRun ? ' (akan dibuat)' : ''} — password awal dari --password-guru, wajib ganti saat login pertama:`);
     for (const a of akunGuruBaru) console.log(`  - ${a.loginId.padEnd(18)} ${a.nama}`);
@@ -406,6 +445,7 @@ async function main() {
   daftar('Siswa TIDAK ditemukan di database', lap.siswaTakDitemukan);
   daftar('Siswa ganda / perlu dicek manual', lap.siswaGanda);
   daftar('Dicocokkan dengan nama MIRIP (cek benar orangnya)', lap.mirip);
+  daftar('Siswa di lebih dari satu instansi', lap.multiInstansi);
   daftar('Dilewati karena sudah punya penempatan lain (pakai --pindahkan untuk memindah)', lap.bentrok);
   daftar('Dipindah dari penempatan lama', lap.dipindah);
   if (dryRun) console.log('\n[DRY RUN] Tidak ada data yang diubah.');

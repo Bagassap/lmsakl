@@ -19,7 +19,19 @@ scp backend/csv/penempatan-pkl-2026-2027.csv user@<ip-proxmox>:~/<folder-project
 
 Format kolom: `instansi,alamat,pembimbing,nama_siswa,kelas,telp`
 
-## Menjalankan (di server, folder `backend/`)
+## Otomatis saat deploy
+
+`deploy/install.sh` (langkah 5b) menjalankan import ini **sekali** bila CSV ada, lalu membuat file penanda
+`backend/csv/.penempatan-pkl-2026-2027.imported` supaya deploy berikutnya tidak menimpa perubahan admin:
+
+```bash
+PKL_PASSWORD_GURU='<password awal>' APP_DIR=$(pwd) ./deploy/install.sh
+```
+
+Tanpa `PKL_PASSWORD_GURU`, import tetap jalan tetapi tanpa membuat akun guru (dan penanda tidak dibuat).
+Selain penempatan, skrip juga membuat **pendaftaran PKL berstatus Diterima** agar menu Pendaftaran PKL terisi.
+
+## Menjalankan manual (di server, folder `backend/`)
 
 ```bash
 # 1. Cek dulu tanpa mengubah apa pun

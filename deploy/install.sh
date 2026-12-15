@@ -93,6 +93,32 @@ echo "==> [5/8] Prisma generate & migrate deploy"
 echo "    NOTE: database masih KOSONG (belum ada user ADMIN/GURU/SISWA)."
 echo "    Lihat deploy/README.md bagian 'Seed data awal' untuk opsi mengisi data."
 
+# ── 5b. Data PKL 2026/2027 (sekali saja) ───────────────────────────────────
+# Mengisi instansi, penempatan, pendaftaran, dan guru pembimbing PKL dari CSV.
+# Hanya jalan SEKALI (ada file penanda) supaya perubahan admin lewat aplikasi
+# tidak ditimpa setiap deploy. Password awal akun guru pembimbing baru TIDAK
+# disimpan di git: berikan lewat env saat deploy, contoh:
+#   PKL_PASSWORD_GURU='...' APP_DIR=$(pwd) ./deploy/install.sh
+PKL_CSV="$APP_DIR/backend/csv/penempatan-pkl-2026-2027.csv"
+PKL_MARK="$APP_DIR/backend/csv/.penempatan-pkl-2026-2027.imported"
+if [ -f "$PKL_CSV" ] && [ ! -f "$PKL_MARK" ]; then
+  echo "==> [5b] Import data PKL 2026/2027"
+  if [ -n "${PKL_PASSWORD_GURU:-}" ]; then
+    if (cd "$APP_DIR/backend" && npm run pkl:import -- --password-guru="$PKL_PASSWORD_GURU"); then
+      touch "$PKL_MARK"
+    else
+      echo "!! Import PKL gagal (deploy tetap lanjut). Cek output di atas, lalu jalankan ulang install.sh."
+    fi
+  else
+    echo "    PKL_PASSWORD_GURU tidak di-set: import tanpa membuat akun guru pembimbing baru."
+    echo "    Jalankan ulang dengan PKL_PASSWORD_GURU='...' untuk membuat akun guru & menyelesaikan import."
+    (cd "$APP_DIR/backend" && npm run pkl:import -- --tanpa-akun-guru) \
+      || echo "!! Import PKL gagal (deploy tetap lanjut). Cek output di atas."
+  fi
+elif [ -f "$PKL_MARK" ]; then
+  echo "==> [5b] Data PKL 2026/2027 sudah pernah di-import, skip. (Hapus $PKL_MARK untuk import ulang.)"
+fi
+
 # ── 6. Build ───────────────────────────────────────────────────────────────
 # rm -rf dist/.next dulu: build sebelumnya bisa meninggalkan cache basi
 # (terutama Turbopack persistent cache di .next/cache) kalau redeploy
