@@ -43,6 +43,16 @@ function tagSheetHeaders(root: ParentNode) {
   });
 }
 
+function jenisAksi(b: HTMLElement): string {
+  const ikon = b.querySelector("svg")?.getAttribute("class") ?? "";
+  const teks = `${b.getAttribute("title") ?? ""} ${b.getAttribute("aria-label") ?? ""} ${b.textContent ?? ""}`.toLowerCase();
+  if (/trash|lucide-x|circle-x|x-circle|ban/.test(ikon) || /hapus|tolak|batal/.test(teks)) return "hapus";
+  if (/pencil|pen|square-pen|pen-line|edit/.test(ikon) || /edit|ubah/.test(teks)) return "edit";
+  if (/download/.test(ikon) || /unduh/.test(teks)) return "unduh";
+  if (/check|badge-check/.test(ikon) || /verifikasi|setuju|terima|simpan/.test(teks)) return "setuju";
+  return "lihat";
+}
+
 const ACT_SKIP = '[role="switch"],[role="checkbox"],[role="tab"],[aria-pressed],[data-keep-style]';
 function tagRowActions(root: ParentNode) {
   root.querySelectorAll<HTMLElement>('tbody tr button, [style*="grid-template-columns"] button, tbody tr a[download], tbody tr a:has(> svg:only-child), [style*="grid-template-columns"] a:has(> svg:only-child)').forEach((b) => {
@@ -50,7 +60,7 @@ function tagRowActions(root: ParentNode) {
     if (b.matches(ACT_SKIP) || b.closest("thead, .fixed.inset-0, [role=tablist]")) return;
     if (b.querySelector("img") || b.querySelector(".rounded-xl.overflow-hidden") || b.className.toString().includes("w-full")) return;
     if (b.offsetWidth > 220 || b.offsetHeight > 48) return;
-    b.setAttribute("data-row-act", "1");
+    b.setAttribute("data-row-act", jenisAksi(b));
   });
 }
 

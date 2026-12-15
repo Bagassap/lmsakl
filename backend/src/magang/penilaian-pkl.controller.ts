@@ -1,0 +1,128 @@
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, Request, Res, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../common/decorators/roles.decorator';
+import { Role } from '../../generated/prisma/client';
+import { PenilaianPklService } from './penilaian-pkl.service';
+import { PenilaianUjiPklService } from './penilaian-uji-pkl.service';
+
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Controller('magang/penilaian')
+export class PenilaianPklController {
+  constructor(
+    private readonly service: PenilaianPklService,
+    private readonly uji: PenilaianUjiPklService,
+  ) {}
+
+  private async tp(req: any, tp: unknown) {
+    return this.service.tpAktif({ id: req.user.id, role: req.user.role }, tp);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('tahun')
+  async tahun(@Request() req: any) {
+    const u = { id: req.user.id, role: req.user.role };
+    const daftar = await this.service.daftarTp(u);
+    return { daftar, aktif: daftar[0] ?? (await this.service.tpAktif(u)) };
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('komponen')
+  komponen() {
+    return this.uji.komponen();
+  }
+
+  @Roles(Role.ADMIN)
+  @Put('komponen')
+  simpanKomponen(@Body('komponen') komponen: unknown) {
+    return this.uji.simpanKomponen(komponen);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('uji/:komponen')
+  daftarUji(@Request() req: any, @Param('komponen') komponen: string, @Query('tp') tp: string) {
+    return this.uji.daftarUji({ id: req.user.id, role: req.user.role }, komponen, tp);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Put('uji/:komponen')
+  simpanUji(@Request() req: any, @Param('komponen') komponen: string, @Query('tp') tp: string, @Body() body: any) {
+    return this.uji.simpanUji({ id: req.user.id, role: req.user.role }, komponen, body, tp);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('rekap')
+  rekap(@Request() req: any, @Query('tp') tp: string) {
+    return this.uji.rekap({ id: req.user.id, role: req.user.role }, tp);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('aspek')
+  aspek() {
+    return this.service.aspek();
+  }
+
+  @Roles(Role.ADMIN)
+  @Put('aspek')
+  simpanAspek(@Body('aspek') aspek: unknown) {
+    return this.service.simpanAspek(aspek);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('export-excel')
+  async exportExcel(@Request() req: any, @Query('tp') tp: string, @Res() res: Response) {
+    const { buffer, tahun } = await this.uji.excel({ id: req.user.id, role: req.user.role }, tp);
+    res.set({
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="Penilaian_PKL_${tahun}.xlsx"`,
+      'Content-Length': buffer.length,
+    });
+    res.send(buffer);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('instansi')
+  async daftarInstansi(@Request() req: any, @Query('tp') tp: string) {
+    return this.service.daftarInstansi({ id: req.user.id, role: req.user.role }, await this.tp(req, tp));
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('instansi/:id')
+  async detail(@Request() req: any, @Param('id') id: string, @Query('tp') tp: string) {
+    return this.service.detailInstansi({ id: req.user.id, role: req.user.role }, id, await this.tp(req, tp));
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Put('instansi/:id')
+  async simpan(@Request() req: any, @Param('id') id: string, @Query('tp') tp: string, @Body() body: any) {
+    return this.service.simpan({ id: req.user.id, role: req.user.role }, id, body, await this.tp(req, tp));
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Post('instansi/:id/link')
+  buatLink(@Request() req: any, @Param('id') id: string, @Body('baru') baru: boolean) {
+    return this.service.buatLink({ id: req.user.id, role: req.user.role }, id, !!baru);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
+  @Delete('instansi/:id/link')
+  hapusLink(@Request() req: any, @Param('id') id: string) {
+    return this.service.hapusLink({ id: req.user.id, role: req.user.role }, id);
+  }
+}
+
+@Controller('publik/penilaian-pkl')
+export class PenilaianPklPublikController {
+  constructor(private readonly service: PenilaianPklService) {}
+
+  @Get(':token')
+  lihat(@Param('token') token: string) {
+    return this.service.publik(token);
+  }
+
+  @Put(':token')
+  simpan(@Param('token') token: string, @Body() body: any) {
+    return this.service.simpanPublik(token, body);
+  }
+}

@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module';
 import { KelasModule } from './kelas/kelas.module';
 import { AbsensiHarianModule } from './absensi-harian/absensi-harian.module';
 import { PengumumanModule } from './pengumuman/pengumuman.module';
+import { BerkasPentingModule } from './berkas-penting/berkas-penting.module';
 import { SiswaModule } from './siswa/siswa.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { UjianUkkModule } from './ujian-ukk/ujian-ukk.module';
@@ -33,6 +34,7 @@ import { PengaturanModule } from './pengaturan/pengaturan.module';
     KelasModule,
     AbsensiHarianModule,
     PengumumanModule,
+    BerkasPentingModule,
     SiswaModule,
     DashboardModule,
     UjianUkkModule,

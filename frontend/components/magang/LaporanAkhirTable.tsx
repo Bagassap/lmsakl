@@ -1,21 +1,25 @@
 "use client";
 
+import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
+import { JudulKolom } from "@/components/shared/JudulKolom";
 import { Users, Eye, Clock, CheckCircle2, AlertTriangle } from "lucide-react";
 import { Avatar } from "@/components/shared/Avatar";
-import { avatarColorFor, toTitleCase } from "@/components/data-siswa/shared";
+import { avatarColorFor } from "@/components/data-siswa/shared";
 import type { LaporanAkhirRow } from "./laporan-akhir-types";
+import { namaSiswa, namaOrang } from "@/lib/nama";
 
 const STATUS_CFG: Record<string, { label: string; bg: string; clr: string; icon: typeof Clock }> = {
-  TERKIRIM: { label: "Menunggu Review", bg: "#FDECEE", clr: "#D7263D", icon: Clock },
-  DITERIMA: { label: "Diterima", bg: "#FDECEE", clr: "#D7263D", icon: CheckCircle2 },
-  REVISI: { label: "Perlu Revisi", bg: "#F2F2F2", clr: "#0F172A", icon: AlertTriangle },
+  TERKIRIM: { label: "Menunggu Review", bg: "rgba(124,58,237,0.12)", clr: "#2962FF", icon: Clock },
+  DITERIMA: { label: "Diterima", bg: "rgba(34,160,107,0.14)", clr: "#16A34A", icon: CheckCircle2 },
+  REVISI: { label: "Perlu Revisi", bg: "rgba(217,119,6,0.14)", clr: "#EA580C", icon: AlertTriangle },
 };
 
-export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpen, mobileNative = false }: {
-  loading: boolean; rows: LaporanAkhirRow[]; showPembimbing?: boolean; onOpen: (row: LaporanAkhirRow) => void; mobileNative?: boolean;
+export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpen, mobileNative = false, tanpaBingkai = false }: {
+  loading: boolean; rows: LaporanAkhirRow[]; showPembimbing?: boolean; onOpen: (row: LaporanAkhirRow) => void; mobileNative?: boolean; tanpaBingkai?: boolean;
 }) {
+  const paginasi = usePaginasi(rows);
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
+    <div className={tanpaBingkai ? "" : "overflow-hidden rounded-3xl bg-white shadow-sm dark:bg-slate-800"}>
       {loading ? (
         <div className="space-y-3 p-6">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -37,17 +41,17 @@ export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpe
         <>
           <div className={mobileNative ? "hidden overflow-x-auto lg:block" : "overflow-x-auto"}>
             <table className="w-full min-w-175 text-left text-sm">
-              <thead className="border-b border-slate-100 bg-slate-100 dark:border-slate-700/40 dark:bg-slate-700">
+              <thead className="bg-slate-50 dark:bg-slate-900/40">
                 <tr>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Siswa</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Tempat PKL{showPembimbing ? " & Pembimbing" : ""}</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Status</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Aksi</th>
+                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Siswa</JudulKolom></th>
+                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Tempat PKL{showPembimbing ? " & Pembimbing" : ""}</JudulKolom></th>
+                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Status</JudulKolom></th>
+                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Aksi</JudulKolom></th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map((r) => {
-                  const nama = toTitleCase(r.siswa.nama ?? "—");
+                {paginasi.items.map((r) => {
+                  const nama = namaSiswa(r.siswa.nama ?? "—");
                   const cfg = r.laporan ? STATUS_CFG[r.laporan.status] : null;
                   return (
                     <tr key={r.penempatanId} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
@@ -63,7 +67,7 @@ export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpe
                       <td className="px-4 py-3">
                         <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{r.tempatMagang.namaTempat}</p>
                         {showPembimbing && (
-                          <p className="text-[11px] text-slate-400">Pembimbing: {r.guruPembimbing.nama ? toTitleCase(r.guruPembimbing.nama) : "—"}</p>
+                          <p className="text-[11px] text-slate-400">Pembimbing: {r.guruPembimbing?.nama ? namaOrang(r.guruPembimbing.nama) : "—"}</p>
                         )}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
@@ -94,11 +98,12 @@ export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpe
               </tbody>
             </table>
           </div>
+          <TabelPaginasi className={mobileNative ? "hidden lg:flex" : "flex"} {...paginasi.props} />
 
           {mobileNative && (
             <div className="divide-y divide-slate-100 lg:hidden dark:divide-slate-700/40">
               {rows.map((r) => {
-                const nama = toTitleCase(r.siswa.nama ?? "—");
+                const nama = namaSiswa(r.siswa.nama ?? "—");
                 const cfg = r.laporan ? STATUS_CFG[r.laporan.status] : null;
                 return (
                   <div key={r.penempatanId} className="flex flex-col gap-2.5 p-3">
@@ -119,7 +124,7 @@ export function LaporanAkhirTable({ loading, rows, showPembimbing = false, onOpe
                       )}
                     </div>
                     {showPembimbing && (
-                      <p className="pl-[50px] text-[11px] text-slate-400">Pembimbing: {r.guruPembimbing.nama ? toTitleCase(r.guruPembimbing.nama) : "—"}</p>
+                      <p className="pl-[50px] text-[11px] text-slate-400">Pembimbing: {r.guruPembimbing?.nama ? namaOrang(r.guruPembimbing.nama) : "—"}</p>
                     )}
                     {r.laporan ? (
                       <button onClick={() => onOpen(r)}

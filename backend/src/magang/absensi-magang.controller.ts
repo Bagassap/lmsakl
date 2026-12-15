@@ -224,6 +224,17 @@ export class AbsensiMagangController {
 
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN, Role.GURU)
+  @Get('laporan-sering-tidak-hadir')
+  getLaporanSeringTidakHadir(
+    @Query('periode') periode: string,
+    @Query('tempatMagangId') tempatMagangId: string,
+    @Request() req: any,
+  ) {
+    return this.service.getLaporanSeringTidakHadir(req.user.id, req.user.role, periode === 'bulanan' ? 'bulanan' : 'mingguan', tempatMagangId || undefined);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.GURU)
   @Get('rekap')
   async getRekap(
     @Query('tempatMagangId') tempatMagangId: string,
@@ -283,6 +294,13 @@ export class AbsensiMagangController {
 
   @UseGuards(RolesGuard)
   @Roles(Role.SISWA)
+  @Get('saya/riwayat')
+  getRiwayatSaya(@Query('tipe') tipe: string, @Request() req: any) {
+    return this.service.getRiwayatSaya(req.user.id, tipe === 'PULANG' ? 'PULANG' : 'HADIR');
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.SISWA)
   @Get('saya')
   getStatusSaya(@Query('tanggal') tanggal: string, @Request() req: any) {
     return this.service.getStatusSaya(req.user.id, tanggal);
@@ -305,6 +323,7 @@ export class AbsensiMagangController {
       ttd: dto.ttd,
       catatan: dto.catatan,
       fotoUrl,
+      shiftId: dto.shiftId,
     });
   }
 

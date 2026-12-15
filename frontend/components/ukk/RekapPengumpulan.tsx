@@ -6,6 +6,7 @@ import { ArsipViewer } from "@/components/ukk/ArsipViewer";
 import { useToast } from "@/components/shared/ToastSystem";
 import { Avatar } from "@/components/shared/Avatar";
 import { avatarColor } from "@/components/absensi-harian/shared";
+import { namaSiswa } from "@/lib/nama";
 
 type SubmisiRow = {
   id: string;
@@ -21,6 +22,7 @@ type SubmisiRow = {
 type KelasXII = { id: string; nama: string; siswa: { id: string; nama: string | null; nis: string; user?: { nama: string; fotoProfil?: string | null } | null }[] };
 
 const PER_PAGE = 10;
+const urutNama = (a: string, b: string) => a.trim().localeCompare(b.trim(), "id", { sensitivity: "base" });
 
 function urlZip(o: { tahapanId?: string; kelasId?: string }) {
   const qs = new URLSearchParams();
@@ -101,12 +103,17 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
   const aktif = kelasList.find((k) => k.id === aktifId);
 
   const sudahRows = useMemo(
-    () => submisi.filter((s) => kelasOf(s) === aktifId),
+    () => submisi
+      .filter((s) => kelasOf(s) === aktifId)
+      .sort((a, b) => urutNama(a.siswa?.user?.nama || a.siswa?.nama || "", b.siswa?.user?.nama || b.siswa?.nama || "")),
     [submisi, aktifId],
   );
   const sudahIds = useMemo(() => new Set(sudahRows.map((s) => s.siswa?.id)), [sudahRows]);
   const folderKelas = sudahRows.find((s) => s.driveFolderUrl)?.driveFolderUrl ?? null;
-  const belumList = useMemo(() => (aktif?.siswa ?? []).filter((s) => !sudahIds.has(s.id)), [aktif, sudahIds]);
+  const belumList = useMemo(
+    () => (aktif?.siswa ?? []).filter((s) => !sudahIds.has(s.id)).sort((a, b) => urutNama(a.user?.nama || a.nama || "", b.user?.nama || b.nama || "")),
+    [aktif, sudahIds],
+  );
 
   useEffect(() => { setPage(0); }, [aktifId, tab]);
 
@@ -169,7 +176,7 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
           </p>
         ) : tab === "sudah" ? (
           sudahRows.slice(from, to).map((s) => {
-            const nama = s.siswa?.user?.nama || s.siswa?.nama || "Siswa";
+            const nama = namaSiswa(s.siswa?.user?.nama || s.siswa?.nama || "Siswa");
             return (
               <div key={s.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-slate-100 px-4 py-2.5 dark:bg-slate-700/60">
                 <Avatar src={s.siswa?.user?.fotoProfil} nama={nama} sizePx={36} fallbackBg={avatarColor(nama)} textClassName="text-[11px] font-extrabold" />
@@ -219,7 +226,7 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
           })
         ) : (
           belumList.slice(from, to).map((s) => {
-            const nama = s.user?.nama || s.nama || "Siswa";
+            const nama = namaSiswa(s.user?.nama || s.nama || "Siswa");
             return (
               <div key={s.id} className="flex items-center gap-3 rounded-2xl bg-slate-100 px-4 py-2.5 dark:bg-slate-700/60">
                 <Avatar src={s.user?.fotoProfil} nama={nama} sizePx={36} fallbackBg={avatarColor(nama)} textClassName="text-[11px] font-extrabold" />
@@ -285,7 +292,7 @@ export function RekapPengumpulan({ submisi: semua, tahapanId }: { submisi: Submi
           </div>
         </div>
       )}
-      {arsip && <ArsipViewer submisiId={arsip.id} nama={arsip.nama} siswa={arsip.siswa} onClose={() => setArsip(null)} />}
+      {arsip && <ArsipViewer submisiId={arsip.id} siswa={arsip.siswa} onClose={() => setArsip(null)} />}
     </>
   );
 }

@@ -6,13 +6,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   BookOpen, Plus, Search, FileText, Download, Pencil, Trash2, Eye,
   AlertCircle, GraduationCap, CalendarDays, ChevronRight,
+  Clock, Paperclip, Tag, Users, UserRound, Settings2,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { MobileDetailModal } from "@/components/shared/MobileDetailModal";
 import { MateriFormModal, type MateriItem } from "./MateriFormModal";
-import { AppDetailSheet, AppCard, AppEmpty } from "@/components/app/AppUI";
-import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
+import { LayarDetailApp } from "./LayarDetailApp";
 import { useIsAppMode } from "@/lib/pwaInstall";
+import { TabelPaginasi } from "@/components/shared/TabelPaginasi";
+import { paginate } from "@/components/shared/PageSizeToggle";
+import { namaOrang } from "@/lib/nama";
+import { MateriViewerPage } from "./MateriViewerPage";
+import { AppFeaturedRow, AppListItem, PilMapel } from "./AppMateriTugasUI";
+import { inisial, warnaInisial } from "@/lib/inisial";
+import { jenisMateri } from "./warnaJenis";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
@@ -24,14 +31,7 @@ function chunkOf4<T>(items: T[]): T[][] {
   return out;
 }
 
-const ROW_PALETTES = [
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-  { bar: "#D7263D", gradient: "#D7263D" },
-];
-function rowPalette(i: number) { return ROW_PALETTES[i % ROW_PALETTES.length]; }
+export { jenisMateri };
 
 export function MateriListPage({
   embedded = false, currentUserId, currentUserRole, mapelOptions, canCreate = true,
@@ -49,6 +49,8 @@ export function MateriListPage({
   const toast = useToast();
   const appMode = useIsAppMode();
   const router = useRouter();
+  const [lihatId, setLihatId] = useState<string | null>(null);
+  const bukaMateri = (id: string) => (appMode ? router.push(`${rolePrefix}/materi/${id}`) : setLihatId(id));
   const pathname = usePathname();
   const rolePrefix = pathname?.startsWith("/admin") ? "/admin" : "/guru";
   const canEdit = (m: MateriItem) => !currentUserRole || currentUserRole === "ADMIN" || m.createdBy.id === currentUserId;
@@ -103,7 +105,13 @@ export function MateriListPage({
     });
   }, [list, search, mapelFilter]);
 
+  const [halaman, setHalaman] = useState(0);
+  const [ukuranHalaman, setUkuranHalaman] = useState(10);
+  const jumlahHalaman = Number.isFinite(ukuranHalaman) ? Math.max(1, Math.ceil(filtered.length / ukuranHalaman)) : 1;
+  const halamanAman = Math.min(halaman, jumlahHalaman - 1);
+  const halamanTabel = paginate(filtered, halamanAman, ukuranHalaman);
   const chunked = useMemo(() => chunkOf4(filtered), [filtered]);
+  const terbaru = useMemo(() => [...filtered].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)), [filtered]);
 
   return (
     <div className="min-w-0 space-y-5">
@@ -168,72 +176,84 @@ export function MateriListPage({
             </div>
           )}
           {!loading && filtered.length > 0 && (
-            <table className="w-full min-w-[820px] text-left text-sm">
-              <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700">
+            <table className="w-full table-fixed text-left text-sm">
+              <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur dark:bg-slate-700/95">
                 <tr>
-                  <th className="whitespace-nowrap px-5 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Materi</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Mata Pelajaran</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Kelas</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Dibuat Oleh</th>
-                  <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal Dibuat</th>
-                  <th className="whitespace-nowrap px-5 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Aksi</th>
+                  <th className="whitespace-nowrap pl-5 pr-3 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5"><FileText size={13} className="shrink-0 text-[#F0566A]" />Materi</span></th>
+                  <th className="hidden w-[100px] 2xl:table-cell whitespace-nowrap px-3 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5"><Tag size={13} className="shrink-0 text-[#F0566A]" />Jenis</span></th>
+                  <th className="hidden xl:table-cell whitespace-nowrap px-3 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5"><GraduationCap size={13} className="shrink-0 text-[#F0566A]" />Mata Pelajaran</span></th>
+                  <th className="w-[124px] whitespace-nowrap px-3 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5"><Users size={13} className="shrink-0 text-[#F0566A]" />Kelas</span></th>
+                  <th className="hidden 2xl:table-cell whitespace-nowrap px-3 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5"><UserRound size={13} className="shrink-0 text-[#F0566A]" />Pengajar</span></th>
+                  <th className="hidden w-[140px] xl:table-cell whitespace-nowrap px-3 py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5"><CalendarDays size={13} className="shrink-0 text-[#F0566A]" />Tanggal</span></th>
+                  <th className="w-[192px] whitespace-nowrap px-5 text-right py-3 text-[11px] font-bold text-slate-500 dark:text-slate-400"><span className="flex items-center gap-1.5 justify-end"><Settings2 size={13} className="shrink-0 text-[#F0566A]" />Aksi</span></th>
                 </tr>
               </thead>
-              <tbody>
-                {filtered.map((m, idx) => {
-                  const rp = rowPalette(idx);
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-700/50">
+                {halamanTabel.pageItems.map((m) => {
+                  const jenis = jenisMateri(m.fileName ?? m.fileUrl);
+                  const pembuat = namaOrang(m.createdBy.nama);
                   return (
-                    <tr key={m.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{ background: rp.gradient }}>
-                            <FileText size={13} style={{ color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF" }} />
-                          </div>
-                          <p className="max-w-[220px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{m.judul}</p>
-                        </div>
+                    <tr key={m.id} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                      <td className="overflow-hidden py-3 pl-5 pr-3">
+                        <button data-keep-style type="button" onClick={() => bukaMateri(m.id)} className="flex w-full min-w-0 items-center gap-3 text-left">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl" style={{ background: `${jenis.warna}1F`, color: jenis.warna }}>
+                            <FileText size={17} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="line-clamp-1 text-sm font-bold text-slate-900 hover:text-[#D7263D] dark:text-white dark:hover:text-[#F5A3AE]">{m.judul}</span>
+                            <span className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                              <Paperclip size={10} className="shrink-0" />
+                              <span className="truncate">{m.fileName ?? (m.fileUrl ? "Berkas terlampir" : "Tanpa berkas")}</span>
+                            </span>
+                          </span>
+                        </button>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5">
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                          <GraduationCap size={10} /> {m.mapel}
+                      <td className="hidden 2xl:table-cell overflow-hidden whitespace-nowrap px-3 py-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-bold" style={{ background: `${jenis.warna}1A`, color: jenis.warna }}>
+                          <span className="h-1.5 w-1.5 rounded-full" style={{ background: jenis.warna }} />{jenis.label}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">
-                        {m.kelasList.length ? (
-                          <div className="flex flex-wrap gap-1">
-                            {m.kelasList.map((k) => (
-                              <span key={k.id} className="inline-flex items-center rounded-lg bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
-                                {k.nama}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          "Semua Kelas"
-                        )}
+                      <td className="hidden xl:table-cell overflow-hidden px-3 py-3">
+                        <span className="block max-w-[170px] truncate text-[13px] font-medium text-slate-600 dark:text-slate-300" title={m.mapel}>{m.mapel}</span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">{m.createdBy.nama}</td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">
-                        <span className="flex items-center gap-1"><CalendarDays size={11} />{formatDate(m.createdAt)}</span>
+                      <td className="overflow-hidden whitespace-nowrap px-3 py-3">
+                        <span title={m.kelasList.map((k) => k.nama).join(", ") || "Semua kelas"}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#3B82F6]/50 bg-[#3B82F6]/10 py-1 pl-1 pr-2.5 text-[11px] font-bold text-[#2563EB] dark:text-[#93C5FD]">
+                          {m.kelasList.length > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-md bg-[#3B82F6] px-1 text-[10px] font-extrabold text-white">{m.kelasList.length}</span>}
+                          <span className={m.kelasList.length ? "" : "pl-1.5"}>{m.kelasList.length ? "Kelas" : "Semua kelas"}</span>
+                        </span>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-3.5">
-                        <div className="flex items-center justify-end gap-1">
-                          <button onClick={() => router.push(`${rolePrefix}/materi/${m.id}`)} title="Lihat materi" data-row-act
-                            className="flex h-8 w-8 items-center justify-center rounded-lg">
+                      <td className="hidden 2xl:table-cell overflow-hidden px-3 py-3">
+                        <span className="flex max-w-[180px] items-center gap-2">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold text-white" style={{ background: warnaInisial(pembuat) }}>{inisial(pembuat)}</span>
+                          <span className="truncate text-xs font-semibold text-slate-700 dark:text-slate-200" title={pembuat}>{pembuat}</span>
+                        </span>
+                      </td>
+                      <td className="hidden xl:table-cell overflow-hidden whitespace-nowrap px-3 py-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#22A06B]/50 bg-[#22A06B]/10 px-2.5 py-1 text-[11px] font-bold text-[#15803D] dark:text-[#86EFAC]">
+                          <CalendarDays size={11} /> {formatDate(m.createdAt)}
+                        </span>
+                      </td>
+                      <td className="overflow-hidden whitespace-nowrap px-5 py-3">
+                        <div className="flex items-center justify-end gap-1.5">
+                          <button data-keep-style onClick={() => bukaMateri(m.id)} title="Lihat materi" aria-label="Lihat materi"
+                            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D7263D]/10 text-[#D7263D] transition-colors hover:bg-[#D7263D] hover:text-white dark:bg-[#D7263D]/30 dark:text-[#F5A3AE]">
                             <Eye size={14} />
                           </button>
                           {m.fileUrl && (
-                            <a href={m.fileUrl} target="_blank" rel="noopener noreferrer" title="Unduh file" data-row-act
-                              className="flex h-8 w-8 items-center justify-center rounded-lg">
+                            <a data-keep-style href={m.fileUrl} target="_blank" rel="noopener noreferrer" title="Unduh file" aria-label="Unduh file"
+                              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0EA5E9]/10 text-[#0284C7] transition-colors hover:bg-[#0EA5E9] hover:text-white dark:bg-[#0EA5E9]/20 dark:text-[#7DD3FC]">
                               <Download size={14} />
                             </a>
                           )}
                           {canEdit(m) && (
                             <>
-                              <button onClick={() => { setEditItem(m); setModalOpen(true); }} title="Edit" data-row-act
-                                className="flex h-8 w-8 items-center justify-center rounded-lg">
+                              <button data-keep-style onClick={() => { setEditItem(m); setModalOpen(true); }} title="Edit" aria-label="Edit"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D97706]/10 text-[#D97706] transition-colors hover:bg-[#D97706] hover:text-white dark:bg-[#D97706]/20 dark:text-[#FDBA74]">
                                 <Pencil size={14} />
                               </button>
-                              <button onClick={() => handleDelete(m)} title="Hapus" data-row-act
-                                className="flex h-8 w-8 items-center justify-center rounded-lg">
+                              <button data-keep-style onClick={() => handleDelete(m)} title="Hapus" aria-label="Hapus"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EF4444]/10 text-[#DC2626] transition-colors hover:bg-[#EF4444] hover:text-white dark:bg-[#EF4444]/20 dark:text-[#FCA5A5]">
                                 <Trash2 size={14} />
                               </button>
                             </>
@@ -247,30 +267,17 @@ export function MateriListPage({
             </table>
           )}
         </div>
+        <TabelPaginasi total={filtered.length} start={halamanTabel.start} end={halamanTabel.end} page={halamanAman} pageCount={halamanTabel.pageCount}
+          onPage={setHalaman} pageSize={ukuranHalaman} onPageSize={setUkuranHalaman} />
       </div>
       </div>
 
       {mobileNative && appMode && (
-        <div className="space-y-4 lg:hidden">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-400 dark:text-slate-500">{filtered.length} materi</span>
-            {canCreate && (
-              <button type="button" onClick={() => { setEditItem(null); setModalOpen(true); }}
-                className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white active:scale-95"
-                style={{ background: "#D7263D" }}>
-                <Plus size={14} /> Tambah
-              </button>
-            )}
-          </div>
-
+        <div className="space-y-5 lg:hidden">
           {uniqueMapel.length > 1 && (
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {[null, ...uniqueMapel].map((mp) => (
-                <button key={mp ?? "all"} type="button" onClick={() => setMapelFilter(mp)}
-                  className="shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition-colors"
-                  style={mapelFilter === mp ? { background: "#D7263D", color: "#fff" } : { background: "#F1F5F9", color: "#475569" }}>
-                  {mp ?? "Semua"}
-                </button>
+                <PilMapel key={mp ?? "all"} aktif={mapelFilter === mp} onClick={() => setMapelFilter(mp)}>{mp ?? "Semua"}</PilMapel>
               ))}
             </div>
           )}
@@ -283,28 +290,40 @@ export function MateriListPage({
           {error && <p className="rounded-2xl px-4 py-3 text-sm font-semibold" style={{ background: "#FDECEE", color: "#D7263D" }}>{error}</p>}
 
           {loading ? (
-            <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse rounded-3xl bg-slate-100 dark:bg-slate-800" />)}</div>
-          ) : filtered.length === 0 ? (
-            <AppEmpty icon={BookOpen} title={search.trim() ? `Tidak ada materi dengan kata kunci "${search.trim()}"` : "Belum ada materi"} />
+            <div className="space-y-4">{[0, 1, 2].map((i) => <div key={i} className="h-20 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />)}</div>
           ) : (
-            <ul className="space-y-3">
-              {filtered.map((m, i) => (
-                <li key={m.id}>
-                  <AppCard onClick={() => setDetailItem(m)} className="flex items-center gap-4">
-                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl" style={icon3dStyle(toneAt(i))}>
-                      <FileText size={26} color="#fff" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 dark:text-white">{m.judul}</p>
-                      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span className="truncate">{m.mapel}</span><span>•</span><span className="shrink-0">{formatDate(m.createdAt)}</span>
-                      </p>
-                    </div>
-                    <ChevronRight size={18} className="shrink-0 text-slate-300" />
-                  </AppCard>
-                </li>
-              ))}
-            </ul>
+            <>
+              <AppFeaturedRow judul="Materi Terbaru" items={terbaru.slice(0, 5)} icon={BookOpen}
+                meta={(m) => ({ icon: Clock, text: formatDate(m.createdAt) })} onOpen={setDetailItem}
+                gaya={(m) => jenisMateri(m.fileName ?? m.fileUrl)} kelas={(m) => m.kelasList.length} />
+              <section>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h2 className="text-[15px] font-extrabold text-slate-900 dark:text-white">Semua Materi</h2>
+                  {canCreate && (
+                    <button type="button" onClick={() => { setEditItem(null); setModalOpen(true); }}
+                      className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white active:scale-95"
+                      style={{ background: "#D7263D" }}>
+                      <Plus size={14} /> Tambah
+                    </button>
+                  )}
+                </div>
+                {terbaru.length === 0 ? (
+                  <p className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+                    {search.trim() || mapelFilter ? "Tidak ada hasil" : "Belum ada materi"}
+                  </p>
+                ) : (
+                  <ul className="space-y-3">
+                    {terbaru.map((m, i) => (
+                      <li key={m.id}>
+                        <AppListItem i={i} icon={BookOpen} judul={m.judul} mapel={m.mapel} tanggal={formatDate(m.createdAt)}
+                          gaya={jenisMateri(m.fileName ?? m.fileUrl)} kelas={m.kelasList.length} pengajar={namaOrang(m.createdBy.nama)}
+                          meta={{ icon: Clock, text: formatDate(m.createdAt) }} onOpen={() => setDetailItem(m)} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </>
           )}
         </div>
       )}
@@ -422,7 +441,6 @@ export function MateriListPage({
                 <FileText size={24} className="text-white" />
               </div>
               <h2 className="relative mt-3 text-lg font-extrabold text-white">{detailItem.judul}</h2>
-              <p className="relative mt-1 text-sm text-white/80">{detailItem.mapel}</p>
             </div>
 
             <div className="relative mx-auto max-w-md space-y-2 px-6 text-left">
@@ -432,7 +450,7 @@ export function MateriListPage({
               </div>
               <div className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-3 backdrop-blur-sm">
                 <span className="text-xs font-semibold text-white/70">Dibuat Oleh</span>
-                <span className="text-xs font-bold text-white">{detailItem.createdBy.nama}</span>
+                <span className="text-xs font-bold text-white">{namaOrang(detailItem.createdBy.nama)}</span>
               </div>
               {detailItem.kelasList.length > 0 && (
                 <div className="rounded-xl bg-white/10 px-4 py-3 backdrop-blur-sm">
@@ -447,7 +465,7 @@ export function MateriListPage({
             </div>
 
             <div className="relative flex flex-col gap-2 px-6 pb-6 pt-4">
-              <button type="button" onClick={() => { setDetailItem(null); router.push(`${rolePrefix}/materi/${detailItem.id}`); }}
+              <button type="button" onClick={() => { setDetailItem(null); bukaMateri(detailItem.id); }}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3.5 text-sm font-extrabold text-[#D7263D] shadow-lg">
                 <Eye size={16} /> Lihat Materi
               </button>
@@ -476,24 +494,23 @@ export function MateriListPage({
 
       <AnimatePresence>
         {detailItem && appMode && (
-          <AppDetailSheet
-            onClose={() => setDetailItem(null)}
-            icon={FileText}
-            title={detailItem.judul}
-            subtitle={detailItem.mapel}
-            rows={[
-              { label: "Tanggal Dibuat", value: formatDate(detailItem.createdAt) },
-              { label: "Dibuat Oleh", value: detailItem.createdBy.nama },
+          <LayarDetailApp
+            jenis="materi" icon={BookOpen} judul={detailItem.judul} mapel={detailItem.mapel}
+            onBack={() => setDetailItem(null)}
+            info={[
+              { icon: Tag, label: "Mata Pelajaran", value: detailItem.mapel },
+              { icon: CalendarDays, label: "Dibuat", value: formatDate(detailItem.createdAt) },
+              { icon: UserRound, label: "Pengajar", value: namaOrang(detailItem.createdBy.nama) },
+              { icon: Users, label: "Kelas", value: detailItem.kelasList.length ? `${detailItem.kelasList.length} kelas` : "-" },
             ]}
-            chips={{ label: "Kelas Target", values: detailItem.kelasList.map((k) => k.nama) }}
-            primary={{ label: "Lihat Materi", icon: Eye, onClick: () => { const id = detailItem.id; setDetailItem(null); router.push(`${rolePrefix}/materi/${id}`); } }}
-            secondary={[
-              ...(detailItem.fileUrl ? [{ label: "Unduh", icon: Download, href: detailItem.fileUrl }] : []),
-              ...(canEdit(detailItem) ? [
-                { label: "Edit", icon: Pencil, onClick: () => { setEditItem(detailItem); setModalOpen(true); setDetailItem(null); } },
-                { label: "Hapus", icon: Trash2, danger: true, onClick: () => { handleDelete(detailItem); setDetailItem(null); } },
-              ] : []),
-            ]}
+            deskripsi={detailItem.deskripsi}
+            kelas={detailItem.kelasList.map((k) => k.nama)}
+            lampiran={detailItem.fileUrl ? { nama: detailItem.fileName ?? "Berkas materi", href: detailItem.fileUrl } : null}
+            utama={{ label: "Lihat Materi", icon: Eye, onClick: () => { const id = detailItem.id; setDetailItem(null); bukaMateri(id); } }}
+            lainnya={canEdit(detailItem) ? [
+              { label: "Edit", icon: Pencil, onClick: () => { setEditItem(detailItem); setModalOpen(true); setDetailItem(null); } },
+              { label: "Hapus", icon: Trash2, danger: true, onClick: () => { handleDelete(detailItem); setDetailItem(null); } },
+            ] : []}
           />
         )}
       </AnimatePresence>
@@ -510,6 +527,7 @@ export function MateriListPage({
           });
         }}
       />
+      {lihatId && <MateriViewerPage materiId={lihatId} onClose={() => setLihatId(null)} />}
     </div>
   );
 }

@@ -1,95 +1,29 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { FileUp, BarChart3, ChevronLeft } from "lucide-react";
 import { SiswaLaporDiriPanel } from "@/components/magang/SiswaLaporDiriPanel";
 import { SiswaLaporanPanel } from "@/components/magang/SiswaLaporanPanel";
-import type { LaporDiriStatusSaya } from "@/components/magang/lapor-diri-types";
-import type { LaporanAkhirStatusSaya } from "@/components/magang/laporan-akhir-types";
 import { AppTabs } from "@/components/app/AppUI";
 import { useIsAppMode } from "@/lib/pwaInstall";
+import { KategoriSampingPkl } from "@/components/magang/SeksiPkl";
 
 type Category = "lapor-diri" | "laporan";
-
-const LAPORAN_AKHIR_LABEL: Record<string, string> = {
-  TERKIRIM: "Menunggu review",
-  DITERIMA: "Laporan diterima",
-  REVISI: "Perlu direvisi",
-};
 
 export default function SiswaMagangRekapPage() {
   const router = useRouter();
   const appMode = useIsAppMode();
   const [category, setCategory] = useState<Category>("lapor-diri");
-  const [status, setStatus] = useState<LaporDiriStatusSaya | null>(null);
-  const [laporanAkhir, setLaporanAkhir] = useState<LaporanAkhirStatusSaya | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    Promise.all([
-      fetch("/api/magang/lapor-diri/saya").then((r) => r.json()).catch(() => null),
-      fetch("/api/magang/laporan-akhir/saya").then((r) => r.json()).catch(() => null),
-    ]).then(([lapor, laporan]) => {
-      setStatus(lapor);
-      setLaporanAkhir(laporan);
-    }).finally(() => setLoading(false));
-  }, []);
-
-  const sudahLapor = status?.hasPenempatan ? status.sudahLapor : false;
-  const laporanAkhirSubtitle = laporanAkhir?.hasPenempatan
-    ? laporanAkhir.laporan ? LAPORAN_AKHIR_LABEL[laporanAkhir.laporan.status] : "Belum kirim laporan akhir"
-    : "Kirim laporan akhir PKL-mu";
 
   return (
     <div className="space-y-6">
 
-      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-stretch">
         <div>
-          <div className="hidden rounded-3xl border border-slate-100 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:block">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kategori</p>
-            <div className="flex flex-col gap-4">
-              <button type="button" onClick={() => setCategory("lapor-diri")}
-                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{
-                  background: "#D7263D",
-                  boxShadow: category === "lapor-diri" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "lapor-diri" ? "2px solid #D7263D" : "none",
-                  outlineOffset: "3px",
-                }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
-                  <FileUp size={16} />
-                </div>
-                <div className="relative min-w-0 flex-1">
-                  <p className="truncate text-xl font-black leading-tight">Lapor Diri</p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">
-                    {status?.hasPenempatan ? (sudahLapor ? "Sudah lapor bulan ini" : "Belum lapor bulan ini") : "Unggah laporan bulananmu"}
-                  </p>
-                </div>
-              </button>
-
-              <button type="button" onClick={() => setCategory("laporan")}
-                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{
-                  background: "#D97706", color: "#FFFFFF",
-                  boxShadow: category === "laporan" ? "0 8px 24px rgba(217,119,6,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "laporan" ? "2px solid #D97706" : "none",
-                  outlineOffset: "3px",
-                }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
-                  <BarChart3 size={16} />
-                </div>
-                <div className="relative min-w-0 flex-1">
-                  <p className="truncate text-xl font-black leading-tight">Laporan</p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{loading ? "…" : laporanAkhirSubtitle}</p>
-                </div>
-              </button>
-            </div>
-          </div>
-
+          <KategoriSampingPkl value={category} onChange={setCategory}
+            items={[{ key: "lapor-diri", label: "Lapor Diri", ikon: FileUp, warna: "#D7263D" }, { key: "laporan", label: "Laporan Akhir", ikon: BarChart3, warna: "#2962FF" }]} />
           {appMode ? (
             <div className="space-y-5 lg:hidden">
               <div>
@@ -100,7 +34,7 @@ export default function SiswaMagangRekapPage() {
             </div>
           ) : (
           <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
-            <div className="relative flex items-center px-4 pb-3 pt-4">
+            <div data-pkl-header className="relative flex items-center px-4 pb-3 pt-4">
               <button type="button" onClick={() => router.push("/siswa/dashboard")}
                 className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white active:bg-white/25">
                 <ChevronLeft size={18} />
@@ -120,10 +54,10 @@ export default function SiswaMagangRekapPage() {
               </button>
               <button type="button" onClick={() => setCategory("laporan")}
                 className="relative flex flex-1 items-center justify-center gap-1.5 rounded-xl py-3 text-sm font-bold transition-colors"
-                style={{ color: category === "laporan" ? "#0F172A" : "#94a3b8" }}>
+                style={{ color: category === "laporan" ? "#FFFFFF" : "#94a3b8" }}>
                 {category === "laporan" && (
                   <motion.span layoutId="rekapPklTabPill" className="absolute inset-0 rounded-xl"
-                    style={{ background: "#D97706" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+                    style={{ background: "#D7263D" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} />
                 )}
                 <span className="relative z-10 flex items-center gap-1.5"><BarChart3 size={15} /> Laporan</span>
               </button>

@@ -8,7 +8,7 @@ import * as fs from 'fs';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { PenempatanService } from './penempatan.service';
-import { AjukanPenempatanDto, TetapkanGuruDto, TolakPenempatanDto, UpdatePenempatanDto } from './dto/create-penempatan.dto';
+import { AjukanPenempatanDto, AturJadwalPklDto, AturShiftTempatDto, TetapkanGuruDto, TolakPenempatanDto, UpdatePenempatanDto, VerifikasiInstansiDto } from './dto/create-penempatan.dto';
 import { documentUploadOptions } from '../common/upload/file-filters';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -54,30 +54,22 @@ export class PenempatanController {
 
   @UseGuards(RolesGuard)
   @Roles(Role.SISWA)
-  @Get('rekan')
-  cariRekan(@Request() req: any, @Query('q') q?: string) {
-    return this.service.cariRekan(req.user.id, q);
-  }
-
-  @UseGuards(RolesGuard)
-  @Roles(Role.SISWA)
   @Post('ajukan')
   @UseInterceptors(FileInterceptor('surat', { storage: suratStorage, ...suratUploadOptions }))
   async ajukan(@Body() body: Record<string, string>, @UploadedFile() file: Express.Multer.File | undefined, @Request() req: any) {
-    if (!file) throw new BadRequestException('Bukti surat keterangan PKL wajib diunggah');
-    let raw: Record<string, unknown>;
+    if (!file || file.size === 0) throw new BadRequestException('Foto surat instansi wajib diunggah');
+    let raw: { tempatBaru?: unknown };
     try {
-      raw = {
-        tempatMagangId: body.tempatMagangId || undefined,
-        tempatBaru: body.tempatBaru ? JSON.parse(body.tempatBaru) : undefined,
-        rekanSiswaIds: body.rekanSiswaIds ? JSON.parse(body.rekanSiswaIds) : undefined,
-      };
+      raw = { tempatBaru: body.tempatBaru ? JSON.parse(body.tempatBaru) : undefined };
     } catch {
       throw new BadRequestException('Data pengajuan tidak valid');
     }
+    if (!raw.tempatBaru || typeof raw.tempatBaru !== 'object') {
+      throw new BadRequestException('Semua data form penempatan wajib diisi');
+    }
     const dto = plainToInstance(AjukanPenempatanDto, raw);
     const errors = await validate(dto);
-    if (errors.length > 0) throw new BadRequestException('Data pengajuan tidak lengkap');
+    if (errors.length > 0) throw new BadRequestException('Data instansi belum lengkap atau nomor WA tidak valid');
     return this.service.ajukan(req.user.id, dto, { url: `/uploads/surat-pkl/${file.filename}`, nama: file.originalname });
   }
 
@@ -88,6 +80,27 @@ export class PenempatanController {
   unggahSurat(@UploadedFile() file: Express.Multer.File | undefined, @Request() req: any) {
     if (!file) throw new BadRequestException('Bukti surat keterangan PKL wajib diunggah');
     return this.service.unggahSurat(req.user.id, { url: `/uploads/surat-pkl/${file.filename}`, nama: file.originalname });
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('jadwal')
+  daftarJadwal(@Request() req: any) {
+    return this.service.daftarJadwal(req.user.id, req.user.role);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.GURU)
+  @Put('tempat/:tempatId/shift')
+  aturShiftTempat(@Param('tempatId') tempatId: string, @Body() dto: AturShiftTempatDto, @Request() req: any) {
+    return this.service.aturShiftTempat(tempatId, dto, req.user.id, req.user.role);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.GURU)
+  @Put(':id/jadwal')
+  aturJadwal(@Param('id') id: string, @Body() dto: AturJadwalPklDto, @Request() req: any) {
+    return this.service.aturJadwal(id, dto, req.user.id, req.user.role);
   }
 
   @UseGuards(RolesGuard)
@@ -110,6 +123,13 @@ export class PenempatanController {
 
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN)
+  @Post('tempat/:tempatId/verifikasi')
+  verifikasiInstansi(@Param('tempatId') tempatId: string, @Body() dto: VerifikasiInstansiDto) {
+    return this.service.verifikasiInstansi(tempatId, dto);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
   @Post(':id/tetapkan-guru')
   tetapkanGuru(@Param('id') id: string, @Body() dto: TetapkanGuruDto) {
     return this.service.tetapkanGuru(id, dto);
@@ -120,6 +140,13 @@ export class PenempatanController {
   @Post(':id/tolak')
   tolak(@Param('id') id: string, @Body() dto: TolakPenempatanDto) {
     return this.service.tolak(id, dto.alasan);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  @Post(':id/batal-verifikasi')
+  batalVerifikasi(@Param('id') id: string) {
+    return this.service.batalVerifikasi(id);
   }
 
   @UseGuards(RolesGuard)

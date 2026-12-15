@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { namaPanggilan } from "@/lib/nama";
 
 const ROLE_BADGE: Record<string, { label: string; cls: string }> = {
   ADMIN: { label: "Admin",  cls: "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700 dark:text-[#F07A8A]" },
@@ -22,7 +23,7 @@ function getGreeting(): { emoji: string; text: string } {
 }
 
 function getFirstName(nama: string) {
-  return nama.trim().split(/\s+/)[0] ?? nama;
+  return namaPanggilan(nama) || nama;
 }
 
 export default function GreetingHero({

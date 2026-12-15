@@ -1,5 +1,6 @@
 "use client";
 
+import { JudulKolom } from "@/components/shared/JudulKolom";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -19,8 +20,8 @@ import { KehadiranBarChart } from "@/components/dashboard/KehadiranBarChart";
 import { StatisticRainbow } from "@/components/dashboard/StatisticRainbow";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 import { AdminAppHome } from "@/components/dashboard/AdminAppHome";
-import { PengajuanPklCard, type PengajuanPkl } from "@/components/dashboard/PengajuanPklCard";
 import { useIsAppMode } from "@/lib/pwaInstall";
+import { namaOrang } from "@/lib/nama";
 const P = "#D7263D";   
 const R = "#D7263D";   
 const B = "#D7263D";   
@@ -42,7 +43,6 @@ interface DashboardData {
   weeklyAbsensi: WeeklyItem[];
   pengumuman: Pengumuman[];
   kehadiranPerKelas: KehadiranKelas[];
-  pengajuanPkl?: PengajuanPkl[];
 }
 
 function Skeleton({ className = "" }: { className?: string }) {
@@ -103,7 +103,6 @@ export default function AdminDashboardPage() {
   const [error, setError]     = useState<string | null>(null);
   const router = useRouter();
   const setSelectedSlug = (slug: string) => router.push(`/admin/pengumuman/${slug}`);
-  const [kelasExpanded, setKelasExpanded] = useState(false);
 
   async function load() {
     setLoading(true); setError(null);
@@ -181,7 +180,7 @@ export default function AdminDashboardPage() {
     },
     {
       href: "/admin/magang",
-      label: "Magang",
+      label: "PKL",
       value: data.totalSiswa,
       prefix: "",
       suffix: " siswa",
@@ -211,8 +210,6 @@ export default function AdminDashboardPage() {
         <GreetingHero nama={user.nama} role={user.role} />
       </motion.div>
 
-      <PengajuanPklCard list={data.pengajuanPkl ?? []} />
-
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
         <StatsCard icon={Users}         label="Total Siswa"  value={data.totalSiswa}           sub="Siswa aktif terdaftar" index={0} delay={0.05} />
         <StatsCard icon={GraduationCap} label="Total Guru"   value={data.totalGuru}            sub="Termasuk wali kelas" index={1} delay={0.10} />
@@ -230,7 +227,6 @@ export default function AdminDashboardPage() {
         >
           <div className="mb-1">
             <h2 className="text-base font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi kehadiran hari ini</p>
           </div>
           <StatisticRainbow
             hadir={hadirCount} sakit={sakit} izin={izin} alpha={alpha}
@@ -246,7 +242,6 @@ export default function AdminDashboardPage() {
           <div className="mb-2 flex items-start justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-800 dark:text-white">Overview Kehadiran</h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Tren mingguan — hadir vs total siswa</p>
             </div>
             <div className="flex items-center gap-3 rounded-lg border border-slate-100 px-3 py-1.5 text-[11px] dark:border-slate-700/40">
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
@@ -303,7 +298,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <div className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                       <Clock size={9} />
-                      <span>{p.author.nama} · {timeAgo(p.createdAt)}</span>
+                      <span>{namaOrang(p.author.nama)} · {timeAgo(p.createdAt)}</span>
                     </div>
                   </div>
                   <span className="shrink-0 rounded-lg px-2 py-0.5 text-[9px] font-bold"
@@ -322,7 +317,6 @@ export default function AdminDashboardPage() {
           className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-7"
         >
           <h2 className="mb-1 text-base font-bold text-slate-800 dark:text-white">Kehadiran Per Kelas</h2>
-          <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">Hadir vs tidak hadir per kelas</p>
           {kelasData.length === 0 ? (
             <p className="py-14 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada data absensi</p>
           ) : (
@@ -346,10 +340,10 @@ export default function AdminDashboardPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-100 text-[11px] font-semibold uppercase text-slate-400 dark:border-slate-700/40 dark:text-slate-500">
-                    <th className="py-3 pl-7.5 text-left">Kelas</th>
-                    <th className="py-3 text-center">Hadir</th>
-                    <th className="py-3 text-center" style={{ color: G }}>%</th>
-                    <th className="py-3 pr-7.5 text-center" style={{ color: R }}>Tidak</th>
+                    <th className="py-3 pl-7.5 text-left"><JudulKolom>Kelas</JudulKolom></th>
+                    <th className="py-3 text-center"><JudulKolom tengah>Hadir</JudulKolom></th>
+                    <th className="py-3 text-center" style={{ color: G }}><JudulKolom tengah>%</JudulKolom></th>
+                    <th className="py-3 pr-7.5 text-center" style={{ color: R }}><JudulKolom tengah>Tidak</JudulKolom></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -379,7 +373,7 @@ export default function AdminDashboardPage() {
 
     {appMode ? (
       <div className="lg:hidden">
-        <AdminAppHome data={data} onOpenPengumuman={setSelectedSlug} />
+        <AdminAppHome data={data} nama={user.nama} onOpenPengumuman={setSelectedSlug} />
       </div>
     ) : (
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
@@ -418,7 +412,7 @@ export default function AdminDashboardPage() {
           {[
             { href: "/admin/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
             { href: "/admin/data-siswa", label: "Data Siswa", icon: Users, tone: "amber" as const },
-            { href: "/admin/magang/penempatan", label: "Magang", icon: Briefcase, tone: "emerald" as const },
+            { href: "/admin/magang", label: "PKL", icon: Briefcase, tone: "emerald" as const },
             { href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "amber" as const },
             { href: "/admin/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
           ].map((s, i) => (
@@ -473,54 +467,10 @@ export default function AdminDashboardPage() {
 
       <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <h2 className="text-sm font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi kehadiran hari ini</p>
         <StatisticRainbow
           hadir={hadirCount} sakit={sakit} izin={izin} alpha={alpha}
           total={data.kehadiran.total}
         />
-      </div>
-
-      <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
-        <button type="button" onClick={() => setKelasExpanded((v) => !v)}
-          className="flex w-full items-center justify-between px-5 py-5">
-          <div className="min-w-0 text-left">
-            <h2 className="text-sm font-bold text-slate-800 dark:text-white">Kehadiran Per Kelas</h2>
-            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{kelasData.length} kelas · ketuk untuk lihat rincian</p>
-          </div>
-          <motion.span animate={{ rotate: kelasExpanded ? 180 : 0 }} transition={{ duration: 0.2 }}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-300">
-            <ChevronDown size={15} />
-          </motion.span>
-        </button>
-        <AnimatePresence initial={false}>
-          {kelasExpanded && (
-            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25 }} className="overflow-hidden">
-              {kelasData.length === 0 ? (
-                <p className="px-5 pb-5 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada data absensi</p>
-              ) : (
-                <ul className="divide-y divide-slate-100 pb-1 dark:divide-slate-700/40">
-                  {kelasData.map((row) => (
-                    <li key={row.kelas} className="flex items-center gap-3 px-5 py-3.5">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[11px] font-extrabold text-white"
-                        style={{ background: "#D7263D" }}>
-                        {row.kelas.charAt(0)}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{row.kelas}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{row.hadir} hadir · {row.tidakHadir} tidak hadir</p>
-                      </div>
-                      <span className="shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold"
-                        style={{ color: row.persentase >= 75 ? G : R, background: "#F1F5F9" }}>
-                        {row.persentase}%
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       <div className="rounded-3xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
@@ -541,7 +491,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{p.author.nama} · {timeAgo(p.createdAt)}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{namaOrang(p.author.nama)} · {timeAgo(p.createdAt)}</p>
                 </div>
                 <ChevronRight size={15} className="shrink-0 text-slate-300" />
               </li>

@@ -63,8 +63,8 @@ export function ResetPasswordModal({
   const effectiveLoginId = loginId || nis || undefined;
 
   async function handleReset() {
-    if (!resetToNis && newPassword.length < 8) {
-      setError("Password baru minimal 8 karakter.");
+    if (!resetToNis && newPassword.length < 6) {
+      setError("Password baru minimal 6 karakter.");
       return;
     }
     setSaving(true);
@@ -251,7 +251,7 @@ export function ResetPasswordModal({
                     data-1p-ignore="true"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Minimal 8 karakter"
+                    placeholder="Minimal 6 karakter"
                     className={INPUT}
                   />
                   <button type="button" onClick={() => setShow((v) => !v)}
@@ -422,7 +422,7 @@ export function ResetPasswordModal({
                         data-1p-ignore="true"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder="Minimal 8 karakter"
+                        placeholder="Minimal 6 karakter"
                         className={INPUT}
                       />
                       <button type="button" onClick={() => setShow((v) => !v)}

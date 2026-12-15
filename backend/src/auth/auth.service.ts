@@ -107,7 +107,7 @@ export class AuthService {
       throw new UnauthorizedException('Kredensial tidak valid');
     }
 
-    if (user.role === 'SISWA' && !user.passwordTampil) {
+    if ((user.role === 'SISWA' || user.role === 'GURU') && !user.passwordTampil) {
       this.prisma.user
         .update({ where: { id: user.id }, data: { passwordTampil: enkripsiPassword(dto.password) } })
         .catch(() => {});
@@ -187,13 +187,18 @@ export class AuthService {
       const mismatchMessage =
         'Data konfirmasi tidak sesuai dengan data akun ini. Pastikan Anda login dengan akun milik Anda sendiri.';
       if (!user.profileCompleted) {
-        const coreName = (s: string) => s.split(',')[0].replace(/\s+/g, ' ').trim().toLowerCase();
-        const expected = user.nama ? coreName(user.nama) : '';
-        const given = dto.namaKonfirmasi ? coreName(dto.namaKonfirmasi) : '';
-        if (!given) {
+        const words = (s: string) => s.split(',')[0].toLowerCase().split(/\s+/).filter(Boolean);
+        const tanpaGelar = (s: string) => words(s).filter((w) => !w.includes('.')).join(' ');
+        const tanpaTitik = (s: string) => words(s).map((w) => w.replace(/\./g, '')).filter(Boolean).join(' ');
+        const nama = user.nama ?? '';
+        const input = dto.namaKonfirmasi ?? '';
+        if (!tanpaTitik(input)) {
           throw new BadRequestException('Konfirmasi nama lengkap wajib diisi');
         }
-        if (!expected || given !== expected) {
+        const cocok =
+          (tanpaGelar(nama) !== '' && tanpaGelar(input) === tanpaGelar(nama)) ||
+          (tanpaTitik(nama) !== '' && tanpaTitik(input) === tanpaTitik(nama));
+        if (!cocok) {
           throw new BadRequestException(mismatchMessage);
         }
       } else {
@@ -223,7 +228,7 @@ export class AuthService {
       where: { id: userId },
       data: {
         password: hashed, mustChangePassword: false, bypassIdentityVerification: false,
-        ...(user.role === 'SISWA' ? { passwordTampil: enkripsiPassword(dto.newPassword) } : {}),
+        ...(user.role === 'SISWA' || user.role === 'GURU' ? { passwordTampil: enkripsiPassword(dto.newPassword) } : {}),
       },
     });
 

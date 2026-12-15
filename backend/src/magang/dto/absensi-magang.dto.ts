@@ -22,6 +22,10 @@ export class AbsenSendiriMagangDto {
   @IsString()
   @IsOptional()
   catatan?: string;
+
+  @IsString()
+  @IsOptional()
+  shiftId?: string;
 }
 
 class AbsensiMagangItemDto {

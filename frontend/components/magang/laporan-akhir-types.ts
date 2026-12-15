@@ -15,7 +15,7 @@ export type LaporanAkhirRow = {
   penempatanId: string;
   siswa: { id: string; nama: string | null; nis: string; fotoProfil: string | null };
   tempatMagang: { id: string; namaTempat: string };
-  guruPembimbing: { id: string; nama: string | null };
+  guruPembimbing: { id: string; nama: string | null } | null;
   laporan: LaporanAkhirFile | null;
 };
 

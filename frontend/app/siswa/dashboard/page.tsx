@@ -20,6 +20,7 @@ import { SiswaAppHome } from "@/components/dashboard/SiswaAppHome";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { useSiswaFitur } from "@/components/dashboard/useDashboardMenu";
 import { ICON_BLUE, ICON_RED, ICON_YELLOW, iconColor, iconSoft } from "@/lib/iconPalette";
+import { namaOrang } from "@/lib/nama";
 
 interface Pengumuman {
   id: string; judul: string; slug: string; kategori: string;
@@ -66,8 +67,8 @@ function SectionCard({
         <div className="flex items-center gap-2.5">
           {Icon && (
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-              style={iconSoft(iconColor)}>
-              <Icon size={14} />
+              style={{ background: "#F1F5F9" }}>
+              <Icon size={14} style={{ color: iconColor }} />
             </div>
           )}
           <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{title}</span>
@@ -144,26 +145,22 @@ export default function SiswaDashboardPage() {
 
   const CARDS = [
     {
-      href: "/siswa/absensi-harian",
+      href: fitur.absensiHref,
       label: "Absensi Harian",
       value: `${absensi.persentase}% hadir`,
       small: false,
       validThru: data.kelas,
       holder: user.nama,
-      footerLeftLabel: "Kelas",
-      footerRightLabel: "Siswa",
       gradient: "#0284C7",
       icon: ClipboardCheck,
     },
     {
-      href: "/siswa/absensi-harian",
+      href: fitur.absensiHref,
       label: "Total Hadir",
       value: `${absensi.hadir}x`,
       small: false,
       validThru: data.kelas,
       holder: user.nama,
-      footerLeftLabel: "Kelas",
-      footerRightLabel: "Siswa",
       gradient: "#059669",
       icon: CheckCircle,
     },
@@ -174,20 +171,16 @@ export default function SiswaDashboardPage() {
       small: false,
       validThru: data.kelas,
       holder: user.nama,
-      footerLeftLabel: "Kelas",
-      footerRightLabel: "Siswa",
       gradient: "#D97706",
       icon: Megaphone,
     },
     {
       href: fitur.magangHref,
-      label: "Magang / PKL",
-      value: belumMagang ? "Belum Magang" : `${magang.hadir ?? 0}x hadir`,
+      label: "PKL",
+      value: belumMagang ? "Belum PKL" : `${magang.hadir ?? 0}x hadir`,
       small: belumMagang,
       validThru: data.kelas,
       holder: user.nama,
-      footerLeftLabel: "Kelas",
-      footerRightLabel: "Siswa",
       gradient: "#D7263D",
       icon: GraduationCap,
     },
@@ -197,7 +190,7 @@ export default function SiswaDashboardPage() {
     <>
       {appMode ? (
         <div className="lg:hidden">
-          <SiswaAppHome />
+          <SiswaAppHome nama={user.nama} />
         </div>
       ) : (
       <div className="relative isolate -m-4 overflow-hidden lg:hidden">
@@ -207,7 +200,7 @@ export default function SiswaDashboardPage() {
 
         <div className="rounded-3xl bg-white p-3 shadow-[0_10px_28px_-10px_rgba(215,38,61,0.35)] dark:bg-[#1E293B]">
           <Link
-            href="/siswa/absensi-harian"
+            href={fitur.absensiHref}
             className="relative flex flex-col overflow-hidden rounded-2xl p-4 text-white"
             style={{ background: `linear-gradient(135deg, ${P}, #0EA5E9)` }}
           >
@@ -291,7 +284,6 @@ export default function SiswaDashboardPage() {
 
         <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
           <h2 className="text-sm font-bold text-slate-800 dark:text-white">Statistik Absensi</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Rekap kehadiran semester ini</p>
           <StatisticRainbow
             hadir={absensi.hadir} sakit={absensi.sakit}
             izin={absensi.izin} alpha={absensi.alpa}
@@ -317,7 +309,7 @@ export default function SiswaDashboardPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>
-                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{p.author.nama} · {timeAgo(p.createdAt)}</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{namaOrang(p.author.nama)} · {timeAgo(p.createdAt)}</p>
                   </div>
                   <ChevronRight size={15} className="shrink-0 text-slate-300" />
                 </li>
@@ -331,7 +323,9 @@ export default function SiswaDashboardPage() {
 
       <div className="hidden space-y-5 lg:block">
 
-        <GreetingHero nama={user.nama} role={user.role} kelas={data.kelas} />
+        <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          <GreetingHero nama={user.nama} role={user.role} kelas={data.kelas} />
+        </motion.div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <StatsCard icon={CheckCircle} label="Hadir"     value={absensi.hadir}      sub="Hari tercatat hadir" index={0} delay={0.05} />
@@ -348,7 +342,6 @@ export default function SiswaDashboardPage() {
             className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-4"
           >
             <h2 className="text-base font-bold text-slate-800 dark:text-white">Statistik Absensi</h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Rekap kehadiran semester ini</p>
             <StatisticRainbow
               hadir={absensi.hadir} sakit={absensi.sakit}
               izin={absensi.izin} alpha={absensi.alpa}
@@ -370,7 +363,7 @@ export default function SiswaDashboardPage() {
               <div className="flex items-center gap-2">
                 {data.pengumuman.length > 0 &&
                   <span className="rounded-lg px-2 py-0.5 text-[10px] font-bold"
-                    style={iconSoft(P)}>{data.pengumuman.length}</span>
+                    style={{ background: "#F1F5F9", color: P }}>{data.pengumuman.length}</span>
                 }
                 <ViewAll href="/siswa/pengumuman" />
               </div>
@@ -388,8 +381,8 @@ export default function SiswaDashboardPage() {
                     className="group relative flex cursor-pointer items-center gap-3 overflow-hidden px-6 py-3.5 transition-all hover:bg-slate-50 dark:hover:bg-slate-600">
                     <div className="absolute inset-y-0 left-0 w-0.5 rounded-r" style={{ backgroundColor: kColor(p.kategori) }} />
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                      style={iconSoft(iconColor(i))}>
-                      <Bell size={14} />
+                      style={{ background: "#F1F5F9" }}>
+                      <Bell size={14} style={{ color: kColor(p.kategori) }} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1">
@@ -398,11 +391,11 @@ export default function SiswaDashboardPage() {
                       </div>
                       <div className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
                         <Clock size={9} />
-                        <span>{p.author.nama} · {timeAgo(p.createdAt)}</span>
+                        <span>{namaOrang(p.author.nama)} · {timeAgo(p.createdAt)}</span>
                       </div>
                     </div>
                     <span className="shrink-0 rounded-lg px-2 py-0.5 text-[9px] font-bold"
-                      style={iconSoft(kColor(p.kategori))}>{p.kategori}</span>
+                      style={{ background: "#F1F5F9", color: kColor(p.kategori) }}>{p.kategori}</span>
                   </motion.li>
                 ))}
               </ul>
@@ -410,7 +403,7 @@ export default function SiswaDashboardPage() {
           </SectionCard>
         </div>
 
-        <QuickAccessGrid cards={CARDS} />
+        <QuickAccessGrid cards={CARDS.map((c) => ({ ...c, footerLeftLabel: "Kelas", footerRightLabel: "Siswa" }))} />
 
       </div>
 

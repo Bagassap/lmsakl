@@ -9,6 +9,7 @@ import { useToast } from "@/components/shared/ToastSystem";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppSheet } from "@/components/app/AppSheet";
 import { icon3dStyle } from "@/components/shared/Icon3D";
+import { Portal } from "@/components/shared/Portal";
 
 type JadwalHariIni = {
   tanggal: string;
@@ -61,7 +62,7 @@ function formatTanggalWib(tgl: string, opts: Intl.DateTimeFormatOptions = { day:
 const INPUT = "w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 transition-all focus:border-[#D7263D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D7263D] dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200";
 const LABEL = "mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500";
 
-export function JadwalAbsenCard() {
+export function JadwalAbsenCard({ tombol }: { tombol?: boolean } = {}) {
   const toast = useToast();
   const app = useIsAppMode();
   const [hariIni, setHariIni] = useState<JadwalHariIni | null>(null);
@@ -143,7 +144,7 @@ export function JadwalAbsenCard() {
 
   const isOverriddenToday = !!hariIni?.override;
 
-  if (app) {
+  if (app && !tombol) {
     const FIELD = "h-11 w-full rounded-2xl border-0 bg-[#FDECEE] px-4 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#D7263D]";
     const CAP = "mb-1 block text-xs font-bold text-slate-700";
     return (
@@ -155,7 +156,6 @@ export function JadwalAbsenCard() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-extrabold text-slate-900 dark:text-white">Jadwal Absen</p>
-              <p className="text-xs text-slate-600 dark:text-slate-300">Jam absen datang &amp; pulang (WIB)</p>
             </div>
           </div>
 
@@ -219,7 +219,7 @@ export function JadwalAbsenCard() {
           </button>
         </div>
 
-        <AppSheet open={showForm} onClose={() => setShowForm(false)} title="Atur Jadwal Absen" subtitle="Kosongkan jam yang tidak ingin diubah · WIB"
+        <AppSheet open={showForm} onClose={() => setShowForm(false)} title="Atur Jadwal Absen"
           footer={
             <button type="submit" form="jadwal-form" disabled={saving}
               className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D7263D] text-sm font-bold text-white disabled:opacity-60">
@@ -269,26 +269,8 @@ export function JadwalAbsenCard() {
     );
   }
 
-  return (
-    <div className="card-pisah rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FDECEE" }}>
-            <CalendarClock size={18} />
-          </span>
-          <div>
-            <p className="text-sm font-bold text-slate-800 dark:text-white">Jadwal Absen</p>
-          </div>
-        </div>
-        <motion.button
-          type="button" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-          onClick={() => openForm()}
-          className="flex items-center gap-1 rounded-lg bg-[#D7263D] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#D7263D]"
-        >
-          <Plus size={13} /> Atur Jadwal
-        </motion.button>
-      </div>
-
+  const modalForm = (
+    <Portal>
       <AnimatePresence>
         {showForm && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -300,7 +282,6 @@ export function JadwalAbsenCard() {
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-bold text-slate-800 dark:text-white">Atur Jadwal Absen</h2>
-                  <p className="text-xs text-slate-400 dark:text-slate-500">Kosongkan jam yang tidak ingin diubah · Semua jam WIB (GMT+7)</p>
                 </div>
                 <button type="button" onClick={() => setShowForm(false)} className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700">
                   <X size={16} />
@@ -371,6 +352,42 @@ export function JadwalAbsenCard() {
           </motion.div>
         )}
       </AnimatePresence>
+    </Portal>
+  );
+
+  if (tombol) {
+    return (
+      <>
+        <button type="button" onClick={() => openForm()}
+          className="flex h-10 items-center gap-1.5 rounded-xl bg-[#FDECEE] px-3.5 text-xs font-bold text-[#D7263D] hover:bg-[#E6DEF8] dark:bg-slate-700 dark:text-[#F5A3AE] dark:hover:bg-slate-600">
+          <CalendarClock size={14} /> Atur Jadwal
+        </button>
+        {modalForm}
+      </>
+    );
+  }
+
+  return (
+    <div className="card-pisah rounded-3xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FDECEE" }}>
+            <CalendarClock size={18} />
+          </span>
+          <div>
+            <p className="text-sm font-bold text-slate-800 dark:text-white">Jadwal Absen</p>
+          </div>
+        </div>
+        <motion.button
+          type="button" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
+          onClick={() => openForm()}
+          className="flex items-center gap-1 rounded-lg bg-[#D7263D] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#D7263D]"
+        >
+          <Plus size={13} /> Atur Jadwal
+        </motion.button>
+      </div>
+
+      {modalForm}
     </div>
   );
 }

@@ -1,23 +1,17 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { todayJakarta as todayStr } from '../common/utils/jakarta-date.util';
 import type { Prisma } from '../../generated/prisma/client';
-
-function currentPeriode(): string {
-  return todayStr().slice(0, 7);
-}
 
 @Injectable()
 export class LaporDiriMagangService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getForActor(userId: string, role: string, periode?: string, tempatMagangId?: string) {
-    const p = periode || currentPeriode();
+  async getForActor(userId: string, role: string, tempatMagangId?: string) {
     const where: Prisma.PenempatanMagangWhereInput = { status: 'AKTIF' };
 
     if (role === 'GURU') {
       const guru = await this.prisma.guru.findUnique({ where: { userId } });
-      if (!guru) return { periode: p, summary: { total: 0, sudahLapor: 0, belumLapor: 0 }, rows: [] };
+      if (!guru) return { summary: { total: 0, sudahLapor: 0, belumLapor: 0 }, rows: [] };
       where.guruPembimbingId = guru.id;
     }
     if (tempatMagangId) where.tempatMagangId = tempatMagangId;
@@ -34,10 +28,16 @@ export class LaporDiriMagangService {
 
     const laporList = penempatanList.length
       ? await this.prisma.laporDiriMagang.findMany({
-          where: { penempatanId: { in: penempatanList.map((x) => x.id) }, periode: p },
+          where: { penempatanId: { in: penempatanList.map((x) => x.id) } },
+          orderBy: { createdAt: 'desc' },
         })
       : [];
-    const laporMap = new Map(laporList.map((l) => [l.penempatanId, l]));
+    const laporMap = new Map<string, (typeof laporList)[number]>();
+    const jumlahMap = new Map<string, number>();
+    for (const l of laporList) {
+      if (!laporMap.has(l.penempatanId)) laporMap.set(l.penempatanId, l);
+      jumlahMap.set(l.penempatanId, (jumlahMap.get(l.penempatanId) ?? 0) + 1);
+    }
 
     const rows = penempatanList.map((pn) => {
       const lapor = laporMap.get(pn.id) ?? null;
@@ -52,6 +52,7 @@ export class LaporDiriMagangService {
         tempatMagang: pn.tempatMagang,
         guruPembimbing: pn.guruPembimbing ? { id: pn.guruPembimbing.id, nama: pn.guruPembimbing.user?.nama ?? null } : null,
         sudahLapor: !!lapor,
+        jumlah: jumlahMap.get(pn.id) ?? 0,
         laporDiri: lapor
           ? { id: lapor.id, fileUrl: lapor.fileUrl, fileName: lapor.fileName, catatan: lapor.catatan, createdAt: lapor.createdAt }
           : null,
@@ -64,7 +65,7 @@ export class LaporDiriMagangService {
       belumLapor: rows.filter((r) => !r.sudahLapor).length,
     };
 
-    return { periode: p, summary, rows };
+    return { summary, rows };
   }
 
   async getStatusSaya(userId: string) {
@@ -77,18 +78,13 @@ export class LaporDiriMagangService {
     });
     if (!penempatan) return { hasPenempatan: false as const };
 
-    const periode = currentPeriode();
-    const [current, history] = await Promise.all([
-      this.prisma.laporDiriMagang.findUnique({ where: { penempatanId_periode: { penempatanId: penempatan.id, periode } } }),
-      this.prisma.laporDiriMagang.findMany({ where: { penempatanId: penempatan.id }, orderBy: { periode: 'desc' } }),
-    ]);
+    const history = await this.prisma.laporDiriMagang.findMany({ where: { penempatanId: penempatan.id }, orderBy: { createdAt: 'desc' } });
 
     return {
       hasPenempatan: true as const,
       tempatMagang: penempatan.tempatMagang,
-      periode,
-      sudahLapor: !!current,
-      current,
+      sudahLapor: history.length > 0,
+      current: history[0] ?? null,
       history,
     };
   }
@@ -102,15 +98,12 @@ export class LaporDiriMagangService {
     });
     if (!penempatan) throw new BadRequestException('Anda tidak memiliki penempatan PKL yang aktif saat ini');
 
-    const periode = currentPeriode();
-    return this.prisma.laporDiriMagang.upsert({
-      where: { penempatanId_periode: { penempatanId: penempatan.id, periode } },
-      update: { fileUrl, fileName, catatan },
-      create: {
+    return this.prisma.laporDiriMagang.create({
+      data: {
         siswaId: siswa.id,
         penempatanId: penempatan.id,
         tempatMagangId: penempatan.tempatMagangId,
-        periode,
+        periode: new Date().toISOString(),
         fileUrl,
         fileName,
         catatan,

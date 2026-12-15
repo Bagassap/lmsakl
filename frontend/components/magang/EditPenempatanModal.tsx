@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { Briefcase, X } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { Avatar } from "@/components/shared/Avatar";
-import { avatarColorFor, toTitleCase } from "@/components/data-siswa/shared";
+import { avatarColorFor } from "@/components/data-siswa/shared";
 import type { TempatMagang, PenempatanMagang } from "./types";
+import { namaSiswa, namaOrang } from "@/lib/nama";
+import { Portal } from "@/components/shared/Portal";
 
 type GuruOption = { id: string; user: { id: string; nama: string } };
 
@@ -26,11 +28,11 @@ export function EditPenempatanModal({
   const [guruId, setGuruId] = useState(penempatan.guruPembimbing?.id ?? "");
   const [saving, setSaving] = useState(false);
 
-  const nama = toTitleCase(penempatan.siswa.nama ?? penempatan.siswa.user?.nama ?? "—");
+  const nama = namaSiswa(penempatan.siswa.nama ?? penempatan.siswa.user?.nama ?? "—");
 
   async function save() {
-    if (!tempatId || !guruId) {
-      toast.error("Tempat dan guru pembimbing wajib diisi", "");
+    if (!tempatId) {
+      toast.error("Tempat PKL wajib diisi", "");
       return;
     }
     setSaving(true);
@@ -39,7 +41,7 @@ export function EditPenempatanModal({
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          tempatMagangId: tempatId, guruPembimbingId: guruId,
+          tempatMagangId: tempatId, ...(guruId ? { guruPembimbingId: guruId } : {}),
         }),
       });
       if (res.ok) {
@@ -56,12 +58,12 @@ export function EditPenempatanModal({
   }
 
   return (
-    <div className="fixed inset-0 z-60 flex items-end justify-center p-0 sm:items-center sm:p-4">
+    <Portal><div data-plain className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <motion.div initial={{ opacity: 0, scale: 0.94, y: 24 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 24 }}
         transition={{ type: "spring", damping: 26, stiffness: 300 }}
-        className="relative z-10 flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-900 sm:rounded-3xl">
+        className="relative z-10 flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-slate-900">
         <div className="app-sheet-header relative flex shrink-0 items-center gap-3 overflow-hidden bg-[#D7263D] px-6 py-5">
           <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
@@ -95,11 +97,11 @@ export function EditPenempatanModal({
             <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400">Tempat Magang</label>
             <select value={tempatId} onChange={(e) => setTempatId(e.target.value)} className={INPUT_CLS}>
               {tempatList.map((t) => {
-                const terisi = t._count?.penempatan ?? 0;
-                const penuh = terisi >= t.kuota && t.id !== penempatan.tempatMagang.id;
+                const terisi = t.terisi ?? t._count?.penempatan ?? 0;
+                const penuh = !!t.penuh && t.id !== penempatan.tempatMagang.id;
                 return (
                   <option key={t.id} value={t.id} disabled={penuh}>
-                    {t.namaTempat} ({terisi}/{t.kuota}{penuh ? " · penuh" : ""})
+                    {t.namaTempat} ({terisi}/{t.kuota}{penuh ? " · kuota terpenuhi" : ""})
                   </option>
                 );
               })}
@@ -109,8 +111,9 @@ export function EditPenempatanModal({
           <div>
             <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-400">Guru Pembimbing</label>
             <select value={guruId} onChange={(e) => setGuruId(e.target.value)} className={INPUT_CLS}>
+              {!penempatan.guruPembimbing && <option value="">Belum ada pembimbing</option>}
               {guruList.map((g) => (
-                <option key={g.id} value={g.id}>{toTitleCase(g.user.nama)}</option>
+                <option key={g.id} value={g.id}>{namaOrang(g.user.nama)}</option>
               ))}
             </select>
           </div>
@@ -127,6 +130,6 @@ export function EditPenempatanModal({
           </button>
         </div>
       </motion.div>
-    </div>
+    </div></Portal>
   );
 }

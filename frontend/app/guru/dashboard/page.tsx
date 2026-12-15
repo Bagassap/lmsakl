@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { icon3dStyle, toneAt } from "@/components/shared/Icon3D";
 import { GuruAppHome } from "@/components/dashboard/GuruAppHome";
 import { useIsAppMode } from "@/lib/pwaInstall";
+import { namaOrang } from "@/lib/nama";
 
 interface Pengumuman {
   id: string; judul: string; slug: string; kategori: string;
@@ -212,7 +213,6 @@ export default function GuruDashboardPage() {
           className="col-span-12 rounded-2xl bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.07)] dark:bg-[#1E293B] xl:col-span-4"
         >
           <h2 className="text-base font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi absensi kelas wali hari ini</p>
           <StatisticRainbow
             hadir={hadirCount} sakit={sakit} izin={izin} alpha={alpha}
             total={data.kehadiran.total}
@@ -227,7 +227,6 @@ export default function GuruDashboardPage() {
           <div className="mb-3 flex items-start justify-between">
             <div>
               <h2 className="text-base font-bold text-slate-800 dark:text-white">Overview Kehadiran</h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Tren mingguan kelas wali Anda</p>
             </div>
             <div className="flex items-center gap-3 rounded-lg border border-slate-100 px-3 py-1.5 text-[11px] dark:border-slate-700/40">
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
@@ -324,7 +323,7 @@ export default function GuruDashboardPage() {
 
     {appMode ? (
       <div className="lg:hidden">
-        <GuruAppHome data={data} onOpenPengumuman={setSelectedSlug} />
+        <GuruAppHome data={data} nama={user.nama} onOpenPengumuman={setSelectedSlug} />
       </div>
     ) : (
     <div className="relative isolate -m-4 overflow-hidden lg:hidden">
@@ -363,7 +362,7 @@ export default function GuruDashboardPage() {
           {[
             { href: "/guru/materi", label: "Materi", icon: BookOpen, tone: "sky" as const },
             { href: "/guru/data-siswa", label: "Data Siswa", icon: Users, tone: "amber" as const },
-            { href: "/guru/magang/penempatan", label: "PKL", icon: Briefcase, tone: "emerald" as const },
+            { href: "/guru/magang", label: "PKL", icon: Briefcase, tone: "emerald" as const },
             { href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText, tone: "amber" as const },
             { href: "/guru/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const, badge: data.pengumuman.length },
           ].map((s, i) => (
@@ -418,7 +417,6 @@ export default function GuruDashboardPage() {
 
       <div className="rounded-3xl bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] dark:bg-[#1E293B]">
         <h2 className="text-sm font-bold text-slate-800 dark:text-white">Statistik Kehadiran</h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Distribusi absensi kelas wali hari ini</p>
         <StatisticRainbow
           hadir={hadirCount} sakit={sakit} izin={izin} alpha={alpha}
           total={data.kehadiran.total}
@@ -464,7 +462,7 @@ export default function GuruDashboardPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-[13px] font-semibold text-slate-800 dark:text-white">{p.judul}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{p.author.nama} · {timeAgo(p.createdAt)}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{namaOrang(p.author.nama)} · {timeAgo(p.createdAt)}</p>
                 </div>
                 <ChevronRight size={15} className="shrink-0 text-slate-300" />
               </li>

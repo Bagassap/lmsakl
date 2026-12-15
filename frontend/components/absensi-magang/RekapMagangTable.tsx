@@ -1,11 +1,14 @@
 "use client";
 
+import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
+import { JudulKolom } from "@/components/shared/JudulKolom";
 import { Users } from "lucide-react";
 import { Avatar } from "@/components/shared/Avatar";
-import { avatarColorFor, toTitleCase } from "@/components/data-siswa/shared";
+import { avatarColorFor } from "@/components/data-siswa/shared";
 import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
 import { STATUS_CFG } from "@/components/absensi-harian/shared";
 import type { SiswaAbsensi, RangeSiswaRow } from "./types";
+import { namaSiswa } from "@/lib/nama";
 
 function EmptyState() {
   return (
@@ -33,22 +36,24 @@ function LoadingRows() {
 }
 
 export function RekapMagangHarianTable({ loading, siswa }: { loading: boolean; siswa: SiswaAbsensi[] }) {
+  const paginasi = usePaginasi(siswa);
   return (
     <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
       {loading ? <LoadingRows /> : siswa.length === 0 ? <EmptyState /> : (
+        <>
         <div className="overflow-x-auto">
           <table className="w-full min-w-160 text-left text-sm">
             <thead className="border-b border-slate-100 bg-slate-100 dark:border-slate-700/40 dark:bg-slate-700">
               <tr>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Siswa</th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Status</th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Waktu Hadir</th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Waktu Pulang</th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Siswa</JudulKolom></th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Status</JudulKolom></th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Waktu Hadir</JudulKolom></th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Waktu Pulang</JudulKolom></th>
               </tr>
             </thead>
             <tbody>
-              {siswa.map((s) => {
-                const nama = toTitleCase(s.nama);
+              {paginasi.items.map((s) => {
+                const nama = namaSiswa(s.nama);
                 return (
                   <tr key={s.siswaId} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
                     <td className="whitespace-nowrap px-4 py-3">
@@ -69,27 +74,31 @@ export function RekapMagangHarianTable({ loading, siswa }: { loading: boolean; s
             </tbody>
           </table>
         </div>
+        <TabelPaginasi {...paginasi.props} />
+        </>
       )}
     </div>
   );
 }
 
 export function RekapMagangRangeTable({ loading, siswa }: { loading: boolean; siswa: RangeSiswaRow[] }) {
+  const paginasi = usePaginasi(siswa);
   return (
     <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800">
       {loading ? <LoadingRows /> : siswa.length === 0 ? <EmptyState /> : (
+        <>
         <div className="overflow-x-auto">
           <table className="w-full min-w-170 text-left text-sm">
             <thead className="border-b border-slate-100 bg-slate-100 dark:border-slate-700/40 dark:bg-slate-700">
               <tr>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Siswa</th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Kehadiran</th>
-                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">Rincian</th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Siswa</JudulKolom></th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Kehadiran</JudulKolom></th>
+                <th className="whitespace-nowrap px-4 py-3 text-xs font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500"><JudulKolom>Rincian</JudulKolom></th>
               </tr>
             </thead>
             <tbody>
-              {siswa.map((s) => {
-                const nama = toTitleCase(s.nama ?? "—");
+              {paginasi.items.map((s) => {
+                const nama = namaSiswa(s.nama ?? "—");
                 const pct = s.summary.persentaseKehadiran;
                 const pctColor = pct >= 70 ? STATUS_CFG.HADIR.clr : STATUS_CFG.ALPA.clr;
                 return (
@@ -121,6 +130,8 @@ export function RekapMagangRangeTable({ loading, siswa }: { loading: boolean; si
             </tbody>
           </table>
         </div>
+        <TabelPaginasi {...paginasi.props} />
+        </>
       )}
     </div>
   );

@@ -54,7 +54,7 @@ export function AppMobileFrame({
 export function AppSectionTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">{children}</h2>
+      <h2 className="text-[15px] font-extrabold text-slate-900 dark:text-white">{children}</h2>
       {action}
     </div>
   );
@@ -109,7 +109,7 @@ export function AppTabs<T extends string>({
         const active = value === key;
         return (
           <button key={key} type="button" onClick={() => onChange(key)}
-            className="relative pb-3 text-[15px] font-semibold transition-colors"
+            className="relative pb-2.5 text-[13px] font-bold transition-colors"
             style={{ color: active ? APP_ACCENT : "#64748b" }}>
             {label}
             {active && <motion.span layoutId={layoutId} className="absolute inset-x-0 -bottom-px h-0.5 rounded-xl" style={{ background: APP_ORANGE }} />}
@@ -155,20 +155,19 @@ export function AppEmpty({ icon: Icon, title, desc }: { icon: React.ElementType;
 export function useSheetHeader(defaultBg: string) {
   const app = useIsAppMode();
   return app
-    ? { app, bg: APP_SOFT, title: "text-slate-900", sub: "text-slate-500", iconBox: "bg-white text-[#D7263D]", close: "bg-white text-slate-600", chip: "bg-white text-slate-600" }
+    ? { app, bg: "linear-gradient(140deg, #A61B2E 0%, #D7263D 55%, #F0566A 100%)", title: "text-[#FFFFFF]", sub: "text-[rgba(255,255,255,0.75)]", iconBox: "bg-[rgba(255,255,255,0.16)] text-[#FFFFFF]", close: "bg-[rgba(255,255,255,0.16)] text-[#FFFFFF]", chip: "bg-[rgba(255,255,255,0.18)] text-[#FFFFFF]" }
     : { app, bg: defaultBg, title: "text-white", sub: "text-white/60", iconBox: "bg-white/15 text-white", close: "bg-white/15 text-white hover:bg-white/25", chip: "bg-white/20 text-white" };
 }
 
 type SheetAction = { label: string; icon?: React.ElementType; onClick?: () => void; href?: string; danger?: boolean };
 
 export function AppDetailSheet({
-  onClose, icon: Icon, tone = "indigo", title, subtitle, rows, chips, primary, secondary = [],
+  onClose, icon: Icon, tone = "indigo", title, rows, chips, primary, secondary = [],
 }: {
   onClose: () => void;
   icon: React.ElementType;
   tone?: Tone3D;
   title: string;
-  subtitle?: string;
   rows: { label: string; value: React.ReactNode }[];
   chips?: { label: string; values: string[] };
   primary?: SheetAction;
@@ -180,8 +179,7 @@ export function AppDetailSheet({
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-[22px]" style={icon3dStyle(tone)}>
           <Icon size={28} color="#fff" />
         </span>
-        <h2 className="mt-3 text-lg font-extrabold text-slate-900">{title}</h2>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        <h2 className="mt-3 text-base font-extrabold text-slate-900">{title}</h2>
       </div>
       <div className="mx-auto max-w-md space-y-2 px-6 pt-3 text-left">
         {rows.map((r) => (
@@ -240,7 +238,7 @@ export function AppStatusSheet({
     <MobileDetailModal onClose={onClose} accent="#FFFFFF">
       <div className="px-6 pb-2 pt-9">
         <p className="text-xs font-semibold text-slate-400">Ubah Status Kehadiran</p>
-        <h2 className="mt-0.5 text-xl font-extrabold text-slate-900">{nama}</h2>
+        <h2 className="mt-0.5 text-base font-extrabold text-slate-900">{nama}</h2>
       </div>
       <div className="space-y-2.5 px-6 pb-7 pt-3">
         {options.map((o) => {
@@ -253,7 +251,7 @@ export function AppStatusSheet({
                 <o.icon size={24} color="#fff" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[15px] font-bold text-slate-900">{o.label}</span>
+                <span className="block text-sm font-bold text-slate-900">{o.label}</span>
                 <span className="block text-[11px] text-slate-500">{o.desc}</span>
               </span>
               {active && <span className="rounded-xl px-3 py-1 text-[10px] font-bold text-white" style={{ background: APP_ACCENT }}>Saat ini</span>}

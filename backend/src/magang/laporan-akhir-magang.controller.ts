@@ -10,7 +10,7 @@ import { SubmitLaporanAkhirDto, UpdateStatusLaporanAkhirDto } from './dto/lapora
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
-import { documentUploadOptions } from '../common/upload/file-filters';
+import { presentasiUploadOptions } from '../common/upload/file-filters';
 import { Role } from '../../generated/prisma/client';
 
 const laporanAkhirStorage = diskStorage({
@@ -47,13 +47,13 @@ export class LaporanAkhirMagangController {
   @UseGuards(RolesGuard)
   @Roles(Role.SISWA)
   @Post('saya')
-  @UseInterceptors(FileInterceptor('file', { storage: laporanAkhirStorage, ...documentUploadOptions }))
+  @UseInterceptors(FileInterceptor('file', { storage: laporanAkhirStorage, ...presentasiUploadOptions }))
   async submit(
     @Body() dto: SubmitLaporanAkhirDto,
     @UploadedFile() file: Express.Multer.File | undefined,
     @Request() req: any,
   ) {
-    if (!file) throw new BadRequestException('File laporan (PDF/Word/PPT) wajib diunggah');
+    if (!file) throw new BadRequestException('File presentasi (PPT/PPTX) wajib diunggah');
     const fileUrl = `/uploads/laporan-akhir-magang/${file.filename}`;
     return this.service.submit(req.user.id, dto.catatan, fileUrl, file.originalname);
   }

@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   LayoutDashboard, Megaphone, Users, Briefcase,
-  FileText, KeyRound,
+  FileText,
   Building2, ClipboardCheck, FileBarChart,
-  CalendarDays, Trophy, NotebookPen, BookOpen, Settings,
+  CalendarDays, Trophy, NotebookPen, BookOpen, Settings, ClipboardList, ClipboardPen,
 } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
-import { SUPER_ADMIN_LOGIN_ID } from "@/lib/constants";
 
 export type SubItem = { href: string; label: string; icon: React.ComponentType<{ size?: number; className?: string; style?: React.CSSProperties }> };
 export type MenuItem = {
@@ -27,14 +26,14 @@ export const MENUS: Record<string, MenuItem[]> = {
     { key: "pengumuman",   href: "/admin/pengumuman",   label: "Pengumuman",  icon: Megaphone },
     { key: "materi",       href: "/admin/materi",       label: "Materi",      icon: BookOpen },
     { key: "data-siswa",   href: "/admin/data-siswa",   label: "Data Siswa",  icon: Users },
-    { key: "catatan-siswa", href: "/admin/catatan-siswa", label: "Catatan Siswa", icon: NotebookPen },
-    { key: "manajemen-password", href: "/admin/manajemen-password", label: "Manajemen Password", icon: KeyRound },
     {
       key: "magang", label: "PKL", icon: Briefcase,
       submenu: [
+        { href: "/admin/magang/pendaftaran", label: "Pendaftaran",  icon: ClipboardList },
         { href: "/admin/magang/penempatan", label: "Penempatan",    icon: Building2 },
         { href: "/admin/magang/absensi",    label: "Absensi",       icon: ClipboardCheck },
         { href: "/admin/magang/rekap",      label: "Rekap & Laporan", icon: FileBarChart },
+        { href: "/admin/magang/penilaian",  label: "Penilaian",     icon: ClipboardPen },
       ],
     },
     { key: "ujian-ukk", href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText },
@@ -46,13 +45,13 @@ export const MENUS: Record<string, MenuItem[]> = {
     { key: "pengumuman",   href: "/guru/pengumuman",   label: "Pengumuman",  icon: Megaphone },
     { key: "materi",       href: "/guru/materi",       label: "Materi & Tugas", icon: BookOpen },
     { key: "data-siswa",   href: "/guru/data-siswa",   label: "Data Siswa",  icon: Users },
-    { key: "catatan-siswa", href: "/guru/catatan-siswa", label: "Catatan Siswa", icon: NotebookPen },
     {
       key: "magang", label: "PKL", icon: Briefcase,
       submenu: [
         { href: "/guru/magang/penempatan", label: "Penempatan",     icon: Building2 },
         { href: "/guru/magang/absensi",    label: "Absensi",        icon: ClipboardCheck },
         { href: "/guru/magang/rekap",      label: "Rekap & Laporan",icon: FileBarChart },
+        { href: "/guru/magang/penilaian",  label: "Penilaian",      icon: ClipboardPen },
       ],
     },
     { key: "ujian-ukk", href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText },
@@ -81,9 +80,31 @@ export const MENUS: Record<string, MenuItem[]> = {
   ],
 };
 
+const FITUR_KEY = "lms_siswa_fitur";
+type FiturCache = { kelasXII: boolean; magangAktif: boolean; ukkAktif: boolean; absensiHarianXIIAktif?: boolean };
+
+const tanpaLangganan = () => () => {};
+
+function bacaCacheFitur(): string | null {
+  try { return sessionStorage.getItem(FITUR_KEY); } catch { return null; }
+}
+
+function parseFitur(v: string | null): FiturCache | null {
+  try {
+    const d = JSON.parse(v ?? "null");
+    return d && typeof d === "object" ? d : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useSiswaFitur(enabled = true) {
-  const [kelasXII, setKelasXII] = useState(false);
-  const [pengaturan, setPengaturan] = useState({ magangAktif: false, ukkAktif: false });
+  const cacheMentah = useSyncExternalStore(tanpaLangganan, bacaCacheFitur, () => null);
+  const cache = useMemo(() => parseFitur(cacheMentah), [cacheMentah]);
+  const [kelasXIIFetch, setKelasXII] = useState<boolean | null>(null);
+  const [aturFetch, setPengaturan] = useState<{ magangAktif: boolean; ukkAktif: boolean; absensiHarianXIIAktif: boolean } | null>(null);
+  const [meSiap, setMeSiap] = useState(false);
+  const [aturSiap, setAturSiap] = useState(false);
 
   useEffect(() => {
     if (!enabled) return;
@@ -95,28 +116,41 @@ export function useSiswaFitur(enabled = true) {
         const namaKelas = me?.siswa?.kelas?.nama?.trim().toUpperCase() ?? "";
         setKelasXII(namaKelas.startsWith("XII") || /^12(?!\d)/.test(namaKelas));
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setMeSiap(true); });
     fetch("/api/pengaturan", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { magangAktif?: boolean; ukkAktif?: boolean } | null) => {
+      .then((d: { magangAktif?: boolean; ukkAktif?: boolean; absensiHarianXIIAktif?: boolean } | null) => {
         if (cancelled || !d) return;
-        setPengaturan({ magangAktif: !!d.magangAktif, ukkAktif: !!d.ukkAktif });
+        setPengaturan({ magangAktif: !!d.magangAktif, ukkAktif: !!d.ukkAktif, absensiHarianXIIAktif: d.absensiHarianXIIAktif !== false });
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setAturSiap(true); });
     return () => { cancelled = true; };
   }, [enabled]);
 
+  const kelasXII = kelasXIIFetch ?? cache?.kelasXII ?? false;
+  const pengaturan = aturFetch ?? { magangAktif: cache?.magangAktif ?? false, ukkAktif: cache?.ukkAktif ?? false, absensiHarianXIIAktif: cache?.absensiHarianXIIAktif !== false };
+  const siap = (meSiap && aturSiap) || !!cache;
+
+  useEffect(() => {
+    if (!enabled || !meSiap || !aturSiap) return;
+    try { sessionStorage.setItem(FITUR_KEY, JSON.stringify({ kelasXII, magangAktif: pengaturan.magangAktif, ukkAktif: pengaturan.ukkAktif, absensiHarianXIIAktif: pengaturan.absensiHarianXIIAktif })); } catch {}
+  }, [enabled, meSiap, aturSiap, kelasXII, pengaturan.magangAktif, pengaturan.ukkAktif, pengaturan.absensiHarianXIIAktif]);
+
   return {
+    siap,
     kelasXII,
     magangAktif: pengaturan.magangAktif,
     ukkAktif: pengaturan.ukkAktif,
-    magangHref: kelasXII && pengaturan.magangAktif ? "/siswa/magang/penempatan" : "/siswa/magang",
+    absensiHarianTutup: kelasXII && !pengaturan.absensiHarianXIIAktif,
+    absensiHref: kelasXII && !pengaturan.absensiHarianXIIAktif ? (pengaturan.magangAktif ? "/siswa/magang/absensi" : "/siswa/magang") : "/siswa/absensi-harian",
+    magangHref: "/siswa/magang",
     ukkHref: kelasXII && pengaturan.ukkAktif ? "/siswa/ujian-ukk/jadwal-soal" : "/siswa/ujian-ukk",
   };
 }
 
 export function useDashboardMenu(user: UserPayload): { items: MenuItem[]; pendingResetCount: number } {
-  const isSuperAdmin = user.loginId === SUPER_ADMIN_LOGIN_ID;
   const isGuru = user.role === "GURU";
   const isSiswa = user.role === "SISWA";
 
@@ -144,12 +178,12 @@ export function useDashboardMenu(user: UserPayload): { items: MenuItem[]; pendin
     return () => { cancelled = true; };
   }, [isGuru]);
 
-  const { kelasXII: siswaKelasXII, magangAktif, ukkAktif } = useSiswaFitur(isSiswa);
+  const { kelasXII: siswaKelasXII, magangAktif, ukkAktif, absensiHarianTutup } = useSiswaFitur(isSiswa);
 
   const items = (MENUS[user.role] ?? [])
     .filter((item) => {
-      if (item.key === "manajemen-password") return isSuperAdmin;
       if (item.key === "materi" && isGuru) return guruHasMapel !== false;
+      if (item.key === "absensi-harian" && isSiswa) return !absensiHarianTutup;
       return true;
     })
     .map((item) => {

@@ -3,17 +3,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { BookOpen, ChevronLeft, Search, Send } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, LayoutGrid, Search, Send } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { MateriListPage } from "./MateriListPage";
 import { TugasFormModal } from "@/components/tugas/TugasFormModal";
 import { TugasListCard } from "@/components/tugas/TugasListCard";
 import type { TugasItem, TugasSubmisiItem } from "@/components/tugas/types";
-import { AppTabs } from "@/components/app/AppUI";
+import { AppUnderlineTabs } from "./AppMateriTugasUI";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { TugasSubmisiPage } from "@/components/tugas/TugasSubmisiPage";
 
-type MateriRef = { id: string };
 type Category = "materi" | "tugas";
 
 export function MateriTugasGuruPage() {
@@ -22,7 +21,6 @@ export function MateriTugasGuruPage() {
   const appMode = useIsAppMode();
   const [submisiTugasId, setSubmisiTugasId] = useState<string | null>(null);
   const searchParams = useSearchParams();
-  const [materiList, setMateriList] = useState<MateriRef[]>([]);
   const [tugasList, setTugasList] = useState<TugasItem[]>([]);
   const [submisiList, setSubmisiList] = useState<TugasSubmisiItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,12 +39,10 @@ export function MateriTugasGuruPage() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [m, t, s] = await Promise.all([
-        fetch("/api/materi").then((r) => r.json()),
+      const [t, s] = await Promise.all([
         fetch("/api/tugas").then((r) => r.json()),
         fetch("/api/tugas/submisi").then((r) => r.json()),
       ]);
-      setMateriList(Array.isArray(m) ? m : []);
       setTugasList(Array.isArray(t) ? t : []);
       setSubmisiList(Array.isArray(s) ? s : []);
     } finally {
@@ -96,48 +92,31 @@ export function MateriTugasGuruPage() {
   return (
     <div className="space-y-6">
 
-      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[240px_1fr]">
         <div>
-          <div className="hidden rounded-3xl border border-slate-100 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:block">
-            <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kategori</p>
-            <div className="flex flex-col gap-4">
-              <button type="button" onClick={() => setCategory("materi")}
-                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{
-                  background: "#D7263D",
-                  boxShadow: category === "materi" ? "0 8px 24px rgba(215,38,61,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "materi" ? "2px solid #D7263D" : "none",
-                  outlineOffset: "3px",
-                }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
-                  <BookOpen size={16} />
-                </div>
-                <div className="relative min-w-0 flex-1">
-                  <p className="truncate text-xl font-black leading-tight">Materi</p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{materiList.length} materi tersedia</p>
-                </div>
-              </button>
-
-              <button type="button" onClick={() => setCategory("tugas")}
-                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{
-                  background: "#D97706", color: "#FFFFFF",
-                  boxShadow: category === "tugas" ? "0 8px 24px rgba(217,119,6,0.35)" : "0 8px 24px rgba(0,0,0,0.15)",
-                  outline: category === "tugas" ? "2px solid #D97706" : "none",
-                  outlineOffset: "3px",
-                }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
-                  <Send size={16} />
-                </div>
-                <div className="relative min-w-0 flex-1">
-                  <p className="truncate text-xl font-black leading-tight">Tugas</p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">
-                    {tugasList.length} tugas · {perluReview > 0 ? `${perluReview} perlu review` : "semua direview"}
-                  </p>
-                </div>
-              </button>
+          <div className="hidden rounded-3xl bg-white p-4 shadow-sm dark:bg-slate-800 lg:block">
+            <div className="flex items-center gap-2 px-1 pb-3">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D7263D]/10 text-[#D7263D] dark:bg-[#D7263D]/30 dark:text-[#F5A3AE]"><LayoutGrid size={14} /></span>
+              <p className="text-sm font-bold text-slate-900 dark:text-white">Kategori</p>
+            </div>
+            <div className="space-y-2">
+              {([["materi", "Materi", BookOpen, "#D7263D", 0], ["tugas", "Tugas", Send, "#D97706", perluReview]] as const).map(([key, label, Ikon, warna, badge]) => {
+                const aktif = category === key;
+                return (
+                  <button key={key} type="button" onClick={() => setCategory(key)}
+                    className={`group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl p-2.5 text-left transition-all ${aktif ? "shadow-sm" : "hover:bg-slate-50 dark:hover:bg-slate-900/40"}`}
+                    style={aktif ? { background: `${warna}14` } : undefined}>
+                    {aktif && <span className="absolute inset-y-2 left-0 w-1 rounded-r-full" style={{ background: warna }} />}
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors"
+                      style={aktif ? { background: warna, color: "#fff" } : { background: `${warna}1A`, color: warna }}>
+                      <Ikon size={17} />
+                    </span>
+                    <span className={`min-w-0 flex-1 truncate text-sm ${aktif ? "font-extrabold text-slate-900 dark:text-white" : "font-semibold text-slate-600 dark:text-slate-300"}`}>{label}</span>
+                    {badge > 0 && <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white" style={{ background: warna }}>{badge}</span>}
+                    <ChevronRight size={15} className={`shrink-0 transition-transform ${aktif ? "translate-x-0" : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"}`} style={{ color: warna }} />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -155,8 +134,8 @@ export function MateriTugasGuruPage() {
                   placeholder={category === "materi" ? "Cari materi..." : "Cari tugas..."}
                   className="w-full rounded-xl bg-slate-100 py-3.5 pl-11 pr-4 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-[#D7263D]/30 dark:bg-slate-800 dark:text-slate-200" />
               </div>
-              <AppTabs
-                tabs={[["materi", "Materi"], ["tugas", perluReview > 0 ? `Tugas (${perluReview})` : "Tugas"]] as const}
+              <AppUnderlineTabs
+                tabs={[["materi", "Materi"], ["tugas", "Tugas", perluReview]] as const}
                 value={category} onChange={setCategory} layoutId="app-materi-guru-tab" />
             </div>
           ) : (

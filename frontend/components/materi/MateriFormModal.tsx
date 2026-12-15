@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, BookOpen, Loader2, Upload, File as FileIcon, Check } from "lucide-react";
+import { X, BookOpen, Loader2, Upload, File as FileIcon, Check, Type, GraduationCap, AlignLeft, Eye, Paperclip } from "lucide-react";
+import { BagianForm, DaftarCek, FormModalDesktop, INPUT_DESKTOP, LabelDesktop } from "@/components/shared/FormModalDesktop";
 import { useToast } from "@/components/shared/ToastSystem";
 import { useSheetHeader } from "@/components/app/AppUI";
 
@@ -105,9 +106,112 @@ export function MateriFormModal({
     }
   }
 
+  const pilihanMapel = mapelOptions ? (mapel && !mapelOptions.includes(mapel) ? [mapel, ...mapelOptions] : mapelOptions) : null;
+  const namaBerkas = file?.name ?? materi?.fileName ?? "";
+  const kelasTerpilih = kelasOptions.filter((k) => selectedKelasIds.includes(k.id));
+
+  const desktop = (
+    <FormModalDesktop
+      judul={isEdit ? "Edit Materi" : "Tambah Materi"}
+      ikon={BookOpen}
+      onClose={onClose}
+      onSimpan={handleSubmit}
+      saving={saving}
+      labelSimpan={isEdit ? "Simpan Perubahan" : "Tambah Materi"}
+      error={error}
+      kiri={<>
+        <BagianForm nomor={1} judul="Informasi Materi">
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block">
+              <LabelDesktop wajib ikon={Type}>Judul</LabelDesktop>
+              <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)} placeholder="Contoh: Modul Dasar Akuntansi" className={INPUT_DESKTOP} />
+            </label>
+            <label className="block">
+              <LabelDesktop wajib ikon={GraduationCap}>Mata Pelajaran</LabelDesktop>
+              {pilihanMapel ? (
+                <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_DESKTOP}>
+                  <option value="">Pilih mata pelajaran…</option>
+                  {pilihanMapel.map((m) => <option key={m} value={m}>{m}</option>)}
+                </select>
+              ) : (
+                <input type="text" value={mapel} onChange={(e) => setMapel(e.target.value)} placeholder="Contoh: Akuntansi Dasar" className={INPUT_DESKTOP} />
+              )}
+            </label>
+          </div>
+          <label className="mt-3 block">
+            <LabelDesktop ikon={AlignLeft}>Deskripsi</LabelDesktop>
+            <textarea rows={3} value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} placeholder="Ringkasan singkat isi materi ini…" className={INPUT_DESKTOP + " resize-none"} />
+          </label>
+        </BagianForm>
+
+        <BagianForm nomor={2} judul="Kelas Target"
+          aksi={<span className="rounded-full bg-[#2962FF]/10 px-2.5 py-1 text-[11px] font-bold text-[#2962FF] dark:bg-[#2962FF]/25 dark:text-[#F5A3AE]">{selectedKelasIds.length === 0 ? "Semua kelas" : `${selectedKelasIds.length} kelas`}</span>}>
+          <div className="flex flex-wrap gap-2">
+            {kelasOptions.length === 0 && <p className="text-sm text-slate-400">Memuat daftar kelas…</p>}
+            {kelasOptions.map((k) => {
+              const aktif = selectedKelasIds.includes(k.id);
+              return (
+                <button key={k.id} type="button" onClick={() => toggleKelas(k.id)}
+                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${aktif ? "bg-[#D7263D] text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"}`}>
+                  {aktif && <Check size={12} />}{k.nama}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] font-medium text-slate-500 dark:text-slate-400">Tidak memilih kelas berarti materi terlihat oleh semua kelas.</p>
+        </BagianForm>
+
+        <BagianForm nomor={3} judul="Berkas Modul">
+          <label className="group flex cursor-pointer items-center gap-4 rounded-2xl bg-slate-50 p-4 ring-2 ring-dashed ring-slate-200 transition-all hover:bg-[#2962FF]/5 hover:ring-[#2962FF]/50 dark:bg-slate-900/60 dark:ring-slate-700">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white transition-transform group-hover:scale-105" style={{ background: "linear-gradient(135deg, #D7263D, #2962FF)" }}>
+              <Upload size={20} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-extrabold text-slate-900 dark:text-white">{namaBerkas || "Pilih berkas modul"}</span>
+              <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">{file ? "Berkas baru siap diunggah" : materi?.fileName ? "Berkas saat ini, klik untuk mengganti" : "PDF, PPT, atau ZIP, maksimal 20MB"}</span>
+            </span>
+            <span className="shrink-0 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#D7263D] shadow-sm dark:bg-slate-800 dark:text-[#F5A3AE]">{namaBerkas ? "Ganti" : "Telusuri"}</span>
+            <input ref={fileInputRef} type="file" accept=".pdf,.ppt,.pptx,.zip,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/zip,application/x-zip-compressed"
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="hidden" />
+          </label>
+        </BagianForm>
+      </>}
+      kanan={<>
+        <div className="rounded-2xl bg-white p-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] dark:bg-slate-800">
+          <p className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900 dark:text-white"><Eye size={14} className="text-[#2962FF] dark:text-[#F5A3AE]" /> Pratinjau</p>
+          <div className="mt-3 rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-900/60">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/12 text-[#2962FF] dark:bg-[#2962FF]/25 dark:text-[#F5A3AE]"><FileIcon size={17} /></span>
+              <div className="min-w-0 flex-1">
+                <p className={`line-clamp-2 text-sm font-extrabold ${judul.trim() ? "text-slate-900 dark:text-white" : "text-slate-400"}`}>{judul.trim() || "Judul materi"}</p>
+                <p className="mt-0.5 truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">{mapel || "Mata pelajaran"}</p>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1">
+              {kelasTerpilih.length === 0
+                ? <span className="rounded-md bg-[#3B82F6]/10 px-2 py-0.5 text-[10.5px] font-bold text-[#2563EB] dark:text-[#93C5FD]">Semua kelas</span>
+                : kelasTerpilih.slice(0, 4).map((k) => <span key={k.id} className="rounded-md bg-[#3B82F6]/10 px-2 py-0.5 text-[10.5px] font-bold text-[#2563EB] dark:text-[#93C5FD]">{k.nama}</span>)}
+              {kelasTerpilih.length > 4 && <span className="rounded-md bg-slate-200 px-1.5 py-0.5 text-[10.5px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">+{kelasTerpilih.length - 4}</span>}
+            </div>
+            {deskripsi.trim() && <p className="mt-2.5 line-clamp-3 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">{deskripsi}</p>}
+            <p className="mt-2.5 flex items-center gap-1 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400"><Paperclip size={11} className="shrink-0" /><span className="truncate">{namaBerkas || "Belum ada berkas"}</span></p>
+          </div>
+        </div>
+        <DaftarCek items={[
+          { label: "Judul materi", ok: !!judul.trim() },
+          { label: "Mata pelajaran", ok: !!mapel.trim() },
+          { label: "Berkas modul", ok: !!namaBerkas },
+          { label: "Kelas target", ok: selectedKelasIds.length > 0, opsional: true },
+          { label: "Deskripsi", ok: !!deskripsi.trim(), opsional: true },
+        ]} />
+      </>}
+    />
+  );
+
   return (
     <AnimatePresence>
-      {open && (
+      {open && !h.app && desktop}
+      {open && h.app && (
         <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
           <motion.div
             initial={{ opacity: 0 }}
@@ -135,7 +239,6 @@ export function MateriFormModal({
                 <h2 className={`text-base font-extrabold ${h.title}`}>
                   {isEdit ? "Edit Materi" : "Tambah Materi"}
                 </h2>
-                <p className={`text-xs ${h.sub}`}>{isEdit ? "Ubah detail materi pembelajaran" : "Unggah modul pembelajaran baru"}</p>
               </div>
               <button
                 onClick={onClose}

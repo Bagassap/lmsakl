@@ -10,7 +10,7 @@ import { SubmitLaporDiriDto } from './dto/lapor-diri-magang.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
-import { documentUploadOptions } from '../common/upload/file-filters';
+import { presentasiUploadOptions } from '../common/upload/file-filters';
 import { Role } from '../../generated/prisma/client';
 
 const laporDiriStorage = diskStorage({
@@ -34,11 +34,10 @@ export class LaporDiriMagangController {
   @Roles(Role.ADMIN, Role.GURU)
   @Get()
   getForActor(
-    @Query('periode') periode: string,
     @Query('tempatMagangId') tempatMagangId: string,
     @Request() req: any,
   ) {
-    return this.service.getForActor(req.user.id, req.user.role, periode || undefined, tempatMagangId || undefined);
+    return this.service.getForActor(req.user.id, req.user.role, tempatMagangId || undefined);
   }
 
   @UseGuards(RolesGuard)
@@ -51,13 +50,13 @@ export class LaporDiriMagangController {
   @UseGuards(RolesGuard)
   @Roles(Role.SISWA)
   @Post('saya')
-  @UseInterceptors(FileInterceptor('file', { storage: laporDiriStorage, ...documentUploadOptions }))
+  @UseInterceptors(FileInterceptor('file', { storage: laporDiriStorage, ...presentasiUploadOptions }))
   async submit(
     @Body() dto: SubmitLaporDiriDto,
     @UploadedFile() file: Express.Multer.File | undefined,
     @Request() req: any,
   ) {
-    if (!file) throw new BadRequestException('File laporan (PDF/PPT) wajib diunggah');
+    if (!file) throw new BadRequestException('File presentasi (PPT/PPTX) wajib diunggah');
     const fileUrl = `/uploads/lapor-diri-magang/${file.filename}`;
     return this.service.submit(req.user.id, dto.catatan, fileUrl, file.originalname);
   }

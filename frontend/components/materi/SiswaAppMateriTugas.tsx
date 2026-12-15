@@ -2,26 +2,27 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import {
-  BookOpen, ChevronLeft, ClipboardList, Clock, FileText, Search, Paperclip,
-  User as UserIcon, Users, CheckCircle2,
+  Award, BookOpen, ClipboardList, Send, Clock, FileText, Search, Paperclip,
+  Users, CheckCircle2,
 } from "lucide-react";
-import { icon3dStyle, TONE_ORDER } from "@/components/shared/Icon3D";
+import { LayarDetailApp, type AksiDetail } from "@/components/materi/LayarDetailApp";
+import { gayaTugas, jenisMateri } from "@/components/materi/warnaJenis";
+import { namaOrang } from "@/lib/nama";
 import {
   formatTgl, formatTglJam, isTugasActive, statusInfo, type TugasItem, type TugasSubmisiItem,
 } from "@/components/tugas/types";
 import type { MateriItem } from "@/components/materi/MateriFormModal";
+import { BarisItem, KartuUnggulan, PilMapel, TabSegmen } from "@/components/materi/AppMateriTugasUI";
 
-const ACCENT = "#D7263D";
-const ACCENT_RED = "#D7263D";
 
 type Tab = "materi" | "tugas";
 type Selected = { kind: "materi"; item: MateriItem; i: number } | { kind: "tugas"; item: TugasItem; i: number } | null;
 
 const TIPE_LABEL: Record<string, string> = {
   SUBMIT: "Unggah File",
-  PRAKTIK: "Praktik Kode",
+  SPREADSHEET: "Spreadsheet",
   PILIHAN_GANDA: "Pilihan Ganda",
   ESSAY: "Esai",
 };
@@ -32,36 +33,6 @@ function relDeadline(deadline: string) {
   const hours = Math.floor(ms / 3_600_000);
   if (hours < 24) return `${Math.max(hours, 1)} jam lagi`;
   return `${Math.floor(hours / 24)} hari lagi`;
-}
-
-function Tile({ i, icon: Icon, size, iconSize, rounded }: {
-  i: number; icon: React.ElementType; size: string; iconSize: number; rounded: string;
-}) {
-  return (
-    <span className={`flex shrink-0 items-center justify-center ${size} ${rounded}`} style={icon3dStyle(TONE_ORDER[i % TONE_ORDER.length])}>
-      <Icon size={iconSize} color="#fff" />
-    </span>
-  );
-}
-
-function MetaIcon({ children, color }: { children: React.ReactNode; color: string }) {
-  return (
-    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md" style={{ background: "#F1F5F9", color }}>
-      {children}
-    </span>
-  );
-}
-
-function Row({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
-  return (
-    <div className="flex items-center gap-3 rounded-2xl bg-slate-100 px-4 py-3.5 dark:bg-slate-800">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl" style={{ background: "#F1F5F9", color: ACCENT_RED }}>
-        <Icon size={13} />
-      </span>
-      <span className="flex-1 text-[13px] font-medium text-slate-600 dark:text-slate-300">{label}</span>
-      <span className="max-w-[55%] truncate text-right text-[13px] font-bold text-slate-900 dark:text-white">{value}</span>
-    </div>
-  );
 }
 
 export function SiswaAppMateriTugas({
@@ -112,6 +83,10 @@ export function SiswaAppMateriTugas({
     setSelected(tab === "materi" ? { kind: "materi", item: item as MateriItem, i } : { kind: "tugas", item: item as TugasItem, i });
   }
 
+  function gayaItem(item: MateriItem | TugasItem) {
+    return tab === "materi" ? jenisMateri((item as MateriItem).fileName ?? (item as MateriItem).fileUrl) : gayaTugas((item as TugasItem).tipe);
+  }
+
   function itemMeta(item: MateriItem | TugasItem) {
     if (tab === "materi") {
       return { icon: Clock, text: formatTgl((item as MateriItem).createdAt), done: false };
@@ -138,30 +113,14 @@ export function SiswaAppMateriTugas({
         />
       </div>
 
-      <div className="flex gap-7 border-b border-slate-200 dark:border-slate-700/60">
-        {([["materi", "Materi"], ["tugas", "Tugas"]] as const).map(([key, label]) => {
-          const active = tab === key;
-          return (
-            <button key={key} type="button" onClick={() => switchTab(key)}
-              className="relative pb-3 text-[15px] font-semibold transition-colors"
-              style={{ color: active ? ACCENT : "#64748b" }}>
-              {label}
-              {active && <motion.span layoutId="app-mt-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-xl" style={{ background: "#D97706" }} />}
-            </button>
-          );
-        })}
-      </div>
+      <TabSegmen tabs={[["materi", "Materi"], ["tugas", "Tugas"]] as const} value={tab} onChange={switchTab} layoutId="app-mt-tab" />
 
       {mapelList.length > 1 && (
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {mapelList.map((m) => {
             const active = mapel === m;
             return (
-              <button key={m} type="button" onClick={() => setMapel(m)}
-                className="shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition-colors"
-                style={active ? { background: ACCENT, color: "#fff" } : { background: "#F1F5F9", color: "#475569" }}>
-                {m}
-              </button>
+              <PilMapel key={m} aktif={active} onClick={() => setMapel(m)}>{m}</PilMapel>
             );
           })}
         </div>
@@ -178,35 +137,22 @@ export function SiswaAppMateriTugas({
       ) : (
         <>
           <section>
-            <h2 className="mb-3 text-lg font-extrabold text-slate-900 dark:text-white">
+            <h2 className="mb-3 text-[15px] font-extrabold text-slate-900 dark:text-white">
               {tab === "materi" ? "Materi Terbaru" : "Tugas Terdekat"}
             </h2>
-            <div className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {featured.map((item, i) => {
                 const meta = itemMeta(item);
                 return (
-                  <motion.button
-                    key={item.id} type="button" whileTap={{ scale: 0.97 }}
-                    onClick={() => openDetail(item, i)}
-                    className="w-44 shrink-0 rounded-3xl bg-white p-3 text-left shadow-[0_6px_20px_-6px_rgba(15,23,42,0.18)] dark:bg-[#1E293B]"
-                  >
-                    <Tile i={i} icon={tab === "materi" ? BookOpen : ClipboardList} size="h-24 w-full" iconSize={34} rounded="rounded-2xl" />
-                    <p className="mt-3 line-clamp-2 min-h-10 text-sm font-bold leading-snug text-slate-900 dark:text-white">{item.judul}</p>
-                    <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                      <MetaIcon color={ACCENT_RED}><FileText size={10} /></MetaIcon>
-                      <span className="truncate">{item.mapel}</span>
-                    </div>
-                    <p className="mt-2 flex items-center gap-1 text-sm font-extrabold" style={{ color: meta.done ? "#D7263D" : "#D97706" }}>
-                      <meta.icon size={13} /> {meta.text}
-                    </p>
-                  </motion.button>
+                  <KartuUnggulan key={item.id} icon={tab === "materi" ? BookOpen : ClipboardList} jenis={tab} judul={item.judul} mapel={item.mapel} meta={meta} onOpen={() => openDetail(item, i)}
+                    gaya={gayaItem(item)} />
                 );
               })}
             </div>
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-extrabold text-slate-900 dark:text-white">
+            <h2 className="mb-3 text-[15px] font-extrabold text-slate-900 dark:text-white">
               {tab === "materi" ? "Semua Materi" : "Semua Tugas"}
             </h2>
             <ul className="space-y-3">
@@ -214,24 +160,10 @@ export function SiswaAppMateriTugas({
                 const meta = itemMeta(item);
                 return (
                   <li key={item.id}>
-                    <motion.button
-                      type="button" whileTap={{ scale: 0.98 }}
-                      onClick={() => openDetail(item, i)}
-                      className="flex w-full items-center gap-4 rounded-3xl bg-white p-3 text-left shadow-[0_4px_16px_-6px_rgba(15,23,42,0.14)] dark:bg-[#1E293B]"
-                    >
-                      <Tile i={i + 1} icon={tab === "materi" ? BookOpen : ClipboardList} size="h-16 w-16" iconSize={26} rounded="rounded-2xl" />
-                      <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-[15px] font-bold leading-snug text-slate-900 dark:text-white">{item.judul}</p>
-                        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                          <span className="truncate">{item.mapel}</span>
-                          <span>•</span>
-                          <span className="shrink-0">{tab === "materi" ? formatTgl((item as MateriItem).createdAt) : formatTgl((item as TugasItem).deadline)}</span>
-                        </div>
-                        <p className="mt-1 flex items-center gap-1 text-[13px] font-extrabold" style={{ color: meta.done ? "#D7263D" : "#D97706" }}>
-                          <meta.icon size={12} /> {meta.text}
-                        </p>
-                      </div>
-                    </motion.button>
+                    <BarisItem icon={tab === "materi" ? BookOpen : ClipboardList} jenis={tab} judul={item.judul} mapel={item.mapel}
+                      tanggal={tab === "materi" ? formatTgl((item as MateriItem).createdAt) : formatTgl((item as TugasItem).deadline)}
+                      meta={meta} onOpen={() => openDetail(item, i)}
+                      gaya={gayaItem(item)} pengajar={item.createdBy?.nama ? namaOrang(item.createdBy.nama) : undefined} />
                   </li>
                 );
               })}
@@ -263,87 +195,50 @@ function DetailScreen({ selected, onBack, onBuka, onKumpulkan, onLihatSubmisi }:
   onKumpulkan: (t: TugasItem) => void;
   onLihatSubmisi: (s: TugasSubmisiItem, t: TugasItem) => void;
 }) {
-  const isMateri = selected.kind === "materi";
-  const m = isMateri ? selected.item : null;
-  const t = !isMateri ? selected.item : null;
+  if (selected.kind === "materi") {
+    const m = selected.item;
+    return (
+      <LayarDetailApp
+        jenis="materi" icon={BookOpen} judul={m.judul} mapel={m.mapel} onBack={onBack}
+        info={[
+          { icon: FileText, label: "Mata Pelajaran", value: m.mapel },
+          { icon: Clock, label: "Diunggah", value: formatTgl(m.createdAt) },
+          { icon: Paperclip, label: "Berkas", value: m.fileName ?? "Materi interaktif" },
+          { icon: Users, label: "Kelas", value: m.kelasList.length ? `${m.kelasList.length} kelas` : "-" },
+        ]}
+        deskripsi={m.deskripsi}
+        kelas={m.kelasList.map((k) => k.nama)}
+        utama={{ label: "Buka Materi", icon: BookOpen, onClick: () => onBuka(m.id) }}
+      />
+    );
+  }
 
-  const judul = (m ?? t)!.judul;
-  const mapel = (m ?? t)!.mapel;
-  const deskripsi = (m ?? t)!.deskripsi;
-  const guru = (m ?? t)!.createdBy?.nama;
-  const submisi = t?.submisi?.[0];
-  const aktif = t ? isTugasActive(t) : true;
+  const t = selected.item;
+  const submisi = t.submisi?.[0];
+  const aktif = isTugasActive(t);
+  const status = submisi
+    ? { icon: CheckCircle2, text: statusInfo(submisi.status).label, done: true }
+    : { icon: Clock, text: aktif ? relDeadline(t.deadline) : "Berakhir" };
 
-  const chip = m ? `${mapel} • ${formatTgl(m.createdAt)}` : `${mapel} • ${TIPE_LABEL[t!.tipe] ?? t!.tipe}`;
-  const infoLine = m ? null : submisi ? `Status: ${statusInfo(submisi.status).label}` : aktif ? `Sisa waktu: ${relDeadline(t!.deadline)}` : "Waktu pengumpulan berakhir";
-
-  let cta: { label: string; disabled?: boolean; onClick: () => void };
-  if (m) cta = { label: "Buka Materi", onClick: () => onBuka(m.id) };
-  else if (submisi) cta = { label: "Lihat Pengumpulan", onClick: () => onLihatSubmisi(submisi, t!) };
-  else if (!aktif) cta = { label: "Waktu Habis", disabled: true, onClick: () => {} };
-  else cta = { label: t!.tipe === "SUBMIT" ? "Kumpulkan Tugas" : "Kerjakan Sekarang", onClick: () => onKumpulkan(t!) };
+  let utama: AksiDetail;
+  if (submisi) utama = { label: "Lihat Pengumpulan", icon: Send, onClick: () => onLihatSubmisi(submisi, t) };
+  else if (!aktif) utama = { label: "Waktu Habis", disabled: true };
+  else utama = { label: t.tipe === "SUBMIT" ? "Kumpulkan Tugas" : "Kerjakan Sekarang", icon: Send, onClick: () => onKumpulkan(t) };
 
   return (
-    <motion.div
-      initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
-      transition={{ type: "spring", damping: 32, stiffness: 320 }}
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white dark:bg-[#0F172A] lg:hidden"
-    >
-      <div className="relative h-60 shrink-0" style={icon3dStyle(TONE_ORDER[selected.i % TONE_ORDER.length])}>
-        <div className="absolute -right-10 -top-10 h-44 w-44 rounded-xl bg-white/10" />
-        <div className="absolute -bottom-12 -left-8 h-40 w-40 rounded-xl bg-white/10" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          {isMateri ? <BookOpen size={84} color="rgba(255,255,255,0.9)" /> : <ClipboardList size={84} color="rgba(255,255,255,0.9)" />}
-        </div>
-        <button type="button" onClick={onBack} aria-label="Kembali"
-          className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] flex h-10 w-10 items-center justify-center rounded-xl bg-white/90 text-slate-700 shadow-md">
-          <ChevronLeft size={20} />
-        </button>
-        <span className="absolute bottom-10 left-4 max-w-[85%] truncate rounded-xl bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-md">
-          {chip}
-        </span>
-      </div>
-
-      <div className="relative -mt-6 flex-1 rounded-t-[28px] bg-white px-5 pb-32 pt-6 dark:bg-[#0F172A]">
-        <h1 className="text-lg font-extrabold leading-tight text-slate-900 dark:text-white">{judul}</h1>
-        {guru && (
-          <p className="mt-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-            <UserIcon size={14} /> {guru}
-          </p>
-        )}
-        {infoLine && <p className="mt-2 text-lg font-extrabold" style={{ color: "#D97706" }}>{infoLine}</p>}
-
-        <h2 className="mt-6 text-base font-extrabold text-slate-900 dark:text-white">Deskripsi</h2>
-        <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-          {deskripsi?.trim() || (isMateri ? "Belum ada deskripsi untuk materi ini." : "Belum ada deskripsi untuk tugas ini.")}
-        </p>
-
-        <h2 className="mt-6 text-base font-extrabold" style={{ color: ACCENT }}>Detail</h2>
-        <div className="mt-3 space-y-2.5">
-          <Row icon={FileText} label="Mata Pelajaran" value={mapel} />
-          {m && <Row icon={Clock} label="Diunggah" value={formatTgl(m.createdAt)} />}
-          {m && m.kelasList.length > 0 && <Row icon={Users} label="Kelas" value={m.kelasList.map((k) => k.nama).join(", ")} />}
-          {m && <Row icon={Paperclip} label="Berkas" value={m.fileName ?? "Materi interaktif"} />}
-          {t && <Row icon={ClipboardList} label="Jenis Tugas" value={TIPE_LABEL[t.tipe] ?? t.tipe} />}
-          {t && <Row icon={Clock} label="Batas Waktu" value={formatTglJam(t.deadline)} />}
-          {t && submisi && typeof submisi.nilai === "number" && <Row icon={CheckCircle2} label="Nilai" value={String(submisi.nilai)} />}
-          {t?.fileUrl && <Row icon={Paperclip} label="Lampiran" value={t.fileName ?? "Unduh"} />}
-        </div>
-        {t?.fileUrl && (
-          <a href={t.fileUrl} target="_blank" rel="noopener noreferrer"
-            className="mt-3 block text-center text-sm font-bold underline" style={{ color: ACCENT_RED }}>
-            Buka lampiran tugas
-          </a>
-        )}
-      </div>
-
-      <div className="fixed inset-x-0 bottom-0 z-10 bg-linear-to-t from-white via-white/95 to-transparent px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-8 dark:from-[#0F172A] dark:via-[#0F172A]/95">
-        <button type="button" onClick={cta.onClick} disabled={cta.disabled}
-          className="w-full rounded-xl py-4 text-base font-bold text-white shadow-[0_10px_24px_-8px_rgba(215,38,61,0.7)] transition active:scale-[0.98] disabled:opacity-50"
-          style={{ background: ACCENT }}>
-          {cta.label}
-        </button>
-      </div>
-    </motion.div>
+    <LayarDetailApp
+      jenis="tugas" icon={ClipboardList} judul={t.judul} mapel={t.mapel} status={status} onBack={onBack}
+      info={[
+        { icon: ClipboardList, label: "Jenis Tugas", value: TIPE_LABEL[t.tipe] ?? t.tipe },
+        { icon: Clock, label: "Batas Waktu", value: formatTglJam(t.deadline) },
+        { icon: FileText, label: "Mata Pelajaran", value: t.mapel },
+        submisi && typeof submisi.nilai === "number"
+          ? { icon: Award, label: "Nilai", value: String(submisi.nilai) }
+          : { icon: CheckCircle2, label: "Status", value: submisi ? statusInfo(submisi.status).label : aktif ? "Belum dikumpulkan" : "Berakhir" },
+      ]}
+      deskripsi={t.deskripsi}
+      lampiran={t.fileUrl ? { nama: t.fileName ?? "Lampiran tugas", href: t.fileUrl } : null}
+      utama={utama}
+    />
   );
 }

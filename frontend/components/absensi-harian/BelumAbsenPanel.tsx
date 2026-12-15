@@ -12,14 +12,16 @@ import type { SiswaAbsensi } from "./types";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppSheet } from "@/components/app/AppSheet";
 import { icon3dStyle, type Tone3D } from "@/components/shared/Icon3D";
+import { namaSiswa } from "@/lib/nama";
 
 function formatJam(waktu?: string | null) {
   return waktu && waktu.trim() ? waktu : "-";
 }
 
 function StatTrigger({
-  title, compactTitle, icon: Icon, gradient, accent, pastel, items, total, hint, onOpen, compact, tone = "amber",
+  title, compactTitle, icon: Icon, gradient, accent, pastel, items, total, hint, onOpen, compact, kotak, tone = "amber",
 }: {
+  kotak?: boolean;
   tone?: Tone3D;
   title: string;
   compactTitle?: string;
@@ -35,6 +37,21 @@ function StatTrigger({
 }) {
   const pct = total > 0 ? Math.round((items.length / total) * 100) : 0;
 
+  if (kotak) {
+    return (
+      <button type="button" onClick={onOpen}
+        className="flex min-w-0 items-center gap-2 rounded-xl bg-slate-50 px-3.5 py-2 text-left transition-colors hover:bg-slate-100 dark:bg-slate-900/60 dark:hover:bg-slate-900">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[10px] font-semibold text-slate-500 dark:text-slate-400">{title}</p>
+          <p className="truncate text-sm font-bold tabular-nums text-slate-900 dark:text-white">
+            {items.length} siswa <span className="text-[11px] font-semibold text-slate-400">· {pct}%</span>
+          </p>
+        </div>
+        <Icon size={16} className="shrink-0" style={{ color: accent }} />
+      </button>
+    );
+  }
+
   if (compact) {
     return (
       <motion.button type="button" onClick={onOpen}
@@ -44,7 +61,7 @@ function StatTrigger({
           <Icon size={19} color="#fff" />
         </span>
         <div className="min-w-0">
-          <p className="text-xl font-extrabold leading-none text-slate-900">{items.length}</p>
+          <p className="text-lg font-extrabold leading-none text-slate-900">{items.length}</p>
           <p className="mt-1 truncate text-[11px] font-semibold text-slate-600">{compactTitle ?? title}</p>
         </div>
       </motion.button>
@@ -104,7 +121,7 @@ function DetailModal({
   const app = useIsAppMode();
   if (app) {
     return (
-      <AppSheet open onClose={onClose} title={title} subtitle={`${items.length} siswa dalam daftar ini`}>
+      <AppSheet open onClose={onClose} title={title}>
         {items.length === 0 ? (
           <p className="py-10 text-center text-sm font-semibold text-slate-600">{emptyMessage}</p>
         ) : (
@@ -127,7 +144,7 @@ function DetailModal({
                 <div key={s.siswaId} className="flex items-center gap-3 rounded-2xl bg-[#FDECEE] px-3 py-2.5">
                   <Avatar src={s.fotoProfil} nama={s.nama} sizePx={36} fallbackBg={avatarColorFor(s.nama)} textClassName="text-[10px] font-extrabold" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-slate-900">{s.nama}</p>
+                    <p className="truncate text-sm font-bold text-slate-900">{namaSiswa(s.nama)}</p>
                     <p className="truncate text-xs text-slate-600">
                       {mode === "pulang" ? `Hadir pukul ${formatJam(s.waktuAbsen)}` : s.status === "ALPA" ? "Ditandai alpa" : "Belum ada catatan absen"}
                     </p>
@@ -197,7 +214,7 @@ function DetailModal({
             {filtered.length === 0 ? (
               <p className="py-8 text-center text-xs font-semibold text-slate-400">Tidak ada yang cocok dengan &ldquo;{query}&rdquo;</p>
             ) : (
-              <div className="thin-scrollbar flex-1 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-700">
+              <div className="flex-1 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-700">
                 {filtered.map((s) => (
                   <div key={s.siswaId} className="flex items-center gap-3 px-5 py-2.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800">
                     <Avatar
@@ -208,7 +225,7 @@ function DetailModal({
                       textClassName="text-[10px] font-extrabold"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{s.nama}</p>
+                      <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{namaSiswa(s.nama)}</p>
                       {mode === "pulang" ? (
                         <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
                           <Clock size={10} className="shrink-0" /> Hadir pukul {formatJam(s.waktuAbsen)}
@@ -238,7 +255,7 @@ function DetailModal({
   );
 }
 
-export function BelumAbsenPanel({ siswaList, compact, inline }: { siswaList: SiswaAbsensi[]; compact?: boolean; inline?: boolean }) {
+export function BelumAbsenPanel({ siswaList, compact, inline, kotak }: { siswaList: SiswaAbsensi[]; compact?: boolean; inline?: boolean; kotak?: boolean }) {
   const [activeModal, setActiveModal] = useState<"hadir" | "pulang" | null>(null);
 
   const belumHadir = siswaList.filter((s) => !s.status || s.status === "ALPA");
@@ -248,7 +265,7 @@ export function BelumAbsenPanel({ siswaList, compact, inline }: { siswaList: Sis
 
   return (
     <>
-      <div className={inline ? "contents" : compact ? "grid grid-cols-2 gap-2.5" : "flex h-full flex-col justify-center gap-3"}>
+      <div className={inline || kotak ? "contents" : compact ? "grid grid-cols-2 gap-2.5" : "flex h-full flex-col justify-center gap-3"}>
         <StatTrigger
           title="Belum Absen Hadir"
           compactTitle="Belum Hadir"
@@ -261,6 +278,7 @@ export function BelumAbsenPanel({ siswaList, compact, inline }: { siswaList: Sis
           hint="Perlu tindak lanjut segera →"
           onOpen={() => setActiveModal("hadir")}
           compact={compact}
+          kotak={kotak}
           tone="violet"
         />
         <StatTrigger
@@ -275,6 +293,7 @@ export function BelumAbsenPanel({ siswaList, compact, inline }: { siswaList: Sis
           hint="Klik untuk kirim pengingat →"
           onOpen={() => setActiveModal("pulang")}
           compact={compact}
+          kotak={kotak}
           tone="amber"
         />
       </div>

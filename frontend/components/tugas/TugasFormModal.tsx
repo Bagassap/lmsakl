@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, ClipboardList, Loader2, Upload, File as FileIcon, CalendarClock, Send,
-  ListChecks, PenLine, Plus, Trash2, CheckCircle2, Check, Sheet, FileDown, FileUp,
+  ListChecks, PenLine, Plus, Trash2, CheckCircle2, Check, Sheet, FileDown, FileUp, Type, GraduationCap, AlignLeft, Eye,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { formatTglJam } from "./types";
@@ -23,6 +23,7 @@ const UniverSpreadsheet = dynamic(() => import("./UniverSpreadsheet").then((m) =
     </div>
   ),
 });
+import { BagianForm, DaftarCek, FormModalDesktop, INPUT_DESKTOP, LabelDesktop } from "@/components/shared/FormModalDesktop";
 import { downloadTemplateSoal, parseSoalDocx } from "@/lib/soalWord";
 
 type KelasOption = { id: string; nama: string };
@@ -59,7 +60,7 @@ function wibInputToIso(value: string) {
 }
 
 const TIPE_OPTIONS: { value: TugasTipe; label: string; icon: typeof Send; gradient: string; onLight?: boolean; desc: string }[] = [
-  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#D7263D", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP), tanpa mode pengerjaan di LMS." },
+  { value: "SUBMIT", label: "Kirim File", icon: Send, gradient: "#D7263D", desc: "Siswa mengunggah file jawaban (PDF/PPT/ZIP) atau mengirim link Google Drive." },
   { value: "PILIHAN_GANDA", label: "Pilihan Ganda", icon: ListChecks, gradient: "#A1F919", onLight: true, desc: "Siswa memilih jawaban A–D untuk tiap soal." },
   { value: "ESSAY", label: "Essay", icon: PenLine, gradient: "#0EA5E9", desc: "Siswa mengetik jawaban esai untuk tiap soal." },
   { value: "SPREADSHEET", label: "Spreadsheet", icon: Sheet, gradient: "#A1F919", desc: "Siswa mengisi lembar kerja mirip Excel (rumus, multi-sheet, format sel) langsung di LMS." },
@@ -306,155 +307,7 @@ export function TugasFormModal({
     }
   }
 
-  return (
-    <AnimatePresence>
-      {open && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-4">
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.93, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.93, y: 16 }}
-            transition={{ type: "spring", damping: 22, stiffness: 320 }}
-            className={`relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl ${tipe === "SPREADSHEET" ? "max-w-5xl" : isSoalBased ? "max-w-3xl" : "max-w-lg"}`}
-          >
-            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-5" style={{ background: h.bg }}>
-              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
-              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${h.iconBox}`}>
-                <ClipboardList size={18} />
-              </div>
-              <div>
-                <p className={`text-[10px] font-bold uppercase tracking-widest ${h.sub}`}>Tugas</p>
-                <h2 className={`text-base font-extrabold ${h.title}`}>{isEdit ? "Edit Tugas" : "Tambah Tugas"}</h2>
-              </div>
-              <button onClick={onClose}
-                className={`absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${h.close}`}>
-                <X size={15} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex-1 space-y-4 overflow-y-auto p-6">
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  Mata Pelajaran <span className="text-[#A61B2E]">*</span>
-                </label>
-                {mapelOptions ? (
-                  <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_CLS}>
-                    <option value="">Pilih mata pelajaran…</option>
-                    {(mapel && !mapelOptions.includes(mapel) ? [mapel, ...mapelOptions] : mapelOptions).map((m) => (
-                      <option key={m} value={m}>{m}</option>
-                    ))}
-                  </select>
-                ) : (
-                  <input type="text" value={mapel} onChange={(e) => setMapel(e.target.value)}
-                    placeholder="Contoh: Pemrograman Web" className={INPUT_CLS} />
-                )}
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  Kelas Target
-                  <span className="ml-1.5 font-normal text-gray-400">
-                    {selectedKelasIds.length === 0 ? "(Semua Kelas)" : `(${selectedKelasIds.length} kelas dipilih)`}
-                  </span>
-                </label>
-                <div className="flex flex-wrap gap-2 rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-slate-600 dark:bg-slate-700/40">
-                  {kelasOptions.length === 0 && (
-                    <p className="text-sm text-gray-400 dark:text-slate-500">Memuat daftar kelas…</p>
-                  )}
-                  {kelasOptions.map((k) => {
-                    const active = selectedKelasIds.includes(k.id);
-                    return (
-                      <button
-                        key={k.id}
-                        type="button"
-                        onClick={() => toggleKelas(k.id)}
-                        className={
-                          "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors " +
-                          (active
-                            ? "border-primary bg-primary text-white"
-                            : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300")
-                        }
-                      >
-                        {active && <Check size={12} />}
-                        {k.nama}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                    Judul Tugas <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
-                  </label>
-                  <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)}
-                    placeholder="Contoh: Membuat Landing Page" className={INPUT_CLS} />
-                </div>
-                <div>
-                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-slate-300">
-                    <CalendarClock size={12} /> Deadline <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
-                  </label>
-                  <div className="flex items-center gap-2">
-                    <DateInputID value={deadline.slice(0, 10)} onChange={(v) => setDeadline(`${v}T${deadline.slice(11, 16) || "23:59"}`)} className={INPUT_CLS + " flex-1"} />
-                    <div className="w-40 shrink-0">
-                      <TimeInput24 value={deadline.slice(11, 16) || "23:59"}
-                        onChange={(v) => setDeadline(`${deadline.slice(0, 10) || toLocalInputValue().slice(0, 10)}T${v}`)} className={INPUT_CLS} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">Jenis Pengerjaan</label>
-                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-                  {TIPE_OPTIONS.map((opt) => (
-                    <button key={opt.value} type="button" onClick={() => setTipe(opt.value)}
-                      className={`flex flex-col items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-xs font-bold transition-all ${
-                        tipe === opt.value ? `shadow-sm ${opt.onLight ? "text-black" : "text-white"}` : "bg-gray-100 text-gray-500 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-400"
-                      }`}
-                      style={tipe === opt.value ? { background: opt.gradient } : {}}>
-                      <opt.icon size={14} /> {opt.label}
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-1.5 text-[11px] text-gray-400 dark:text-slate-500">
-                  {TIPE_OPTIONS.find((o) => o.value === tipe)?.desc}
-                </p>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">Instruksi / Deskripsi</label>
-                <textarea rows={3} value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)}
-                  placeholder="Jelaskan instruksi pengerjaan tugas ini…" className={INPUT_CLS + " resize-none"} />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
-                  File Soal / Lampiran <span className="font-normal text-gray-400">(opsional)</span>
-                </label>
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#D7263D]/40 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700">
-                  <Upload size={16} className="shrink-0 text-[#D7263D]" />
-                  <div className="min-w-0 flex-1">
-                    {file ? (
-                      <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-gray-800 dark:text-slate-200">
-                        <FileIcon size={13} className="shrink-0" /> {file.name}
-                      </p>
-                    ) : tugas?.fileName ? (
-                      <p className="truncate text-sm font-semibold text-gray-800 dark:text-slate-200">{tugas.fileName} <span className="font-normal text-gray-400">(saat ini, pilih untuk ganti)</span></p>
-                    ) : (
-                      <p className="text-sm font-semibold text-gray-500 dark:text-slate-400">Klik untuk unggah PDF/PPT/DOC/ZIP/RAR (maks. 100MB)</p>
-                    )}
-                  </div>
-                  <input ref={fileInputRef} type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.zip,.rar,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip,application/x-zip-compressed,application/vnd.rar,application/x-rar-compressed"
-                    onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="hidden" />
-                </label>
-              </div>
-
-              {tipe === "SPREADSHEET" && (
+  const bagianSpreadsheet = tipe === "SPREADSHEET" ? (
                 <div>
                   <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
                     Starter Spreadsheet <span className="font-normal text-gray-400">(opsional, tampil sebagai starter untuk siswa)</span>
@@ -518,17 +371,18 @@ export function TugasFormModal({
                     </div>
                   )}
                 </div>
-              )}
+  ) : null;
 
-              {isSoalBased && (
-                <div>
+  const bagianSoal = isSoalBased ? (
+    <div>
                   <div className="mb-2 flex items-center justify-between">
                     <label className="block text-xs font-bold text-gray-700 dark:text-slate-300">
                       Daftar Soal <span className="text-[#B45309]">*</span>
                       <span className="ml-1.5 font-normal text-gray-500">({soalList.filter((x) => !isKosong(x)).length} terisi / {soalList.length})</span>
                     </label>
                     <button type="button" onClick={addSoal}
-                      className="flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm">
+                      className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-white shadow-sm"
+                      style={{ background: "#D7263D" }}>
                       <Plus size={12} /> Tambah 1
                     </button>
                   </div>
@@ -626,7 +480,296 @@ export function TugasFormModal({
                     ))}
                   </div>
                 </div>
+  ) : null;
+
+  const pilihanMapel = mapelOptions ? (mapel && !mapelOptions.includes(mapel) ? [mapel, ...mapelOptions] : mapelOptions) : null;
+  const namaLampiran = file?.name ?? tugas?.fileName ?? "";
+  const kelasTerpilih = kelasOptions.filter((k) => selectedKelasIds.includes(k.id));
+  const opsiTipe = TIPE_OPTIONS.find((o) => o.value === tipe) ?? TIPE_OPTIONS[0];
+  const soalTerisi = soalList.filter((x) => x.pertanyaan.trim()).length;
+  const tglDeadline = deadline ? new Date(`${deadline}:00+07:00`).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }) : "-";
+
+  const desktop = (
+    <FormModalDesktop
+      judul={isEdit ? "Edit Tugas" : "Tambah Tugas"}
+      ikon={ClipboardList}
+      onClose={onClose}
+      onSimpan={handleSubmit}
+      saving={saving}
+      labelSimpan={isEdit ? "Simpan Perubahan" : "Tambah Tugas"}
+      error={error}
+      lebar={tipe === "SPREADSHEET" || isSoalBased ? "max-w-6xl" : "max-w-5xl"}
+      kiri={<>
+        <BagianForm nomor={1} judul="Informasi Tugas">
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block">
+              <LabelDesktop wajib ikon={Type}>Judul Tugas</LabelDesktop>
+              <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)} placeholder="Contoh: Jurnal Umum Perusahaan Dagang" className={INPUT_DESKTOP} />
+            </label>
+            <label className="block">
+              <LabelDesktop wajib ikon={GraduationCap}>Mata Pelajaran</LabelDesktop>
+              {pilihanMapel ? (
+                <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_DESKTOP}>
+                  <option value="">Pilih mata pelajaran…</option>
+                  {pilihanMapel.map((m) => <option key={m} value={m}>{m}</option>)}
+                </select>
+              ) : (
+                <input type="text" value={mapel} onChange={(e) => setMapel(e.target.value)} placeholder="Contoh: Akuntansi Dasar" className={INPUT_DESKTOP} />
               )}
+            </label>
+          </div>
+          <div className="mt-3">
+            <LabelDesktop wajib ikon={CalendarClock}>Deadline</LabelDesktop>
+            <div className="flex items-center gap-2">
+              <DateInputID value={deadline.slice(0, 10)} onChange={(v) => setDeadline(`${v}T${deadline.slice(11, 16) || "23:59"}`)} className={INPUT_DESKTOP + " flex-1"} />
+              <div className="w-40 shrink-0">
+                <TimeInput24 value={deadline.slice(11, 16) || "23:59"} onChange={(v) => setDeadline(`${deadline.slice(0, 10) || toLocalInputValue().slice(0, 10)}T${v}`)} className={INPUT_DESKTOP} />
+              </div>
+            </div>
+          </div>
+          <label className="mt-3 block">
+            <LabelDesktop ikon={AlignLeft}>Instruksi</LabelDesktop>
+            <textarea rows={3} value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} placeholder="Jelaskan instruksi pengerjaan tugas ini…" className={INPUT_DESKTOP + " resize-none"} />
+          </label>
+        </BagianForm>
+
+        <BagianForm nomor={2} judul="Jenis Pengerjaan">
+          <div className="grid grid-cols-4 gap-2.5">
+            {TIPE_OPTIONS.map((opt) => {
+              const aktif = tipe === opt.value;
+              return (
+                <button key={opt.value} type="button" onClick={() => setTipe(opt.value)}
+                  className={`flex flex-col items-start gap-2 rounded-2xl p-3 text-left transition-all ${aktif ? "bg-[#2962FF]/10 ring-2 ring-[#2962FF] dark:bg-[#2962FF]/20" : "bg-slate-50 hover:bg-slate-100 dark:bg-slate-900/60 dark:hover:bg-slate-900"}`}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white" style={{ background: aktif ? "linear-gradient(135deg, #D7263D, #2962FF)" : "#94A3B8" }}>
+                    <opt.icon size={16} />
+                  </span>
+                  <span className="text-[13px] font-extrabold text-slate-900 dark:text-white">{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-600 dark:bg-slate-900/60 dark:text-slate-300">{opsiTipe.desc}</p>
+          {bagianSpreadsheet && <div className="mt-4">{bagianSpreadsheet}</div>}
+          {bagianSoal && <div className="mt-4">{bagianSoal}</div>}
+        </BagianForm>
+
+        <BagianForm nomor={3} judul="Kelas Target"
+          aksi={<span className="rounded-full bg-[#2962FF]/10 px-2.5 py-1 text-[11px] font-bold text-[#2962FF] dark:bg-[#2962FF]/25 dark:text-[#F5A3AE]">{selectedKelasIds.length === 0 ? "Semua kelas" : `${selectedKelasIds.length} kelas`}</span>}>
+          <div className="flex flex-wrap gap-2">
+            {kelasOptions.length === 0 && <p className="text-sm text-slate-400">Memuat daftar kelas…</p>}
+            {kelasOptions.map((k) => {
+              const aktif = selectedKelasIds.includes(k.id);
+              return (
+                <button key={k.id} type="button" onClick={() => toggleKelas(k.id)}
+                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${aktif ? "bg-[#D7263D] text-white shadow-sm" : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"}`}>
+                  {aktif && <CheckCircle2 size={12} />}{k.nama}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] font-medium text-slate-500 dark:text-slate-400">Tidak memilih kelas berarti tugas diberikan ke semua kelas.</p>
+        </BagianForm>
+
+        <BagianForm nomor={4} judul="Lampiran Soal">
+          <label className="group flex cursor-pointer items-center gap-4 rounded-2xl bg-slate-50 p-4 ring-2 ring-dashed ring-slate-200 transition-all hover:bg-[#2962FF]/5 hover:ring-[#2962FF]/50 dark:bg-slate-900/60 dark:ring-slate-700">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white transition-transform group-hover:scale-105" style={{ background: "linear-gradient(135deg, #D7263D, #2962FF)" }}>
+              <Upload size={20} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-extrabold text-slate-900 dark:text-white">{namaLampiran || "Lampirkan berkas (opsional)"}</span>
+              <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">{file ? "Berkas baru siap diunggah" : tugas?.fileName ? "Berkas saat ini, klik untuk mengganti" : "PDF, PPT, atau ZIP, maksimal 20MB"}</span>
+            </span>
+            <span className="shrink-0 rounded-xl bg-white px-3 py-2 text-xs font-bold text-[#D7263D] shadow-sm dark:bg-slate-800 dark:text-[#F5A3AE]">{namaLampiran ? "Ganti" : "Telusuri"}</span>
+            <input ref={fileInputRef} type="file" accept=".pdf,.ppt,.pptx,.zip,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/zip,application/x-zip-compressed"
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="hidden" />
+          </label>
+        </BagianForm>
+      </>}
+      kanan={<>
+        <div className="rounded-2xl bg-white p-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] dark:bg-slate-800">
+          <p className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900 dark:text-white"><Eye size={14} className="text-[#2962FF] dark:text-[#F5A3AE]" /> Pratinjau</p>
+          <div className="mt-3 rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-900/60">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/12 text-[#2962FF] dark:bg-[#2962FF]/25 dark:text-[#F5A3AE]"><opsiTipe.icon size={17} /></span>
+              <div className="min-w-0 flex-1">
+                <p className={`line-clamp-2 text-sm font-extrabold ${judul.trim() ? "text-slate-900 dark:text-white" : "text-slate-400"}`}>{judul.trim() || "Judul tugas"}</p>
+                <p className="mt-0.5 truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">{mapel || "Mata pelajaran"} · {opsiTipe.label}</p>
+              </div>
+            </div>
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#22A06B]/10 px-2.5 py-1 text-[11px] font-bold text-[#15803D] dark:text-[#86EFAC]"><CalendarClock size={11} /> {tglDeadline}</p>
+            <div className="mt-2 flex flex-wrap gap-1">
+              {kelasTerpilih.length === 0
+                ? <span className="rounded-md bg-[#3B82F6]/10 px-2 py-0.5 text-[10.5px] font-bold text-[#2563EB] dark:text-[#93C5FD]">Semua kelas</span>
+                : kelasTerpilih.slice(0, 4).map((k) => <span key={k.id} className="rounded-md bg-[#3B82F6]/10 px-2 py-0.5 text-[10.5px] font-bold text-[#2563EB] dark:text-[#93C5FD]">{k.nama}</span>)}
+              {kelasTerpilih.length > 4 && <span className="rounded-md bg-slate-200 px-1.5 py-0.5 text-[10.5px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">+{kelasTerpilih.length - 4}</span>}
+            </div>
+            {isSoalBased && <p className="mt-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">{soalTerisi} soal terisi</p>}
+          </div>
+        </div>
+        <DaftarCek items={[
+          { label: "Judul tugas", ok: !!judul.trim() },
+          { label: "Mata pelajaran", ok: !!mapel.trim() },
+          { label: "Deadline", ok: !!deadline },
+          ...(isSoalBased ? [{ label: "Minimal 1 soal", ok: soalTerisi > 0 }] : []),
+          { label: "Instruksi", ok: !!deskripsi.trim(), opsional: true },
+          { label: "Lampiran", ok: !!namaLampiran, opsional: true },
+        ]} />
+      </>}
+    />
+  );
+
+  return (
+    <AnimatePresence>
+      {open && !h.app && desktop}
+      {open && h.app && (
+        <div className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-4">
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.93, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.93, y: 16 }}
+            transition={{ type: "spring", damping: 22, stiffness: 320 }}
+            className={`relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl ${tipe === "SPREADSHEET" ? "max-w-5xl" : isSoalBased ? "max-w-3xl" : "max-w-lg"}`}
+          >
+            <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-5" style={{ background: h.bg }}>
+              <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/10" />
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${h.iconBox}`}>
+                <ClipboardList size={18} />
+              </div>
+              <div>
+                <p className={`text-[10px] font-bold uppercase tracking-widest ${h.sub}`}>Tugas</p>
+                <h2 className={`text-base font-extrabold ${h.title}`}>{isEdit ? "Edit Tugas" : "Tambah Tugas"}</h2>
+              </div>
+              <button onClick={onClose}
+                className={`absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${h.close}`}>
+                <X size={15} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex-1 space-y-4 overflow-y-auto p-6">
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
+                  Mata Pelajaran <span className="text-[#A61B2E]">*</span>
+                </label>
+                {mapelOptions ? (
+                  <select value={mapel} onChange={(e) => setMapel(e.target.value)} className={INPUT_CLS}>
+                    <option value="">Pilih mata pelajaran…</option>
+                    {(mapel && !mapelOptions.includes(mapel) ? [mapel, ...mapelOptions] : mapelOptions).map((m) => (
+                      <option key={m} value={m}>{m}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <input type="text" value={mapel} onChange={(e) => setMapel(e.target.value)}
+                    placeholder="Contoh: Akuntansi Dasar" className={INPUT_CLS} />
+                )}
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
+                  Kelas Target
+                  <span className="ml-1.5 font-normal text-gray-400">
+                    {selectedKelasIds.length === 0 ? "(Semua Kelas)" : `(${selectedKelasIds.length} kelas dipilih)`}
+                  </span>
+                </label>
+                <div className="flex flex-wrap gap-2 rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-slate-600 dark:bg-slate-700/40">
+                  {kelasOptions.length === 0 && (
+                    <p className="text-sm text-gray-400 dark:text-slate-500">Memuat daftar kelas…</p>
+                  )}
+                  {kelasOptions.map((k) => {
+                    const active = selectedKelasIds.includes(k.id);
+                    return (
+                      <button
+                        key={k.id}
+                        type="button"
+                        onClick={() => toggleKelas(k.id)}
+                        className={
+                          "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors " +
+                          (active
+                            ? "border-primary bg-primary text-white"
+                            : "border-gray-200 bg-white text-gray-600 hover:border-primary/40 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300")
+                        }
+                      >
+                        {active && <Check size={12} />}
+                        {k.nama}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
+                    Judul Tugas <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
+                  </label>
+                  <input type="text" value={judul} onChange={(e) => setJudul(e.target.value)}
+                    placeholder="Contoh: Jurnal Umum Perusahaan Dagang" className={INPUT_CLS} />
+                </div>
+                <div>
+                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 dark:text-slate-300">
+                    <CalendarClock size={12} /> Deadline <span className="text-[#5D900F] dark:text-[#F5A3AE]">*</span>
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <DateInputID value={deadline.slice(0, 10)} onChange={(v) => setDeadline(`${v}T${deadline.slice(11, 16) || "23:59"}`)} className={INPUT_CLS + " flex-1"} />
+                    <div className="w-40 shrink-0">
+                      <TimeInput24 value={deadline.slice(11, 16) || "23:59"}
+                        onChange={(v) => setDeadline(`${deadline.slice(0, 10) || toLocalInputValue().slice(0, 10)}T${v}`)} className={INPUT_CLS} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">Jenis Pengerjaan</label>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  {TIPE_OPTIONS.map((opt) => (
+                    <button key={opt.value} type="button" onClick={() => setTipe(opt.value)}
+                      className={`flex flex-col items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-xs font-bold transition-all ${
+                        tipe === opt.value ? `shadow-sm ${opt.onLight ? "text-black" : "text-white"}` : "bg-gray-100 text-gray-500 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-400"
+                      }`}
+                      style={tipe === opt.value ? { background: opt.gradient } : {}}>
+                      <opt.icon size={14} /> {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-[11px] text-gray-400 dark:text-slate-500">
+                  {TIPE_OPTIONS.find((o) => o.value === tipe)?.desc}
+                </p>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">Instruksi / Deskripsi</label>
+                <textarea rows={3} value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)}
+                  placeholder="Jelaskan instruksi pengerjaan tugas ini…" className={INPUT_CLS + " resize-none"} />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-bold text-gray-700 dark:text-slate-300">
+                  File Soal / Lampiran <span className="font-normal text-gray-400">(opsional)</span>
+                </label>
+                <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-4 py-3 transition-colors hover:border-[#D7263D]/40 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700">
+                  <Upload size={16} className="shrink-0 text-[#D7263D]" />
+                  <div className="min-w-0 flex-1">
+                    {file ? (
+                      <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-gray-800 dark:text-slate-200">
+                        <FileIcon size={13} className="shrink-0" /> {file.name}
+                      </p>
+                    ) : tugas?.fileName ? (
+                      <p className="truncate text-sm font-semibold text-gray-800 dark:text-slate-200">{tugas.fileName} <span className="font-normal text-gray-400">(saat ini, pilih untuk ganti)</span></p>
+                    ) : (
+                      <p className="text-sm font-semibold text-gray-500 dark:text-slate-400">Klik untuk unggah PDF/PPT/DOC/ZIP/RAR (maks. 100MB)</p>
+                    )}
+                  </div>
+                  <input ref={fileInputRef} type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.zip,.rar,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip,application/x-zip-compressed,application/vnd.rar,application/x-rar-compressed"
+                    onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="hidden" />
+                </label>
+              </div>
+
+              {bagianSpreadsheet}
+
+              {bagianSoal}
 
               {error && (
                 <p className="rounded-xl bg-[#F6FEE8] px-4 py-2.5 text-sm text-[#5D900F] dark:bg-slate-700 dark:text-[#F5A3AE]">{error}</p>

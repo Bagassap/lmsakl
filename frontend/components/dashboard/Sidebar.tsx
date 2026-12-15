@@ -13,6 +13,7 @@ import {
 import type { UserPayload } from "@/lib/auth";
 import { Avatar } from "@/components/shared/Avatar";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
+import { namaTampil, namaPanggilan } from "@/lib/nama";
 
 const ROLE_LABEL: Record<string, string> = {
   ADMIN: "Administrator",
@@ -104,11 +105,11 @@ export function Sidebar({
         ].join(" ")}
       >
         {compact ? (
-          <Image src="/faviconakl.png" alt="LMS AKL" title="LMS AKL" width={36} height={36} className="h-9 w-9 shrink-0 rounded-2xl" />
+          <Image src="/logo-akl-3d.png" alt="LMS AKL" title="LMS AKL" width={512} height={512} className="h-9 w-9 shrink-0 object-contain" />
         ) : (
           <>
             <div className="flex items-center gap-2.5">
-              <Image src="/faviconakl.png" alt="LMS AKL" width={36} height={36} className="h-9 w-9 shrink-0 rounded-2xl" />
+              <Image src="/logo-akl-3d.png" alt="LMS AKL" width={512} height={512} className="h-9 w-9 shrink-0 object-contain" />
               <span className="flex items-baseline gap-1">
                 <span className="text-[17px] font-black tracking-tight text-[#D7263D]">
                   LMS
@@ -133,7 +134,7 @@ export function Sidebar({
 
       <div className="border-b border-slate-100 dark:border-white/6">
         {compact ? (
-          <div className="flex justify-center py-3" title={user.nama}>
+          <div className="flex justify-center py-3" title={namaTampil(user.nama, user.role)}>
             <Avatar
               src={user.fotoProfil}
               nama={user.nama}
@@ -157,7 +158,7 @@ export function Sidebar({
               />
             </div>
             <p className="text-[15px] font-bold text-slate-800 dark:text-white">
-              Hello, {user.nama.split(" ")[0]}
+              Hello, {namaPanggilan(user.nama)}
             </p>
             <p className="mt-0.5 text-[11px] text-slate-400 dark:text-slate-300">
               {ROLE_LABEL[user.role]} · SMK Ma&apos;arif
@@ -201,7 +202,7 @@ export function Sidebar({
                         ].join(" ")}
                       >
                         <item.icon size={16} style={{ color: active ? "#fff" : "#94a3b8" }} />
-                        {item.key === "manajemen-password" && pendingResetCount > 0 && (
+                        {item.key === "data-siswa" && pendingResetCount > 0 && (
                           <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-xl bg-[#D7263D] ring-2 ring-white dark:ring-[#1E293B]" />
                         )}
                       </span>
@@ -389,7 +390,7 @@ export function Sidebar({
                     {item.label}
                   </span>
 
-                  {item.key === "manajemen-password" && pendingResetCount > 0 && (
+                  {item.key === "data-siswa" && pendingResetCount > 0 && (
                     <span className="relative flex h-5 min-w-5 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] px-1.5 text-[10px] font-bold text-white">
                       {pendingResetCount > 99 ? "99+" : pendingResetCount}
                     </span>

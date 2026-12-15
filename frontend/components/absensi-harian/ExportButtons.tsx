@@ -63,7 +63,7 @@ export function RangeModeToggle({ rangeMode, setRangeMode, weekAnchor, setWeekAn
 
 type ExportKind = "pdf-kelas" | "pdf-siswa" | "excel-kelas" | "excel-siswa";
 
-function SiswaPickerModal({ siswaList, title, accent, onPick, onClose }: {
+export function SiswaPickerModal({ siswaList, title, accent, onPick, onClose }: {
   siswaList: SiswaAbsensi[]; title: string; accent: string;
   onPick: (s: SiswaAbsensi) => void; onClose: () => void;
 }) {

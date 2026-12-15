@@ -400,7 +400,15 @@ export class TugasService {
 
     const isSpreadsheet = tugas.tipe === 'SPREADSHEET';
     const isSoalBased = NEEDS_SOAL.has(tugas.tipe);
-    if (!isSpreadsheet && !isSoalBased && !fileUrl) throw new BadRequestException('File jawaban wajib diunggah');
+    const linkDrive = dto.driveUrl?.trim();
+    if (!isSpreadsheet && !isSoalBased && !fileUrl && linkDrive) {
+      if (!/^https:\/\/(drive|docs)\.google\.com\/\S+$/i.test(linkDrive)) {
+        throw new BadRequestException('Link harus berupa link Google Drive (drive.google.com atau docs.google.com)');
+      }
+      fileUrl = linkDrive;
+      fileName = 'Link Google Drive';
+    }
+    if (!isSpreadsheet && !isSoalBased && !fileUrl) throw new BadRequestException('Unggah file jawaban atau kirim link Google Drive');
 
     const data = isSpreadsheet
       ? {

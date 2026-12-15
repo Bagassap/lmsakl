@@ -510,12 +510,24 @@ export class AbsensiHarianService {
     };
   }
 
+  private async ditutupUntukSiswa(kelasId: string | null | undefined) {
+    if (!kelasId) return false;
+    const [p, kelas] = await Promise.all([
+      this.prisma.pengaturanSistem.findUnique({ where: { id: 'singleton' }, select: { absensiHarianXIIAktif: true } }),
+      this.prisma.kelas.findUnique({ where: { id: kelasId }, select: { nama: true } }),
+    ]);
+    if (!p || p.absensiHarianXIIAktif) return false;
+    const nama = kelas?.nama?.trim().toUpperCase() ?? '';
+    return nama.startsWith('XII') || /^12(?!\d)/.test(nama);
+  }
+
   async getStatusSaya(userId: string, tanggal?: string) {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
     const override = await this.getOverrideForDate(todayStr());
     const window = currentWindow(override);
     const pulangLabel = pulangWindowLabel(override);
     if (!siswa) return { sudahAbsen: false, sudahPulang: false, status: null, window, pulangLabel };
+    const ditutup = await this.ditutupUntukSiswa(siswa.kelasId);
     const tgl = tanggal || todayStr();
     const record = await this.prisma.absensiHarian.findUnique({
       where: { siswaId_tanggal: { siswaId: siswa.id, tanggal: tgl } },
@@ -528,6 +540,7 @@ export class AbsensiHarianService {
       window,
       pulangLabel,
       record,
+      ditutup,
     };
   }
 
@@ -557,6 +570,9 @@ export class AbsensiHarianService {
   ) {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
     if (!siswa) throw new NotFoundException('Profil siswa tidak ditemukan');
+    if (await this.ditutupUntukSiswa(siswa.kelasId)) {
+      throw new ForbiddenException('Absensi harian kelas XII sedang dinonaktifkan selama PKL. Gunakan menu Absensi PKL.');
+    }
 
     const tanggal = todayStr();
     const override = await this.getOverrideForDate(tanggal);

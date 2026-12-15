@@ -1,5 +1,6 @@
 "use client";
 
+import { JudulKolom } from "@/components/shared/JudulKolom";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Users, Eye, Camera, PenTool, ChevronLeft, ChevronRight, Pencil, X } from "lucide-react";
@@ -9,8 +10,9 @@ import { useToast } from "@/components/shared/ToastSystem";
 import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
 import { STATUS_CFG, PULANG_CFG, avatarColor, parseLokasi } from "@/components/absensi-harian/shared";
 import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi } from "./types";
+import { namaSiswa } from "@/lib/nama";
 
-const GRID_COLS = "28px 40px 2.2fr 1.3fr 1fr 1fr 1.3fr 60px 60px 116px";
+const GRID_COLS = "20px 32px minmax(0,2fr) minmax(0,1.1fr) minmax(0,1.2fr) 3.5rem minmax(0,1fr) 2rem 2rem 6.5rem";
 
 type Props = {
   loading: boolean;
@@ -102,19 +104,19 @@ export function AbsensiMagangTable({
 
   return (
     <>
-      <div className="flex-1 overflow-x-auto">
-        <div className="min-w-225">
-          <div className="grid items-center gap-3 px-5 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#0F172A" }}>
+      <div className="min-w-0 flex-1">
+        <div className="min-w-0">
+          <div className="grid items-center gap-2 px-3 py-3" style={{ gridTemplateColumns: GRID_COLS, backgroundColor: "#0F172A" }}>
             <span />
             <span />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white">Nama</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white">NIS</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white">Status</span>
-            <span className="text-center text-[10px] font-bold uppercase tracking-wider text-white">Waktu</span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-white">Lokasi</span>
-            <span className="text-center text-[10px] font-bold uppercase tracking-wider text-white">Foto</span>
-            <span className="text-center text-[10px] font-bold uppercase tracking-wider text-white">TTD</span>
-            <span className="text-right text-[10px] font-bold uppercase tracking-wider text-white">Aksi</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>Nama</JudulKolom></span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>NIS</JudulKolom></span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>Status</JudulKolom></span>
+            <span className="text-center text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom tengah>Waktu</JudulKolom></span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>Lokasi</JudulKolom></span>
+            <span className="text-center text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom tengah>Foto</JudulKolom></span>
+            <span className="text-center text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom tengah>TTD</JudulKolom></span>
+            <span className="text-right text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom kanan>Aksi</JudulKolom></span>
           </div>
           <div className="divide-y divide-slate-50 dark:divide-slate-700/30">
             {pagedSiswa.map((s, idx) => {
@@ -132,7 +134,7 @@ export function AbsensiMagangTable({
               return (
                 <motion.div key={s.siswaId}
                   initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: idx * 0.02 }}
-                  className="grid items-center gap-3 px-5 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-600"
+                  className="grid items-center gap-2 px-3 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-slate-600"
                   style={{ gridTemplateColumns: GRID_COLS }}>
                   <span className="text-center text-[11px] font-bold text-slate-300 dark:text-slate-600">{tableStart + idx}</span>
                   <Avatar
@@ -142,7 +144,7 @@ export function AbsensiMagangTable({
                     fallbackBg={ac}
                     textClassName="text-[10px] font-extrabold"
                   />
-                  <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{s.nama}</p>
+                  <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{namaSiswa(s.nama)}</p>
                   <p className="truncate text-xs font-medium tabular-nums text-slate-400 dark:text-slate-500">{s.nis ?? "—"}</p>
                   {isPulangView ? (
                     <span className="inline-flex w-fit items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold"

@@ -2,13 +2,17 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Pin, AlertCircle, Megaphone, Pencil, Trash2, Loader2 } from "lucide-react";
+import { ArrowLeft, Pin, PinOff, AlertCircle, Megaphone, MessageCircle, Pencil, Trash2, Loader2 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { PengumumanFormModal } from "./PengumumanFormModal";
 import { KomentarSection } from "./KomentarSection";
 import type { PengumumanItem } from "./PengumumanFormModal";
 import type { KomentarItem } from "./KomentarSection";
 import { Avatar } from "@/components/shared/Avatar";
+import { namaOrang } from "@/lib/nama";
+import { warnaInisial } from "@/lib/inisial";
+import { GRADIEN_APP } from "@/components/materi/AppMateriTugasUI";
+import { gayaKategori } from "./gayaPengumuman";
 
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
@@ -75,71 +79,99 @@ export function PengumumanDetailPage({
     setPinning(false);
   }
 
+  const g = gayaKategori(p?.kategori ?? "Lainnya");
+  const jumlahPesan = p ? p.komentar.reduce((n, k) => n + 1 + (k.replies?.length ?? 0), 0) : 0;
+  const tombolHero = "flex h-10 w-10 items-center justify-center rounded-2xl text-white transition-transform active:scale-95 disabled:opacity-60";
+  const latarHero = { background: "rgba(255,255,255,0.16)" };
+
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 pb-6">
-      <div className="flex items-center gap-2">
-        <button type="button" onClick={() => router.push(back)} aria-label="Kembali"
-          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDECEE] text-[#D7263D]">
-          <ArrowLeft size={18} />
-        </button>
-        <p className="flex-1 text-sm font-bold text-slate-900 dark:text-white">Pengumuman</p>
-        {canManage && p && (
-          <>
-            <button onClick={() => setEditOpen(true)} aria-label="Edit" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDECEE] text-[#D7263D]"><Pencil size={16} /></button>
-            <button onClick={sematkan} disabled={pinning} aria-label="Sematkan"
-              className={`flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDECEE] ${p.isPinned ? "text-[#D97706]" : "text-[#D7263D]"}`}>
-              {pinning ? <Loader2 size={16} className="animate-spin" /> : <Pin size={16} />}
-            </button>
-            <button onClick={hapus} disabled={deleting} aria-label="Hapus" className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF4E0] text-[#D97706]">
-              {deleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
-            </button>
-          </>
+    <div className="mx-auto w-full max-w-3xl space-y-4 pb-6">
+      <div className="relative overflow-hidden rounded-3xl p-5 text-white shadow-[0_16px_36px_-18px_rgba(215,38,61,0.8)]" style={{ background: GRADIEN_APP }}>
+        <span className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }} />
+        <span className="pointer-events-none absolute -bottom-16 left-10 h-36 w-36 rounded-full" style={{ background: "rgba(255,255,255,0.06)" }} />
+        <div className="relative flex items-center gap-2">
+          <button type="button" onClick={() => router.push(back)} aria-label="Kembali" className={tombolHero} style={latarHero}>
+            <ArrowLeft size={18} />
+          </button>
+          <span className="flex-1" />
+          {canManage && p && (
+            <>
+              <button type="button" onClick={() => setEditOpen(true)} aria-label="Edit" title="Edit" className={tombolHero} style={latarHero}><Pencil size={16} /></button>
+              <button type="button" onClick={sematkan} disabled={pinning} aria-label={p.isPinned ? "Lepas sematan" : "Sematkan"} title={p.isPinned ? "Lepas sematan" : "Sematkan"} className={tombolHero} style={latarHero}>
+                {pinning ? <Loader2 size={16} className="animate-spin" /> : p.isPinned ? <PinOff size={16} /> : <Pin size={16} />}
+              </button>
+              <button type="button" onClick={hapus} disabled={deleting} aria-label="Hapus" title="Hapus" className={tombolHero} style={latarHero}>
+                {deleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
+              </button>
+            </>
+          )}
+        </div>
+
+        {loading ? (
+          <div className="relative mt-5 space-y-2">
+            <div className="h-6 w-3/4 animate-pulse rounded-lg" style={latarHero} />
+            <div className="h-4 w-1/2 animate-pulse rounded-lg" style={latarHero} />
+          </div>
+        ) : p ? (
+          <div className="relative mt-5 flex items-start gap-3.5">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl" style={{ background: "rgba(255,255,255,0.18)" }}>
+              <g.icon size={26} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-lg font-extrabold leading-snug lg:text-xl">{p.judul}</h1>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <span className="rounded-full px-2.5 py-1 text-[11px] font-bold" style={latarHero}>{p.kategori}</span>
+                {p.isPinned && <span className="flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={latarHero}><Pin size={11} />Disematkan</span>}
+                {(p.prioritas === "PENTING" || p.prioritas === "MENDESAK") && (
+                  <span className="flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: "rgba(255,255,255,0.96)", color: "#A61B2E" }}>
+                    <AlertCircle size={11} />{p.prioritas === "MENDESAK" ? "Mendesak" : "Penting"}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <p className="relative mt-5 text-lg font-extrabold">Pengumuman</p>
         )}
       </div>
 
-      {loading && (
-        <div className="space-y-3">
-          <div className="h-7 w-3/4 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
-          <div className="h-4 w-1/2 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
-          <div className="h-32 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+      {!loading && notFound && (
+        <div className="flex flex-col items-center rounded-3xl bg-white py-16 text-center shadow-sm dark:bg-slate-800">
+          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"><Megaphone size={24} /></span>
+          <p className="font-bold text-slate-700 dark:text-slate-200">Pengumuman tidak ditemukan</p>
         </div>
       )}
 
-      {!loading && notFound && (
-        <div className="flex flex-col items-center py-16 text-center">
-          <Megaphone size={36} className="mb-3 text-slate-300" />
-          <p className="font-bold text-slate-600 dark:text-slate-400">Pengumuman tidak ditemukan</p>
-        </div>
-      )}
+      {loading && <div className="h-40 animate-pulse rounded-3xl bg-slate-100 dark:bg-slate-800" />}
 
       {!loading && p && (
         <>
-          <article className="rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
-            <div className="mb-2 flex flex-wrap items-center gap-1.5">
-              {p.isPinned && <span className="flex items-center gap-1 rounded-xl bg-[#FFF4E0] px-2.5 py-0.5 text-[10px] font-bold text-[#D97706]"><Pin size={9} />Disematkan</span>}
-              <span className="rounded-xl bg-[#FDECEE] px-2.5 py-0.5 text-[10px] font-bold text-[#D7263D]">{p.kategori}</span>
-              {(p.prioritas === "PENTING" || p.prioritas === "MENDESAK") && (
-                <span className="flex items-center gap-1 rounded-xl bg-[#D97706] px-2.5 py-0.5 text-[10px] font-bold text-white">
-                  <AlertCircle size={9} />{p.prioritas === "MENDESAK" ? "Mendesak" : "Penting"}
-                </span>
-              )}
+          <article className="rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
+            <div className="flex items-center gap-3">
+              <Avatar src={p.author.fotoProfil} nama={p.author.nama} sizePx={40} fallbackBg={warnaInisial(namaOrang(p.author.nama))} textClassName="text-xs font-bold" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">{namaOrang(p.author.nama)}</p>
+                <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{p.author.role === "ADMIN" ? "Admin" : "Guru"} · {formatDate(p.createdAt)}</p>
+              </div>
             </div>
-            <h1 className="text-xl font-extrabold leading-tight text-slate-900 dark:text-white">{p.judul}</h1>
-            <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-              <Avatar src={p.author.fotoProfil} nama={p.author.nama} sizePx={22} fallbackBg="#D7263D" textClassName="text-[9px] font-bold" />
-              <span className="font-semibold text-slate-700 dark:text-slate-200">{p.author.nama}</span>
-              <span>· {p.author.role === "ADMIN" ? "Admin" : "Guru"}</span>
+            <div className="mt-4 rounded-2xl p-4" style={{ background: `${g.warna}0D` }}>
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-200">{p.konten}</p>
             </div>
-            <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-slate-700 dark:text-slate-200">{p.konten}</p>
-            <p className="mt-3 text-[10px] text-slate-400">{formatDate(p.createdAt)}</p>
           </article>
 
-          <KomentarSection
-            initialKomentar={p.komentar}
-            pengumumanId={p.id}
-            currentUserId={currentUserId}
-            canManage={canManage}
-          />
+          <section className="rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#3B82F6]/10 text-[#2563EB] dark:bg-[#3B82F6]/20 dark:text-[#93C5FD]"><MessageCircle size={15} /></span>
+              <h2 className="flex-1 text-sm font-extrabold text-slate-900 dark:text-white">Ruang Diskusi</h2>
+              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-300">{jumlahPesan} pesan</span>
+            </div>
+            <KomentarSection
+              initialKomentar={p.komentar}
+              pengumumanId={p.id}
+              currentUserId={currentUserId}
+              canManage={canManage}
+            />
+          </section>
         </>
       )}
 

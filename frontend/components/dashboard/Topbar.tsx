@@ -14,45 +14,43 @@ import type { UserPayload } from "@/lib/auth";
 import { timeAgo } from "@/components/dashboard/ActivityList";
 import { Avatar } from "@/components/shared/Avatar";
 import { ProfilSayaModal } from "@/components/shared/ProfilSayaModal";
-import { LiveClock } from "@/components/shared/LiveClock";
 import { KARTU_PELAJAR_URL } from "@/components/shared/KartuPelajarBanner";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { iconColor, iconSoft } from "@/lib/iconPalette";
+import { aturTema, terapkanTema } from "@/lib/tema";
+import { salamWaktu } from "@/lib/salam";
+import { namaTampil, namaPanggilan } from "@/lib/nama";
 
 const PAGE_TITLES: Record<string, [string, string]> = {
-  dashboard:      ["Dashboard",          "Ringkasan aktivitas Anda"],
-  "absensi-harian": ["Absensi Harian",   "Presensi kehadiran harian siswa"],
-  pengumuman:     ["Pengumuman",         "Informasi dan pengumuman terkini"],
-  "data-siswa":   ["Data Siswa",         "Kelola data seluruh siswa"],
-  notifikasi:     ["Notifikasi",         "Pemberitahuan terbaru"],
-  menu:           ["Menu",               "Profil dan semua menu"],
-  profil:         ["Profil Saya",        "Informasi dan pengaturan akun"],
-  penempatan:     ["Penempatan Magang",  "Data penempatan magang siswa"],
-  absensi:        ["Absensi",            "Data kehadiran"],
-  monitoring:     ["Monitoring Magang",  "Pantau perkembangan magang siswa"],
-  rekap:          ["Rekap & Laporan",    "Rekapitulasi dan laporan data magang"],
-  jadwal:         ["Jadwal UKK",         "Jadwal ujian kompetensi keahlian"],
-  soal:           ["Soal UKK",           "Berkas soal ujian kompetensi"],
-  penilaian:      ["Penilaian UKK",      "Data nilai ujian kompetensi"],
-  "nilai-saya":   ["Nilai Saya",         "Hasil ujian kompetensi Anda"],
-  magang:         ["Magang",             "Program praktik kerja lapangan"],
-  "ujian-ukk":    ["Ujian UKK",         "Ujian Kompetensi Keahlian"],
-  "jadwal-soal":  ["Jadwal dan Soal",   "Kelola jadwal, soal, dan pantau pengumpulan siswa"],
+  dashboard:      ["Dashboard",          ""],
+  "absensi-harian": ["Absensi Harian",   ""],
+  pengumuman:     ["Pengumuman",         ""],
+  "data-siswa":   ["Data Siswa",         ""],
+  notifikasi:     ["Notifikasi",         ""],
+  menu:           ["Menu",               ""],
+  profil:         ["Profil Saya",        ""],
+  penempatan:     ["Penempatan PKL",     ""],
+  pendaftaran:    ["Pendaftaran PKL",    ""],
+  absensi:        ["Absensi",            ""],
+  monitoring:     ["Monitoring PKL",     ""],
+  rekap:          ["Rekap & Laporan",    ""],
+  jadwal:         ["Jadwal UKK",         ""],
+  soal:           ["Soal UKK",           ""],
+  penilaian:      ["Penilaian UKK",      ""],
+  "nilai-saya":   ["Nilai Saya",         ""],
+  magang:         ["PKL",                ""],
+  "ujian-ukk":    ["UKK",               ""],
+  "jadwal-soal":  ["UKK",   ""],
 };
 
-function jakartaGreetingWord(): string {
-  const h = Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jakarta", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
-  if (h < 11) return "Selamat Pagi";
-  if (h < 15) return "Selamat Siang";
-  if (h < 18) return "Selamat Sore";
-  return "Selamat Malam";
-}
+const jakartaGreetingWord = salamWaktu;
 
 function getPageInfo(pathname: string) {
   const segments = pathname.split("/").filter(Boolean);
   const last = segments[segments.length - 1] ?? "";
-  if (segments[1] === "tugas" && segments.length > 2) return { title: "Submisi Tugas", subtitle: "Pengumpulan per kelas" };
-  if (segments[1] === "pengumuman" && segments.length > 2) return { title: "Pengumuman", subtitle: "Isi dan diskusi" };
+  if (segments[1] === "tugas" && segments.length > 2) return { title: "Submisi Tugas", subtitle: "" };
+  if (segments[1] === "pengumuman" && segments.length > 2) return { title: "Pengumuman", subtitle: "" };
+  if (segments[1] === "magang" && last === "penilaian") return { title: "Penilaian PKL", subtitle: "" };
   const info = PAGE_TITLES[last];
   return info
     ? { title: info[0], subtitle: info[1] }
@@ -75,10 +73,12 @@ const SEARCH_ITEMS: SearchItem[] = [
   { href: "/admin/absensi-harian",       label: "Absensi Harian",     desc: "Pantau absensi harian siswa",   icon: CheckCircle2,    roles: ["ADMIN"] },
   { href: "/admin/pengumuman",           label: "Pengumuman",         desc: "Kelola pengumuman sekolah",     icon: MessageSquare,   roles: ["ADMIN"] },
   { href: "/admin/data-siswa",           label: "Data Siswa",         desc: "Kelola data siswa",             icon: Users,           roles: ["ADMIN"] },
-  { href: "/admin/magang/penempatan",    label: "Penempatan Magang",  desc: "Data penempatan magang",        icon: Briefcase,       roles: ["ADMIN"] },
-  { href: "/admin/magang/absensi",       label: "Absensi Magang",     desc: "Data kehadiran magang",         icon: CheckCircle2,    roles: ["ADMIN"] },
-  { href: "/admin/magang/monitoring",    label: "Monitoring Magang",  desc: "Pantau perkembangan magang",    icon: Briefcase,       roles: ["ADMIN"] },
-  { href: "/admin/magang/rekap",         label: "Rekap & Laporan",    desc: "Rekapitulasi magang",           icon: FileText,        roles: ["ADMIN"] },
+  { href: "/admin/magang/pendaftaran",   label: "Pendaftaran PKL",    desc: "Verifikasi pendaftaran PKL",    icon: Briefcase,       roles: ["ADMIN"] },
+  { href: "/admin/magang/penempatan",    label: "Penempatan PKL",     desc: "Data penempatan PKL",           icon: Briefcase,       roles: ["ADMIN"] },
+  { href: "/admin/magang/absensi",       label: "Absensi PKL",        desc: "Data kehadiran PKL",            icon: CheckCircle2,    roles: ["ADMIN"] },
+  { href: "/admin/magang/monitoring",    label: "Monitoring PKL",     desc: "Pantau perkembangan PKL",       icon: Briefcase,       roles: ["ADMIN"] },
+  { href: "/admin/magang/rekap",         label: "Rekap & Laporan",    desc: "Rekapitulasi PKL",              icon: FileText,        roles: ["ADMIN"] },
+  { href: "/admin/magang/penilaian",     label: "Penilaian PKL",      desc: "Nilai PKL dari instansi",       icon: FileText,        roles: ["ADMIN"] },
   { href: "/admin/ujian-ukk/jadwal",     label: "Jadwal UKK",         desc: "Jadwal ujian kompetensi",       icon: Calendar,        roles: ["ADMIN"] },
   { href: "/admin/ujian-ukk/soal",       label: "Soal UKK",           desc: "Berkas soal ujian",             icon: FileText,        roles: ["ADMIN"] },
   { href: "/admin/ujian-ukk/penilaian",  label: "Penilaian UKK",      desc: "Data nilai ujian",              icon: FileText,        roles: ["ADMIN"] },
@@ -92,7 +92,8 @@ const SEARCH_ITEMS: SearchItem[] = [
   { href: "/siswa/absensi-harian",       label: "Absensi Harian",     desc: "Presensi kehadiran harian",     icon: CheckCircle2,    roles: ["SISWA"] },
   { href: "/siswa/pengumuman",           label: "Pengumuman",         desc: "Pengumuman sekolah",            icon: MessageSquare,   roles: ["SISWA"] },
   { href: "/siswa/profil",               label: "Profil Saya",        desc: "Informasi dan pengaturan akun", icon: UserCircle,      roles: ["SISWA"] },
-  { href: "/siswa/magang/absensi",       label: "Absensi Magang",     desc: "Data kehadiran magang",         icon: CheckCircle2,    roles: ["SISWA"] },
+  { href: "/siswa/magang/penempatan",    label: "Penempatan PKL",     desc: "Pendaftaran dan penempatan PKL",             icon: Briefcase,       roles: ["SISWA"] },
+  { href: "/siswa/magang/absensi",       label: "Absensi PKL",        desc: "Data kehadiran PKL",            icon: CheckCircle2,    roles: ["SISWA"] },
   { href: "/siswa/ujian-ukk/nilai-saya", label: "Nilai Saya",         desc: "Hasil ujian kompetensi",        icon: FileText,        roles: ["SISWA"] },
 ];
 
@@ -108,7 +109,6 @@ type ApiNotification = {
   createdAt: string;
 };
 
-const DESKTOP_MQ = "(min-width: 1024px)";
 
 const NOTIF_TYPE_STYLE: Record<ApiNotifType, NotifType> = {
   PENGUMUMAN: "info",
@@ -143,10 +143,11 @@ const PURPLE_MOBILE_HEADER_PATHS = new Set([
   "/data-siswa",
   "/catatan-siswa",
   "/pengaturan",
-  "/manajemen-password",
   "/magang/absensi",
   "/magang/penempatan",
+  "/magang/pendaftaran",
   "/magang/rekap",
+  "/magang/penilaian",
   "/ujian-ukk/jadwal-soal",
   "/ujian-ukk/penilaian",
 ]);
@@ -158,35 +159,31 @@ function hasPurpleMobileHeader(pathname: string): boolean {
 export function Topbar({ user }: { user: UserPayload }) {
   const router   = useRouter();
   const pathname = usePathname();
-  const { title, subtitle } = getPageInfo(pathname);
+  const { title } = getPageInfo(pathname);
   const appMode = useIsAppMode();
   const appHome = appMode && (pathname === "/siswa/dashboard" || pathname === "/guru/dashboard" || pathname === "/admin/dashboard");
+  const appHero = appHome || (appMode && /^\/(siswa|guru|admin)\/magang$/.test(pathname ?? ""));
   const purpleMobile = hasPurpleMobileHeader(pathname) || appMode;
 
   const [isDark, setIsDark] = useState(false);
   const [darkMounted, setDarkMounted] = useState(false);
-  const darkRef = useRef(false);
 
   useEffect(() => {
-    const saved       = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const dark        = saved === "dark" || (!saved && prefersDark);
-    darkRef.current = dark;
-    setIsDark(dark);
+    setIsDark(terapkanTema());
     setDarkMounted(true);
-    const desktop = window.matchMedia(DESKTOP_MQ);
-    const apply = () => document.documentElement.classList.toggle("dark", darkRef.current && desktop.matches);
-    apply();
-    desktop.addEventListener("change", apply);
-    return () => desktop.removeEventListener("change", apply);
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const ubah = () => setIsDark(terapkanTema());
+    mq.addEventListener("change", ubah);
+    const skema = window.matchMedia("(prefers-color-scheme: dark)");
+    skema.addEventListener("change", ubah);
+    window.addEventListener("lms-tema", ubah);
+    return () => { mq.removeEventListener("change", ubah); skema.removeEventListener("change", ubah); window.removeEventListener("lms-tema", ubah); };
   }, []);
 
   function toggleDark() {
     const next = !isDark;
-    darkRef.current = next;
     setIsDark(next);
-    document.documentElement.classList.toggle("dark", next && window.matchMedia(DESKTOP_MQ).matches);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    aturTema(next);
   }
 
   const [searchOpen,  setSearchOpen]  = useState(false);
@@ -318,6 +315,7 @@ export function Topbar({ user }: { user: UserPayload }) {
 
   async function handleLogout() {
     sessionStorage.removeItem("lms_session");
+    sessionStorage.removeItem("lms_siswa_fitur");
     try { localStorage.removeItem("lms_last_path"); } catch {}
     await fetch("/api/auth/logout", { method: "POST" });
     window.location.replace("/login");
@@ -327,19 +325,19 @@ export function Topbar({ user }: { user: UserPayload }) {
     <>
       <header
         className={`sticky top-0 z-30 flex items-center gap-3 px-4 py-4 transition-colors duration-200 lg:bg-white lg:px-5 lg:py-5 lg:shadow-[0_1px_4px_rgba(0,0,0,0.08)] lg:dark:bg-[#1E293B] 2xl:px-10 ${
-          purpleMobile ? "bg-[#D7263D]" : "bg-surface dark:bg-[#0F172A]"
-        } ${appMode ? "rounded-b-[28px] shadow-[0_10px_24px_-10px_rgba(215,38,61,0.6)] lg:rounded-none" : ""}`}
+          purpleMobile ? (appMode ? "bg-[#D7263D] bg-linear-to-br from-[#A61B2E] via-[#D7263D] to-[#F0566A] lg:bg-none" : "bg-[#D7263D]") : "bg-surface dark:bg-[#0F172A]"
+        } ${appMode && !appHero ? "rounded-b-[28px] shadow-[0_10px_24px_-10px_rgba(215,38,61,0.6)] lg:rounded-none" : ""} ${appHero ? "bg-none! bg-[#A61B2E]! lg:bg-white! lg:dark:bg-[#1E293B]!" : ""}`}
       >
         {appMode && (
           <div className="flex min-w-0 items-center gap-3 lg:hidden">
-            <Image src="/faviconakl.png" alt="LMS AKL" width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl" />
+            <Image src="/logo-akl-3d.png" alt="LMS AKL" width={512} height={512} className="h-10 w-10 shrink-0 object-contain" />
             <span className="truncate text-base font-bold text-white">
-              {appHome ? `Hi, ${user.nama.split(" ")[0]} 👋` : title}
+              {appHome ? "LMS AKL" : title}
             </span>
           </div>
         )}
         <div className={`min-w-0 items-center gap-2 lg:hidden ${appMode ? "hidden" : "flex"}`}>
-          <Image src="/faviconakl.png" alt="LMS AKL" width={32} height={32} className="h-8 w-8 shrink-0 rounded-xl" />
+          <Image src="/logo-akl-3d.png" alt="LMS AKL" width={512} height={512} className="h-8 w-8 shrink-0 object-contain" />
           <div className="min-w-0">
             <span className="flex items-baseline gap-1">
               <span className={`text-[15px] font-black tracking-tight ${purpleMobile ? "text-white" : "text-slate-800 dark:text-white"}`}>LMS</span>
@@ -347,7 +345,7 @@ export function Topbar({ user }: { user: UserPayload }) {
             </span>
             {(pathname === "/siswa/dashboard" || pathname === "/guru/dashboard") && (
               <p className={`truncate text-[10px] font-semibold leading-tight ${purpleMobile ? "text-white/80" : "text-slate-500 dark:text-slate-400"}`}>
-                {jakartaGreetingWord()}, {user.nama.split(" ")[0]} 👋
+                {jakartaGreetingWord()}, {namaPanggilan(user.nama)} 👋
               </p>
             )}
           </div>
@@ -355,14 +353,9 @@ export function Topbar({ user }: { user: UserPayload }) {
 
         <div className="hidden xl:block">
           <h1 className="mb-0.5 text-lg font-bold text-slate-800 dark:text-slate-200">{title}</h1>
-          {subtitle && (
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{subtitle}</p>
-          )}
         </div>
 
         <div className="flex-1" />
-
-        <LiveClock variant="topbar" />
 
         <div className="flex items-center gap-2">
 
@@ -519,7 +512,7 @@ export function Topbar({ user }: { user: UserPayload }) {
                 textClassName="text-[11px] font-bold"
               />
               <span className={`hidden text-sm font-medium sm:block lg:text-gray-700 lg:dark:text-slate-200 ${purpleMobile ? "text-white" : "text-gray-700 dark:text-slate-200"}`}>
-                {user.nama.split(" ")[0]}
+                {namaPanggilan(user.nama)}
               </span>
               <ChevronDown
                 size={13}
@@ -539,9 +532,19 @@ export function Topbar({ user }: { user: UserPayload }) {
                   className={`absolute right-0 top-full mt-2 w-56 overflow-hidden border bg-white py-2 dark:border-slate-700 dark:bg-[#1E293B] dark:shadow-black/30 ${appMode ? "rounded-3xl border-transparent shadow-2xl" : "rounded-[10px] border-gray-200 shadow-xl shadow-gray-200/60"}`}
                 >
                   <div className="mb-1 border-b border-gray-200 px-4 pb-3 pt-1 dark:border-slate-700">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white">{user.nama}</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">{namaTampil(user.nama, user.role)}</p>
                     <p className="text-xs text-gray-400 dark:text-slate-400">{ROLE_LABEL[user.role]}</p>
                   </div>
+
+                  <button
+                    onClick={() => { setDropdownOpen(false); setSearchOpen(true); }}
+                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 dark:text-slate-300 dark:hover:bg-slate-600 lg:hidden"
+                  >
+                    <Search size={14} />
+                    Cari
+                  </button>
+                  <div className="my-1 border-b border-gray-200 dark:border-slate-700 lg:hidden" />
+
                   <button
                     onClick={() => {
                       setDropdownOpen(false);

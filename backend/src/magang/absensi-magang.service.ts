@@ -2,8 +2,10 @@ import { Injectable, NotFoundException, ForbiddenException, BadRequestException 
 import { PrismaService } from '../prisma/prisma.service';
 import { NotificationService } from '../notification/notification.service';
 import { NotificationType } from '../../generated/prisma/client';
-import { todayJakarta as todayStr, effectiveWeekdaysInRange, monthToDateRange } from '../common/utils/jakarta-date.util';
+import { todayJakarta as todayStr, effectiveWeekdaysInRange, monthToDateRange, addDaysUTC } from '../common/utils/jakarta-date.util';
 import { isValidGpsLokasi } from '../common/utils/gps.util';
+import { HARI_POLA, bacaPola, entriPola, geserHari, jadwalDariShift, labelEntriPola, labelMenit, ringkasJadwal, seninDari, shiftBuka, snapshotShift, statusJendelaPkl } from './jadwal-pkl.util';
+import { muatJadwalSiswa } from './jadwal-pkl.loader';
 
 type BimbinganPenempatan = { id: string; siswaId: string; tempatMagangId: string };
 
@@ -137,13 +139,50 @@ export class AbsensiMagangService {
     });
     if (!penempatan) return { hasPenempatan: false, sudahAbsen: false, sudahPulang: false, status: null };
 
-    const tgl = tanggal || todayStr();
+    const muat = await muatJadwalSiswa(this.prisma, penempatan);
+    const jendela = statusJendelaPkl(muat.hariIni, muat.kemarin);
+    const hariIniStr = todayStr();
+    let tgl = tanggal || hariIniStr;
+    if (tgl === hariIniStr && jendela.tanggalAktif !== tgl) {
+      const shiftKemarin = await this.prisma.absensiMagang.findUnique({
+        where: { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal: jendela.tanggalAktif } },
+      });
+      if (shiftKemarin?.waktuAbsen && !shiftKemarin.waktuPulang) tgl = jendela.tanggalAktif;
+    }
     const record = await this.prisma.absensiMagang.findUnique({
       where: { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal: tgl } },
     });
+    const jadwalTampil = tgl === hariIniStr ? muat.hariIni : muat.kemarin;
+    const pilihanShift = penempatan.bolehPilihShift && tgl === hariIniStr && !record?.status
+      ? muat.shiftList.map((sh) => ({
+          id: sh.id,
+          nama: sh.nama,
+          labelHadir: `${labelMenit(sh.hadirMulai)}–${labelMenit(sh.hadirSelesai)}`,
+          labelPulang: `${labelMenit(sh.pulangMulai)}–${labelMenit(sh.pulangSelesai)}${sh.pulangMulai < sh.hadirMulai ? ' (besok)' : ''}`,
+          hadirMulai: sh.hadirMulai,
+          hadirSelesai: sh.hadirSelesai,
+          buka: shiftBuka(sh, jendela.sekarang),
+        }))
+      : [];
+    const pola = penempatan.jadwalMode === 'POLA' ? bacaPola(penempatan.polaShift) : null;
+    const senin = seninDari(hariIniStr);
+    const polaMinggu = pola
+      ? HARI_POLA.map((hari, i) => {
+          const t = geserHari(senin, i);
+          return { tanggal: t, hari, label: labelEntriPola(entriPola(pola, t).entri, muat.shiftList), hariIni: t === hariIniStr };
+        })
+      : null;
     return {
       hasPenempatan: true,
       tempatMagang: penempatan.tempatMagang,
+      jadwal: {
+        ...ringkasJadwal(jadwalTampil),
+        hadirBuka: jendela.hadirBuka,
+        pulangBuka: jendela.pulangBuka,
+        bolehPilihShift: penempatan.bolehPilihShift,
+        pilihanShift,
+        polaMinggu,
+      },
       sudahAbsen: !!record?.waktuAbsen,
       sudahPulang: !!record?.waktuPulang,
       status: record?.status ?? null,
@@ -155,7 +194,7 @@ export class AbsensiMagangService {
   async absenSendiri(
     userId: string,
     tipe: 'HADIR' | 'PULANG' | 'IZIN' | 'SAKIT',
-    extras: { lokasi?: string; waktuAbsen?: string; ttd?: string; fotoUrl?: string; catatan?: string } = {},
+    extras: { lokasi?: string; waktuAbsen?: string; ttd?: string; fotoUrl?: string; catatan?: string; shiftId?: string } = {},
   ) {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
     if (!siswa) throw new NotFoundException('Profil siswa tidak ditemukan');
@@ -165,15 +204,41 @@ export class AbsensiMagangService {
     });
     if (!penempatan) throw new BadRequestException('Anda tidak memiliki penempatan PKL yang aktif saat ini');
 
-    const tanggal = todayStr();
+    const muat = await muatJadwalSiswa(this.prisma, penempatan);
+    let hariIni = muat.hariIni;
+    let shiftDipilihId: string | undefined;
+    if (tipe !== 'PULANG' && extras.shiftId) {
+      if (!penempatan.bolehPilihShift) throw new BadRequestException('Anda tidak diizinkan memilih shift sendiri. Hubungi guru pembimbing.');
+      const dipilih = muat.shiftList.find((x) => x.id === extras.shiftId);
+      if (!dipilih) throw new BadRequestException('Shift yang dipilih tidak ditemukan. Muat ulang halaman lalu coba lagi.');
+      hariIni = jadwalDariShift(dipilih, 'PILIHAN', hariIni.catatan);
+      shiftDipilihId = dipilih.id;
+    }
+    const jendela = statusJendelaPkl(hariIni, muat.kemarin);
+    const tanggal = tipe === 'PULANG' ? jendela.tanggalAktif : todayStr();
     const existing = await this.prisma.absensiMagang.findUnique({
       where: { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal } },
     });
+
+    if (tipe === 'PULANG' && !jendela.pulangBuka) {
+      const j = ringkasJadwal(jendela.jadwalPulang);
+      throw new BadRequestException(jendela.jadwalPulang.libur
+        ? 'Hari ini jadwal Anda libur, tidak ada absen pulang.'
+        : `Absen pulang hanya bisa pukul ${j.labelPulang}. Hubungi guru pembimbing jika jadwal shift Anda berbeda.`);
+    }
+    if (tipe === 'HADIR' && !jendela.hadirBuka) {
+      const j = ringkasJadwal(hariIni);
+      throw new BadRequestException(hariIni.libur
+        ? `Hari ini jadwal Anda libur.${penempatan.bolehPilihShift && muat.shiftList.length ? ' Jika tetap masuk, pilih shift yang Anda jalani.' : ' Hubungi guru pembimbing jika Anda tetap masuk.'}`
+        : `Absen hadir${hariIni.namaShift ? ` ${hariIni.namaShift}` : ''} hanya bisa pukul ${j.labelHadir}. Hubungi guru pembimbing jika jadwal shift Anda berbeda.`);
+    }
+    const shiftSnapshot = snapshotShift(hariIni, shiftDipilihId);
 
     if (tipe === 'PULANG') {
       if (!extras.fotoUrl) throw new BadRequestException('Foto wajib diisi untuk absen pulang');
       if (!isValidGpsLokasi(extras.lokasi)) throw new BadRequestException('Lokasi (GPS) wajib diisi dan harus berupa koordinat valid untuk absen pulang');
       if (!extras.ttd) throw new BadRequestException('Tanda tangan wajib diisi untuk absen pulang');
+      if (!extras.catatan?.trim()) throw new BadRequestException('Keterangan wajib diisi untuk absen pulang');
 
       const pulangData = {
         lokasiPulang: extras.lokasi,
@@ -196,6 +261,7 @@ export class AbsensiMagangService {
       if (!extras.fotoUrl) throw new BadRequestException('Foto wajib diisi untuk absen hadir');
       if (!isValidGpsLokasi(extras.lokasi)) throw new BadRequestException('Lokasi (GPS) wajib diisi dan harus berupa koordinat valid untuk absen hadir');
       if (!extras.ttd) throw new BadRequestException('Tanda tangan wajib diisi untuk absen hadir');
+      if (!extras.catatan?.trim()) throw new BadRequestException('Keterangan wajib diisi untuk absen hadir');
     }
     if (tipe === 'IZIN' || tipe === 'SAKIT') {
       if (!extras.catatan?.trim()) throw new BadRequestException('Keterangan wajib diisi untuk Izin/Sakit');
@@ -206,6 +272,7 @@ export class AbsensiMagangService {
 
     const data = {
       status: tipe,
+      ...(shiftSnapshot ? { shift: shiftSnapshot } : {}),
       lokasi: extras.lokasi,
       waktuAbsen: extras.waktuAbsen,
       ttd: extras.ttd,
@@ -451,6 +518,74 @@ export class AbsensiMagangService {
       throw new ForbiddenException('Anda hanya bisa mengakses data absensi milik sendiri');
     }
     return siswa;
+  }
+
+  async getLaporanSeringTidakHadir(userId: string, role: string, periode: 'mingguan' | 'bulanan', tempatMagangId?: string) {
+    const end = todayStr();
+    const start = addDaysUTC(end, periode === 'bulanan' ? -29 : -6);
+    const tanggalList = effectiveWeekdaysInRange(start, end);
+
+    let onlySiswaIds: string[] | undefined;
+    if (role === 'GURU') {
+      const bimbingan = await this.getBimbinganAktif(userId);
+      onlySiswaIds = bimbingan.filter((b) => !tempatMagangId || b.tempatMagangId === tempatMagangId).map((b) => b.siswaId);
+      if (onlySiswaIds.length === 0) return { periode, tanggalMulai: start, tanggalSelesai: end, tanggalList, siswa: [] };
+    }
+
+    const penempatanList = await this.prisma.penempatanMagang.findMany({
+      where: {
+        status: 'AKTIF',
+        ...(tempatMagangId ? { tempatMagangId } : {}),
+        ...(onlySiswaIds ? { siswaId: { in: onlySiswaIds } } : {}),
+      },
+      include: { siswa: { include: { user: { select: { nama: true, fotoProfil: true } }, kelas: { select: { nama: true } } } } },
+    });
+    if (penempatanList.length === 0 || tanggalList.length === 0) {
+      return { periode, tanggalMulai: start, tanggalSelesai: end, tanggalList, siswa: [] };
+    }
+
+    const records = await this.prisma.absensiMagang.findMany({
+      where: { penempatanId: { in: penempatanList.map((p) => p.id) }, tanggal: { in: tanggalList } },
+    });
+    const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
+
+    const siswa = penempatanList
+      .map((p) => {
+        const mulai = p.tanggalMulai.toISOString().slice(0, 10);
+        const hari = tanggalList.filter((t) => t >= mulai);
+        const row = this.buildRangeSiswaRow(p.siswaId, p.siswa.user?.nama ?? p.siswa.nama, p.siswa.nis, hari, recMap);
+        return {
+          siswaId: row.siswaId,
+          nama: row.nama,
+          nis: row.nis,
+          fotoProfil: p.siswa.user?.fotoProfil ?? null,
+          kelasId: p.siswa.kelasId,
+          kelasNama: p.siswa.kelas?.nama ?? '-',
+          summary: row.summary,
+        };
+      })
+      .filter((r) => r.summary.ALPA > 0)
+      .sort((a, b) => b.summary.ALPA - a.summary.ALPA || a.summary.persentaseKehadiran - b.summary.persentaseKehadiran);
+
+    return { periode, tanggalMulai: start, tanggalSelesai: end, tanggalList, siswa };
+  }
+
+  async getRiwayatSaya(userId: string, tipe: 'HADIR' | 'PULANG') {
+    const siswa = await this.prisma.siswa.findUnique({ where: { userId }, select: { id: true } });
+    if (!siswa) return [];
+    return this.prisma.absensiMagang.findMany({
+      where: {
+        siswaId: siswa.id,
+        ...(tipe === 'HADIR' ? { waktuAbsen: { not: null } } : { waktuPulang: { not: null } }),
+      },
+      orderBy: { tanggal: 'desc' },
+      take: 30,
+      select: {
+        tanggal: true, status: true,
+        waktuAbsen: true, lokasi: true, foto: true, ttd: true, catatan: true,
+        waktuPulang: true, lokasiPulang: true, fotoPulang: true, ttdPulang: true, catatanPulang: true,
+      },
+    });
   }
 
   async resolveOwnSiswaId(userId: string): Promise<string> {

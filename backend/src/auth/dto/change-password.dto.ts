@@ -7,7 +7,7 @@ export class ChangePasswordDto {
 
   @IsString()
   @IsNotEmpty({ message: 'Password baru tidak boleh kosong' })
-  @MinLength(8, { message: 'Password baru minimal 8 karakter' })
+  @MinLength(6, { message: 'Password baru minimal 6 karakter' })
   newPassword: string;
 
   @IsString()

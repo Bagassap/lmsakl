@@ -88,13 +88,6 @@ export class LaporanAkhirMagangService {
     if (!penempatan) throw new BadRequestException('Anda tidak memiliki penempatan PKL yang aktif saat ini');
 
     const existing = penempatan.laporanAkhir;
-    if (existing && existing.status !== 'REVISI') {
-      throw new BadRequestException(
-        existing.status === 'DITERIMA'
-          ? 'Laporan akhir Anda sudah diterima, tidak bisa diunggah ulang'
-          : 'Laporan akhir sudah pernah dikirim dan sedang direview, tunggu hasil review sebelum mengirim ulang',
-      );
-    }
 
     const data = { fileUrl, fileName, catatan, status: 'TERKIRIM' as const, pesanRevisi: null };
     const laporan = existing

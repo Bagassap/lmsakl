@@ -47,7 +47,7 @@ export function StatisticRainbow({ hadir, sakit, izin, alpha, total }: Props) {
           background: "transparent",
         },
         track: {
-          background: isDark ? "#334155" : "#FFFFFF",
+          background: isDark ? "#334155" : "#FDECEE",
           strokeWidth: "100%",
           margin: 6,
         },

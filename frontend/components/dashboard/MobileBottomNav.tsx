@@ -9,12 +9,12 @@ import type { UserPayload } from "@/lib/auth";
 import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
 import { useIsAppMode } from "@/lib/pwaInstall";
 
-const SIDE_KEYS = ["absensi-harian", "materi", "pengumuman"];
+const SIDE_KEYS = ["absensi-harian", "materi", "magang"];
 const PINNED_LABELS: Record<string, string> = {
   dashboard: "Dashboard",
   "absensi-harian": "Absensi",
   materi: "Materi",
-  pengumuman: "Pengumuman",
+  magang: "PKL",
 };
 
 function isItemActive(item: MenuItem, pathname: string): boolean {
@@ -30,12 +30,12 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const ACT = "#D7263D";
   const ON = ACT;
   const OFF = "#94a3b8";
-  const ORANGE = "#D97706";
 
   const dashboardItem = items.find((i) => i.key === "dashboard");
   const side = SIDE_KEYS
     .map((key) => items.find((i) => i.key === key))
-    .filter((i): i is MenuItem => !!i);
+    .filter((i): i is MenuItem => !!i)
+    .map((i) => (i.key === "magang" ? { ...i, href: `/${user.role.toLowerCase()}/magang`, submenu: undefined } : i));
   const leftPinned = side.slice(0, 2);
   const rightPinned = side.slice(2);
   const rest = items.filter((i) => i.key !== "dashboard" && !SIDE_KEYS.includes(i.key));
@@ -45,39 +45,45 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
 
   return (
     <>
-      {appMode && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-32 bg-linear-to-t from-surface via-surface/70 to-transparent backdrop-blur-md dark:from-[#0F172A] dark:via-[#0F172A]/70 lg:hidden"
-          style={{
-            WebkitMaskImage: "linear-gradient(to top, #000 55%, transparent)",
-            maskImage: "linear-gradient(to top, #000 55%, transparent)",
-          }}
-        />
-      )}
       <nav
         className={
           appMode
-            ? "fixed inset-x-4 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-1 rounded-xl border border-slate-100 bg-white p-1.5 shadow-[0_16px_36px_-10px_rgba(215,38,61,0.45)] dark:border-white/10 dark:bg-[#1E293B] lg:hidden"
+            ? "fixed inset-x-0 bottom-0 z-30 rounded-t-[28px] bg-white px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-10px_30px_-12px_rgba(215,38,61,0.35)] dark:bg-[#1E293B] lg:hidden"
             : "fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-slate-100 bg-white pb-[env(safe-area-inset-bottom)] dark:border-white/6 dark:bg-[#1E293B] lg:hidden"
         }
       >
-        {appMode ? (
-          <>
-            {[...[dashboardItem, ...side].filter((i): i is MenuItem => !!i).map((item) => ({
-              key: item.key, href: item.href ?? "#", Icon: item.icon, label: PINNED_LABELS[item.key], active: isItemActive(item, pathname), dot: false,
-            })), { key: "menu", href: menuHref, Icon: LayoutGrid, label: "Menu", active: moreActive, dot: pendingResetCount > 0 }].map((t) => (
-              <Link key={t.key} href={t.href} aria-label={t.label}
-                className={`relative flex items-center justify-center gap-1.5 rounded-xl transition-all duration-300 ease-out ${
-                  t.active ? "h-12 flex-[2.4] bg-[#D7263D] px-3 text-white shadow-[0_8px_18px_-6px_rgba(215,38,61,0.65)]" : "h-12 flex-1 text-slate-500 dark:text-slate-400"
-                }`}>
-                <t.Icon size={20} />
-                {t.active && <span className="truncate text-[12px] font-bold">{t.label}</span>}
-                {t.dot && !t.active && <span className="absolute right-[28%] top-2.5 h-2 w-2 rounded-xl bg-[#D97706]" />}
-              </Link>
-            ))}
-          </>
-        ) : (
+        {appMode ? (() => {
+          const tab = (item: MenuItem | undefined) => item ? { key: item.key, href: item.href ?? "#", Icon: item.icon, label: PINNED_LABELS[item.key] ?? item.label, active: isItemActive(item, pathname), dot: false } : null;
+          const pusat = dashboardItem;
+          const kiri = [tab(side[0]), tab(side[1])];
+          const kanan = [tab(side[2]), { key: "menu", href: menuHref, Icon: LayoutGrid, label: "Menu", active: moreActive, dot: pendingResetCount > 0 }];
+          const Slot = ({ t }: { t: ReturnType<typeof tab> }) => t ? (
+            <Link href={t.href} aria-label={t.label} className="relative flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5">
+              <t.Icon size={22} className={t.active ? "text-[#D7263D] dark:text-[#F5A3AE]" : "text-slate-400 dark:text-slate-500"} />
+              <span className={`text-[10px] font-bold ${t.active ? "text-[#D7263D] dark:text-[#F5A3AE]" : "text-slate-400 dark:text-slate-500"}`}>{t.label}</span>
+              {t.dot && !t.active && <span className="absolute right-[30%] top-1 h-2 w-2 rounded-full bg-[#D97706]" />}
+            </Link>
+          ) : <span className="flex-1" />;
+          const pusatAktif = pusat ? isItemActive(pusat, pathname) : false;
+          return (
+            <div className="flex items-end">
+              {kiri.map((t, i) => <Slot key={t?.key ?? `k${i}`} t={t} />)}
+              <div className="flex flex-1 justify-center">
+                {pusat && (
+                  <Link href={pusat.href ?? "#"} aria-label={PINNED_LABELS[pusat.key] ?? pusat.label}
+                    className="-mt-8 flex flex-col items-center gap-1">
+                    <span className={`flex h-[60px] w-[60px] items-center justify-center rounded-full text-white ring-[5px] ring-surface transition-transform active:scale-95 dark:ring-[#0F172A] ${pusatAktif ? "scale-105" : ""}`}
+                      style={{ background: "linear-gradient(135deg, #A61B2E 0%, #D7263D 45%, #F0566A 100%)", boxShadow: "0 12px 26px -8px rgba(215,38,61,0.65)" }}>
+                      <pusat.icon size={24} />
+                    </span>
+                    <span className={`text-[10px] font-bold ${pusatAktif ? "text-[#D7263D] dark:text-[#F5A3AE]" : "text-slate-400 dark:text-slate-500"}`}>{PINNED_LABELS[pusat.key] ?? pusat.label}</span>
+                  </Link>
+                )}
+              </div>
+              {kanan.map((t, i) => <Slot key={t?.key ?? `n${i}`} t={t} />)}
+            </div>
+          );
+        })() : (
         <>
         {leftPinned.map((item) => {
           const active = isItemActive(item, pathname);
@@ -223,7 +229,7 @@ function MoreMenuItem({ item, pendingResetCount, onNavigate }: {
         <item.icon size={16} className="text-slate-500 dark:text-slate-300" />
       </span>
       <span className="flex-1">{item.label}</span>
-      {item.key === "manajemen-password" && pendingResetCount > 0 && (
+      {item.key === "data-siswa" && pendingResetCount > 0 && (
         <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-xl bg-[#D7263D] px-1.5 text-[10px] font-bold text-white">
           {pendingResetCount > 99 ? "99+" : pendingResetCount}
         </span>

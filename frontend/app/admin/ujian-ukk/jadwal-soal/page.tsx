@@ -1,5 +1,9 @@
 "use client";
 
+import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
+import { KategoriUkk, UkkSelInfo, UkkSelProgres, UkkThead } from "@/components/ukk/UkkTabel";
+import { UkkDriveHeader } from "@/components/ukk/UkkDriveHeader";
+import { UnduhSemuaTask } from "@/components/ukk/UnduhSemuaTask";
 import { RekapPengumpulan } from "@/components/ukk/RekapPengumpulan";
 import { DateInputID } from "@/components/shared/DateInputID";
 import { isTaskAktif, formatRentang, daftarTanggal } from "@/lib/ukkWaktu";
@@ -40,7 +44,7 @@ function rowPalette(idx: number) { return PALETTE[idx % PALETTE.length]; }
 type StatusSubmisi = "TERKIRIM" | "DITERIMA" | "REVISI";
 
 interface Soal { id: string; judul: string; deskripsi?: string; fileUrl: string; fileName: string; _count?: { submisi: number }; }
-interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; tanggalSelesai?: string | null; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; soal: Soal[]; }
+interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; tanggalSelesai?: string | null; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; driveLink?: string | null; soal: Soal[]; }
 interface Submisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; catatan?: string; pesanRevisi?: string; status: StatusSubmisi; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; nama: string; kelasId?: string | null; kelas?: { id: string; nama: string } | null; user: { id: string; nama: string } }; }
 function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }); }
 function isValidDriveUrl(url: string) {
@@ -152,15 +156,15 @@ function Calendar({ tahapanList }: { tahapanList: Tahapan[] }) {
   );
 }
 
-interface TahapanForm { hariKe: number; judul: string; tanggal: string; tanggalSelesai: string; jamMulai: string; jamSelesai: string; lokasi: string; penguji: string; keterangan: string; }
+interface TahapanForm { hariKe: number; judul: string; tanggal: string; tanggalSelesai: string; jamMulai: string; jamSelesai: string; lokasi: string; penguji: string; keterangan: string; driveLink: string; }
 
 const INPUT_CLS = "w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 outline-none focus:border-[#D7263D] focus:ring-2 focus:ring-[#D7263D] dark:focus:ring-[#00AAFA]/30 transition-all placeholder:text-slate-300 dark:placeholder:text-slate-500";
 
 function TahapanModal({ open, onClose, onSave, initial }: { open: boolean; onClose: () => void; onSave: (d: TahapanForm) => Promise<void>; initial?: Partial<TahapanForm>; }) {
-  const [form, setForm] = useState<TahapanForm>({ hariKe: 1, judul: "", tanggal: "", tanggalSelesai: "", jamMulai: "08:00", jamSelesai: "12:00", lokasi: "", penguji: "", keterangan: "", ...initial });
+  const [form, setForm] = useState<TahapanForm>({ hariKe: 1, judul: "", tanggal: "", tanggalSelesai: "", jamMulai: "08:00", jamSelesai: "12:00", lokasi: "", penguji: "", keterangan: "", driveLink: "", ...initial });
   const [saving, setSaving] = useState(false);
   const isEdit = !!initial?.judul;
-  useEffect(() => { if (open) setForm({ hariKe: 1, judul: "", tanggal: "", tanggalSelesai: "", jamMulai: "08:00", jamSelesai: "12:00", lokasi: "", penguji: "", keterangan: "", ...initial }); }, [open, initial]);
+  useEffect(() => { if (open) setForm({ hariKe: 1, judul: "", tanggal: "", tanggalSelesai: "", jamMulai: "08:00", jamSelesai: "12:00", lokasi: "", penguji: "", keterangan: "", driveLink: "", ...initial }); }, [open, initial]);
   function set(k: keyof TahapanForm, v: string | number) { setForm((p) => ({ ...p, [k]: v })); }
   async function submit(e: React.FormEvent) { e.preventDefault(); if (!form.tanggal) { alert("Tanggal mulai wajib diisi"); return; } if (form.tanggalSelesai && form.tanggalSelesai < form.tanggal) { alert("Tanggal selesai tidak boleh sebelum tanggal mulai"); return; } setSaving(true); await onSave(form); setSaving(false); };
 
@@ -617,6 +621,7 @@ export default function AdminJadwalSoalPage() {
     .filter((t) => t.judul.toLowerCase().includes(taskSearch.trim().toLowerCase()));
   const terima    = submisiList.filter((s) => s.status === "DITERIMA").length;
 
+  const paginasi = usePaginasi(shown);
   return (
     <div className="space-y-5">
       <div className="flex flex-col xl:flex-row gap-6">
@@ -647,7 +652,6 @@ export default function AdminJadwalSoalPage() {
                       <h2 className="text-base font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-2">
                         {curSoal ? curSoal.judul : "Jadwal UKK"}
                       </h2>
-                      <p className="mt-0.5 text-sm text-slate-500">{curSoal?.fileName ?? (allSoal.length === 0 ? "Belum ada file jadwal" : `${allSoal.length} info UKK`)}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       {allSoal.length > 1 && (
@@ -723,7 +727,6 @@ export default function AdminJadwalSoalPage() {
                             <h2 className="text-base font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-2">
                               {curSoal ? curSoal.judul : "Soal UKK"}
                             </h2>
-                            <p className="mt-0.5 text-sm text-slate-500">{curSoal?.fileName ?? `${totalSoal} soal tersedia`}</p>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
                             {allSoal.length > 1 && (
@@ -778,36 +781,10 @@ export default function AdminJadwalSoalPage() {
 
           <div className="mb-8 grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[280px_1fr]">
             <div>
-            <div className="hidden rounded-3xl border border-slate-100 bg-white p-8 shadow-lg dark:border-slate-700 dark:bg-slate-800 lg:block">
-              <p className="mb-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500">Kategori</p>
-                <div className="flex flex-col gap-4">
-              <button type="button" onClick={() => { setSoalJadwalIdx(0); setOpenJadwalModal(true); }}
-                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left text-white transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#D7263D", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
-                  <CalendarDays size={16} />
-                </div>
-                <div className="relative min-w-0 flex-1">
-                  <p className="truncate text-xl font-black leading-tight">Jadwal<span className="text-white/70"> UKK</span></p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{jadwalFiles.length} file jadwal · TA 2026/2027</p>
-                </div>
-              </button>
-
-              <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
-                className="relative flex h-24 items-center gap-4 overflow-hidden rounded-2xl px-5 py-5 text-left transition-all hover:scale-[1.01] active:scale-[0.99]"
-                style={{ background: "#D97706", color: "#FFFFFF", boxShadow: "0 8px 24px rgba(0,0,0,0.15)" }}>
-                <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/10" />
-                <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-white/20">
-                  <FileText size={16} />
-                </div>
-                <div className="relative min-w-0 flex-1">
-                  <p className="truncate text-xl font-black leading-tight">Soal<span className="text-white/70"> UKK</span></p>
-                  <p className="mt-0.5 truncate text-[11px] font-medium text-white/75">{totalSoal} soal diunggah · TA 2026/2027</p>
-                </div>
-              </button>
-                </div>
-              </div>
+            <KategoriUkk items={[
+              { label: "Jadwal UKK", ikon: CalendarDays, warna: "#D7263D", info: "Jadwal pelaksanaan UKK", onClick: () => { setSoalJadwalIdx(0); setOpenJadwalModal(true); } },
+              { label: "Soal UKK", ikon: FileText, warna: "#D97706", info: "Berkas soal", onClick: () => { setSoalSoalIdx(0); setOpenSoalModal(true); } },
+            ]} />
 
               {appMode && (
                 <div className="space-y-5 lg:hidden">
@@ -855,7 +832,6 @@ export default function AdminJadwalSoalPage() {
                       </div>
                       <div className="relative min-w-0">
                         <p className="truncate text-sm font-black leading-tight">Jadwal UKK</p>
-                        <p className="mt-0.5 truncate text-[9px] font-medium text-white/75">{jadwalFiles.length} file jadwal</p>
                       </div>
                     </button>
                     <button type="button" onClick={() => { setSoalSoalIdx(0); setOpenSoalModal(true); }}
@@ -867,7 +843,6 @@ export default function AdminJadwalSoalPage() {
                       </div>
                       <div className="relative min-w-0">
                         <p className="truncate text-sm font-black leading-tight">Soal UKK</p>
-                        <p className="mt-0.5 truncate text-[9px] font-medium text-white/75">{totalSoal} soal diunggah</p>
                       </div>
                     </button>
                   </div>
@@ -948,11 +923,15 @@ export default function AdminJadwalSoalPage() {
                   </div>
                   <p className="text-base font-bold text-slate-800 dark:text-slate-100">My Task</p>
                 </div>
+                <div className="flex items-center gap-2">
+                <UkkDriveHeader admin />
+                <UnduhSemuaTask />
                 <button onClick={() => { setEditTarget(null); setOpenTahapan(true); }}
                   className="flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-white shadow-sm sm:px-4"
                   style={{background:"#D7263D"}}>
                   <Plus size={13} /> <span className="hidden sm:inline">Tambah Task</span>
                 </button>
+                </div>
               </div>
               <div className="relative mb-3">
                 <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500" />
@@ -974,7 +953,7 @@ export default function AdminJadwalSoalPage() {
               </div>
             </div>
 
-            <div className="max-h-[330px] overflow-auto">
+            <div className="max-h-[560px] overflow-auto">
               {loading && <div className="px-5 py-10 text-center text-sm text-slate-400">Memuat data...</div>}
               {!loading && shown.length === 0 && (
                 <div className="px-5 py-12 text-center">
@@ -985,68 +964,35 @@ export default function AdminJadwalSoalPage() {
               {!loading && shown.length > 0 && (
                 <>
                 <div className="hidden overflow-x-auto lg:block">
-                <table className="w-full min-w-170 text-left text-sm">
-                  <thead className="sticky top-0 z-10 border-b border-slate-100 bg-slate-50/90 backdrop-blur dark:border-slate-700/40 dark:bg-slate-700">
-                    <tr>
-                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Task</th>
-                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Tanggal</th>
-                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Waktu</th>
-                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Lokasi</th>
-                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Penguji</th>
-                      <th className="whitespace-nowrap px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Terkumpul</th>
-                      <th className="whitespace-nowrap px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Aksi</th>
-                    </tr>
-                  </thead>
+                <table className="w-full table-fixed text-left text-sm">
+                  <UkkThead lebarAksi="w-[176px]" />
                   <tbody>
-                    {shown.map((t, idx) => {
+                    {paginasi.items.map((t, idx) => {
                       const rp  = rowPalette(idx);
                       const sudahKumpul = submisiList.filter((x) => x.tahapan?.id === t.id).length;
                       const pct = Math.min(Math.round((sudahKumpul / Math.max(totalSiswaAll, 1)) * 100), 100);
                       return (
-                        <tr key={t.id} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50 dark:border-slate-700/40 dark:hover:bg-slate-600">
-                          <td className="px-4 py-3">
-                            <div className="flex items-center gap-2.5">
-                              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm" style={{background:rp.gradient}}>
-                                <span className="text-xs font-bold" style={{color: rp.gradient === "#D97706" ? "#0F172A" : "#FFFFFF"}}>{idx+1}</span>
-                              </div>
-                              <p className="max-w-[160px] truncate text-sm font-bold text-slate-800 dark:text-slate-100">{t.judul}</p>
-                            </div>
-                          </td>
-                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatRentang(t)}</td>
-                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.jamMulai}–{t.jamSelesai}</td>
-                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.lokasi}</td>
-                          <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{t.penguji || "—"}</td>
-                          <td className="whitespace-nowrap px-4 py-3">
-                            <div className="flex items-center gap-2">
-                              <div className="h-1.5 w-16 overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-700">
-                                <div className="h-full rounded-xl" style={{width:`${pct}%`, background:rp.gradient}}/>
-                              </div>
-                              <span className="text-xs font-bold" style={{color:rp.bar}}>{pct}%</span>
-                            </div>
-                          </td>
-                          <td className="whitespace-nowrap px-4 py-3">
-                            <div className="flex items-center justify-end gap-1">
-                              <button onClick={() => setSubmisiModalTahapan(t)}
-                                className="flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-all"
-                                style={{borderColor:rp.bar, color:rp.bar, backgroundColor:rp.bg}}>
-                                <BookOpen size={11}/>
-                                Lihat
-                                {sudahKumpul > 0 && (
-                                  <span className="rounded-lg px-1.5 py-0.5 text-[10px] font-bold" style={{backgroundColor:rp.bar, color:"#FFFFFF"}}>{sudahKumpul}</span>
-                                )}
+                        <tr key={t.id} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/40">
+                          <UkkSelInfo t={t} nomor={paginasi.offset + idx + 1} />
+                          <UkkSelProgres persen={pct} />
+                          <td className="overflow-hidden whitespace-nowrap px-5 py-3">
+                            <div className="flex items-center justify-end gap-1.5">
+                              <button data-keep-style onClick={() => setSubmisiModalTahapan(t)} title="Lihat pengumpulan"
+                                className="flex h-8 items-center gap-1 rounded-full bg-[#D7263D]/10 px-3 text-[11px] font-bold text-[#D7263D] transition-colors hover:bg-[#D7263D] hover:text-white dark:bg-[#D7263D]/30 dark:text-[#F5A3AE]">
+                                <BookOpen size={12}/> Lihat
+                                {sudahKumpul > 0 && <span className="rounded-full bg-[#D7263D] px-1.5 text-[10px] font-bold text-white">{sudahKumpul}</span>}
                               </button>
-                              <button onClick={() => setLinkTarget(t)} title="Link spreadsheet siswa"
-                                className="flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-all hover:border-[#D7263D] hover:text-[#D7263D] dark:border-slate-600 dark:text-slate-300">
-                                <Sheet size={11}/>
-                                Link
+                              <button onClick={() => setLinkTarget(t)} title="Link spreadsheet siswa" aria-label="Link spreadsheet siswa" data-keep-style
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#22A06B]/10 text-[#22A06B] transition-colors hover:bg-[#22A06B] hover:text-white dark:bg-[#22A06B]/20 dark:text-[#86EFAC]">
+                                <Sheet size={13}/>
                               </button>
-                              <button onClick={() => { setEditTarget(t); setOpenTahapan(true); }}
-                                className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-700">
-                                <Pencil size={12}/>
+                              <button data-keep-style onClick={() => { setEditTarget(t); setOpenTahapan(true); }} title="Edit" aria-label="Edit"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D97706]/10 text-[#D97706] transition-colors hover:bg-[#D97706] hover:text-white dark:bg-[#D97706]/20 dark:text-[#FDBA74]">
+                                <Pencil size={13}/>
                               </button>
-                              <button onClick={() => deleteTahapan(t.id)}
-                                className="rounded-lg p-1.5 text-slate-300 hover:bg-[#F6FEE8] hover:text-[#5D900F] hover:dark:text-[#F5A3AE] dark:hover:bg-slate-600">
-                                <Trash2 size={12}/>
+                              <button data-keep-style onClick={() => deleteTahapan(t.id)} title="Hapus" aria-label="Hapus"
+                                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EF4444]/10 text-[#DC2626] transition-colors hover:bg-[#EF4444] hover:text-white dark:bg-[#EF4444]/20 dark:text-[#FCA5A5]">
+                                <Trash2 size={13}/>
                               </button>
                             </div>
                           </td>
@@ -1056,6 +1002,7 @@ export default function AdminJadwalSoalPage() {
                   </tbody>
                 </table>
                 </div>
+                <TabelPaginasi className="hidden lg:flex" {...paginasi.props} />
 
                 <div className="divide-y divide-slate-100 lg:hidden dark:divide-slate-700/40">
                   {shown.map((t, idx) => {
@@ -1151,7 +1098,7 @@ export default function AdminJadwalSoalPage() {
       <LinkSpreadsheetModal tahapan={linkTarget} onClose={() => setLinkTarget(null)} />
 
       <TahapanModal open={openTahapan} onClose={() => { setOpenTahapan(false); setEditTarget(null); }} onSave={saveTahapan}
-        initial={editTarget ? { hariKe: editTarget.hariKe, judul: editTarget.judul, tanggal: editTarget.tanggal.slice(0, 10), tanggalSelesai: editTarget.tanggalSelesai ? editTarget.tanggalSelesai.slice(0, 10) : "", jamMulai: editTarget.jamMulai, jamSelesai: editTarget.jamSelesai, lokasi: editTarget.lokasi, penguji: editTarget.penguji ?? "", keterangan: editTarget.keterangan ?? "" } : undefined} />
+        initial={editTarget ? { hariKe: editTarget.hariKe, judul: editTarget.judul, tanggal: editTarget.tanggal.slice(0, 10), tanggalSelesai: editTarget.tanggalSelesai ? editTarget.tanggalSelesai.slice(0, 10) : "", jamMulai: editTarget.jamMulai, jamSelesai: editTarget.jamSelesai, lokasi: editTarget.lokasi, penguji: editTarget.penguji ?? "", keterangan: editTarget.keterangan ?? "", driveLink: editTarget.driveLink ?? "" } : undefined} />
       <UploadSoalModal open={openSoal} onClose={() => setOpenSoal(false)} onUpload={uploadSoal} tahapanList={tahapanList} />
 
       <TambahFileModal

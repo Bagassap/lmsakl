@@ -1,5 +1,6 @@
 "use client";
 
+import { JudulKolom } from "@/components/shared/JudulKolom";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,6 +12,7 @@ import type { LaporanSeringTidakHadir as LaporanData, PeriodeLaporan } from "./t
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppSheet } from "@/components/app/AppSheet";
 import { icon3dStyle } from "@/components/shared/Icon3D";
+import { namaSiswa } from "@/lib/nama";
 
 const INLINE_LIMIT = 5;
 
@@ -67,7 +69,7 @@ function StatPill({
   );
 }
 
-export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { kelasId: string; kelasNama?: string; compact?: boolean; cta?: boolean }) {
+export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta, ringkas, sumber = "harian" }: { kelasId: string; kelasNama?: string; compact?: boolean; cta?: boolean; ringkas?: boolean; sumber?: "harian" | "pkl" }) {
   const [periode, setPeriode] = useState<PeriodeLaporan>("mingguan");
   const [data, setData] = useState<LaporanData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -78,14 +80,14 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
     if (!kelasId) { setData(null); setLoading(false); return; }
     let cancelled = false;
     setLoading(true);
-    const qs = new URLSearchParams({ periode, kelasId });
-    fetch(`/api/absensi-harian/laporan-sering-tidak-hadir?${qs}`)
+    const qs = new URLSearchParams(sumber === "pkl" ? { periode, tempatMagangId: kelasId } : { periode, kelasId });
+    fetch(sumber === "pkl" ? `/api/magang/absensi/laporan-sering-tidak-hadir?${qs}` : `/api/absensi-harian/laporan-sering-tidak-hadir?${qs}`)
       .then((r) => r.json())
       .then((d) => { if (!cancelled) setData(d && Array.isArray(d.siswa) ? d : null); })
       .catch(() => { if (!cancelled) setData(null); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [periode, kelasId]);
+  }, [periode, kelasId, sumber]);
 
   const rows = data?.siswa ?? [];
   const totalBermasalah = rows.length;
@@ -104,13 +106,48 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
             <TrendingDown size={22} color="#fff" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[15px] font-extrabold text-slate-900 dark:text-white">Siswa Bermasalah</p>
-            <p className="truncate text-xs font-semibold text-slate-600 dark:text-slate-300">
-              {loading ? "Memuat..." : totalBermasalah > 0 ? `${totalBermasalah} siswa jarang absen · alpa tertinggi ${alpaTertinggi}x` : "Tidak ada catatan alpa"}
-            </p>
+            <p className="text-sm font-extrabold text-slate-900 dark:text-white">Siswa Bermasalah</p>
           </div>
           <ArrowRight size={16} className="shrink-0 text-slate-400" />
         </button>
+      ) : ringkas ? (
+      <div className="card-pisah flex flex-col rounded-3xl bg-white p-5 shadow-sm dark:bg-slate-800">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "#FFF4E0", color: "#B45309" }}>
+              <TrendingDown size={18} />
+            </span>
+            <p className="truncate text-sm font-bold text-slate-800 dark:text-white">Siswa Bermasalah</p>
+          </div>
+          <div className="flex shrink-0 rounded-lg bg-slate-100 p-1 dark:bg-slate-700">
+            {([
+              { key: "mingguan", label: "7 Hari" },
+              { key: "bulanan", label: "30 Hari" },
+            ] as { key: PeriodeLaporan; label: string }[]).map((opt) => (
+              <button key={opt.key} type="button" onClick={() => setPeriode(opt.key)}
+                className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition-colors ${periode === opt.key ? "bg-[#D7263D] text-white shadow-sm" : "text-slate-500 dark:text-slate-400"}`}>
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mb-3 mt-4 grid grid-cols-3 gap-2">
+          {[
+            { v: loading ? "…" : String(totalBermasalah), l: "Siswa" },
+            { v: loading ? "…" : `${alpaTertinggi}x`, l: "Alpa terbanyak" },
+            { v: loading ? "…" : rows.length ? `${rataKehadiran}%` : "–", l: "Rata hadir" },
+          ].map((t) => (
+            <div key={t.l} className="rounded-2xl bg-slate-50 px-2 py-2.5 text-center dark:bg-slate-700/60">
+              <p className="text-base font-extrabold leading-none text-slate-900 dark:text-white">{t.v}</p>
+              <p className="mt-1 truncate text-[10px] font-semibold text-slate-500 dark:text-slate-400">{t.l}</p>
+            </div>
+          ))}
+        </div>
+        <button type="button" onClick={() => setShowModal(true)} disabled={loading || rows.length === 0}
+          className="mt-auto flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#D7263D]/10 px-3 py-2.5 text-xs font-bold text-[#D7263D] transition-colors hover:bg-[#D7263D]/15 disabled:cursor-default disabled:opacity-60 dark:bg-[#D7263D]/30 dark:text-[#F5A3AE]">
+          {!loading && rows.length === 0 ? <><ShieldCheck size={13} /> Tidak ada siswa bermasalah</> : <>Lihat daftar siswa <ArrowRight size={12} /></>}
+        </button>
+      </div>
       ) : compact ? (
         <button type="button" onClick={() => setShowModal(true)}
           className="flex w-full items-center gap-3 rounded-2xl bg-[#F6FEE8] p-3 text-left dark:bg-slate-700">
@@ -119,9 +156,6 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[12.5px] font-bold" style={{ color: "#D7263D" }}>Siswa Bermasalah</p>
-            <p className="truncate text-[10px] font-semibold" style={{ color: "#D7263D" }}>
-              {loading ? "Memuat..." : totalBermasalah > 0 ? `${totalBermasalah} siswa jarang absen · alpa tertinggi ${alpaTertinggi}x` : "Tidak ada catatan alpa"}
-            </p>
           </div>
           <ArrowRight size={14} className="shrink-0" style={{ color: "#D7263D" }} />
         </button>
@@ -134,7 +168,6 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
             </span>
             <div>
               <p className="text-sm font-bold text-slate-800 dark:text-white">Siswa Bermasalah</p>
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">Jarang absen{kelasNama ? ` di ${kelasNama}` : ""}</p>
             </div>
           </div>
           <div className="flex rounded-lg bg-slate-100 p-1 dark:bg-slate-700">
@@ -174,7 +207,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
                   <RankBadge index={i} />
                   <Avatar src={r.fotoProfil} nama={r.nama ?? "-"} sizePx={32} fallbackBg={avatarColorFor(r.nama ?? "-")} textClassName="text-[10px] font-extrabold" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{r.nama}</p>
+                    <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{namaSiswa(r.nama)}</p>
                     <p className="truncate text-[10px] text-slate-400">{r.nis ?? "—"} · Alpa {r.summary.ALPA}x</p>
                   </div>
                   <span className="shrink-0 text-xs font-bold" style={{ color: bar }}>{r.summary.persentaseKehadiran}%</span>
@@ -195,14 +228,14 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
 
       {app && (
         <AppSheet open={showModal} onClose={() => setShowModal(false)} title="Siswa Sering Tidak Hadir"
-          subtitle={data ? `${kelasNama ? `${kelasNama} · ` : ""}${formatTgl(data.tanggalMulai)} – ${formatTgl(data.tanggalSelesai)}` : "Memuat..."}>
+         >
           <div className="flex gap-2">
             {([
               { key: "mingguan", label: "7 Hari" },
               { key: "bulanan", label: "30 Hari" },
             ] as { key: PeriodeLaporan; label: string }[]).map((opt) => (
               <button key={opt.key} type="button" onClick={() => setPeriode(opt.key)}
-                className={`rounded-xl px-4 py-1.5 text-xs font-bold ${periode === opt.key ? "bg-[#D7263D] text-white" : "bg-[#FDECEE] text-[#D7263D]"}`}>
+                className={`rounded-xl px-4 py-1.5 text-xs font-bold ${periode === opt.key ? "bg-[#D7263D] text-white" : "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700 dark:text-[#F5A3AE]"}`}>
                 {opt.label}
               </button>
             ))}
@@ -215,28 +248,28 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
             ].map((t) => (
               <div key={t.l} className="rounded-2xl px-2 py-2.5 text-center" style={{ background: t.bg }}>
                 <p className="text-lg font-extrabold leading-none" style={{ color: t.fg }}>{t.v}</p>
-                <p className="mt-1 text-[10px] font-semibold text-slate-700">{t.l}</p>
+                <p className="mt-1 text-[10px] font-semibold text-slate-700 dark:text-slate-700">{t.l}</p>
               </div>
             ))}
           </div>
           {loading ? (
-            <p className="py-10 text-center text-xs font-semibold text-slate-600">Memuat data...</p>
+            <p className="py-10 text-center text-xs font-semibold text-slate-600 dark:text-slate-300">Memuat data...</p>
           ) : rows.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-10 text-center">
               <ShieldCheck size={22} className="text-[#059669]" />
-              <p className="text-xs font-semibold text-slate-600">Tidak ada siswa dengan catatan alpa pada periode ini</p>
+              <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">Tidak ada siswa dengan catatan alpa pada periode ini</p>
             </div>
           ) : (
             <div className="mt-3 space-y-2">
               {rows.map((r, i) => (
-                <div key={r.siswaId} className="flex items-center gap-3 rounded-2xl bg-[#FDECEE] px-3 py-2.5">
+                <div key={r.siswaId} className="flex items-center gap-3 rounded-2xl bg-[#FDECEE] px-3 py-2.5 dark:bg-slate-700">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white text-[11px] font-extrabold text-[#D7263D]">{i + 1}</span>
                   <Avatar src={r.fotoProfil} nama={r.nama ?? "-"} sizePx={34} fallbackBg={avatarColorFor(r.nama ?? "-")} textClassName="text-[10px] font-extrabold" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-slate-900">{r.nama}</p>
-                    <p className="truncate text-xs text-slate-600">{r.nis ?? "—"} · Alpa {r.summary.ALPA}x</p>
+                    <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{namaSiswa(r.nama)}</p>
+                    <p className="truncate text-xs text-slate-600 dark:text-slate-300">{r.nis ?? "—"} · Alpa {r.summary.ALPA}x</p>
                   </div>
-                  <span className="shrink-0 text-sm font-extrabold text-[#D7263D]">{r.summary.persentaseKehadiran}%</span>
+                  <span className="shrink-0 text-sm font-extrabold text-[#D7263D] dark:text-[#F5A3AE]">{r.summary.persentaseKehadiran}%</span>
                 </div>
               ))}
             </div>
@@ -314,10 +347,10 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
                       style={{ gridTemplateColumns: GRID_COLS }}>
                       <span />
                       <span />
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Siswa</span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Kelas</span>
-                      <span className="text-center text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Alpa</span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Kehadiran</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500"><JudulKolom>Siswa</JudulKolom></span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500"><JudulKolom>Kelas</JudulKolom></span>
+                      <span className="text-center text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500"><JudulKolom tengah>Alpa</JudulKolom></span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500"><JudulKolom>Kehadiran</JudulKolom></span>
                     </div>
                     <div className="divide-y divide-slate-100 dark:divide-slate-700">
                       {rows.map((r, i) => {
@@ -335,7 +368,7 @@ export function LaporanSeringTidakHadir({ kelasId, kelasNama, compact, cta }: { 
                               textClassName="text-[10px] font-extrabold"
                             />
                             <div className="min-w-0">
-                              <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{r.nama}</p>
+                              <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{namaSiswa(r.nama)}</p>
                             </div>
                             <p className="truncate text-[11px] text-slate-400">{r.kelasNama} · {r.nis ?? "—"}</p>
                             <span className="mx-auto rounded-lg bg-[#F6FEE8] px-2.5 py-1 text-[11px] font-extrabold text-[#5D900F] dark:text-[#F5A3AE] dark:bg-[#48700B]">

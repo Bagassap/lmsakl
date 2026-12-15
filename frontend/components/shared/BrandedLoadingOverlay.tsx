@@ -52,10 +52,10 @@ export function BrandedLoadingOverlay({
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           />
           <Image
-            src="/faviconakl.png"
+            src="/logo-akl-3d.png"
             alt="Logo AKL"
-            width={1144}
-            height={1143}
+            width={512}
+            height={512}
             priority
             className="relative h-24 w-auto sm:h-28"
             style={{

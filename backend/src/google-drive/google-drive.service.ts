@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as fs from 'fs/promises';
 import { extname } from 'path';
+import { Readable } from 'stream';
 
 const MIME: Record<string, string> = {
   '.pdf': 'application/pdf',
@@ -12,6 +13,10 @@ const MIME: Record<string, string> = {
   '.ppt': 'application/vnd.ms-powerpoint',
   '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
+
+const BATAS_UNDUH = 1024 * 1024 * 1024;
+
+type IsiDrive = { path: string; data: Readable };
 
 @Injectable()
 export class GoogleDriveService {
@@ -51,6 +56,184 @@ export class GoogleDriveService {
     const data: any = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(`Drive API ${res.status}: ${data?.error?.message ?? 'gagal'}`);
     return data;
+  }
+
+  idDariLink(url: string): { id: string; folder: boolean } | null {
+    const folder = url.match(/\/folders\/([\w-]+)/);
+    if (folder) return { id: folder[1], folder: true };
+    const berkas = url.match(/\/d\/([\w-]+)/) ?? url.match(/[?&]id=([\w-]+)/);
+    return berkas ? { id: berkas[1], folder: false } : null;
+  }
+
+  canDownload() {
+    return this.isConfigured() || !!process.env.GOOGLE_API_KEY;
+  }
+
+  private async ambil(url: string): Promise<Response> {
+    const key = process.env.GOOGLE_API_KEY;
+    const sambung = (u: string) => `${u}${u.includes('?') ? '&' : '?'}supportsAllDrives=true`;
+    let terakhir: Response | null = null;
+    if (key) {
+      terakhir = await fetch(`${sambung(url)}&key=${key}`);
+      if (terakhir.ok) return terakhir;
+    }
+    if (this.isConfigured()) {
+      const res = await fetch(sambung(url), { headers: { Authorization: `Bearer ${await this.accessToken()}` } });
+      if (res.ok) return res;
+      terakhir = res;
+    }
+    throw new Error(`Drive ${terakhir?.status ?? 'tidak dikonfigurasi'}`);
+  }
+
+  private async metaBerkas(id: string) {
+    const res = await this.ambil(`https://www.googleapis.com/drive/v3/files/${id}?fields=id,name,mimeType`);
+    return (await res.json()) as { id: string; name: string; mimeType: string };
+  }
+
+  private async isiFolder(id: string) {
+    const hasil: { id: string; name: string; mimeType: string }[] = [];
+    let halaman = '';
+    do {
+      const q = encodeURIComponent(`'${id}' in parents and trashed = false`);
+      const res = await this.ambil(
+        `https://www.googleapis.com/drive/v3/files?q=${q}&fields=nextPageToken,files(id,name,mimeType)&pageSize=200&includeItemsFromAllDrives=true${halaman ? `&pageToken=${halaman}` : ''}`,
+      );
+      const data: any = await res.json();
+      hasil.push(...(data.files ?? []));
+      halaman = data.nextPageToken ?? '';
+    } while (halaman);
+    return hasil;
+  }
+
+  private async unduhBerkas(f: { id: string; name: string; mimeType: string }) {
+    const EKSPOR: Record<string, [string, string]> = {
+      'application/vnd.google-apps.document': ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.docx'],
+      'application/vnd.google-apps.spreadsheet': ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx'],
+      'application/vnd.google-apps.presentation': ['application/vnd.openxmlformats-officedocument.presentationml.presentation', '.pptx'],
+    };
+    if (f.mimeType.startsWith('application/vnd.google-apps.')) {
+      const [mime, ext] = EKSPOR[f.mimeType] ?? ['application/pdf', '.pdf'];
+      const res = await this.ambil(`https://www.googleapis.com/drive/v3/files/${f.id}/export?mimeType=${encodeURIComponent(mime)}`);
+      return { nama: f.name.endsWith(ext) ? f.name : `${f.name}${ext}`, data: this.alirkan(res) };
+    }
+    const res = await this.ambil(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`);
+    return { nama: f.name, data: this.alirkan(res) };
+  }
+
+  private namaDariHeader(res: Response, cadangan: string) {
+    const cd = res.headers.get('content-disposition') ?? '';
+    const utf = cd.match(/filename\*=UTF-8''([^;]+)/i);
+    if (utf) { try { return decodeURIComponent(utf[1]); } catch { return utf[1]; } }
+    const biasa = cd.match(/filename="?([^";]+)"?/i);
+    return biasa ? biasa[1] : cadangan;
+  }
+
+  private alirkan(res: Response) {
+    const ukuran = Number(res.headers.get('content-length') ?? 0);
+    if (ukuran > BATAS_UNDUH) {
+      void res.body?.cancel();
+      throw new Error(`berkas terlalu besar (${Math.round(ukuran / 1048576)} MB)`);
+    }
+    if (!res.body) throw new Error('berkas kosong');
+    return Readable.fromWeb(res.body as any);
+  }
+
+  private decodeHtml(t: string) {
+    return t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  }
+
+  private async isiFolderPublik(id: string) {
+    const res = await fetch(`https://drive.google.com/embeddedfolderview?id=${id}`);
+    if (!res.ok) throw new Error(`Folder tidak bisa dibuka (${res.status})`);
+    const html = await res.text();
+    const hasil: { id: string; name: string; jenis: 'folder' | 'file' | 'doc' | 'sheet' | 'slide' }[] = [];
+    const blok = html.split('class="flip-entry"').slice(1);
+    for (const b of blok) {
+      const href = b.match(/href="([^"]+)"/)?.[1] ?? '';
+      const judul = b.match(/class="flip-entry-title"[^>]*>([^<]*)</)?.[1] ?? '';
+      const m = href.match(/\/(folders|d)\/([\w-]+)/) ?? href.match(/[?&]id=([\w-]+)/);
+      const fid = m ? m[m.length - 1] : b.match(/id="entry-([\w-]+)"/)?.[1];
+      if (!fid) continue;
+      const jenis = href.includes('/folders/') ? 'folder'
+        : href.includes('/document/') ? 'doc'
+        : href.includes('/spreadsheets/') ? 'sheet'
+        : href.includes('/presentation/') ? 'slide' : 'file';
+      hasil.push({ id: fid, name: this.decodeHtml(judul) || fid, jenis });
+    }
+    return hasil;
+  }
+
+  private async unduhPublik(id: string, jenis: string, nama: string) {
+    const EKS: Record<string, [string, string]> = {
+      doc: [`https://docs.google.com/document/d/${id}/export?format=docx`, '.docx'],
+      sheet: [`https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`, '.xlsx'],
+      slide: [`https://docs.google.com/presentation/d/${id}/export/pptx`, '.pptx'],
+    };
+    if (EKS[jenis]) {
+      const [u, ext] = EKS[jenis];
+      const res = await fetch(u);
+      if (!res.ok) { void res.body?.cancel(); throw new Error(`Drive ${res.status}`); }
+      return { nama: nama.endsWith(ext) ? nama : `${nama}${ext}`, data: this.alirkan(res) };
+    }
+    const res = await fetch(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`);
+    const tipe = res.headers.get('content-type') ?? '';
+    if (!res.ok || tipe.includes('text/html')) {
+      void res.body?.cancel();
+      throw new Error(`Drive ${res.ok ? 'meminta akses' : res.status}`);
+    }
+    return { nama: this.namaDariHeader(res, nama), data: this.alirkan(res) };
+  }
+
+  private async unduhDariLinkPublik(ref: { id: string; folder: boolean }, aksi: (e: IsiDrive) => Promise<void>, gagal: (pesan: string) => void) {
+    const bersih = (s: string) => s.replace(/[\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() || 'tanpa-nama';
+    let jumlah = 0;
+    const jalan = async (items: { id: string; name: string; jenis: string }[], dasar: string) => {
+      for (const it of items) {
+        if (it.jenis === 'folder') {
+          await jalan(await this.isiFolderPublik(it.id), dasar ? `${dasar}/${bersih(it.name)}` : bersih(it.name));
+          continue;
+        }
+        try {
+          const b = await this.unduhPublik(it.id, it.jenis, it.name);
+          await aksi({ path: `${dasar}${dasar ? '/' : ''}${bersih(b.nama)}`, data: b.data });
+          jumlah++;
+        } catch (e: any) {
+          gagal(`${it.name}: ${e.message}`);
+        }
+      }
+    };
+    if (ref.folder) await jalan(await this.isiFolderPublik(ref.id), '');
+    else await jalan([{ id: ref.id, name: 'berkas', jenis: 'file' }], '');
+    return jumlah;
+  }
+
+  async unduhDariLink(url: string, aksi: (e: IsiDrive) => Promise<void>, gagal: (pesan: string) => void) {
+    const ref = this.idDariLink(url);
+    if (!ref) throw new Error('Link Drive tidak dikenali');
+    if (!this.canDownload()) return this.unduhDariLinkPublik(ref, aksi, gagal);
+    const bersih = (s: string) => s.replace(/[\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() || 'tanpa-nama';
+    let jumlah = 0;
+    const telusuri = async (f: { id: string; name: string; mimeType: string }, dasar: string) => {
+      if (f.mimeType === 'application/vnd.google-apps.folder') {
+        const isi = await this.isiFolder(f.id);
+        for (const anak of isi) await telusuri(anak, dasar ? `${dasar}/${bersih(f.name)}` : bersih(f.name));
+        return;
+      }
+      try {
+        const berkas = await this.unduhBerkas(f);
+        await aksi({ path: `${dasar}${dasar ? '/' : ''}${bersih(berkas.nama)}`, data: berkas.data });
+        jumlah++;
+      } catch (e: any) {
+        gagal(`${f.name}: ${e.message}`);
+      }
+    };
+    const root = await this.metaBerkas(ref.id);
+    if (root.mimeType === 'application/vnd.google-apps.folder') {
+      for (const anak of await this.isiFolder(root.id)) await telusuri(anak, '');
+    } else {
+      await telusuri(root, '');
+    }
+    return jumlah;
   }
 
   folderUrl(id: string) {

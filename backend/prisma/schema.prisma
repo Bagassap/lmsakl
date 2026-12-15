@@ -26,6 +26,12 @@ enum StatusPenempatan {
   BATAL
 }
 
+enum StatusPendaftaranMagang {
+  MENUNGGU
+  DITERIMA
+  DITOLAK
+}
+
 enum StatusIzin {
   PENDING
   DISETUJUI
@@ -72,6 +78,8 @@ model User {
   guru                Guru?
   pengumuman          Pengumuman[]
   komentarPengumuman  KomentarPengumuman[]
+  berkasPenting       BerkasPenting[]
+  folderBerkas        FolderBerkas[]
   diskusiUkk          DiskusiUKK[]
   notifications       Notification[]
   pushSubscriptions   PushSubscription[]
@@ -150,7 +158,9 @@ model Siswa {
   updatedAt DateTime @updatedAt
 
   penempatan        PenempatanMagang[]
+  pendaftaranMagang PendaftaranMagang?
   absensiMagang     AbsensiMagang[]
+  dokumentasiMagang DokumentasiMagang[]
   izinMagang        IzinMagang[]
   laporDiriMagang    LaporDiriMagang[]
   laporanAkhirMagang LaporanAkhirMagang[]
@@ -233,6 +243,43 @@ model CatatanSiswa {
   updatedAt DateTime @updatedAt
 
   @@map("catatan_siswa")
+}
+
+model FolderBerkas {
+  id          String          @id @default(cuid())
+  nama        String
+  parentId    String?
+  parent      FolderBerkas?   @relation("FolderAnak", fields: [parentId], references: [id], onDelete: Cascade)
+  anak        FolderBerkas[]  @relation("FolderAnak")
+  berkas      BerkasPenting[]
+  pengumpulan Boolean         @default(false)
+  batas       DateTime?
+  pembuatId   String?
+  pembuat     User?           @relation(fields: [pembuatId], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([parentId])
+  @@map("folder_berkas")
+}
+
+model BerkasPenting {
+  id         String        @id @default(cuid())
+  nama       String
+  fileName   String
+  path       String
+  mime       String
+  ukuran     Int
+  unduhan    Int           @default(0)
+  folderId   String?
+  folder     FolderBerkas? @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  uploaderId String
+  uploader   User          @relation(fields: [uploaderId], references: [id])
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([folderId])
+  @@map("berkas_penting")
 }
 
 model Materi {
@@ -441,53 +488,95 @@ model PushSubscription {
 }
 
 model TempatMagang {
-  id          String  @id @default(cuid())
-  namaTempat  String
-  alamat      String?
-  kontak      String?
-  bidangUsaha String?
-  kuota       Int     @default(1)
-  dukuh       String?
-  desa        String?
-  kecamatan   String?
-  kabupaten   String?
+  id           String  @id @default(cuid())
+  namaTempat   String
+  alamat       String?
+  kontak       String?
+  bidangUsaha  String?
+  kuota        Int     @default(1)
+  dukuh        String?
+  rt           String?
+  rw           String?
+  desa         String?
+  kecamatan    String?
+  kabupaten    String?
   namaPimpinan String?
-  noWaUsaha   String?
-  dibuatSiswa Boolean @default(false)
+  noWaUsaha    String?
+  jenisKelamin String?
+  dibuatSiswa  Boolean @default(false)
+  shiftPkl     Json?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  penempatan   PenempatanMagang[]
-  absensi      AbsensiMagang[]
-  laporDiri    LaporDiriMagang[]
-  laporanAkhir LaporanAkhirMagang[]
+  penempatan    PenempatanMagang[]
+  pendaftaran   PendaftaranMagang[]
+  absensi       AbsensiMagang[]
+  dokumentasi   DokumentasiMagang[]
+  laporDiri     LaporDiriMagang[]
+  laporanAkhir  LaporanAkhirMagang[]
+  instrukturPkl InstrukturPkl?
 
   @@map("tempat_magang")
 }
 
+model PendaftaranMagang {
+  id             String                  @id @default(cuid())
+  siswaId        String                  @unique
+  siswa          Siswa                   @relation(fields: [siswaId], references: [id], onDelete: Cascade)
+  noWa           String
+  dukuh          String
+  rt             String
+  rw             String
+  desa           String
+  kecamatan      String
+  kabupaten      String
+  tempatMagangId String?
+  tempatMagang   TempatMagang?           @relation(fields: [tempatMagangId], references: [id], onDelete: SetNull)
+  status         StatusPendaftaranMagang @default(MENUNGGU)
+  alasanTolak    String?
+  diverifikasiAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@map("pendaftaran_magang")
+}
+
 model PenempatanMagang {
-  id               String           @id @default(cuid())
-  siswaId          String
-  siswa            Siswa            @relation(fields: [siswaId], references: [id])
-  tempatMagangId   String
-  tempatMagang     TempatMagang     @relation(fields: [tempatMagangId], references: [id])
-  guruPembimbingId String?
-  guruPembimbing   Guru?            @relation(fields: [guruPembimbingId], references: [id])
-  kelompokId       String?
+  id                  String           @id @default(cuid())
+  siswaId             String
+  siswa               Siswa            @relation(fields: [siswaId], references: [id])
+  tempatMagangId      String
+  tempatMagang        TempatMagang     @relation(fields: [tempatMagangId], references: [id])
+  guruPembimbingId    String?
+  guruPembimbing      Guru?            @relation(fields: [guruPembimbingId], references: [id])
+  kelompokId          String?
   suratKeteranganUrl  String?
   suratKeteranganNama String?
-  tanggalMulai     DateTime         @db.Date
-  tanggalSelesai   DateTime?        @db.Date
-  status           StatusPenempatan @default(MENUNGGU)
+  tanggalMulai        DateTime         @db.Date
+  tanggalSelesai      DateTime?        @db.Date
+  status              StatusPenempatan @default(MENUNGGU)
+  jadwalMode          String           @default("NORMAL")
+  hadirMulai          Int?
+  hadirSelesai        Int?
+  pulangMulai         Int?
+  pulangSelesai       Int?
+  catatanJadwal       String?
+  polaShift           Json?
+  bolehPilihShift     Boolean          @default(false)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   absensi      AbsensiMagang[]
+  dokumentasi  DokumentasiMagang[]
   izin         IzinMagang[]
   laporDiri    LaporDiriMagang[]
   laporanAkhir LaporanAkhirMagang?
+  penilaianPkl PenilaianPkl?
+  nilaiUjiPkl  NilaiUjiPkl[]
 
   @@unique([siswaId, tempatMagangId])
   @@map("penempatan_magang")
@@ -514,6 +603,7 @@ model AbsensiMagang {
   fotoPulang    String?
   ttdPulang     String? @db.Text
   catatanPulang String?
+  shift         Json?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -568,6 +658,27 @@ model LaporanAkhirMagang {
   @@map("laporan_akhir_magang")
 }
 
+model DokumentasiMagang {
+  id             String           @id @default(cuid())
+  siswaId        String
+  siswa          Siswa            @relation(fields: [siswaId], references: [id])
+  penempatanId   String
+  penempatan     PenempatanMagang @relation(fields: [penempatanId], references: [id])
+  tempatMagangId String
+  tempatMagang   TempatMagang     @relation(fields: [tempatMagangId], references: [id])
+  tanggal        String
+  waktuKirim     String
+  foto           String
+  deskripsi      String           @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([penempatanId, tanggal])
+  @@index([siswaId, tanggal])
+  @@map("dokumentasi_magang")
+}
+
 model IzinMagang {
   id            String           @id @default(cuid())
   penempatanId  String
@@ -601,19 +712,20 @@ enum StatusSubmisiUKK {
 }
 
 model TahapanUKK {
-  id         String   @id @default(cuid())
-  tipe       TipeUKK
-  hariKe     Int
-  judul      String
-  tanggal    DateTime @db.Date
+  id             String    @id @default(cuid())
+  tipe           TipeUKK
+  hariKe         Int
+  judul          String
+  tanggal        DateTime  @db.Date
   tanggalSelesai DateTime? @db.Date
-  jamMulai   String
-  jamSelesai String
-  lokasi     String
-  penguji    String?
-  keterangan String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  jamMulai       String
+  jamSelesai     String
+  lokasi         String
+  penguji        String?
+  keterangan     String?
+  driveLink      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   soal    SoalTahapanUKK[]
   peserta PesertaUKK[]
@@ -671,15 +783,15 @@ model SoalTahapanUKK {
 }
 
 model SubmisiProjectUKK {
-  id          String           @id @default(cuid())
-  soalId      String
-  soal        SoalTahapanUKK   @relation(fields: [soalId], references: [id], onDelete: Cascade)
-  tahapanId   String?
-  tahapan     TahapanUKK?      @relation(fields: [tahapanId], references: [id], onDelete: Cascade)
-  siswaId     String
-  siswa       Siswa            @relation(fields: [siswaId], references: [id])
-  fileUrl     String
-  fileName    String
+  id             String           @id @default(cuid())
+  soalId         String?
+  soal           SoalTahapanUKK?  @relation(fields: [soalId], references: [id], onDelete: SetNull)
+  tahapanId      String?
+  tahapan        TahapanUKK?      @relation(fields: [tahapanId], references: [id], onDelete: Cascade)
+  siswaId        String
+  siswa          Siswa            @relation(fields: [siswaId], references: [id])
+  fileUrl        String
+  fileName       String
   driveFileId    String?
   driveUrl       String?
   driveFolderUrl String?
@@ -808,11 +920,63 @@ model NilaiUKK {
   @@map("nilai_ukk")
 }
 
+model PenilaianPkl {
+  id           String           @id @default(cuid())
+  penempatanId String           @unique
+  penempatan   PenempatanMagang @relation(fields: [penempatanId], references: [id], onDelete: Cascade)
+  skor         Json
+  catatan      String?
+  dinilaiOleh  String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@map("penilaian_pkl")
+}
+
+model NilaiUjiPkl {
+  id           String           @id @default(cuid())
+  penempatanId String
+  penempatan   PenempatanMagang @relation(fields: [penempatanId], references: [id], onDelete: Cascade)
+  komponen     String
+  skor         Json
+  tanggalUji   DateTime?        @db.Date
+  catatan      String?
+  dinilaiOleh  String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@unique([penempatanId, komponen])
+  @@map("nilai_uji_pkl")
+}
+
+model InstrukturPkl {
+  id             String       @id @default(cuid())
+  tempatMagangId String       @unique
+  tempatMagang   TempatMagang @relation(fields: [tempatMagangId], references: [id], onDelete: Cascade)
+  nama           String?
+  ttl            String?
+  alamat         String?
+  token          String?      @unique
+  tokenDibuat    DateTime?
+  diisiAt        DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@map("instruktur_pkl")
+}
+
 model PengaturanSistem {
-  id          String   @id
-  magangAktif Boolean  @default(false)
-  ukkAktif    Boolean  @default(false)
-  updatedAt   DateTime @updatedAt
+  id                    String   @id
+  magangAktif           Boolean  @default(false)
+  ukkAktif              Boolean  @default(false)
+  ukkDriveLink          String?
+  aspekPenilaianPkl     Json?
+  komponenUjiPkl        Json?
+  absensiHarianXIIAktif Boolean  @default(true)
+  dokumentasiBebas      Boolean  @default(false)
+  dokumentasiMulai      Int      @default(660)
+  dokumentasiSelesai    Int      @default(780)
+  updatedAt             DateTime @updatedAt
 
   @@map("pengaturan_sistem")
 }

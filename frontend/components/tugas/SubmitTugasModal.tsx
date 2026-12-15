@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, Loader2, Upload, File as FileIcon, CalendarClock, ListChecks, PenLine, Download, Sheet } from "lucide-react";
+import { X, Send, Loader2, Upload, File as FileIcon, CalendarClock, ListChecks, PenLine, Download, Sheet, Link2 } from "lucide-react";
 import type { TugasItem } from "./types";
 import { formatTgl } from "./types";
 import { useIsAppMode } from "@/lib/pwaInstall";
@@ -43,19 +43,27 @@ function SubmitFileModal({
   const app = useIsAppMode();
   const [catatan, setCatatan] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const [mode, setMode] = useState<"file" | "drive">("file");
+  const [link, setLink] = useState("");
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const linkValid = /^https:\/\/(drive|docs)\.google\.com\/\S+$/i.test(link.trim());
+  const siap = mode === "file" ? !!file : linkValid;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!file) return;
+    if (!siap) return;
     setSaving(true);
-    const fd = new FormData();
-    fd.append("tugasId", tugas.id);
-    if (catatan.trim()) fd.append("catatan", catatan.trim());
-    fd.append("file", file);
-    await onSubmit(fd);
-    setSaving(false);
+    try {
+      const fd = new FormData();
+      fd.append("tugasId", tugas.id);
+      if (catatan.trim()) fd.append("catatan", catatan.trim());
+      if (mode === "file" && file) fd.append("file", file);
+      else fd.append("driveUrl", link.trim());
+      await onSubmit(fd);
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -93,6 +101,25 @@ function SubmitFileModal({
               {tugas.deskripsi}
             </div>
           )}
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-700">
+            {([["file", "Unggah File", Upload], ["drive", "Link Google Drive", Link2]] as const).map(([k, label, Ikon]) => (
+              <button key={k} type="button" onClick={() => setMode(k)}
+                className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-colors ${mode === k ? "bg-[#D7263D] text-white shadow-sm" : "text-slate-500 dark:text-slate-300"}`}>
+                <Ikon size={13} /> {label}
+              </button>
+            ))}
+          </div>
+          {mode === "drive" ? (
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-500">Link Google Drive</label>
+              <input type="url" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)}
+                placeholder="https://drive.google.com/..."
+                className={`w-full rounded-xl border bg-slate-50 px-3 py-2.5 text-sm text-slate-700 outline-none placeholder:text-slate-400 dark:bg-slate-700 dark:text-slate-200 ${link.trim() && !linkValid ? "border-[#B45309]" : "border-slate-200 dark:border-slate-600"} ${app ? "focus:border-[#D7263D]" : "focus:border-[#D7263D]"}`} />
+              <p className={`mt-1.5 text-[11px] ${link.trim() && !linkValid ? "font-semibold text-[#B45309]" : "text-slate-500 dark:text-slate-400"}`}>
+                {link.trim() && !linkValid ? "Link harus dari drive.google.com atau docs.google.com" : "Pastikan akses link diatur \"Siapa saja yang memiliki link\" agar guru bisa membuka."}
+              </p>
+            </div>
+          ) : (
           <div onClick={() => fileRef.current?.click()}
             className="border-2 border-dashed border-slate-200 dark:border-slate-600 rounded-xl p-6 text-center cursor-pointer hover:border-[#F07A8A] transition-colors">
             <input ref={fileRef} type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.zip,.rar,.7z,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip,application/x-zip-compressed,application/vnd.rar,application/x-rar-compressed" className="hidden"
@@ -105,6 +132,7 @@ function SubmitFileModal({
               <div><Upload size={26} className="mx-auto text-slate-300 mb-2" /><p className="text-sm text-slate-500">Klik untuk upload PDF/PPT/DOC/ZIP/RAR/7Z jawaban (maks. 100MB)</p></div>
             )}
           </div>
+          )}
           <div>
             <label className="text-xs font-semibold text-slate-500 mb-1 block">Catatan (opsional)</label>
             <textarea value={catatan} onChange={(e) => setCatatan(e.target.value)} rows={2}
@@ -116,7 +144,7 @@ function SubmitFileModal({
               className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 text-sm font-semibold text-slate-600 dark:text-slate-300">
               Batal
             </button>
-            <button type="submit" disabled={saving || !file}
+            <button type="submit" disabled={saving || !siap}
               className={`flex-1 py-2.5 text-sm font-bold disabled:opacity-60 flex items-center justify-center gap-2 ${app ? "rounded-xl text-white" : "rounded-xl text-white"}`}
               style={{ background: app ? "#D7263D" : "#D97706" }}>
               {saving ? <><Loader2 size={14} className="animate-spin" /> Mengirim...</> : <><Send size={14} /> Kumpulkan</>}
@@ -161,7 +189,6 @@ function SubmitSoalModal({
     setSaving(false);
   }
 
-  const answeredCount = soalList.filter((s) => (jawaban[s.id] ?? "").trim()).length;
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
@@ -177,9 +204,6 @@ function SubmitSoalModal({
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-base font-extrabold text-white">{tugas.judul}</h2>
-            <p className="flex items-center gap-1.5 text-xs text-white/70">
-              <CalendarClock size={11} /> Deadline {formatTgl(tugas.deadline)} · {answeredCount}/{soalList.length} terjawab
-            </p>
           </div>
           <button onClick={onClose}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition-colors hover:bg-white/25">

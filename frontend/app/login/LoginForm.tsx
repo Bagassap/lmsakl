@@ -9,6 +9,8 @@ import { PwaInstallScreen } from "@/components/shared/PwaInstallScreen";
 
 const LUPA_PASSWORD_WA = "https://wa.me/6285640168132?text=" + encodeURIComponent("Halo Mr. Admin, saya lupa password akun LMS AKL. Mohon bantuannya untuk mereset password saya. Nama: ... NIS: ...");
 import { markInstallHandled, useCanInstall, useIsAppMode } from "@/lib/pwaInstall";
+import { namaPanggilan } from "@/lib/nama";
+
 
 const container: Variants = {
   hidden: {},
@@ -72,7 +74,7 @@ export function LoginForm() {
       }
 
       sessionStorage.setItem("lms_session", "1");
-      const namaDepan = (data.user?.nama as string | undefined)?.split(" ")[0] ?? "";
+      const namaDepan = namaPanggilan(data.user?.nama as string | undefined);
       const greeting = namaDepan ? `Selamat datang, ${namaDepan}!` : "Selamat datang!";
       const role = (data.user?.role as string)?.toLowerCase() ?? "siswa";
       const dest = data.user?.mustChangePassword
@@ -105,7 +107,7 @@ export function LoginForm() {
       className="mt-0 flex flex-col gap-2.5 sm:mt-8 sm:gap-5"
     >
       <motion.div variants={item} className="flex flex-col gap-1.5">
-        <label htmlFor="login" className="text-sm font-medium text-black/70">
+        <label htmlFor="login" className="text-sm font-medium text-black/70 dark:text-white">
           NIS
         </label>
         <div className="relative">
@@ -128,7 +130,7 @@ export function LoginForm() {
       </motion.div>
 
       <motion.div variants={item} className="flex flex-col gap-1.5">
-        <label htmlFor="password" className="text-sm font-medium text-black/70">
+        <label htmlFor="password" className="text-sm font-medium text-black/70 dark:text-white">
           Password
         </label>
         <div className="relative">

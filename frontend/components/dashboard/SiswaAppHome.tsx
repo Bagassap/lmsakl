@@ -5,27 +5,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   BookOpen, ClipboardCheck, Megaphone, GraduationCap, FileText,
-  ClipboardList, Clock, CheckCircle2,
+  ClipboardList, Clock, CheckCircle2, UserCircle, Bell,
 } from "lucide-react";
-import { icon3dStyle, MENU_TONE, TONE_ORDER } from "@/components/shared/Icon3D";
+import { AppAksiCepat, AppBanner, AppGridMenu, AppHomeHero, type AksiHome } from "@/components/app/AppHomeUI";
+import { icon3dStyle, TONE_ORDER } from "@/components/shared/Icon3D";
 import { formatTgl, isTugasActive, type TugasItem } from "@/components/tugas/types";
 import type { MateriItem } from "@/components/materi/MateriFormModal";
 import { useSiswaFitur } from "@/components/dashboard/useDashboardMenu";
-import { Rocket } from "@/components/app/Rocket";
-import { APP_HERO, APP_ORANGE } from "@/components/app/AppUI";
 
 const ACCENT = "#D7263D";
 const ACCENT_RED = "#D7263D";
 const MAX_ITEMS = 5;
 
 type Tab = "materi" | "tugas";
-
-const QUICK_ACTIONS = [
-  { key: "absensi", href: "/siswa/absensi-harian", label: "Absensi", icon: ClipboardCheck, tone: "emerald" as const },
-  { key: "pengumuman", href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, tone: "red" as const },
-  { key: "magang", href: "/siswa/magang", label: "PKL", icon: GraduationCap, tone: "emerald" as const },
-  { key: "ukk", href: "/siswa/ujian-ukk", label: "UKK", icon: FileText, tone: "amber" as const },
-];
 
 function relDeadline(deadline: string) {
   const ms = new Date(deadline).getTime() - Date.now();
@@ -59,7 +51,7 @@ function ListSkeleton() {
   );
 }
 
-export function SiswaAppHome() {
+export function SiswaAppHome({ nama }: { nama: string }) {
   const fitur = useSiswaFitur();
   const [tab, setTab] = useState<Tab>("materi");
   const [materi, setMateri] = useState<MateriItem[] | null>(null);
@@ -83,57 +75,33 @@ export function SiswaAppHome() {
 
   const loading = tab === "materi" ? materi === null : tugas === null;
 
+  const aksi: AksiHome[] = [
+    { href: fitur.absensiHref, label: "Absensi", icon: ClipboardCheck, warna: "#22A06B" },
+    { href: "/siswa/pengumuman", label: "Pengumuman", icon: Megaphone, warna: "#D97706" },
+    { href: fitur.magangHref, label: "PKL", icon: GraduationCap, warna: "#0EA5E9" },
+    { href: fitur.ukkHref, label: "UKK", icon: FileText, warna: "#2962FF" },
+  ];
+  const menu: AksiHome[] = [
+    { href: "/siswa/materi", label: "Materi", icon: BookOpen, warna: "#2962FF" },
+    { href: "/siswa/materi?tab=tugas", label: "Tugas", icon: ClipboardList, warna: "#EC4899" },
+    { href: "/siswa/profil", label: "Profil", icon: UserCircle, warna: "#0EA5E9" },
+    { href: "/siswa/notifikasi", label: "Notifikasi", icon: Bell, warna: "#D97706" },
+  ];
+
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-        <Link
-          href="/siswa/absensi-harian"
-          className="relative flex items-center overflow-hidden rounded-3xl px-5 py-6"
-          style={{ background: APP_HERO }}
-        >
-          <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/10" />
-          <div className="relative z-10 flex-1">
-            <svg viewBox="0 0 28 22" className="absolute -left-1 -top-3 h-5 w-6" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path d="M3 9 L9 12" />
-              <path d="M7 3 L11 8" />
-              <path d="M14 1 L14 7" />
-            </svg>
-            <p className="text-[22px] font-extrabold leading-tight text-white">
-              Jangan Lupa
-              <br />
-              Absen Hari Ini
-            </p>
-          </div>
-          <div className="relative z-10 -my-2 h-24 w-24 shrink-0">
-            <Rocket />
-          </div>
-        </Link>
-      </motion.div>
+      <div>
+        <AppHomeHero nama={nama} />
+        <AppAksiCepat items={aksi} />
+      </div>
+
+      <AppGridMenu judul="Menu Belajar" items={menu} lainnyaHref="/siswa/menu" />
+
+      <AppBanner judul="Materi Terbaru" href="/siswa/materi" kosong={materi === null ? "Memuat materi..." : "Belum ada materi"}
+        items={materiList.slice(0, 5).map((m) => ({ key: m.id, judul: m.judul, teks: m.mapel, aksi: "Pelajari", href: `/siswa/materi/${m.id}` }))} />
 
       <section>
-        <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Akses Cepat</h2>
-        <div className="mt-4 grid grid-cols-4 gap-3">
-          {QUICK_ACTIONS.map((a, i) => (
-            <motion.div
-              key={a.href}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.1 + i * 0.05 }}
-              whileTap={{ scale: 0.94 }}
-            >
-              <Link href={a.key === "magang" ? fitur.magangHref : a.key === "ukk" ? fitur.ukkHref : a.href} className="flex flex-col items-center gap-2">
-                <span className="flex h-16 w-16 items-center justify-center rounded-[22px]" style={icon3dStyle(a.tone)}>
-                  <a.icon size={26} color="#fff" />
-                </span>
-                <span className="text-center text-xs font-semibold text-slate-600 dark:text-slate-300">{a.label}</span>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Materi &amp; Tugas</h2>
+        <h2 className="text-[15px] font-extrabold text-slate-900 dark:text-white">Materi &amp; Tugas</h2>
 
         <div className="mt-4 flex gap-7 border-b border-slate-200 dark:border-slate-700/60">
           {([["materi", "Materi"], ["tugas", "Tugas"]] as const).map(([key, label]) => {
@@ -148,7 +116,7 @@ export function SiswaAppHome() {
               >
                 {label}
                 {active && (
-                  <motion.span layoutId="app-home-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-xl" style={{ background: "#D97706" }} />
+                  <motion.span layoutId="app-home-tab" className="absolute inset-x-0 -bottom-px h-0.5 rounded-xl" style={{ background: "#D7263D" }} />
                 )}
               </button>
             );

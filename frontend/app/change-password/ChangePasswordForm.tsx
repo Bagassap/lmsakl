@@ -23,7 +23,7 @@ type Field = "newPassword" | "confirmPassword";
 const ESCALATE_AFTER_ATTEMPTS = 2;
 
 const FIELDS: { key: Field; label: string; placeholder: string; autoComplete: string; icon: typeof KeyRound }[] = [
-  { key: "newPassword", label: "Password Baru", placeholder: "Minimal 8 karakter", autoComplete: "new-password", icon: KeyRound },
+  { key: "newPassword", label: "Password Baru", placeholder: "Minimal 6 karakter", autoComplete: "new-password", icon: KeyRound },
   { key: "confirmPassword", label: "Konfirmasi Password Baru", placeholder: "Ulangi password baru", autoComplete: "new-password", icon: KeyRound },
 ];
 
@@ -57,8 +57,8 @@ export function ChangePasswordForm({ profileCompleted, bypassIdentityVerificatio
     if (!values.newPassword || !values.confirmPassword) {
       return "Semua field wajib diisi.";
     }
-    if (values.newPassword.length < 8) {
-      return "Password baru minimal 8 karakter.";
+    if (values.newPassword.length < 6) {
+      return "Password baru minimal 6 karakter.";
     }
     if (values.newPassword !== values.confirmPassword) {
       return "Konfirmasi password baru tidak cocok.";

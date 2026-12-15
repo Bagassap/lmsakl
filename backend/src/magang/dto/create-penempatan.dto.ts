@@ -1,29 +1,52 @@
-import { IsArray, IsDateString, IsIn, IsNotEmpty, IsOptional, IsString, ValidateNested } from 'class-validator';
-import { Type } from 'class-transformer';
+import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsBoolean, IsDateString, IsObject, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Matches, Max, MaxLength, Min, ValidateNested } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+
+const Rapikan = () => Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
 
 export class TempatBaruDto {
+  @Rapikan()
   @IsString()
+  @IsNotEmpty()
   namaTempat!: string;
 
+  @Rapikan()
   @IsString()
-  dukuh!: string;
-
-  @IsString()
-  desa!: string;
-
-  @IsString()
-  kecamatan!: string;
-
-  @IsString()
-  kabupaten!: string;
-
-  @IsString()
-  bidangUsaha!: string;
-
-  @IsString()
+  @IsNotEmpty()
   namaPimpinan!: string;
 
+  @Rapikan()
   @IsString()
+  @IsNotEmpty()
+  dukuh!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty()
+  rt!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty()
+  rw!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty()
+  desa!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty()
+  kecamatan!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty()
+  kabupaten!: string;
+
+  @Rapikan()
+  @IsString()
+  @Matches(/^(?=(?:\D*\d){8})[0-9+\s-]{8,20}$/)
   noWaUsaha!: string;
 }
 
@@ -36,11 +59,6 @@ export class AjukanPenempatanDto {
   @Type(() => TempatBaruDto)
   @IsOptional()
   tempatBaru?: TempatBaruDto;
-
-  @IsArray()
-  @IsString({ each: true })
-  @IsOptional()
-  rekanSiswaIds?: string[];
 }
 
 export class TolakPenempatanDto {
@@ -51,7 +69,8 @@ export class TolakPenempatanDto {
 
 export class TetapkanGuruDto {
   @IsString()
-  guruPembimbingId!: string;
+  @IsOptional()
+  guruPembimbingId?: string;
 
   @IsDateString()
   @IsOptional()
@@ -60,6 +79,17 @@ export class TetapkanGuruDto {
   @IsDateString()
   @IsOptional()
   tanggalSelesai?: string;
+}
+
+export class VerifikasiInstansiDto {
+  @IsArray()
+  @ArrayNotEmpty()
+  @IsString({ each: true })
+  penempatanIds!: string[];
+
+  @IsString()
+  @IsOptional()
+  guruPembimbingId?: string;
 }
 
 export class UpdatePenempatanDto {
@@ -83,4 +113,38 @@ export class UpdatePenempatanDto {
   @IsIn(['MENUNGGU', 'AKTIF', 'SELESAI', 'BATAL'])
   @IsOptional()
   status?: 'MENUNGGU' | 'AKTIF' | 'SELESAI' | 'BATAL';
+}
+
+export class AturJadwalPklDto {
+  @IsString()
+  @IsIn(['NORMAL', 'KHUSUS', 'BEBAS', 'POLA'])
+  jadwalMode!: 'NORMAL' | 'KHUSUS' | 'BEBAS' | 'POLA';
+
+  @IsOptional() @IsObject()
+  polaShift?: Record<string, unknown>;
+
+  @IsOptional() @IsBoolean()
+  bolehPilihShift?: boolean;
+
+  @IsOptional() @IsInt() @Min(0) @Max(1439)
+  hadirMulai?: number;
+
+  @IsOptional() @IsInt() @Min(1) @Max(1440)
+  hadirSelesai?: number;
+
+  @IsOptional() @IsInt() @Min(0) @Max(1439)
+  pulangMulai?: number;
+
+  @IsOptional() @IsInt() @Min(1) @Max(1440)
+  pulangSelesai?: number;
+
+  @Rapikan()
+  @IsOptional() @IsString() @MaxLength(200)
+  catatanJadwal?: string;
+}
+
+export class AturShiftTempatDto {
+  @IsArray()
+  @ArrayMaxSize(12)
+  shifts!: Record<string, unknown>[];
 }
