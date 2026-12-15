@@ -50,6 +50,55 @@ export class TempatBaruDto {
   noWaUsaha!: string;
 }
 
+export class LengkapiInstansiDto {
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'Nama kepala instansi wajib diisi' })
+  @MaxLength(150)
+  namaPimpinan!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'Dukuh wajib diisi' })
+  @MaxLength(100)
+  dukuh!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'RT wajib diisi' })
+  @MaxLength(5)
+  rt!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'RW wajib diisi' })
+  @MaxLength(5)
+  rw!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'Desa wajib diisi' })
+  @MaxLength(100)
+  desa!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'Kecamatan wajib diisi' })
+  @MaxLength(100)
+  kecamatan!: string;
+
+  @Rapikan()
+  @IsString()
+  @IsNotEmpty({ message: 'Kabupaten wajib diisi' })
+  @MaxLength(100)
+  kabupaten!: string;
+
+  @Rapikan()
+  @IsString()
+  @Matches(/^(?=(?:\D*\d){8})[0-9+\s-]{8,20}$/, { message: 'Nomor WA instansi minimal 8 angka' })
+  noWaUsaha!: string;
+}
+
 export class AjukanPenempatanDto {
   @IsString()
   @IsOptional()

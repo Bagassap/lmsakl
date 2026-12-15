@@ -6,7 +6,7 @@ import { NotificationService } from '../notification/notification.service';
 import { NotificationType } from '../../generated/prisma/client';
 import { todayJakarta } from '../common/utils/jakarta-date.util';
 import { pastikanJenisKelaminCocok } from './jenis-kelamin.util';
-import { AjukanPenempatanDto, AturJadwalPklDto, AturShiftTempatDto, TetapkanGuruDto, UpdatePenempatanDto, VerifikasiInstansiDto } from './dto/create-penempatan.dto';
+import { AjukanPenempatanDto, LengkapiInstansiDto, AturJadwalPklDto, AturShiftTempatDto, TetapkanGuruDto, UpdatePenempatanDto, VerifikasiInstansiDto } from './dto/create-penempatan.dto';
 import { pastikanKuotaTersedia } from './kuota.util';
 import { entriPolaValid, bacaPola, bacaShiftList, seninDari } from './jadwal-pkl.util';
 
@@ -258,6 +258,23 @@ export class PenempatanService {
     }
 
     return this.findSaya(userId);
+  }
+
+  async lengkapiInstansi(userId: string, tempatId: string, dto: LengkapiInstansiDto) {
+    const siswa = await this.prisma.siswa.findUnique({ where: { userId }, select: { id: true } });
+    if (!siswa) throw new NotFoundException('Profil siswa tidak ditemukan');
+    const milik = await this.prisma.penempatanMagang.findFirst({
+      where: { siswaId: siswa.id, tempatMagangId: tempatId, status: { in: ['AKTIF', 'MENUNGGU'] } },
+      select: { id: true },
+    });
+    if (!milik) throw new ForbiddenException('Kamu tidak ditempatkan di instansi ini');
+    return this.prisma.tempatMagang.update({
+      where: { id: tempatId },
+      data: {
+        namaPimpinan: dto.namaPimpinan, noWaUsaha: dto.noWaUsaha,
+        dukuh: dto.dukuh, rt: dto.rt, rw: dto.rw, desa: dto.desa, kecamatan: dto.kecamatan, kabupaten: dto.kabupaten,
+      },
+    });
   }
 
   async unggahSurat(userId: string, surat: { url: string; nama: string }) {

@@ -8,7 +8,7 @@ import * as fs from 'fs';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { PenempatanService } from './penempatan.service';
-import { AjukanPenempatanDto, AturJadwalPklDto, AturShiftTempatDto, TetapkanGuruDto, TolakPenempatanDto, UpdatePenempatanDto, VerifikasiInstansiDto } from './dto/create-penempatan.dto';
+import { AjukanPenempatanDto, LengkapiInstansiDto, AturJadwalPklDto, AturShiftTempatDto, TetapkanGuruDto, TolakPenempatanDto, UpdatePenempatanDto, VerifikasiInstansiDto } from './dto/create-penempatan.dto';
 import { documentUploadOptions } from '../common/upload/file-filters';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -71,6 +71,13 @@ export class PenempatanController {
     const errors = await validate(dto);
     if (errors.length > 0) throw new BadRequestException('Data instansi belum lengkap atau nomor WA tidak valid');
     return this.service.ajukan(req.user.id, dto, { url: `/uploads/surat-pkl/${file.filename}`, nama: file.originalname });
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.SISWA)
+  @Put('saya/instansi/:tempatId')
+  lengkapiInstansi(@Param('tempatId') tempatId: string, @Body() dto: LengkapiInstansiDto, @Request() req: any) {
+    return this.service.lengkapiInstansi(req.user.id, tempatId, dto);
   }
 
   @UseGuards(RolesGuard)
