@@ -41,16 +41,17 @@ export function AbsensiMagangTable({
   const toast = useToast();
   const [editingSiswaId, setEditingSiswaId] = useState<string | null>(null);
   const [savingSiswaId, setSavingSiswaId] = useState<string | null>(null);
-  const canEdit = !!tempatMagangId && !!tanggal;
+  const bisaUbah = (s: { tempatMagangId?: string }) => !!(s.tempatMagangId ?? tempatMagangId) && !!tanggal;
 
-  async function saveStatus(siswaId: string, status: StatusAbsensi) {
-    if (!tempatMagangId || !tanggal) return;
+  async function saveStatus(siswaId: string, status: StatusAbsensi, tempatSiswa?: string) {
+    const tid = tempatSiswa ?? tempatMagangId;
+    if (!tid || !tanggal) return;
     setSavingSiswaId(siswaId);
     try {
       const res = await fetch("/api/magang/absensi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tempatMagangId, tanggal, absensi: [{ siswaId, status }] }),
+        body: JSON.stringify({ tempatMagangId: tid, tanggal, absensi: [{ siswaId, status }] }),
       });
       if (res.ok) {
         toast.success("Status kehadiran diperbarui", "");
@@ -144,7 +145,10 @@ export function AbsensiMagangTable({
                     fallbackBg={ac}
                     textClassName="text-[10px] font-extrabold"
                   />
-                  <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{namaSiswa(s.nama)}</p>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{namaSiswa(s.nama)}</p>
+                    {s.namaTempat && <p className="truncate text-[10.5px] font-semibold text-[#A61B2E] dark:text-[#F5A3AE]">{s.namaTempat}</p>}
+                  </div>
                   <p className="truncate text-xs font-medium tabular-nums text-slate-400 dark:text-slate-500">{s.nis ?? "—"}</p>
                   {isPulangView ? (
                     <span className="inline-flex w-fit items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold"
@@ -158,7 +162,7 @@ export function AbsensiMagangTable({
                         const active = s.status === st;
                         return (
                           <button key={st} type="button" data-keep-style disabled={isSavingRow}
-                            onClick={() => saveStatus(s.siswaId, st)}
+                            onClick={() => saveStatus(s.siswaId, st, s.tempatMagangId)}
                             className="rounded-lg border px-2 py-1 text-[10px] font-bold transition-all hover:scale-105 disabled:cursor-wait disabled:opacity-50"
                             style={{
                               backgroundColor: active ? cfg.bg : "transparent",
@@ -205,7 +209,7 @@ export function AbsensiMagangTable({
                     ) : <PenTool size={13} className="text-slate-200 dark:text-slate-700" />}
                   </div>
                   <div className="flex items-center justify-end gap-1.5">
-                    {!isPulangView && canEdit && (
+                    {!isPulangView && bisaUbah(s) && (
                       <button type="button" onClick={() => setEditingSiswaId(isEditingRow ? null : s.siswaId)}
                         title="Edit status kehadiran"
                         className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-all hover:bg-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600">

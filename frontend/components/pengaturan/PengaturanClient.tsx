@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
-  Briefcase, Camera, ChevronRight, ClipboardCheck, Clock, FileSpreadsheet, FileText, GraduationCap, Info, Loader2, Save, Settings,
+  Briefcase, CalendarClock, Camera, ChevronRight, ClipboardCheck, Clock, FileSpreadsheet, FileText, GraduationCap, Loader2, Save, Settings,
   ShieldCheck, ToggleRight, UserPlus, UsersRound, type LucideIcon,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
@@ -19,6 +19,8 @@ import type { Kelas } from "@/components/absensi-harian/types";
 type Pengaturan = { magangAktif: boolean; ukkAktif: boolean; absensiHarianXIIAktif: boolean };
 type Key = keyof Pengaturan;
 type AturDok = { bebas: boolean; mulai: string; selesai: string };
+type JenisJadwal = "magang" | "ukk";
+type AturJadwal = { tglBuka: string; jamBuka: string; mulai: string; selesai: string };
 
 const LABEL_FITUR: Record<Key, string> = { magangAktif: "Menu PKL/Magang", ukkAktif: "Menu UKK", absensiHarianXIIAktif: "Absensi Harian kelas XII" };
 
@@ -99,9 +101,6 @@ function WaktuDokumentasi({ awal }: { awal: AturDok }) {
           ))}
         </div>
       )}
-      <p className="rounded-2xl bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-600 dark:bg-slate-900/50 dark:text-slate-300">
-        Berlaku untuk siswa PKL berjadwal normal. Siswa dengan jadwal khusus/shift tetap mengikuti jam kerjanya, dan jadwal bebas tetap bisa kapan saja. Hari libur tidak dibuka.
-      </p>
       <button type="button" data-keep-style onClick={kirim} disabled={!berubah || !valid || simpan}
         className="flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-bold disabled:opacity-50" style={{ background: GRADIEN, color: "#FFFFFF" }}>
         {simpan ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Simpan Waktu
@@ -109,6 +108,136 @@ function WaktuDokumentasi({ awal }: { awal: AturDok }) {
     </div>
   );
 }
+const ZONA_WIB = 7 * 3600 * 1000;
+
+function dariIso(iso: string | null | undefined) {
+  if (!iso) return { tgl: "", jam: "07:00" };
+  const d = new Date(new Date(iso).getTime() + ZONA_WIB);
+  if (Number.isNaN(d.getTime())) return { tgl: "", jam: "07:00" };
+  return { tgl: d.toISOString().slice(0, 10), jam: d.toISOString().slice(11, 16) };
+}
+
+function tglSaja(v: string | null | undefined) {
+  return v ? String(v).slice(0, 10) : "";
+}
+
+function bacaJadwal(d: Record<string, unknown> | null, f: JenisJadwal): AturJadwal {
+  const b = dariIso(d?.[`${f}Dibuka`] as string | null);
+  return { tglBuka: b.tgl, jamBuka: b.jam, mulai: tglSaja(d?.[`${f}Mulai`] as string | null), selesai: tglSaja(d?.[`${f}Selesai`] as string | null) };
+}
+
+function formatTgl(ymd: string) {
+  if (!ymd) return "";
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+function statusJadwal(j: AturJadwal, aktif: boolean) {
+  if (!aktif) return { label: "Saklar mati", warna: "slate" as const };
+  const now = Date.now();
+  if (j.tglBuka && new Date(`${j.tglBuka}T${j.jamBuka}:00+07:00`).getTime() > now) return { label: `Dibuka ${formatTgl(j.tglBuka)} ${j.jamBuka.replace(":", ".")}`, warna: "ungu" as const };
+  if (j.selesai && new Date(`${j.selesai}T00:00:00+07:00`).getTime() + 86400000 <= now) return { label: "Sudah ditutup", warna: "slate" as const };
+  return { label: "Terbuka", warna: "hijau" as const };
+}
+
+const INPUT_TGL = "w-full min-w-0 rounded-xl bg-slate-100 px-3 py-2.5 text-sm font-bold tabular-nums text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900/60 dark:text-slate-100 [color-scheme:light] dark:[color-scheme:dark]";
+
+function JadwalFitur({ jenis, judul, ikon: Ikon, awal, aktif, saving, onToggle }: { jenis: JenisJadwal; judul: string; ikon: LucideIcon; awal: AturJadwal; aktif: boolean; saving: boolean; onToggle: () => void }) {
+  const toast = useToast();
+  const [isi, setIsi] = useState(awal);
+  const [tersimpan, setTersimpan] = useState(awal);
+  const [simpan, setSimpan] = useState(false);
+  const berubah = isi.tglBuka !== tersimpan.tglBuka || (isi.tglBuka !== "" && isi.jamBuka !== tersimpan.jamBuka) || isi.mulai !== tersimpan.mulai || isi.selesai !== tersimpan.selesai;
+  const urutanSalah = !!isi.mulai && !!isi.selesai && isi.mulai > isi.selesai;
+  const bukaTerlambat = !!isi.tglBuka && !!isi.selesai && isi.tglBuka > isi.selesai;
+  const valid = !urutanSalah && !bukaTerlambat && (!isi.tglBuka || /^\d{2}:\d{2}$/.test(isi.jamBuka));
+  const status = statusJadwal(tersimpan, aktif);
+
+  async function kirim() {
+    if (!valid) return;
+    setSimpan(true);
+    try {
+      const res = await fetch("/api/pengaturan", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          [`${jenis}Dibuka`]: isi.tglBuka ? new Date(`${isi.tglBuka}T${isi.jamBuka}:00+07:00`).toISOString() : null,
+          [`${jenis}Mulai`]: isi.mulai || null,
+          [`${jenis}Selesai`]: isi.selesai || null,
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => null);
+        throw new Error(Array.isArray(d?.message) ? d.message[0] : d?.message);
+      }
+      setTersimpan(isi);
+      toast.success(`Jadwal ${judul} disimpan`, isi.tglBuka ? `Menu dibuka ${formatTgl(isi.tglBuka)} pukul ${isi.jamBuka.replace(":", ".")} WIB` : "Menu mengikuti saklar");
+    } catch (e) {
+      toast.error("Gagal menyimpan", e instanceof Error && e.message ? e.message : "Coba lagi.");
+    } finally {
+      setSimpan(false);
+    }
+  }
+
+  const kelasStatus = status.warna === "hijau"
+    ? "bg-[#22A06B]/12 text-[#15803D] dark:bg-[#22A06B]/20 dark:text-[#86EFAC]"
+    : status.warna === "ungu"
+      ? "bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"
+      : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300";
+
+  const label = (t: string) => <span className="mb-1.5 block text-[11.5px] font-bold text-slate-500 dark:text-slate-400">{t}</span>;
+
+  return (
+    <div className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
+      <div className="flex items-center gap-3">
+        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${aktif ? "text-white" : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"}`}
+          style={aktif ? { background: GRADIEN } : undefined}><Ikon size={21} /></span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">Menu {judul}</p>
+          <span className={`mt-1 inline-flex max-w-full items-center gap-1 truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold ${kelasStatus}`}>
+            <CalendarClock size={11} className="shrink-0" /> {aktif ? status.label : "Nonaktif"}
+          </span>
+        </div>
+        {saving ? <Loader2 size={22} className="animate-spin text-[#2962FF]" /> : <Saklar checked={aktif} onClick={onToggle} />}
+      </div>
+      <div>
+        {label("Menu dibuka")}
+        <div className="flex items-center gap-2">
+          <input type="date" value={isi.tglBuka} onChange={(e) => setIsi((x) => ({ ...x, tglBuka: e.target.value }))} className={INPUT_TGL} aria-label="Tanggal menu dibuka" />
+          <TimeInput24 value={isi.jamBuka} onChange={(v) => setIsi((x) => ({ ...x, jamBuka: v }))}
+            className="rounded-xl bg-slate-100 px-2 py-2.5 text-sm font-bold tabular-nums text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900/60 dark:text-slate-100" />
+          <span className="shrink-0 text-[11px] font-bold text-slate-400">WIB</span>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <label className="block min-w-0">
+          {label("Pelaksanaan mulai")}
+          <input type="date" value={isi.mulai} onChange={(e) => setIsi((x) => ({ ...x, mulai: e.target.value }))} className={INPUT_TGL} />
+        </label>
+        <label className="block min-w-0">
+          {label("Pelaksanaan selesai")}
+          <input type="date" value={isi.selesai} min={isi.mulai || undefined} onChange={(e) => setIsi((x) => ({ ...x, selesai: e.target.value }))} className={INPUT_TGL} />
+        </label>
+      </div>
+      {(urutanSalah || bukaTerlambat) && (
+        <p className="rounded-2xl bg-[#D97706]/10 px-3.5 py-2.5 text-xs font-semibold text-[#C2410C] dark:text-[#FDBA74]">
+          {urutanSalah ? "Tanggal selesai tidak boleh sebelum tanggal mulai." : "Menu harus dibuka sebelum pelaksanaan selesai."}
+        </p>
+      )}
+      <div className="flex gap-2">
+        {(isi.tglBuka || isi.mulai || isi.selesai) && (
+          <button type="button" data-keep-style onClick={() => setIsi({ tglBuka: "", jamBuka: "07:00", mulai: "", selesai: "" })}
+            className="h-11 rounded-xl bg-slate-100 px-4 text-sm font-bold text-slate-600 dark:bg-slate-900/60 dark:text-slate-300">Kosongkan</button>
+        )}
+        <button type="button" data-keep-style onClick={kirim} disabled={!berubah || !valid || simpan}
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-bold disabled:opacity-50" style={{ background: GRADIEN, color: "#FFFFFF" }}>
+          {simpan ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Simpan Jadwal
+        </button>
+      </div>
+    </div>
+  );
+}
+
 type TargetAkun = { id: string; nama: string; loginId?: string; mustChangePassword: boolean };
 
 const GRADIEN = "linear-gradient(135deg, #A61B2E 0%, #D7263D 45%, #F0566A 100%)";
@@ -135,11 +264,11 @@ function JudulBagian({ ikon: Ikon, children }: { ikon: LucideIcon; children: Rea
   );
 }
 
-function KartuFitur({ ikon: Ikon, judul, keterangan, checked, saving, onToggle }: {
-  ikon: LucideIcon; judul: string; keterangan: string; checked: boolean; saving: boolean; onToggle: () => void;
+function KartuFitur({ ikon: Ikon, judul, checked, saving, onToggle }: {
+  ikon: LucideIcon; judul: string; checked: boolean; saving: boolean; onToggle: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
+    <div className="flex flex-col gap-4 self-start rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
       <div className="flex items-center gap-3">
         <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${checked ? "text-white" : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"}`}
           style={checked ? { background: GRADIEN } : undefined}>
@@ -156,7 +285,6 @@ function KartuFitur({ ikon: Ikon, judul, keterangan, checked, saving, onToggle }
         </div>
         {saving ? <Loader2 size={22} className="animate-spin text-[#2962FF]" /> : <Saklar checked={checked} onClick={onToggle} />}
       </div>
-      <p className="rounded-2xl bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-600 dark:bg-slate-900/50 dark:text-slate-300">{keterangan}</p>
     </div>
   );
 }
@@ -185,6 +313,7 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
   const toast = useToast();
   const [data, setData] = useState<Pengaturan | null>(null);
   const [dok, setDok] = useState<AturDok | null>(null);
+  const [jadwal, setJadwal] = useState<Record<JenisJadwal, AturJadwal> | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<Key | null>(null);
 
@@ -202,6 +331,7 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
       .then((d) => {
         setData({ magangAktif: !!d?.magangAktif, ukkAktif: !!d?.ukkAktif, absensiHarianXIIAktif: d?.absensiHarianXIIAktif !== false });
         setDok({ bebas: !!d?.dokumentasiBebas, mulai: keJam(d?.dokumentasiMulai ?? 660), selesai: keJam(d?.dokumentasiSelesai ?? 780) });
+        setJadwal({ magang: bacaJadwal(d, "magang"), ukk: bacaJadwal(d, "ukk") });
       })
       .catch(() => toast.error("Gagal memuat pengaturan"))
       .finally(() => setLoading(false));
@@ -274,22 +404,11 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
             ) : (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <KartuFitur ikon={Briefcase} judul="Menu PKL / Magang"
-                    keterangan="Siswa kelas XII bisa membuka menu PKL (Penempatan, Absensi, Rekap). Kelas X/XI tetap terkunci; guru dan admin selalu bisa mengelola data PKL."
-                    checked={data.magangAktif} saving={saving === "magangAktif"} onToggle={() => toggle("magangAktif")} />
-                  <KartuFitur ikon={FileText} judul="Menu UKK"
-                    keterangan="Siswa kelas XII bisa membuka menu UKK (Jadwal & Soal, Nilai Saya). Kelas X/XI tetap terkunci; guru dan admin selalu bisa menyiapkan jadwal dan soal."
-                    checked={data.ukkAktif} saving={saving === "ukkAktif"} onToggle={() => toggle("ukkAktif")} />
+                  {jadwal && <JadwalFitur jenis="magang" judul="PKL" ikon={Briefcase} awal={jadwal.magang} aktif={data.magangAktif} saving={saving === "magangAktif"} onToggle={() => toggle("magangAktif")} />}
+                  {jadwal && <JadwalFitur jenis="ukk" judul="UKK" ikon={FileText} awal={jadwal.ukk} aktif={data.ukkAktif} saving={saving === "ukkAktif"} onToggle={() => toggle("ukkAktif")} />}
                   <KartuFitur ikon={ClipboardCheck} judul="Absensi Harian Kelas XII"
-                    keterangan="Matikan saat PKL berlangsung: menu Absensi Harian disembunyikan untuk siswa kelas XII dan mereka absen lewat Absensi PKL. Kelas X/XI tidak terpengaruh."
                     checked={data.absensiHarianXIIAktif} saving={saving === "absensiHarianXIIAktif"} onToggle={() => toggle("absensiHarianXIIAktif")} />
                   {dok && <WaktuDokumentasi awal={dok} />}
-                </div>
-                <div className="flex items-start gap-3 rounded-2xl bg-[#2962FF]/[0.07] px-4 py-3.5 dark:bg-[#2962FF]/15">
-                  <Info size={16} className="mt-0.5 shrink-0 text-[#A61B2E] dark:text-[#F5A3AE]" />
-                  <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                    Periode PKL dan UKK berbeda tiap tahun ajaran, jadi saklar tidak menyala otomatis. Nyalakan saat jadwal resmi dimulai dan matikan setelah selesai. Perubahan langsung berlaku untuk semua siswa kelas XII.
-                  </p>
                 </div>
               </div>
             )}

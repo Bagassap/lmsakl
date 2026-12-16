@@ -55,13 +55,13 @@ export class BerkasPentingController {
 
   @Roles(Role.ADMIN, Role.GURU)
   @Post('folder')
-  buatFolder(@Request() req: any, @Body() body: { nama?: unknown; parentId?: string; pengumpulan?: unknown; batas?: unknown }) {
+  buatFolder(@Request() req: any, @Body() body: { nama?: unknown; parentId?: string; pengumpulan?: unknown; jenisPengumpulan?: unknown; batas?: unknown }) {
     return this.service.buatFolder(req.user, body ?? {});
   }
 
   @Roles(Role.ADMIN, Role.GURU)
   @Patch('folder/:id')
-  ubahFolder(@Request() req: any, @Param('id') id: string, @Body() body: { nama?: unknown; pengumpulan?: unknown; batas?: unknown }) {
+  ubahFolder(@Request() req: any, @Param('id') id: string, @Body() body: { nama?: unknown; pengumpulan?: unknown; jenisPengumpulan?: unknown; batas?: unknown }) {
     return this.service.ubahFolder(req.user, id, body ?? {});
   }
 
@@ -69,6 +69,12 @@ export class BerkasPentingController {
   @Delete('folder/:id')
   hapusFolder(@Request() req: any, @Param('id') id: string) {
     return this.service.hapusFolder(req.user, id);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU, Role.SISWA)
+  @Post('link')
+  kirimLink(@Request() req: any, @Body() body: { folderId?: unknown; url?: unknown; nama?: unknown }) {
+    return this.service.kirimLink(req.user, body ?? {});
   }
 
   @Roles(Role.ADMIN, Role.GURU, Role.SISWA)

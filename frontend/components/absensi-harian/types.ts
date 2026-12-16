@@ -26,6 +26,8 @@ export type SiswaAbsensi = {
   catatanPulang?: string | null;
   ttdPulang?: string | null;
   fotoPulang?: string | null;
+  tempatMagangId?: string;
+  namaTempat?: string;
 };
 
 export type RekapKelas = {

@@ -5,12 +5,13 @@ import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, X, Users, FileText, Download, Bell, Check, RefreshCw, CalendarClock, NotebookPen } from "lucide-react";
+import { Eye, X, Users, FileText, Download, Check, RefreshCw, CalendarClock, NotebookPen } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { DokumenModal } from "@/components/absensi-harian/DokumenModal";
 import { BelumAbsenPanel } from "@/components/absensi-harian/BelumAbsenPanel";
 import { LaporanSeringTidakHadir } from "@/components/absensi-harian/LaporanSeringTidakHadir";
 import { AbsensiMagangTable } from "@/components/absensi-magang/AbsensiMagangTable";
+import { RingkasanInstansi, SEMUA_INSTANSI as SEMUA, gabungSemuaInstansi } from "@/components/absensi-magang/RingkasanInstansi";
 import { AbsensiDesktopShell } from "@/components/absensi-harian/AbsensiDesktopShell";
 import { UnduhLaporanButton } from "@/components/absensi-harian/UnduhLaporanButton";
 import { JadwalShiftModal } from "@/components/absensi-magang/JadwalShiftModal";
@@ -27,72 +28,6 @@ import type { SiswaAbsensi, StatusAbsensi, FilterAbsensi, RekapTempat, TempatMag
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { AppStatusSheet } from "@/components/app/AppUI";
 import { namaSiswa } from "@/lib/nama";
-
-function KirimPengingatCard({ tanggal, siswaList, bold }: { tanggal: string; siswaList: SiswaAbsensi[]; bold?: boolean }) {
-  const app = useIsAppMode();
-  const toast = useToast();
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const belum = siswaList.filter((s) => !s.status || s.status === "ALPA");
-
-  async function kirim() {
-    if (belum.length === 0 || sending) return;
-    setSending(true);
-    try {
-      const res = await fetch("/api/magang/absensi/kirim-pengingat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tanggal }),
-      });
-      const data = await res.json().catch(() => null);
-      if (!res.ok) { toast.error("Gagal mengirim pengingat", data?.message ?? ""); return; }
-
-      const text = belum.map((s, i) => `${i + 1}. ${s.nama}${s.nis ? ` (${s.nis})` : ""}`).join("\n");
-      try { await navigator.clipboard.writeText(text); } catch {}
-
-      setSent(true);
-      toast.success("Pengingat terkirim!", `Notifikasi masuk ke ${data.count} siswa di seluruh tempat PKL · daftar nama juga disalin untuk WA`);
-      setTimeout(() => setSent(false), 2000);
-    } catch {
-      toast.error("Server tidak dapat dijangkau", "");
-    } finally {
-      setSending(false);
-    }
-  }
-
-  if (bold) {
-    return (
-      <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
-        className="flex h-full w-full flex-col justify-between rounded-3xl p-4 text-left transition-transform active:scale-[0.98] disabled:opacity-60"
-        style={{ background: app ? "#FDECEE" : "#2962FF" }}>
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-white ${app ? "text-[#D7263D]" : "text-[#5D900F] dark:text-[#F5A3AE]"}`}>
-          {sent ? <Check size={16} /> : <Bell size={16} />}
-        </span>
-        <div className="mt-2 min-w-0">
-          <p className={`truncate text-sm font-extrabold ${app ? "text-slate-900" : "text-black"}`}>{sent ? "Terkirim!" : "Kirim Pengingat"}</p>
-          <p className={`truncate text-[10.5px] font-semibold ${app ? "text-slate-500" : "text-black/70"}`}>
-            {belum.length > 0 ? `${belum.length} siswa belum absen` : "Semua sudah absen"}
-          </p>
-        </div>
-      </button>
-    );
-  }
-
-  return (
-    <button type="button" onClick={kirim} disabled={belum.length === 0 || sending}
-      className="flex w-full items-center gap-2.5 rounded-2xl bg-slate-100 px-4 py-3 text-left transition-all hover:bg-slate-200 disabled:cursor-default disabled:opacity-50 dark:bg-slate-700 dark:hover:bg-slate-600">
-      <span className="icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDECEE]">
-        {sent ? <Check size={15} /> : <Bell size={15} />}
-      </span>
-      <div className="min-w-0">
-        <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{sent ? "Terkirim!" : "Kirim Pengingat Absen PKL (Semua Tempat)"}</p>
-        <p className="truncate text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-          {belum.length > 0 ? `${belum.length} siswa belum absen di seluruh tempat PKL` : "Semua siswa PKL sudah absen"}
-        </p>
-      </div>
-    </button>
-  );
-}
 
 function MobileSiswaCard({
   s, isPulangView, tempatMagangId, tanggal, onStatusUpdated, onOpenDokumen,
@@ -208,13 +143,14 @@ function MobileSiswaCard({
   );
 }
 
+
 export default function AdminMagangAbsensiPage() {
   const router = useRouter();
   const toast = useToast();
   const [jadwalOpen, setJadwalOpen] = useState(false);
   const [dokOpen, setDokOpen] = useState(false);
   const [tempatList, setTempatList] = useState<TempatMagang[]>([]);
-  const [selectedId, setSelectedId] = useState<string>("");
+  const [selectedId, setSelectedId] = useState<string>(SEMUA);
   const [tanggal, setTanggal] = useState(() => todayJakarta());
   const exportRange = useExportRange(tanggal);
   const [rekapAll, setRekapAll] = useState<RekapTempat[]>([]);
@@ -255,10 +191,15 @@ export default function AdminMagangAbsensiPage() {
 
   useEffect(() => { setTablePage(0); }, [selectedId, tanggal, activeFilter, tablePageSize, cari]);
 
-  const selected = rekapAll.find((r) => r.tempatMagangId === selectedId) ?? null;
-  const siswaList = selected?.siswa ?? [];
-  const rekap = selected?.rekap ?? { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
-  const pulangCount = selected?.pulangCount ?? 0;
+  const semua = selectedId === SEMUA;
+  const selected = semua ? null : rekapAll.find((r) => r.tempatMagangId === selectedId) ?? null;
+  const gabung = gabungSemuaInstansi(rekapAll);
+  const siswaSemua = gabung.siswa;
+  const siswaList = semua ? siswaSemua : selected?.siswa ?? [];
+  const rekap = semua ? gabung.rekap : selected?.rekap ?? { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
+  const pulangCount = semua ? gabung.pulangCount : selected?.pulangCount ?? 0;
+  const tempatId = semua ? "" : selectedId;
+  const namaPilihan = semua ? "Semua Instansi" : selected?.tempatMagang.namaTempat ?? "Pilih tempat PKL";
   const total = siswaList.length;
   const sudahAbsen = siswaList.filter((s) => s.status !== null).length;
 
@@ -280,7 +221,7 @@ export default function AdminMagangAbsensiPage() {
       : siswaList.filter((s) => s.status === activeFilter);
   const kataCari = cari.toLowerCase();
   const filteredSiswa = kataCari
-    ? statusSiswa.filter((s) => s.nama.toLowerCase().includes(kataCari) || (s.nis ?? "").toLowerCase().includes(kataCari))
+    ? statusSiswa.filter((s) => s.nama.toLowerCase().includes(kataCari) || (s.nis ?? "").toLowerCase().includes(kataCari) || (s.namaTempat ?? "").toLowerCase().includes(kataCari))
     : statusSiswa;
   const { pageItems: pagedSiswa, pageCount: tablePageCount, start: tableStart, end: tableEnd } = paginate(filteredSiswa, tablePage, tablePageSize);
 
@@ -310,13 +251,13 @@ export default function AdminMagangAbsensiPage() {
                 className="flex h-10 items-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-4 text-xs font-bold text-[#1745B0] hover:bg-[#2962FF]/20 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE]">
                 <NotebookPen size={14} /> Dokumentasi
               </button>
-              <UnduhLaporanButton sumber="pkl" tanggal={tanggal} kelasId={selectedId} kelasNama={selected?.tempatMagang.namaTempat ?? "Tempat"} siswaList={siswaList} />
+              {!semua && <UnduhLaporanButton sumber="pkl" tanggal={tanggal} kelasId={selectedId} kelasNama={selected?.tempatMagang.namaTempat ?? "Tempat"} siswaList={siswaList} />}
               <button type="button" onClick={loadRekap} disabled={loading}
                 className="flex h-10 items-center gap-1.5 rounded-xl bg-[#D97706] px-4 text-xs font-bold text-white disabled:opacity-60">
                 <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Refresh
               </button>
             </>}
-          kelasOptions={tempatList.map((t) => ({ id: t.id, nama: t.namaTempat }))}
+          kelasOptions={[{ id: SEMUA, nama: "Semua Instansi" }, ...tempatList.map((t) => ({ id: t.id, nama: t.namaTempat }))]}
           selectedId={selectedId}
           onKelas={setSelectedId}
           tanggal={tanggal}
@@ -341,13 +282,13 @@ export default function AdminMagangAbsensiPage() {
               tablePageSize={tablePageSize}
               setTablePageSize={setTablePageSize}
               onOpenDokumen={(s, source) => { setDokumenSiswa(s); setDokumenSource(source); }}
-              tempatMagangId={selectedId}
+              tempatMagangId={tempatId}
               tanggal={tanggal}
               onStatusUpdated={loadRekap}
             />
           }
           statistik={{ total, hadir: rekap.HADIR, izin: rekap.IZIN, sakit: rekap.SAKIT, alpa: rekap.ALPA, pulang: pulangCount, sudahAbsen }}
-          samping={<LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.tempatMagang.namaTempat} sumber="pkl" ringkas />}
+          samping={semua ? <RingkasanInstansi rekapAll={rekapAll} onPilih={setSelectedId} /> : <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.tempatMagang.namaTempat} sumber="pkl" ringkas />}
           ikutIsi
         />
       </div>
@@ -355,7 +296,7 @@ export default function AdminMagangAbsensiPage() {
       <AbsensiMobile
         judul="Absensi PKL"
         onKembali={() => router.push("/admin/dashboard")}
-        pemilih={selected ? selected.tempatMagang.namaTempat : "Pilih tempat PKL"} onPemilih={() => setTempatPickerOpen(true)}
+        pemilih={namaPilihan} onPemilih={() => setTempatPickerOpen(true)}
         tanggal={tanggal}
         onTanggal={setTanggal}
         loading={loading}
@@ -370,11 +311,11 @@ export default function AdminMagangAbsensiPage() {
         onCari={setCari}
         siswa={filteredSiswa}
         kunci={(s) => s.siswaId}
-        renderSiswa={(s) => <MobileSiswaCard s={s} isPulangView={activeFilter === "PULANG"} tempatMagangId={selectedId} tanggal={tanggal} onStatusUpdated={loadRekap} onOpenDokumen={(sw, source) => { setDokumenSiswa(sw); setDokumenSource(source); }} />}
-        kosong={siswaList.length === 0 ? "Belum ada siswa PKL di tempat ini" : "Tidak ada siswa yang cocok"}
-        aksi={[{ ikon: CalendarClock, label: "Jadwal Shift", onClick: () => setJadwalOpen(true) }, { ikon: NotebookPen, label: "Dokumentasi", onClick: () => setDokOpen(true) }, { ikon: Download, label: "Unduh", onClick: () => setLaporanOpen(true) }]}
-        belumAbsen={<div className="space-y-2.5"><BelumAbsenPanel siswaList={siswaList} compact /><KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} /></div>}
-        tambahan={<LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.tempatMagang.namaTempat} sumber="pkl" cta />}
+        renderSiswa={(s) => <MobileSiswaCard s={s} isPulangView={activeFilter === "PULANG"} tempatMagangId={s.tempatMagangId ?? tempatId} tanggal={tanggal} onStatusUpdated={loadRekap} onOpenDokumen={(sw, source) => { setDokumenSiswa(sw); setDokumenSource(source); }} />}
+        kosong={siswaList.length === 0 ? (semua ? "Belum ada siswa PKL aktif" : "Belum ada siswa PKL di tempat ini") : "Tidak ada siswa yang cocok"}
+        aksi={[{ ikon: CalendarClock, label: "Jadwal Shift", onClick: () => setJadwalOpen(true) }, { ikon: NotebookPen, label: "Dokumentasi", onClick: () => setDokOpen(true) }, ...(semua ? [] : [{ ikon: Download, label: "Unduh", onClick: () => setLaporanOpen(true) }])]}
+        belumAbsen={<BelumAbsenPanel siswaList={siswaList} compact />}
+        tambahan={semua ? <RingkasanInstansi rekapAll={rekapAll} onPilih={setSelectedId} /> : <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.tempatMagang.namaTempat} sumber="pkl" cta />}
       />
       {typeof document !== "undefined" && createPortal(
         <AnimatePresence>
@@ -395,6 +336,18 @@ export default function AdminMagangAbsensiPage() {
                   </button>
                 </div>
                 <div className="mt-2 overflow-y-auto px-3 pb-5">
+                  <button type="button"
+                    onClick={() => { setSelectedId(SEMUA); setTempatPickerOpen(false); }}
+                    className="flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left transition-colors"
+                    style={semua ? { background: "#FDECEE" } : undefined}>
+                    <div className="min-w-0">
+                      <p className={`truncate text-sm font-bold ${semua ? "" : "text-slate-800 dark:text-slate-100"}`} style={semua ? { color: "#D7263D" } : undefined}>Semua Instansi</p>
+                      <p className="truncate text-[11px] text-slate-400">{siswaSemua.filter((x) => x.status !== null).length}/{siswaSemua.length} sudah absen · {siswaSemua.filter((x) => x.status === null).length} belum</p>
+                    </div>
+                    <span className={`shrink-0 rounded-lg px-2 py-1 text-xs font-bold ${semua ? "bg-[#FDECEE] text-[#D7263D] dark:bg-slate-700 dark:text-[#F5A3AE]" : "bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-300"}`}>
+                      {siswaSemua.length > 0 ? Math.round((siswaSemua.filter((x) => x.status === "HADIR").length / siswaSemua.length) * 100) : 0}%
+                    </span>
+                  </button>
                   {tempatList.map((t) => {
                     const s = tempatStat(t);
                     const isSelected = t.id === selectedId;
@@ -495,8 +448,8 @@ export default function AdminMagangAbsensiPage() {
           <DokumenModal siswa={dokumenSiswa} tanggal={tanggal} kelas={selected?.tempatMagang.namaTempat ?? ""} source={dokumenSource} onClose={() => setDokumenSiswa(null)} />
         )}
       </AnimatePresence>
-      {jadwalOpen && <JadwalShiftModal tempatId={selectedId || undefined} onClose={() => { setJadwalOpen(false); loadRekap(); }} />}
-      {dokOpen && <DokumentasiProjectModal tempatId={selectedId || undefined} onClose={() => setDokOpen(false)} />}
+      {jadwalOpen && <JadwalShiftModal tempatId={tempatId || undefined} onClose={() => { setJadwalOpen(false); loadRekap(); }} />}
+      {dokOpen && <DokumentasiProjectModal tempatId={tempatId || undefined} onClose={() => setDokOpen(false)} />}
     </>
   );
 }

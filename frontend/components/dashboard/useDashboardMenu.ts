@@ -81,6 +81,7 @@ export const MENUS: Record<string, MenuItem[]> = {
 };
 
 const FITUR_KEY = "lms_siswa_fitur";
+export type JadwalFitur = { magangDibuka?: string | null; magangMulai?: string | null; magangSelesai?: string | null; ukkDibuka?: string | null; ukkMulai?: string | null; ukkSelesai?: string | null };
 type FiturCache = { kelasXII: boolean; magangAktif: boolean; ukkAktif: boolean; absensiHarianXIIAktif?: boolean };
 
 const tanpaLangganan = () => () => {};
@@ -103,6 +104,7 @@ export function useSiswaFitur(enabled = true) {
   const cache = useMemo(() => parseFitur(cacheMentah), [cacheMentah]);
   const [kelasXIIFetch, setKelasXII] = useState<boolean | null>(null);
   const [aturFetch, setPengaturan] = useState<{ magangAktif: boolean; ukkAktif: boolean; absensiHarianXIIAktif: boolean } | null>(null);
+  const [jadwal, setJadwal] = useState<JadwalFitur | null>(null);
   const [meSiap, setMeSiap] = useState(false);
   const [aturSiap, setAturSiap] = useState(false);
 
@@ -120,9 +122,10 @@ export function useSiswaFitur(enabled = true) {
       .finally(() => { if (!cancelled) setMeSiap(true); });
     fetch("/api/pengaturan", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d: { magangAktif?: boolean; ukkAktif?: boolean; absensiHarianXIIAktif?: boolean } | null) => {
+      .then((d: (JadwalFitur & { magangAktif?: boolean; ukkAktif?: boolean; magangTerbuka?: boolean; ukkTerbuka?: boolean; absensiHarianXIIAktif?: boolean }) | null) => {
         if (cancelled || !d) return;
-        setPengaturan({ magangAktif: !!d.magangAktif, ukkAktif: !!d.ukkAktif, absensiHarianXIIAktif: d.absensiHarianXIIAktif !== false });
+        setPengaturan({ magangAktif: d.magangTerbuka ?? !!d.magangAktif, ukkAktif: d.ukkTerbuka ?? !!d.ukkAktif, absensiHarianXIIAktif: d.absensiHarianXIIAktif !== false });
+        setJadwal({ magangDibuka: d.magangDibuka ?? null, magangMulai: d.magangMulai ?? null, magangSelesai: d.magangSelesai ?? null, ukkDibuka: d.ukkDibuka ?? null, ukkMulai: d.ukkMulai ?? null, ukkSelesai: d.ukkSelesai ?? null });
       })
       .catch(() => {})
       .finally(() => { if (!cancelled) setAturSiap(true); });
@@ -141,6 +144,7 @@ export function useSiswaFitur(enabled = true) {
   return {
     siap,
     kelasXII,
+    jadwal,
     magangAktif: pengaturan.magangAktif,
     ukkAktif: pengaturan.ukkAktif,
     absensiHarianTutup: kelasXII && !pengaturan.absensiHarianXIIAktif,

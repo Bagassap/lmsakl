@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ChevronLeft, Clock, Hourglass, Lock, Sparkles } from "lucide-react";
+import { CalendarClock, ChevronLeft, Clock, Hourglass, Lock, Sparkles } from "lucide-react";
 import { useIsAppMode } from "@/lib/pwaInstall";
 import { useSiswaFitur } from "@/components/dashboard/useDashboardMenu";
 import { LoadingState } from "@/components/shared/LoadingState";
@@ -26,6 +26,27 @@ const CONFIG: Record<FeatureType, {
   },
 };
 
+function tglId(v: string, jam = false) {
+  const d = new Date(jam ? v : `${v.slice(0, 10)}T00:00:00+07:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  const tgl = d.toLocaleDateString("id-ID", { weekday: jam ? "long" : undefined, day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  if (!jam) return tgl;
+  const j = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).replace(":", ".");
+  return `${tgl} · ${j} WIB`;
+}
+
+function infoJadwal(dibuka?: string | null, mulai?: string | null, selesai?: string | null) {
+  const now = Date.now();
+  const belumBuka = !!dibuka && new Date(dibuka).getTime() > now;
+  const sudahTutup = !!selesai && new Date(`${selesai.slice(0, 10)}T00:00:00+07:00`).getTime() + 86400000 <= now;
+  const pelaksanaan = mulai && selesai ? `${tglId(mulai)} – ${tglId(selesai)}` : mulai ? `Mulai ${tglId(mulai)}` : selesai ? `Sampai ${tglId(selesai)}` : null;
+  return {
+    badge: sudahTutup ? "Sudah Ditutup" : belumBuka ? "Segera Dibuka" : "Belum Aktif",
+    utama: sudahTutup ? `Pelaksanaan selesai ${tglId(selesai!)}` : belumBuka ? `Dibuka ${tglId(dibuka!, true)}` : null,
+    pelaksanaan: sudahTutup ? null : pelaksanaan,
+  };
+}
+
 interface Props { role?: "guru" | "siswa"; type?: FeatureType; }
 
 export default function LockedFeature({ role = "siswa", type = "magang" }: Props) {
@@ -41,6 +62,10 @@ export default function LockedFeature({ role = "siswa", type = "magang" }: Props
   }, [aktif, target, router]);
   if (aktif) return null;
   if (role === "siswa" && !fitur.siap) return <LoadingState className="min-h-[60dvh]" />;
+  const j = role === "siswa" ? fitur.jadwal : null;
+  const info = j
+    ? (type === "magang" ? infoJadwal(j.magangDibuka, j.magangMulai, j.magangSelesai) : infoJadwal(j.ukkDibuka, j.ukkMulai, j.ukkSelesai))
+    : { badge: "Belum Aktif", utama: null, pelaksanaan: null };
 
   if (app) {
     return (
@@ -56,7 +81,17 @@ export default function LockedFeature({ role = "siswa", type = "magang" }: Props
             <Hourglass size={30} className="text-[#D7263D] dark:text-[#F5A3AE]" />
           </motion.span>
         </div>
-        <p className="text-lg font-extrabold text-slate-900 dark:text-white">Menu ditutup</p>
+        <p className="text-lg font-extrabold text-slate-900 dark:text-white">{info.badge === "Segera Dibuka" ? "Menu segera dibuka" : "Menu ditutup"}</p>
+        {(info.utama || info.pelaksanaan) && (
+          <div className="flex flex-col items-center gap-1.5 px-8 text-center">
+            {info.utama && <p className="text-xs font-bold text-[#D7263D] dark:text-[#F5A3AE]">{info.utama}</p>}
+            {info.pelaksanaan && (
+              <p className="inline-flex items-center gap-1.5 rounded-lg bg-[#FDECEE] px-2.5 py-1 text-[11px] font-semibold text-[#D7263D] dark:bg-[#D7263D]/30 dark:text-[#F5A3AE]">
+                <CalendarClock size={11} /> Pelaksanaan {info.pelaksanaan}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     );
   }
@@ -103,12 +138,23 @@ export default function LockedFeature({ role = "siswa", type = "magang" }: Props
           className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 backdrop-blur-sm ${app ? "bg-[#FDECEE]" : "bg-white/15"}`}
         >
           <Lock size={10} className={app ? "text-[#D7263D]" : "text-white/90"} />
-          <span className={`text-[11px] font-bold uppercase tracking-widest ${app ? "text-[#D7263D]" : "text-white/90"}`}>Belum Aktif</span>
+          <span className={`text-[11px] font-bold uppercase tracking-widest ${app ? "text-[#D7263D]" : "text-white/90"}`}>{info.badge}</span>
         </motion.div>
 
         <h1 className={`text-2xl font-extrabold leading-tight sm:text-3xl ${app ? "text-slate-900" : "text-white"}`}>
           Program {cfg.title}
         </h1>
+
+        {(info.utama || info.pelaksanaan) && (
+          <div className="-mt-2 flex flex-col items-center gap-2">
+            {info.utama && <p className="text-sm font-bold text-white">{info.utama}</p>}
+            {info.pelaksanaan && (
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur-sm">
+                <CalendarClock size={12} /> Pelaksanaan {info.pelaksanaan}
+              </span>
+            )}
+          </div>
+        )}
 
         <motion.div
           animate={{ opacity: [0.5, 1, 0.5] }}

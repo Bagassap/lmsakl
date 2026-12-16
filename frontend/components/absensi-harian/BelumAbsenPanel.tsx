@@ -103,11 +103,11 @@ function DetailModal({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
-    return items.filter((s) => s.nama.toLowerCase().includes(q) || (s.nis ?? "").toLowerCase().includes(q));
+    return items.filter((s) => s.nama.toLowerCase().includes(q) || (s.nis ?? "").toLowerCase().includes(q) || (s.namaTempat ?? "").toLowerCase().includes(q));
   }, [items, query]);
 
   async function copyNames() {
-    const text = items.map((s, i) => `${i + 1}. ${s.nama}${s.nis ? ` (${s.nis})` : ""}`).join("\n");
+    const text = items.map((s, i) => `${i + 1}. ${s.nama}${s.nis ? ` (${s.nis})` : ""}${s.namaTempat ? ` - ${s.namaTempat}` : ""}`).join("\n");
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -145,6 +145,7 @@ function DetailModal({
                   <Avatar src={s.fotoProfil} nama={s.nama} sizePx={36} fallbackBg={avatarColorFor(s.nama)} textClassName="text-[10px] font-extrabold" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-slate-900">{namaSiswa(s.nama)}</p>
+                    {s.namaTempat && <p className="truncate text-[10.5px] font-semibold text-[#A61B2E]">{s.namaTempat}</p>}
                     <p className="truncate text-xs text-slate-600">
                       {mode === "pulang" ? `Hadir pukul ${formatJam(s.waktuAbsen)}` : s.status === "ALPA" ? "Ditandai alpa" : "Belum ada catatan absen"}
                     </p>
@@ -226,6 +227,7 @@ function DetailModal({
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-slate-700 dark:text-slate-200">{namaSiswa(s.nama)}</p>
+                      {s.namaTempat && <p className="truncate text-[10.5px] font-semibold text-[#A61B2E] dark:text-[#F5A3AE]">{s.namaTempat}</p>}
                       {mode === "pulang" ? (
                         <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
                           <Clock size={10} className="shrink-0" /> Hadir pukul {formatJam(s.waktuAbsen)}

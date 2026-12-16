@@ -253,6 +253,7 @@ model FolderBerkas {
   anak        FolderBerkas[]  @relation("FolderAnak")
   berkas      BerkasPenting[]
   pengumpulan Boolean         @default(false)
+  jenisPengumpulan String     @default("BERKAS")
   batas       DateTime?
   pembuatId   String?
   pembuat     User?           @relation(fields: [pembuatId], references: [id], onDelete: SetNull)
@@ -270,6 +271,7 @@ model BerkasPenting {
   path       String
   mime       String
   ukuran     Int
+  link       String?
   unduhan    Int           @default(0)
   folderId   String?
   folder     FolderBerkas? @relation(fields: [folderId], references: [id], onDelete: Cascade)
@@ -966,17 +968,23 @@ model InstrukturPkl {
 }
 
 model PengaturanSistem {
-  id                    String   @id
-  magangAktif           Boolean  @default(false)
-  ukkAktif              Boolean  @default(false)
+  id                    String    @id
+  magangAktif           Boolean   @default(false)
+  ukkAktif              Boolean   @default(false)
   ukkDriveLink          String?
   aspekPenilaianPkl     Json?
   komponenUjiPkl        Json?
-  absensiHarianXIIAktif Boolean  @default(true)
-  dokumentasiBebas      Boolean  @default(false)
-  dokumentasiMulai      Int      @default(660)
-  dokumentasiSelesai    Int      @default(780)
-  updatedAt             DateTime @updatedAt
+  absensiHarianXIIAktif Boolean   @default(true)
+  dokumentasiBebas      Boolean   @default(false)
+  dokumentasiMulai      Int       @default(660)
+  dokumentasiSelesai    Int       @default(780)
+  magangDibuka          DateTime?
+  magangMulai           DateTime? @db.Date
+  magangSelesai         DateTime? @db.Date
+  ukkDibuka             DateTime?
+  ukkMulai              DateTime? @db.Date
+  ukkSelesai            DateTime? @db.Date
+  updatedAt             DateTime  @updatedAt
 
   @@map("pengaturan_sistem")
 }
