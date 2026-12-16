@@ -325,6 +325,9 @@ export class UsersService {
       nama: target.nama,
       loginId: target.loginId,
       mustChangePassword: target.mustChangePassword,
+      profileCompleted: target.profileCompleted,
+      fotoProfil: target.fotoProfil,
+      hasFotoProfil: !!target.fotoProfil,
       impersonatedBy: admin.id,
     };
     const token = this.jwtService.sign(payload);

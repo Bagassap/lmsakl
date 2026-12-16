@@ -86,7 +86,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   { href: "/guru/absensi-harian",        label: "Absensi Harian",     desc: "Absensi kelas wali Anda",       icon: CheckCircle2,    roles: ["GURU"] },
   { href: "/guru/pengumuman",            label: "Pengumuman",         desc: "Pengumuman sekolah",            icon: MessageSquare,   roles: ["GURU"] },
   { href: "/guru/data-siswa",            label: "Data Siswa",         desc: "Data siswa",                    icon: Users,           roles: ["GURU"] },
-  { href: "/guru/magang/absensi",        label: "Absensi Magang",     desc: "Data kehadiran magang",         icon: CheckCircle2,    roles: ["GURU"] },
+  { href: "/guru/magang/absensi",        label: "Absensi PKL",        desc: "Data kehadiran PKL",            icon: CheckCircle2,    roles: ["GURU"] },
   { href: "/guru/ujian-ukk/penilaian",   label: "Penilaian UKK",      desc: "Data nilai ujian",              icon: FileText,        roles: ["GURU"] },
   { href: "/siswa/dashboard",            label: "Dashboard",          desc: "Ringkasan aktivitas",           icon: LayoutDashboard, roles: ["SISWA"] },
   { href: "/siswa/absensi-harian",       label: "Absensi Harian",     desc: "Presensi kehadiran harian",     icon: CheckCircle2,    roles: ["SISWA"] },
@@ -568,22 +568,6 @@ export function Topbar({ user }: { user: UserPayload }) {
                       Kartu Pelajar Digital
                     </a>
                   )}
-                  <button
-                    onClick={() => { setDropdownOpen(false); setSearchOpen(true); }}
-                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 dark:text-slate-300 dark:hover:bg-slate-700/50 lg:hidden"
-                  >
-                    <Search size={14} />
-                    Cari
-                  </button>
-                  <button
-                    onClick={toggleDark}
-                    className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 dark:text-slate-300 dark:hover:bg-slate-700/50 lg:hidden"
-                  >
-                    {darkMounted && isDark ? <Sun size={14} /> : <Moon size={14} />}
-                    {darkMounted && isDark ? "Mode Terang" : "Mode Gelap"}
-                  </button>
-                  <div className="my-1 border-b border-gray-200 dark:border-slate-700 lg:hidden" />
-
                   <button
                     onClick={handleLogout}
                     className="flex w-full items-center gap-2.5 px-4 py-2.5 text-sm text-[#5D900F] dark:text-[#F5A3AE] transition-colors hover:bg-[#F6FEE8] dark:hover:bg-slate-600"
