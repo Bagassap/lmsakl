@@ -6,6 +6,7 @@ import { Roles } from '../common/decorators/roles.decorator';
 import { Role } from '../../generated/prisma/client';
 import { PenilaianPklService } from './penilaian-pkl.service';
 import { PenilaianUjiPklService } from './penilaian-uji-pkl.service';
+import { PenilaianPklPdfService } from './penilaian-pkl-pdf.service';
 
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('magang/penilaian')
@@ -13,6 +14,7 @@ export class PenilaianPklController {
   constructor(
     private readonly service: PenilaianPklService,
     private readonly uji: PenilaianUjiPklService,
+    private readonly pdf: PenilaianPklPdfService,
   ) {}
 
   private async tp(req: any, tp: unknown) {
@@ -86,6 +88,20 @@ export class PenilaianPklController {
   @Get('instansi/:id')
   async detail(@Request() req: any, @Param('id') id: string, @Query('tp') tp: string) {
     return this.service.detailInstansi({ id: req.user.id, role: req.user.role }, id, await this.tp(req, tp));
+  }
+
+  /** PDF Lembar Penilaian PKL: satu halaman per siswa; `penempatanId` untuk satu siswa saja. */
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('instansi/:id/pdf')
+  async lembarPdf(@Request() req: any, @Param('id') id: string, @Query('tp') tp: string, @Query('penempatanId') penempatanId: string, @Res() res: Response) {
+    const u = { id: req.user.id, role: req.user.role };
+    const { buffer, nama } = await this.pdf.lembar(u, id, await this.tp(req, tp), penempatanId || undefined);
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="${nama}"`,
+      'Content-Length': buffer.length,
+    });
+    res.send(buffer);
   }
 
   @Roles(Role.ADMIN, Role.GURU)

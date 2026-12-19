@@ -3,7 +3,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useIsAppMode } from "@/lib/pwaInstall";
-import { Building2, CalendarCheck, CalendarRange, ChevronLeft, ChevronRight, ClipboardPen, Copy, Download, ExternalLink, Link2, Link2Off, ListChecks, Loader2, MessageCircle, RefreshCw, Save, Search, Settings2, UserCheck, Users } from "lucide-react";
+import { Building2, CalendarCheck, CalendarRange, ChevronLeft, ChevronRight, ClipboardPen, Copy, Download, ExternalLink, Link2, Link2Off, ListChecks, Loader2, Printer, MessageCircle, RefreshCw, Save, Search, Settings2, UserCheck, Users } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { namaOrang, namaSiswa } from "@/lib/nama";
 import { GRADIEN_PKL, KosongPkl, SeksiPkl } from "@/components/magang/SeksiPkl";
@@ -214,6 +214,7 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
   const [berubah, setBerubah] = useState(false);
   const [simpan, setSimpan] = useState(false);
   const [unduh, setUnduh] = useState(false);
+  const [cetak, setCetak] = useState<string | null>(null);
   const kunciAspek = useMemo(() => aspek.flatMap(aspekDari).map((a) => a.id), [aspek]);
   const [tp, setTp] = useState("");
   const [opsiTp, setOpsiTp] = useState<string[]>([]);
@@ -402,6 +403,31 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
     }
   }
 
+  /** Unduh PDF Lembar Penilaian: satu siswa (penempatanId) atau semua siswa di instansi aktif. */
+  async function cetakPdf(penempatanId?: string) {
+    if (!aktifId) return;
+    if (berubah) { toast.error("Simpan penilaian dulu", "PDF dibuat dari data yang sudah disimpan"); return; }
+    setCetak(penempatanId ?? "semua");
+    try {
+      const qs = new URLSearchParams({ tp });
+      if (penempatanId) qs.set("penempatanId", penempatanId);
+      const r = await fetch(`/api/magang/penilaian/instansi/${encodeURIComponent(aktifId)}/pdf?${qs}`, { cache: "no-store" });
+      if (!r.ok) { await json(r); return; }
+      const blob = await r.blob();
+      const nama = /filename="?([^";]+)"?/.exec(r.headers.get("content-disposition") ?? "")?.[1] ?? "Lembar_Penilaian_PKL.pdf";
+      const href = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = nama;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+    } catch (e) {
+      toast.error("Gagal membuat PDF", e instanceof Error ? e.message : "Coba lagi");
+    } finally {
+      setCetak(null);
+    }
+  }
+
   const tampil = useMemo(() => {
     const q = cari.trim().toLowerCase();
     return (daftar ?? []).filter((i) => !q || i.namaTempat.toLowerCase().includes(q) || i.pembimbing.some((p) => p.toLowerCase().includes(q)));
@@ -559,7 +585,12 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                 </div>
               </SeksiPkl>
 
-              <SeksiPkl ikon={Users} judul="Nilai Siswa">
+              <SeksiPkl ikon={Users} judul="Nilai Siswa" aksi={detail.siswa.length > 0 ? (
+                <button type="button" data-keep-style onClick={() => cetakPdf()} disabled={cetak !== null} title="Unduh Lembar Penilaian PDF semua siswa (satu halaman per siswa)"
+                  className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-3 py-2 text-[12px] font-bold text-[#1745B0] transition hover:bg-[#2962FF]/15 disabled:opacity-50 dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+                  {cetak === "semua" ? <Loader2 size={14} className="animate-spin" /> : <Printer size={14} />} <span className="hidden sm:inline">Cetak PDF Semua</span>
+                </button>
+              ) : undefined}>
                 {detail.siswa.length === 0 ? (
                   <p className="py-10 text-center text-xs font-semibold text-slate-500">Tidak ada siswa</p>
                 ) : (
@@ -579,6 +610,7 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                             ))}
                             <th rowSpan={2} className="w-16 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-white">Nilai Akhir</th>
                             <th rowSpan={2} className="w-24 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-white">Predikat</th>
+                            <th rowSpan={2} className="w-12 px-1 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-white">PDF</th>
                           </tr>
                           <tr style={{ backgroundColor: "#1E293B" }}>
                             {aspek.map((e) => (
@@ -617,6 +649,12 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                                   <span className={`inline-block min-w-11 rounded-lg px-2 py-1 text-[12px] font-extrabold tabular-nums ${h.rataRata !== null ? "bg-[#2962FF] text-white" : "text-slate-400"}`}>{fmt(h.rataRata)}</span>
                                 </td>
                                 <td className="px-2 py-3 text-center"><WarnaPredikat p={h.predikat} /></td>
+                                <td className="px-1 py-3 text-center">
+                                  <button type="button" data-keep-style onClick={() => cetakPdf(s.penempatanId)} disabled={cetak !== null} title="Cetak Lembar Penilaian PDF"
+                                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition hover:bg-[#2962FF]/10 hover:text-[#1745B0] disabled:opacity-50 dark:bg-slate-800 dark:text-slate-300">
+                                    {cetak === s.penempatanId ? <Loader2 size={14} className="animate-spin" /> : <Printer size={14} />}
+                                  </button>
+                                </td>
                               </tr>
                             );
                           })}
@@ -636,6 +674,10 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                                 <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{s.kelas} · Nilai akhir {fmt(h.rataRata)}</p>
                               </div>
                               <WarnaPredikat p={h.predikat} />
+                              <button type="button" data-keep-style onClick={() => cetakPdf(s.penempatanId)} disabled={cetak !== null} title="Cetak Lembar Penilaian PDF"
+                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-slate-600 disabled:opacity-50 dark:bg-slate-900 dark:text-slate-300">
+                                {cetak === s.penempatanId ? <Loader2 size={14} className="animate-spin" /> : <Printer size={14} />}
+                              </button>
                             </div>
                             <div className="space-y-2.5">
                               {aspek.map((e, ei) => (

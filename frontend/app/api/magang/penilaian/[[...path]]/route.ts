@@ -30,10 +30,10 @@ async function teruskan(request: Request, ctx: Ctx, method: "GET" | "POST" | "PU
     return NextResponse.json({ message: "Server tidak dapat dijangkau" }, { status: 502 });
   }
   const tipe = res.headers.get("content-type") ?? "";
-  if (res.ok && tipe.includes("spreadsheetml") && res.body) {
+  if (res.ok && (tipe.includes("spreadsheetml") || tipe.includes("application/pdf")) && res.body) {
     const h = new Headers();
     h.set("Content-Type", tipe);
-    h.set("Content-Disposition", res.headers.get("content-disposition") ?? 'attachment; filename="Penilaian_PKL.xlsx"');
+    h.set("Content-Disposition", res.headers.get("content-disposition") ?? (tipe.includes("pdf") ? 'attachment; filename="Lembar_Penilaian_PKL.pdf"' : 'attachment; filename="Penilaian_PKL.xlsx"'));
     h.set("Cache-Control", "no-store");
     return new NextResponse(res.body, { status: 200, headers: h });
   }
