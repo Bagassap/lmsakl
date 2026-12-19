@@ -29,6 +29,19 @@ export class PenilaianPklController {
     return { daftar, aktif: daftar[0] ?? (await this.service.tpAktif(u)) };
   }
 
+  /** Mode penilaian: DUDI (Lembar Penilaian DU/DI saja) atau LAPOR_DIRI_DUDI (Lapor Diri + DU/DI). */
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('mode')
+  async mode() {
+    return { mode: await this.uji.mode() };
+  }
+
+  @Roles(Role.ADMIN)
+  @Put('mode')
+  simpanMode(@Body('mode') mode: unknown) {
+    return this.uji.simpanMode(mode);
+  }
+
   @Roles(Role.ADMIN, Role.GURU)
   @Get('komponen')
   komponen() {

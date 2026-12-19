@@ -983,6 +983,8 @@ model PengaturanSistem {
   ukkDriveLink          String?
   aspekPenilaianPkl     Json?
   komponenUjiPkl        Json?
+  /// DUDI = hanya Lembar Penilaian DU/DI; LAPOR_DIRI_DUDI = Lapor Diri + Lembar Penilaian DU/DI
+  modePenilaianPkl      String    @default("DUDI")
   absensiHarianXIIAktif Boolean   @default(true)
   dokumentasiBebas      Boolean   @default(false)
   dokumentasiMulai      Int       @default(660)

@@ -32,6 +32,8 @@ type Detail = {
 type DrafSiswa = { skor: Record<string, string>; catatan: string; divisi: string; sakit: string; izin: string; alpa: string };
 type Draf = Record<string, DrafSiswa>;
 
+type ModePenilaian = "DUDI" | "LAPOR_DIRI_DUDI";
+
 const INSTRUKTUR_KOSONG: DataInstruktur = { nama: "", jabatan: "", nip: "", namaPimpinan: "", jabatanPimpinan: "", nipPimpinan: "" };
 
 const kelasInput = "w-full rounded-xl bg-slate-100 px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900";
@@ -222,12 +224,14 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
   const [tab, setTab] = useState("");
   const [berubahUji, setBerubahUji] = useState(false);
   const [aturKomponen, setAturKomponen] = useState(false);
+  const [mode, setMode] = useState<ModePenilaian>("DUDI");
+  const [simpanMode, setSimpanMode] = useState(false);
   const [dataUji, setDataUji] = useState<DataUji | null>(null);
   const [dataRekap, setDataRekap] = useState<DataRekap | null>(null);
   const [gagalTab, setGagalTab] = useState("");
 
   const daftarTab = [
-    ...komponen.map((k) => ({ key: k.id, label: k.nama })),
+    ...(mode === "LAPOR_DIRI_DUDI" ? komponen.map((k) => ({ key: k.id, label: k.nama })) : []),
     { key: "instansi", label: "Lembar Penilaian" },
     { key: "rekap", label: "Rekap" },
   ];
@@ -241,13 +245,15 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
       fetch("/api/magang/penilaian/tahun", { cache: "no-store" }).then((r) => json<{ daftar: string[]; aktif: string }>(r)),
       fetch("/api/magang/penilaian/aspek", { cache: "no-store" }).then((r) => json<ElemenPkl[]>(r)),
       fetch("/api/magang/penilaian/komponen", { cache: "no-store" }).then((r) => json<KomponenUji[]>(r)),
+      fetch("/api/magang/penilaian/mode", { cache: "no-store" }).then((r) => json<{ mode: ModePenilaian }>(r)).catch(() => ({ mode: "DUDI" as ModePenilaian })),
     ])
-      .then(([t, a, k]) => {
+      .then(([t, a, k, m]) => {
         if (batal) return;
         setOpsiTp(t.daftar.includes(t.aktif) ? t.daftar : [t.aktif, ...t.daftar]);
         setTp(t.aktif);
         setAspek(a);
         setKomponen(k);
+        setMode(m.mode);
       })
       .catch(() => { if (!batal) setDaftar([]); });
     return () => { batal = true; };
@@ -272,7 +278,7 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
       .then((r) => (tabAktif === "rekap" ? json<DataRekap>(r).then((d) => { if (!batal) setDataRekap(d); }) : json<DataUji>(r).then((d) => { if (!batal) setDataUji(d); })))
       .catch(() => { if (!batal) setGagalTab(`${tabAktif}|${tp}`); });
     return () => { batal = true; };
-  }, [tabAktif, tp, komponen]);
+  }, [tabAktif, tp, komponen, mode]);
 
   function bolehPindah() {
     return !(berubah || berubahUji) || window.confirm("Perubahan nilai belum disimpan. Tetap pindah?");
@@ -380,6 +386,35 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
       toast.error("Gagal menyimpan penilaian", e instanceof Error ? e.message : "Coba lagi");
     } finally {
       setSimpan(false);
+    }
+  }
+
+  async function gantiMode(m: ModePenilaian) {
+    if (m === mode || !bolehPindah()) return;
+    setSimpanMode(true);
+    try {
+      const hasil = await json<{ mode: ModePenilaian }>(await fetch("/api/magang/penilaian/mode", {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: m }),
+      }));
+      setMode(hasil.mode);
+      setDataRekap(null);
+      // Tab Lapor Diri hilang di mode DU/DI saja: pindah ke Lembar Penilaian dan muat ulang instansi aktif.
+      if (hasil.mode === "DUDI" && tabAktif !== "instansi" && tabAktif !== "rekap") {
+        setBerubahUji(false);
+        setDataUji(null);
+        setTab("instansi");
+        if (aktifId) {
+          const id = aktifId;
+          setAktifId(null);
+          setDetail(null);
+          setTimeout(() => pilih(id, true), 0);
+        }
+      }
+      toast.success("Mode penilaian diubah", hasil.mode === "DUDI" ? "Hanya Lembar Penilaian DU/DI" : "Lapor Diri + Lembar Penilaian DU/DI");
+    } catch (e) {
+      toast.error("Gagal mengubah mode", e instanceof Error ? e.message : "Coba lagi");
+    } finally {
+      setSimpanMode(false);
     }
   }
 
@@ -504,6 +539,16 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
             </select>
           </label>
           {peran === "admin" && (
+            <label className="relative flex min-w-0 flex-1 items-center lg:flex-none" title="Mode penilaian PKL">
+              {simpanMode ? <Loader2 size={14} className="pointer-events-none absolute left-3 animate-spin text-[#A61B2E] dark:text-[#F5A3AE]" /> : <ListChecks size={14} className="pointer-events-none absolute left-3 text-[#A61B2E] dark:text-[#F5A3AE]" />}
+              <select value={mode} onChange={(e) => gantiMode(e.target.value as ModePenilaian)} disabled={simpanMode} aria-label="Mode penilaian"
+                className="w-full rounded-xl bg-slate-100 py-2.5 pl-8 pr-3 text-[12.5px] font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-800 dark:text-slate-200">
+                <option value="DUDI">Mode: Lembar DU/DI saja</option>
+                <option value="LAPOR_DIRI_DUDI">Mode: Lapor Diri + DU/DI</option>
+              </select>
+            </label>
+          )}
+          {peran === "admin" && mode === "LAPOR_DIRI_DUDI" && (
             <button type="button" onClick={() => setAturKomponen(true)} disabled={!komponen.length}
               className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-3.5 py-2.5 text-[12.5px] font-bold text-[#1745B0] hover:bg-[#2962FF]/15 disabled:opacity-50 dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
               <Settings2 size={14} /> <span className="hidden sm:inline">Atur Komponen</span>

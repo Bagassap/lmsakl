@@ -3,7 +3,7 @@ import ExcelJS from 'exceljs';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../../generated/prisma/client';
-import { ELEMEN_PKL, hitung, PenilaianPklService, Pengguna } from './penilaian-pkl.service';
+import { ELEMEN_PKL, hitung, PenilaianPklService, Pengguna, predikat } from './penilaian-pkl.service';
 
 const SINGLETON_ID = 'singleton';
 
@@ -30,6 +30,10 @@ export const KOMPONEN_BAWAAN: KomponenUji[] = [
 ];
 
 const KOMPONEN_DIHAPUS = new Set(['laporan-akhir']);
+
+/** DUDI: hanya Lembar Penilaian DU/DI. LAPOR_DIRI_DUDI: Lapor Diri (komponen uji) + Lembar Penilaian DU/DI. */
+export const MODE_PENILAIAN_PKL = ['DUDI', 'LAPOR_DIRI_DUDI'] as const;
+export type ModePenilaianPkl = (typeof MODE_PENILAIAN_PKL)[number];
 
 const POLA_ID = /^[a-z0-9-]{1,40}$/;
 
@@ -85,6 +89,27 @@ export class PenilaianUjiPklService {
     const p = await this.prisma.pengaturanSistem.findUnique({ where: { id: SINGLETON_ID }, select: { komponenUjiPkl: true } });
     const simpan = normalKomponen(p?.komponenUjiPkl)?.filter((k) => !KOMPONEN_DIHAPUS.has(k.id));
     return simpan?.length ? simpan : KOMPONEN_BAWAAN;
+  }
+
+  async mode(): Promise<ModePenilaianPkl> {
+    const p = await this.prisma.pengaturanSistem.findUnique({ where: { id: SINGLETON_ID }, select: { modePenilaianPkl: true } });
+    return MODE_PENILAIAN_PKL.includes(p?.modePenilaianPkl as ModePenilaianPkl) ? (p!.modePenilaianPkl as ModePenilaianPkl) : 'DUDI';
+  }
+
+  async simpanMode(masuk: unknown) {
+    if (!MODE_PENILAIAN_PKL.includes(masuk as ModePenilaianPkl)) throw new BadRequestException('Mode penilaian tidak valid');
+    const mode = masuk as ModePenilaianPkl;
+    await this.prisma.pengaturanSistem.upsert({
+      where: { id: SINGLETON_ID },
+      create: { id: SINGLETON_ID, modePenilaianPkl: mode },
+      update: { modePenilaianPkl: mode },
+    });
+    return { mode };
+  }
+
+  /** Komponen Lapor Diri yang ikut dinilai — kosong bila mode hanya Lembar Penilaian DU/DI. */
+  async komponenAktif(): Promise<KomponenUji[]> {
+    return (await this.mode()) === 'DUDI' ? [] : this.komponen();
   }
 
   async simpanKomponen(masuk: unknown) {
@@ -244,7 +269,7 @@ export class PenilaianUjiPklService {
   }
 
   async rekap(u: Pengguna, tpMasuk?: unknown) {
-    const [komponen, tp] = await Promise.all([this.komponen(), this.instansi.tpAktif(u, tpMasuk)]);
+    const [komponen, tp] = await Promise.all([this.komponenAktif(), this.instansi.tpAktif(u, tpMasuk)]);
     const data = await this.dasar(u, tp);
     return {
       tp,
@@ -258,7 +283,7 @@ export class PenilaianUjiPklService {
   }
 
   async excel(u: Pengguna, tpMasuk?: unknown) {
-    const [komponen, tp] = await Promise.all([this.komponen(), this.instansi.tpAktif(u, tpMasuk)]);
+    const [komponen, tp] = await Promise.all([this.komponenAktif(), this.instansi.tpAktif(u, tpMasuk)]);
     const data = await this.dasar(u, tp);
     const tahun = tp.replace('/', '-');
     const kop = (judul: string) => [judul, 'AKUNTANSI DAN KEUANGAN LEMBAGA', "SMK MA'ARIF NU 01 LIMPUNG", `TAHUN PELAJARAN ${tp}`];
@@ -284,8 +309,15 @@ export class PenilaianUjiPklService {
     isiSheet(sheet('Rekap'), kop('REKAP NILAI PRAKTIK KERJA LAPANGAN'), [
       ...kolomIdentitas,
       ...komponen.map((k) => ({ header: k.nama.toUpperCase(), key: `k_${k.id}`, width: 14, tengah: true })),
-      { header: 'NILAI DU/DI', key: 'nilaiInstansi', width: 14, tengah: true },
-      { header: 'NILAI RATA-RATA', key: 'rata', width: 14, tengah: true, sorot: true },
+      ...(komponen.length
+        ? [
+            { header: 'NILAI DU/DI', key: 'nilaiInstansi', width: 14, tengah: true },
+            { header: 'NILAI RATA-RATA', key: 'rata', width: 14, tengah: true, sorot: true },
+          ]
+        : [
+            { header: 'NILAI AKHIR DU/DI', key: 'rata', width: 14, tengah: true, sorot: true },
+            { header: 'PREDIKAT', key: 'predikat', width: 14, tengah: true },
+          ]),
     ], data.map((d, i) => {
       const r = this.hitungRekap(komponen, d);
       return {
@@ -293,6 +325,7 @@ export class PenilaianUjiPklService {
         ...Object.fromEntries(komponen.map((k) => [`k_${k.id}`, r.nilai[k.id]])),
         nilaiInstansi: r.nilaiInstansi,
         rata: r.rataRata,
+        predikat: r.rataRata === null ? '' : predikat(r.rataRata),
       };
     }));
 
