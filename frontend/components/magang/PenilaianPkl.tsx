@@ -1,48 +1,87 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useIsAppMode } from "@/lib/pwaInstall";
-import { Building2, CalendarRange, ChevronLeft, ChevronRight, ClipboardPen, Copy, Download, ExternalLink, Link2, Link2Off, ListChecks, Loader2, MessageCircle, RefreshCw, Save, Search, Settings2, UserCheck, Users, X } from "lucide-react";
+import { Building2, CalendarCheck, CalendarRange, ChevronLeft, ChevronRight, ClipboardPen, Copy, Download, ExternalLink, Link2, Link2Off, ListChecks, Loader2, MessageCircle, RefreshCw, Save, Search, Settings2, UserCheck, Users } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { namaOrang, namaSiswa } from "@/lib/nama";
 import { GRADIEN_PKL, KosongPkl, SeksiPkl } from "@/components/magang/SeksiPkl";
 import { AturKomponenModal, HeroInstansi, RekapPkl, UjiPkl, type DataRekap, type DataUji, type KomponenUji } from "@/components/magang/PenilaianUjiPkl";
 
-const KUNCI = Array.from({ length: 10 }, (_, i) => `a${i + 1}`);
+type AspekPkl = { id: string; label: string };
+type ElemenPkl = { id: string; nama: string; kelompok: { nama: string; aspek: AspekPkl[] }[] };
+const aspekDari = (e: ElemenPkl) => e.kelompok.flatMap((k) => k.aspek);
 
+type Kehadiran = { sakit: number | null; izin: number | null; alpa: number | null };
 type Instansi = { tempatMagangId: string; namaTempat: string; pembimbing: string[]; jumlahSiswa: number; lengkap: number };
 type SiswaNilai = {
   penempatanId: string; status: string; nama: string; nis: string; kelas: string; pembimbing: string | null;
-  skor: Record<string, number>; catatan: string | null; total: number | null; rataRata: number | null;
+  skor: Record<string, number>; catatan: string | null; divisi: string | null;
+  kehadiran: Kehadiran; kehadiranOtomatis: { sakit: number; izin: number; alpa: number };
+  total: number | null; rataRata: number | null; predikat: string | null;
 };
+type DataInstruktur = { nama: string; jabatan: string; nip: string; namaPimpinan: string; jabatanPimpinan: string; nipPimpinan: string };
 type Detail = {
   instansi: { id: string; namaTempat: string; namaPimpinan: string | null; noWaUsaha: string | null; kontak: string | null };
-  instruktur: { nama: string | null; ttl: string | null; alamat: string | null };
+  instruktur: { [K in keyof DataInstruktur]: string | null };
   link: { token: string | null; diisiAt: string | null };
   pembimbing: string[];
   siswa: SiswaNilai[];
 };
-type Draf = Record<string, { skor: Record<string, string>; catatan: string }>;
-type DrafInstruktur = { nama: string; ttl: string; alamat: string };
+type DrafSiswa = { skor: Record<string, string>; catatan: string; divisi: string; sakit: string; izin: string; alpa: string };
+type Draf = Record<string, DrafSiswa>;
+
+const INSTRUKTUR_KOSONG: DataInstruktur = { nama: "", jabatan: "", nip: "", namaPimpinan: "", jabatanPimpinan: "", nipPimpinan: "" };
 
 const kelasInput = "w-full rounded-xl bg-slate-100 px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900";
+
+/** Warna penanda per elemen (E1..E4) supaya kolom skor mudah dikelompokkan. */
+const WARNA_ELEMEN = ["#2962FF", "#0EA5E9", "#7C3AED", "#D7263D"];
 
 function fmt(n: number | null) {
   if (n === null) return "–";
   return Number.isInteger(n) ? String(n) : n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
 }
 
-function hitung(skor: Record<string, string>) {
-  const isi = KUNCI.map((k) => skor[k]).filter((v) => v !== undefined && v.trim() !== "").map(Number).filter((v) => Number.isFinite(v));
-  const total = isi.reduce((a, b) => a + b, 0);
-  return { total: isi.length ? total : null, rataRata: isi.length === KUNCI.length ? Math.round((total / KUNCI.length) * 100) / 100 : null };
+/** Rubrik Pedoman Penilaian PKL: 91-100 Sangat Baik, 81-90 Baik, 71-80 Cukup Baik, 0-70 Kurang Baik. */
+function predikat(n: number | null) {
+  if (n === null) return null;
+  if (n >= 91) return "Sangat Baik";
+  if (n >= 81) return "Baik";
+  if (n >= 71) return "Cukup Baik";
+  return "Kurang Baik";
 }
 
-function drafDari(d: Detail): Draf {
+const bulat2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Rata-rata elemen = total skor elemen / jumlah aspek; nilai akhir = rata-rata ke-4 elemen. */
+function hitung(elemen: ElemenPkl[], skor: Record<string, string>) {
+  const angka = (k: string) => {
+    const v = (skor[k] ?? "").trim().replace(",", ".");
+    const n = Number(v);
+    return v !== "" && Number.isFinite(n) ? n : null;
+  };
+  const perElemen = elemen.map((e) => {
+    const isi = aspekDari(e).map((a) => angka(a.id));
+    return isi.every((v) => v !== null) && isi.length ? bulat2((isi as number[]).reduce((a, b) => a + b, 0) / isi.length) : null;
+  });
+  const semua = elemen.flatMap(aspekDari).map((a) => angka(a.id)).filter((v): v is number => v !== null);
+  const rataRata = perElemen.length && perElemen.every((v) => v !== null) ? bulat2((perElemen as number[]).reduce((a, b) => a + b, 0) / perElemen.length) : null;
+  return { total: semua.length ? bulat2(semua.reduce((a, b) => a + b, 0)) : null, perElemen, rataRata, predikat: predikat(rataRata) };
+}
+
+const teksAngka = (v: number | null | undefined) => (v === undefined || v === null ? "" : String(v));
+
+function drafDari(elemen: ElemenPkl[], d: Detail): Draf {
+  const kunci = elemen.flatMap(aspekDari).map((a) => a.id);
   return Object.fromEntries(d.siswa.map((s) => [s.penempatanId, {
-    skor: Object.fromEntries(KUNCI.map((k) => [k, s.skor[k] === undefined || s.skor[k] === null ? "" : String(s.skor[k])])),
+    skor: Object.fromEntries(kunci.map((k) => [k, teksAngka(s.skor[k])])),
     catatan: s.catatan ?? "",
+    divisi: s.divisi ?? "",
+    sakit: teksAngka(s.kehadiran.sakit),
+    izin: teksAngka(s.kehadiran.izin),
+    alpa: teksAngka(s.kehadiran.alpa),
   }]));
 }
 
@@ -52,51 +91,13 @@ async function json<T>(r: Response): Promise<T> {
   return d as T;
 }
 
-function AturAspekModal({ aspek, onClose, onSimpan }: { aspek: string[]; onClose: () => void; onSimpan: (a: string[]) => void }) {
-  const toast = useToast();
-  const [isi, setIsi] = useState(aspek);
-  const [simpan, setSimpan] = useState(false);
-  async function kirim() {
-    setSimpan(true);
-    try {
-      const hasil = await json<string[]>(await fetch("/api/magang/penilaian/aspek", {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aspek: isi }),
-      }));
-      onSimpan(hasil);
-      toast.success("Aspek penilaian disimpan");
-      onClose();
-    } catch (e) {
-      toast.error("Gagal menyimpan aspek", e instanceof Error ? e.message : "Coba lagi");
-    } finally {
-      setSimpan(false);
-    }
-  }
-  return (
-    <div className="fixed inset-0 z-70 flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl dark:bg-slate-900 sm:rounded-3xl">
-        <div className="app-sheet-header flex shrink-0 items-center gap-3 px-5 py-4" style={{ background: GRADIEN_PKL, color: "#FFFFFF" }}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)" }}><ListChecks size={17} /></span>
-          <p className="min-w-0 flex-1 truncate text-[15px] font-extrabold" style={{ color: "#FFFFFF" }}>Aspek Penilaian PKL</p>
-          <button type="button" data-keep-style onClick={onClose} aria-label="Tutup" className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}><X size={16} /></button>
-        </div>
-        <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-5">
-          {isi.map((a, i) => (
-            <label key={i} className="flex items-start gap-3">
-              <span className={`mt-1.5 flex h-7 w-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-extrabold ${i >= 8 ? "bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300" : "bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"}`}>A{i + 1}</span>
-              <textarea rows={2} value={a} onChange={(e) => setIsi((l) => l.map((x, j) => (j === i ? e.target.value : x)))} className={`${kelasInput} resize-none`} />
-            </label>
-          ))}
-        </div>
-        <div className="flex shrink-0 justify-end gap-2 bg-slate-50 px-5 py-3.5 dark:bg-slate-800/60">
-          <button type="button" onClick={onClose} className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700">Batal</button>
-          <button type="button" data-keep-style disabled={simpan || isi.some((x) => !x.trim())} onClick={kirim}
-            className="flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold disabled:opacity-50" style={{ background: GRADIEN_PKL, color: "#FFFFFF" }}>
-            {simpan ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Simpan
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+function WarnaPredikat({ p }: { p: string | null }) {
+  if (!p) return <span className="text-[11px] text-slate-400">–</span>;
+  const warna = p === "Sangat Baik" ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+    : p === "Baik" ? "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300"
+      : p === "Cukup Baik" ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
+        : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300";
+  return <span className={`inline-block whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-extrabold ${warna}`}>{p}</span>;
 }
 
 function nomorWa(no: string | null | undefined) {
@@ -202,18 +203,18 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
   const toast = useToast();
   const router = useRouter();
   const appMode = useIsAppMode();
-  const [aspek, setAspek] = useState<string[]>([]);
+  const [aspek, setAspek] = useState<ElemenPkl[]>([]);
   const [daftar, setDaftar] = useState<Instansi[] | null>(null);
   const [cari, setCari] = useState("");
   const [aktifId, setAktifId] = useState<string | null>(null);
   const [detail, setDetail] = useState<Detail | null>(null);
   const [muatDetail, setMuatDetail] = useState(false);
   const [draf, setDraf] = useState<Draf>({});
-  const [instruktur, setInstruktur] = useState<DrafInstruktur>({ nama: "", ttl: "", alamat: "" });
+  const [instruktur, setInstruktur] = useState<DataInstruktur>(INSTRUKTUR_KOSONG);
   const [berubah, setBerubah] = useState(false);
   const [simpan, setSimpan] = useState(false);
   const [unduh, setUnduh] = useState(false);
-  const [aturAspek, setAturAspek] = useState(false);
+  const kunciAspek = useMemo(() => aspek.flatMap(aspekDari).map((a) => a.id), [aspek]);
   const [tp, setTp] = useState("");
   const [opsiTp, setOpsiTp] = useState<string[]>([]);
   const [komponen, setKomponen] = useState<KomponenUji[]>([]);
@@ -226,7 +227,7 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
 
   const daftarTab = [
     ...komponen.map((k) => ({ key: k.id, label: k.nama })),
-    { key: "instansi", label: "Laporan Akhir" },
+    { key: "instansi", label: "Lembar Penilaian" },
     { key: "rekap", label: "Rekap" },
   ];
   const tabAktif = daftarTab.some((t) => t.key === tab) ? tab : daftarTab[0].key;
@@ -237,7 +238,7 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
     let batal = false;
     Promise.all([
       fetch("/api/magang/penilaian/tahun", { cache: "no-store" }).then((r) => json<{ daftar: string[]; aktif: string }>(r)),
-      fetch("/api/magang/penilaian/aspek", { cache: "no-store" }).then((r) => json<string[]>(r)),
+      fetch("/api/magang/penilaian/aspek", { cache: "no-store" }).then((r) => json<ElemenPkl[]>(r)),
       fetch("/api/magang/penilaian/komponen", { cache: "no-store" }).then((r) => json<KomponenUji[]>(r)),
     ])
       .then(([t, a, k]) => {
@@ -305,8 +306,8 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
 
   function terapkanDetail(d: Detail) {
     setDetail(d);
-    setDraf(drafDari(d));
-    setInstruktur({ nama: d.instruktur.nama ?? "", ttl: d.instruktur.ttl ?? "", alamat: d.instruktur.alamat ?? "" });
+    setDraf(drafDari(aspek, d));
+    setInstruktur(Object.fromEntries(Object.keys(INSTRUKTUR_KOSONG).map((k) => [k, d.instruktur[k as keyof DataInstruktur] ?? ""])) as DataInstruktur);
     setBerubah(false);
   }
 
@@ -340,8 +341,14 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
     setBerubah(true);
   }
 
-  function ubahCatatan(pid: string, v: string) {
-    setDraf((d) => ({ ...d, [pid]: { ...d[pid], catatan: v } }));
+  function ubahIsian(pid: string, kolom: "catatan" | "divisi", v: string) {
+    setDraf((d) => ({ ...d, [pid]: { ...d[pid], [kolom]: v } }));
+    setBerubah(true);
+  }
+
+  function ubahHari(pid: string, kolom: "sakit" | "izin" | "alpa", v: string) {
+    if (v !== "" && !/^\d{0,3}$/.test(v)) return;
+    setDraf((d) => ({ ...d, [pid]: { ...d[pid], [kolom]: v } }));
     setBerubah(true);
   }
 
@@ -349,11 +356,19 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
     if (!detail || !aktifId) return;
     setSimpan(true);
     try {
-      const nilai = detail.siswa.map((s) => ({
-        penempatanId: s.penempatanId,
-        skor: Object.fromEntries(KUNCI.map((k) => [k, (draf[s.penempatanId]?.skor[k] ?? "").replace(",", ".")]).filter(([, v]) => v !== "").map(([k, v]) => [k, Number(v)])),
-        catatan: draf[s.penempatanId]?.catatan ?? "",
-      }));
+      const hari = (v: string | undefined) => (v && v.trim() !== "" ? Number(v) : null);
+      const nilai = detail.siswa.map((s) => {
+        const d = draf[s.penempatanId];
+        return {
+          penempatanId: s.penempatanId,
+          skor: Object.fromEntries(kunciAspek.map((k) => [k, (d?.skor[k] ?? "").replace(",", ".")]).filter(([, v]) => v !== "").map(([k, v]) => [k, Number(v)])),
+          catatan: d?.catatan ?? "",
+          divisi: d?.divisi ?? "",
+          sakit: hari(d?.sakit),
+          izin: hari(d?.izin),
+          alpa: hari(d?.alpa),
+        };
+      });
       const hasil = await json<Detail>(await fetch(`/api/magang/penilaian/instansi/${encodeURIComponent(aktifId)}?tp=${encodeURIComponent(tp)}`, {
         method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ instruktur, nilai }),
       }));
@@ -392,13 +407,6 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
     return (daftar ?? []).filter((i) => !q || i.namaTempat.toLowerCase().includes(q) || i.pembimbing.some((p) => p.toLowerCase().includes(q)));
   }, [daftar, cari]);
 
-
-  const tombol = peran === "admin" ? (
-    <button type="button" onClick={() => setAturAspek(true)} disabled={!aspek.length}
-      className="mb-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-3 py-2.5 text-[12.5px] font-bold text-[#1745B0] transition hover:bg-[#2962FF]/15 disabled:opacity-50 dark:bg-[#2962FF]/25 dark:text-[#F5A3AE]">
-      <Settings2 size={14} /> Atur Aspek Laporan Akhir
-    </button>
-  ) : null;
 
   const progres = (i: Instansi) => {
     if (tabAktif === "instansi") return { isi: i.lengkap, n: i.jumlahSiswa };
@@ -484,7 +492,6 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
         <div className={`rounded-3xl bg-white p-4 shadow-[0_8px_24px_-16px_rgba(166,27,46,0.35)] dark:bg-[#1E293B] lg:sticky lg:top-4 lg:block ${aktifId ? "hidden" : ""}`}>
-          {tombol}
           <div className="relative mb-3">
             <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari instansi atau pembimbing..."
@@ -533,23 +540,22 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
               <HeroInstansi nama={detail.instansi.namaTempat} pembimbing={detail.pembimbing} jumlah={detail.siswa.length} />
               <LinkInstruktur detail={detail} onUbah={(link) => setDetail((d) => (d ? { ...d, link } : d))} />
 
-              <SeksiPkl ikon={UserCheck} judul="Instruktur Instansi">
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  <label className="block">
-                    <span className="mb-1.5 block text-[11.5px] font-bold text-slate-500 dark:text-slate-400">Nama lengkap instruktur</span>
-                    <input value={instruktur.nama} onChange={(e) => { setInstruktur((x) => ({ ...x, nama: e.target.value })); setBerubah(true); }}
-                      placeholder={detail.instansi.namaPimpinan ?? "Nama instruktur"} className={kelasInput} />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-[11.5px] font-bold text-slate-500 dark:text-slate-400">Tempat, tanggal lahir instruktur</span>
-                    <input value={instruktur.ttl} onChange={(e) => { setInstruktur((x) => ({ ...x, ttl: e.target.value })); setBerubah(true); }}
-                      placeholder="Batang, 1 Januari 1990" className={kelasInput} />
-                  </label>
-                  <label className="block md:col-span-2">
-                    <span className="mb-1.5 block text-[11.5px] font-bold text-slate-500 dark:text-slate-400">Alamat lengkap</span>
-                    <input value={instruktur.alamat} onChange={(e) => { setInstruktur((x) => ({ ...x, alamat: e.target.value })); setBerubah(true); }}
-                      placeholder="Alamat lengkap" className={kelasInput} />
-                  </label>
+              <SeksiPkl ikon={UserCheck} judul="Pembimbing DU/DI & Data Sertifikat">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                  {([
+                    ["nama", "Nama pembimbing DU/DI/instansi", "Nama lengkap beserta gelar"],
+                    ["jabatan", "Jabatan pembimbing", "Jabatan"],
+                    ["nip", "NIP pembimbing", "Kosongkan bila tidak ada"],
+                    ["namaPimpinan", "Nama pimpinan instansi", detail.instansi.namaPimpinan ?? "Nama pimpinan"],
+                    ["jabatanPimpinan", "Jabatan pimpinan", "Jabatan"],
+                    ["nipPimpinan", "NIP pimpinan", "Kosongkan bila tidak ada"],
+                  ] as [keyof DataInstruktur, string, string][]).map(([k, label, ph]) => (
+                    <label key={k} className="block">
+                      <span className="mb-1.5 block text-[11.5px] font-bold text-slate-500 dark:text-slate-400">{label}</span>
+                      <input value={instruktur[k]} onChange={(e) => { setInstruktur((x) => ({ ...x, [k]: e.target.value })); setBerubah(true); }}
+                        placeholder={ph} className={kelasInput} />
+                    </label>
+                  ))}
                 </div>
               </SeksiPkl>
 
@@ -559,44 +565,58 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                 ) : (
                   <>
                     <div className="hidden overflow-x-auto rounded-2xl lg:block">
-                      <table className="w-full min-w-[1100px] border-collapse text-left">
+                      <table className="w-full min-w-[1180px] border-collapse text-left">
                         <thead>
                           <tr style={{ backgroundColor: "#0F172A" }}>
-                            <th className="w-10 px-2 py-3 text-center text-[10px] font-bold uppercase tracking-wider text-white">No</th>
-                            <th className="min-w-[200px] px-3 py-3 text-[10px] font-bold uppercase tracking-wider text-white">Nama Siswa</th>
-                            {KUNCI.map((k, i) => (
-                              <th key={k} title={aspek[i]} className={`w-14 px-1 py-3 text-center text-[10px] font-extrabold text-white ${i >= 8 ? "bg-rose-600" : ""}`}>A{i + 1}</th>
+                            <th rowSpan={2} className="w-10 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-white">No</th>
+                            <th rowSpan={2} className="min-w-[190px] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white">Nama Siswa</th>
+                            {aspek.map((e, ei) => (
+                              <th key={e.id} colSpan={aspekDari(e).length + 1} title={e.nama}
+                                className="border-l border-white/10 px-1 py-1.5 text-center text-[9.5px] font-extrabold uppercase tracking-wide text-white"
+                                style={{ background: WARNA_ELEMEN[ei % WARNA_ELEMEN.length] }}>
+                                E{ei + 1} · {e.nama.length > 22 ? `${e.nama.slice(0, 20)}…` : e.nama}
+                              </th>
                             ))}
-                            <th className="w-16 px-2 py-3 text-center text-[10px] font-bold uppercase tracking-wider text-white">Total</th>
-                            <th className="w-16 px-2 py-3 text-center text-[10px] font-bold uppercase tracking-wider text-white">Rata</th>
-                            <th className="min-w-[220px] px-3 py-3 text-[10px] font-bold uppercase tracking-wider text-white">Catatan Instansi</th>
+                            <th rowSpan={2} className="w-16 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-white">Nilai Akhir</th>
+                            <th rowSpan={2} className="w-24 px-2 py-2 text-center text-[10px] font-bold uppercase tracking-wider text-white">Predikat</th>
+                          </tr>
+                          <tr style={{ backgroundColor: "#1E293B" }}>
+                            {aspek.map((e) => (
+                              <Fragment key={e.id}>
+                                {aspekDari(e).map((a) => (
+                                  <th key={a.id} title={a.label} className="w-12 px-1 py-2 text-center text-[10px] font-extrabold text-white">{a.id.slice(1)}</th>
+                                ))}
+                                <th title={`Rata-rata ${e.nama}`} className="w-12 bg-white/10 px-1 py-2 text-center text-[9.5px] font-extrabold uppercase text-white">Rata</th>
+                              </Fragment>
+                            ))}
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-slate-700/40">
                           {detail.siswa.map((s, idx) => {
                             const d = draf[s.penempatanId];
-                            const h = hitung(d?.skor ?? {});
+                            const h = hitung(aspek, d?.skor ?? {});
                             return (
-                              <tr key={s.penempatanId} className="align-top transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                              <tr key={s.penempatanId} className="align-middle transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40">
                                 <td className="px-2 py-3 text-center text-[11px] font-bold text-slate-400">{idx + 1}</td>
                                 <td className="px-3 py-3">
                                   <p className="truncate text-[13px] font-bold text-slate-800 dark:text-slate-100">{namaSiswa(s.nama)}</p>
                                   <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{s.kelas} · {s.nis}</p>
                                 </td>
-                                {KUNCI.map((k, i) => (
-                                  <td key={k} className="px-1 py-2.5">
-                                    <input inputMode="decimal" value={d?.skor[k] ?? ""} onChange={(e) => ubahSkor(s.penempatanId, k, e.target.value)} title={aspek[i]}
-                                      className="w-full rounded-lg bg-slate-100 px-1 py-2 text-center text-[13px] font-bold tabular-nums text-slate-800 outline-none focus:bg-white focus:ring-2 focus:ring-[#2962FF]/50 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900" />
-                                  </td>
+                                {aspek.map((e, ei) => (
+                                  <Fragment key={e.id}>
+                                    {aspekDari(e).map((a) => (
+                                      <td key={a.id} className="px-0.5 py-2.5">
+                                        <input inputMode="decimal" value={d?.skor[a.id] ?? ""} onChange={(ev) => ubahSkor(s.penempatanId, a.id, ev.target.value)} title={a.label}
+                                          className="w-full rounded-lg bg-slate-100 px-1 py-2 text-center text-[13px] font-bold tabular-nums text-slate-800 outline-none focus:bg-white focus:ring-2 focus:ring-[#2962FF]/50 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900" />
+                                      </td>
+                                    ))}
+                                    <td className="px-1 py-3 text-center text-[12px] font-extrabold tabular-nums" style={{ color: WARNA_ELEMEN[ei % WARNA_ELEMEN.length] }}>{fmt(h.perElemen[ei] ?? null)}</td>
+                                  </Fragment>
                                 ))}
-                                <td className="px-2 py-3 text-center text-[13px] font-extrabold tabular-nums text-slate-700 dark:text-slate-200">{fmt(h.total)}</td>
                                 <td className="px-2 py-3 text-center">
                                   <span className={`inline-block min-w-11 rounded-lg px-2 py-1 text-[12px] font-extrabold tabular-nums ${h.rataRata !== null ? "bg-[#2962FF] text-white" : "text-slate-400"}`}>{fmt(h.rataRata)}</span>
                                 </td>
-                                <td className="px-3 py-2.5">
-                                  <textarea rows={1} value={d?.catatan ?? ""} onChange={(e) => ubahCatatan(s.penempatanId, e.target.value)} placeholder="Catatan atau masukan"
-                                    className="w-full resize-y rounded-lg bg-slate-100 px-2.5 py-2 text-[12px] text-slate-800 outline-none focus:bg-white focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900" />
-                                </td>
+                                <td className="px-2 py-3 text-center"><WarnaPredikat p={h.predikat} /></td>
                               </tr>
                             );
                           })}
@@ -607,27 +627,36 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                     <div className="space-y-3 lg:hidden">
                       {detail.siswa.map((s) => {
                         const d = draf[s.penempatanId];
-                        const h = hitung(d?.skor ?? {});
+                        const h = hitung(aspek, d?.skor ?? {});
                         return (
                           <div key={s.penempatanId} className="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-800/50">
                             <div className="mb-3 flex items-center gap-3">
                               <div className="min-w-0 flex-1">
                                 <p className="truncate text-[13px] font-bold text-slate-900 dark:text-white">{namaSiswa(s.nama)}</p>
-                                <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{s.kelas} · Total {fmt(h.total)}</p>
+                                <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{s.kelas} · Nilai akhir {fmt(h.rataRata)}</p>
                               </div>
-                              <span className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-extrabold ${h.rataRata !== null ? "bg-[#2962FF] text-white" : "bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300"}`}>{fmt(h.rataRata)}</span>
+                              <WarnaPredikat p={h.predikat} />
                             </div>
-                            <div className="grid grid-cols-5 gap-1.5">
-                              {KUNCI.map((k, i) => (
-                                <label key={k} className="block">
-                                  <span className={`mb-0.5 block text-center text-[10px] font-extrabold ${i >= 8 ? "text-rose-500" : "text-[#A61B2E] dark:text-[#F5A3AE]"}`}>A{i + 1}</span>
-                                  <input inputMode="decimal" value={d?.skor[k] ?? ""} onChange={(e) => ubahSkor(s.penempatanId, k, e.target.value)}
-                                    className="w-full rounded-lg bg-white px-1 py-2 text-center text-[13px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/50 dark:bg-slate-900 dark:text-slate-100" />
-                                </label>
+                            <div className="space-y-2.5">
+                              {aspek.map((e, ei) => (
+                                <div key={e.id} className="rounded-xl bg-white p-2.5 dark:bg-slate-900">
+                                  <div className="mb-2 flex items-center gap-2">
+                                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WARNA_ELEMEN[ei % WARNA_ELEMEN.length] }} />
+                                    <span className="min-w-0 flex-1 truncate text-[11px] font-extrabold text-slate-700 dark:text-slate-200">E{ei + 1} · {e.nama}</span>
+                                    <span className="shrink-0 text-[11px] font-extrabold tabular-nums" style={{ color: WARNA_ELEMEN[ei % WARNA_ELEMEN.length] }}>{fmt(h.perElemen[ei] ?? null)}</span>
+                                  </div>
+                                  <div className="grid grid-cols-4 gap-1.5">
+                                    {aspekDari(e).map((a) => (
+                                      <label key={a.id} className="block" title={a.label}>
+                                        <span className="mb-0.5 block text-center text-[10px] font-extrabold text-slate-500 dark:text-slate-400">{a.id.slice(1)}</span>
+                                        <input inputMode="decimal" value={d?.skor[a.id] ?? ""} onChange={(ev) => ubahSkor(s.penempatanId, a.id, ev.target.value)}
+                                          className="w-full rounded-lg bg-slate-100 px-1 py-2 text-center text-[13px] font-bold text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/50 dark:bg-slate-800 dark:text-slate-100" />
+                                      </label>
+                                    ))}
+                                  </div>
+                                </div>
                               ))}
                             </div>
-                            <textarea rows={2} value={d?.catatan ?? ""} onChange={(e) => ubahCatatan(s.penempatanId, e.target.value)} placeholder="Catatan atau masukan dari instansi"
-                              className="mt-2.5 w-full resize-none rounded-lg bg-white px-3 py-2 text-[12px] text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900 dark:text-slate-100" />
                           </div>
                         );
                       })}
@@ -636,15 +665,69 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
                 )}
               </SeksiPkl>
 
+              {detail.siswa.length > 0 && (
+                <SeksiPkl ikon={CalendarCheck} judul="Divisi, Kehadiran & Catatan Guru">
+                  <p className="mb-3 text-[11.5px] text-slate-500 dark:text-slate-400">
+                    Kehadiran yang dikosongkan memakai rekap absensi PKL otomatis (angka abu-abu). Isi angka bila ingin menyesuaikan.
+                  </p>
+                  <div className="space-y-2.5">
+                    {detail.siswa.map((s) => {
+                      const d = draf[s.penempatanId];
+                      const kelasHari = "w-full rounded-lg bg-white px-1 py-2 text-center text-[13px] font-bold tabular-nums text-slate-800 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-[#2962FF]/50 dark:bg-slate-900 dark:text-slate-100";
+                      return (
+                        <div key={s.penempatanId} className="grid grid-cols-1 gap-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/50 lg:grid-cols-[190px_200px_210px_minmax(0,1fr)] lg:items-center">
+                          <div className="min-w-0">
+                            <p className="truncate text-[13px] font-bold text-slate-800 dark:text-slate-100">{namaSiswa(s.nama)}</p>
+                            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{s.kelas}</p>
+                          </div>
+                          <input value={d?.divisi ?? ""} onChange={(e) => ubahIsian(s.penempatanId, "divisi", e.target.value)} placeholder="Divisi / pekerjaan"
+                            className="w-full rounded-lg bg-white px-2.5 py-2 text-[12px] text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900 dark:text-slate-100" />
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {([["sakit", "Sakit"], ["izin", "Ijin"], ["alpa", "Tanpa ket."]] as const).map(([k, label]) => (
+                              <label key={k} className="block">
+                                <span className="mb-0.5 block text-center text-[9.5px] font-bold text-slate-500 dark:text-slate-400">{label}</span>
+                                <input inputMode="numeric" value={d?.[k] ?? ""} onChange={(e) => ubahHari(s.penempatanId, k, e.target.value)}
+                                  placeholder={String(s.kehadiranOtomatis[k])} className={kelasHari} />
+                              </label>
+                            ))}
+                          </div>
+                          <textarea rows={1} value={d?.catatan ?? ""} onChange={(e) => ubahIsian(s.penempatanId, "catatan", e.target.value)} placeholder="Catatan guru pembimbing"
+                            className="w-full resize-y rounded-lg bg-white px-2.5 py-2 text-[12px] text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900 dark:text-slate-100" />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </SeksiPkl>
+              )}
+
               <SeksiPkl ikon={ListChecks} judul="Aspek Penilaian">
-                <ol className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                  {aspek.map((a, i) => (
-                    <li key={i} className="flex items-start gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/50">
-                      <span className={`flex h-6 w-8 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold ${i >= 8 ? "bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300" : "bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"}`}>A{i + 1}</span>
-                      <span className="text-[12px] leading-snug text-slate-700 dark:text-slate-200">{a}</span>
-                    </li>
+                <div className="space-y-3">
+                  {aspek.map((e, ei) => (
+                    <div key={e.id} className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/50">
+                      <p className="mb-2 flex items-center gap-2 text-[12.5px] font-extrabold text-slate-800 dark:text-slate-100">
+                        <span className="flex h-6 w-8 shrink-0 items-center justify-center rounded-md text-[10.5px] font-extrabold text-white" style={{ background: WARNA_ELEMEN[ei % WARNA_ELEMEN.length] }}>E{ei + 1}</span>
+                        {e.nama}
+                      </p>
+                      {e.kelompok.map((k) => (
+                        <div key={k.nama} className="mb-1.5 pl-10 last:mb-0">
+                          <p className="mb-1 text-[11px] font-bold italic text-slate-500 dark:text-slate-400">{k.nama}</p>
+                          <ol className="space-y-1">
+                            {k.aspek.map((a) => (
+                              <li key={a.id} className="flex items-start gap-2 text-[12px] leading-snug text-slate-700 dark:text-slate-200">
+                                <span className="w-5 shrink-0 text-right font-extrabold text-slate-400">{a.id.slice(1)}.</span>{a.label}
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      ))}
+                    </div>
                   ))}
-                </ol>
+                  <div className="flex flex-wrap gap-2 rounded-2xl bg-slate-50 p-3 text-[11.5px] text-slate-600 dark:bg-slate-800/50 dark:text-slate-300">
+                    <span className="font-bold">Rubrik:</span>
+                    <span>91–100 Sangat Baik</span>·<span>81–90 Baik</span>·<span>71–80 Cukup Baik</span>·<span>0–70 Kurang Baik</span>
+                    <span className="w-full text-slate-500 dark:text-slate-400">Rata-rata elemen = total skor ÷ jumlah aspek. Nilai akhir = rata-rata ke-4 elemen.</span>
+                  </div>
+                </div>
               </SeksiPkl>
             </>
           )}
@@ -663,7 +746,6 @@ export function PenilaianPkl({ peran }: { peran: "admin" | "guru" }) {
         </div>
       )}
 
-      {aturAspek && <AturAspekModal aspek={aspek} onClose={() => setAturAspek(false)} onSimpan={setAspek} />}
       {aturKomponen && <AturKomponenModal komponen={komponen} onClose={() => setAturKomponen(false)} onSimpan={setKomponen} />}
     </div>
   );

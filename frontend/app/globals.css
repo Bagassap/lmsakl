@@ -664,3 +664,6 @@ html.dark [class*="bg-[#E5E7EB]"]:not([class*="dark:bg-"]), html.dark [style*="b
     backdrop-filter: blur(12px) !important;
   }
 }
+
+/* Login: kata "Pembelajaran" selalu hitam di tema apa pun */
+html body .login-teks-hitam:not(#x):not(#y) { color: #000000 !important; }

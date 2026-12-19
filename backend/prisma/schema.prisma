@@ -928,6 +928,10 @@ model PenilaianPkl {
   penempatan   PenempatanMagang @relation(fields: [penempatanId], references: [id], onDelete: Cascade)
   skor         Json
   catatan      String?
+  divisi       String?
+  sakit        Int?
+  izin         Int?
+  alpa         Int?
   dinilaiOleh  String?
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
@@ -958,6 +962,11 @@ model InstrukturPkl {
   nama           String?
   ttl            String?
   alamat         String?
+  jabatan        String?
+  nip            String?
+  namaPimpinan    String?
+  jabatanPimpinan String?
+  nipPimpinan     String?
   token          String?      @unique
   tokenDibuat    DateTime?
   diisiAt        DateTime?

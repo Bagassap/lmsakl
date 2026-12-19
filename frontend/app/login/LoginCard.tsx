@@ -84,7 +84,7 @@ export function LoginCard() {
             <h1 className="mt-0.5 text-xl font-bold leading-[1.2] tracking-wide text-slate-800 sm:text-[1.75rem] sm:text-white dark:text-white">
               Sistem
               <br />
-              <span className="text-white">Pembelajaran</span>
+              <span className="login-teks-hitam" style={{ color: "#000000" }}>Pembelajaran</span>
             </h1>
 
             <div

@@ -261,7 +261,7 @@ export function RekapPkl({ data, tempatMagangId, namaInstansi }: { data: DataRek
   );
   const kolom: { id: string; nama: string; nilai: (s: SiswaRekap) => number | null }[] = [
     ...data.komponen.map((k) => ({ id: k.id, nama: k.nama, nilai: (s: SiswaRekap) => s.nilai[k.id] ?? null })),
-    { id: "instansi", nama: "Laporan Akhir", nilai: (s: SiswaRekap) => s.nilaiInstansi },
+    { id: "instansi", nama: "Nilai DU/DI", nilai: (s: SiswaRekap) => s.nilaiInstansi },
   ];
   const rata = (s: SiswaRekap): ReactNode => s.rataRata !== null
     ? <span className="inline-block min-w-12 rounded-lg bg-[#2962FF] px-2 py-1 text-[12px] font-extrabold tabular-nums text-white">{fmt(s.rataRata)}</span>

@@ -7,40 +7,67 @@ import { AlertTriangle, Building2, Check, CheckCircle2, ChevronLeft, ChevronRigh
 import { namaOrang } from "@/lib/nama";
 
 const GRADIEN = "linear-gradient(140deg, #A61B2E 0%, #D7263D 50%, #F0566A 100%)";
-const KUNCI = Array.from({ length: 10 }, (_, i) => `a${i + 1}`);
+const WARNA_ELEMEN = ["#2962FF", "#0EA5E9", "#7C3AED", "#D7263D"];
 
-type Siswa = { penempatanId: string; nama: string; kelas: string; skor: Record<string, number>; catatan: string | null };
+type Aspek = { id: string; label: string };
+type Elemen = { id: string; nama: string; kelompok: { nama: string; aspek: Aspek[] }[] };
+type Instruktur = { nama: string; jabatan: string; nip: string; namaPimpinan: string; jabatanPimpinan: string; nipPimpinan: string };
+type Siswa = { penempatanId: string; nama: string; kelas: string; skor: Record<string, number>; divisi: string | null };
 type Data = {
-  aspek: string[];
+  elemen: Elemen[];
   instansi: { namaTempat: string };
-  instruktur: { nama: string | null; ttl: string | null; alamat: string | null };
+  instruktur: { [K in keyof Instruktur]: string | null };
   diisiAt: string | null;
   pembimbing: string[];
   siswa: Siswa[];
 };
-type Draf = Record<string, { skor: Record<string, string>; catatan: string }>;
+type Draf = Record<string, { skor: Record<string, string>; divisi: string }>;
 
+const INSTRUKTUR_KOSONG: Instruktur = { nama: "", jabatan: "", nip: "", namaPimpinan: "", jabatanPimpinan: "", nipPimpinan: "" };
 const kelasInput = "w-full rounded-xl bg-slate-100 px-3.5 py-3 text-[14px] text-slate-800 outline-none transition focus:bg-white focus:ring-2 focus:ring-[#2962FF]/40";
 
+const aspekElemen = (e: Elemen) => e.kelompok.flatMap((k) => k.aspek);
+const kunciDari = (el: Elemen[]) => el.flatMap(aspekElemen).map((a) => a.id);
+
 function drafDari(d: Data): Draf {
+  const kunci = kunciDari(d.elemen);
   return Object.fromEntries(d.siswa.map((s) => [s.penempatanId, {
-    skor: Object.fromEntries(KUNCI.map((k) => [k, s.skor[k] === undefined || s.skor[k] === null ? "" : String(s.skor[k])])),
-    catatan: s.catatan ?? "",
+    skor: Object.fromEntries(kunci.map((k) => [k, s.skor[k] === undefined || s.skor[k] === null ? "" : String(s.skor[k])])),
+    divisi: s.divisi ?? "",
   }]));
 }
 
-function lengkap(d?: { skor: Record<string, string> }) {
-  return !!d && KUNCI.every((k) => (d.skor[k] ?? "").trim() !== "");
+function angka(v: string | undefined) {
+  if (!v || v.trim() === "") return null;
+  const n = Number(v.replace(",", "."));
+  return Number.isFinite(n) ? n : null;
 }
 
-function rata(d?: { skor: Record<string, string> }) {
-  if (!d) return null;
-  const isi = KUNCI.map((k) => Number((d.skor[k] ?? "").replace(",", "."))).filter((v, i) => (d.skor[KUNCI[i]] ?? "").trim() !== "" && Number.isFinite(v));
-  if (isi.length !== KUNCI.length) return null;
-  const r = Math.round((isi.reduce((a, b) => a + b, 0) / KUNCI.length) * 100) / 100;
-  return Number.isInteger(r) ? String(r) : r.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+function rataElemen(e: Elemen, skor?: Record<string, string>) {
+  const nilai = aspekElemen(e).map((a) => angka(skor?.[a.id]));
+  if (nilai.some((n) => n === null)) return null;
+  return Math.round(((nilai as number[]).reduce((a, b) => a + b, 0) / nilai.length) * 100) / 100;
 }
 
+function nilaiAkhir(el: Elemen[], skor?: Record<string, string>) {
+  const r = el.map((e) => rataElemen(e, skor));
+  if (!r.length || r.some((n) => n === null)) return null;
+  return Math.round(((r as number[]).reduce((a, b) => a + b, 0) / r.length) * 100) / 100;
+}
+
+function predikat(n: number | null) {
+  if (n === null) return null;
+  return n >= 91 ? "Sangat Baik" : n >= 81 ? "Baik" : n >= 71 ? "Cukup Baik" : "Kurang Baik";
+}
+
+function fmt(n: number | null) {
+  if (n === null) return "–";
+  return Number.isInteger(n) ? String(n) : n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+}
+
+function lengkap(el: Elemen[], d?: { skor: Record<string, string> }) {
+  return !!d && kunciDari(el).every((k) => (d.skor[k] ?? "").trim() !== "");
+}
 function tglWaktu(iso: string) {
   return new Date(iso).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) + " WIB";
 }
@@ -50,7 +77,7 @@ export default function PenilaianInstrukturPage() {
   const [data, setData] = useState<Data | null>(null);
   const [galat, setGalat] = useState("");
   const [draf, setDraf] = useState<Draf>({});
-  const [instruktur, setInstruktur] = useState({ nama: "", ttl: "", alamat: "" });
+  const [instruktur, setInstruktur] = useState<Instruktur>(INSTRUKTUR_KOSONG);
   const [aktif, setAktif] = useState(0);
   const [kirim, setKirim] = useState(false);
   const [pesan, setPesan] = useState<{ ok: boolean; teks: string } | null>(null);
@@ -58,7 +85,7 @@ export default function PenilaianInstrukturPage() {
   function terapkan(d: Data) {
     setData(d);
     setDraf(drafDari(d));
-    setInstruktur({ nama: d.instruktur.nama ?? "", ttl: d.instruktur.ttl ?? "", alamat: d.instruktur.alamat ?? "" });
+    setInstruktur(Object.fromEntries((Object.keys(INSTRUKTUR_KOSONG) as (keyof Instruktur)[]).map((k) => [k, d.instruktur?.[k] ?? ""])) as Instruktur);
   }
 
   useEffect(() => {
@@ -75,8 +102,10 @@ export default function PenilaianInstrukturPage() {
   }, [token]);
 
   const siswa = useMemo(() => data?.siswa ?? [], [data]);
+  const elemen = useMemo(() => data?.elemen ?? [], [data]);
   const s = siswa[aktif];
-  const jumlahLengkap = useMemo(() => siswa.filter((x) => lengkap(draf[x.penempatanId])).length, [siswa, draf]);
+  const jumlahLengkap = useMemo(() => siswa.filter((x) => lengkap(elemen, draf[x.penempatanId])).length, [siswa, draf, elemen]);
+  const akhirAktif = s ? nilaiAkhir(elemen, draf[s.penempatanId]?.skor) : null;
 
   function ubahSkor(k: string, v: string) {
     if (!s) return;
@@ -88,14 +117,15 @@ export default function PenilaianInstrukturPage() {
 
   async function kirimNilai() {
     if (!data) return;
-    if (!instruktur.nama.trim()) { setPesan({ ok: false, teks: "Nama lengkap instruktur wajib diisi." }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (!instruktur.nama.trim()) { setPesan({ ok: false, teks: "Nama pembimbing DU/DI wajib diisi." }); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     setKirim(true);
     setPesan(null);
     try {
+      const kunci = kunciDari(data.elemen);
       const nilai = data.siswa.map((x) => ({
         penempatanId: x.penempatanId,
-        skor: Object.fromEntries(KUNCI.map((k) => [k, (draf[x.penempatanId]?.skor[k] ?? "").replace(",", ".")]).filter(([, v]) => v !== "").map(([k, v]) => [k, Number(v)])),
-        catatan: draf[x.penempatanId]?.catatan ?? "",
+        skor: Object.fromEntries(kunci.map((k) => [k, (draf[x.penempatanId]?.skor[k] ?? "").replace(",", ".")]).filter(([, v]) => v !== "").map(([k, v]) => [k, Number(v)])),
+        divisi: draf[x.penempatanId]?.divisi ?? "",
       }));
       const r = await fetch(`/api/publik/penilaian-pkl/${encodeURIComponent(token)}`, {
         method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ instruktur, nilai }),
@@ -162,21 +192,25 @@ export default function PenilaianInstrukturPage() {
             <section className="rounded-3xl bg-white p-5 shadow-[0_8px_24px_-16px_rgba(166,27,46,0.35)]">
               <div className="mb-4 flex items-center gap-2.5 border-b border-slate-100 pb-4">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0]"><UserCheck size={16} /></span>
-                <h2 className="text-[15px] font-extrabold text-slate-900">Data Instruktur</h2>
+                <div>
+                  <h2 className="text-[15px] font-extrabold text-slate-900">Pembimbing DU/DI & Data Sertifikat</h2>
+                  <p className="text-[11.5px] text-slate-500">Dipakai untuk lembar penilaian dan sertifikat PKL</p>
+                </div>
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-1.5 block text-[12px] font-bold text-slate-500">Nama lengkap instruktur <span className="text-rose-500">*</span></span>
-                  <input value={instruktur.nama} onChange={(e) => setInstruktur((x) => ({ ...x, nama: e.target.value }))} placeholder="Nama lengkap beserta gelar" className={kelasInput} />
-                </label>
-                <label className="block">
-                  <span className="mb-1.5 block text-[12px] font-bold text-slate-500">Tempat, tanggal lahir</span>
-                  <input value={instruktur.ttl} onChange={(e) => setInstruktur((x) => ({ ...x, ttl: e.target.value }))} placeholder="Batang, 1 Januari 1990" className={kelasInput} />
-                </label>
-                <label className="block sm:col-span-2">
-                  <span className="mb-1.5 block text-[12px] font-bold text-slate-500">Alamat lengkap</span>
-                  <textarea rows={2} value={instruktur.alamat} onChange={(e) => setInstruktur((x) => ({ ...x, alamat: e.target.value }))} placeholder="Alamat lengkap" className={`${kelasInput} resize-none`} />
-                </label>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {([
+                  ["nama", "Nama pembimbing DU/DI", "Nama lengkap beserta gelar", true],
+                  ["jabatan", "Jabatan pembimbing", "Jabatan", false],
+                  ["nip", "NIP pembimbing", "Kosongkan bila tidak ada", false],
+                  ["namaPimpinan", "Nama pimpinan instansi", "Nama lengkap beserta gelar", false],
+                  ["jabatanPimpinan", "Jabatan pimpinan", "Jabatan", false],
+                  ["nipPimpinan", "NIP pimpinan", "Kosongkan bila tidak ada", false],
+                ] as [keyof Instruktur, string, string, boolean][]).map(([k, label, ph, wajib]) => (
+                  <label key={k} className="block">
+                    <span className="mb-1.5 block text-[12px] font-bold text-slate-500">{label} {wajib && <span className="text-rose-500">*</span>}</span>
+                    <input value={instruktur[k]} onChange={(e) => setInstruktur((x) => ({ ...x, [k]: e.target.value }))} placeholder={ph} className={kelasInput} />
+                  </label>
+                ))}
               </div>
             </section>
 
@@ -187,7 +221,7 @@ export default function PenilaianInstrukturPage() {
                 <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
                   {siswa.map((x, i) => {
                     const on = i === aktif;
-                    const ok = lengkap(draf[x.penempatanId]);
+                    const ok = lengkap(elemen, draf[x.penempatanId]);
                     return (
                       <button key={x.penempatanId} type="button" onClick={() => setAktif(i)}
                         className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-bold transition-colors ${on ? "" : ok ? "bg-[#2962FF]/10 text-[#1745B0]" : "bg-slate-100 text-slate-600"}`}
@@ -206,28 +240,55 @@ export default function PenilaianInstrukturPage() {
                         <p className="text-[12px] text-slate-500">Kelas {s.kelas} · Siswa {aktif + 1} dari {siswa.length}</p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-[10.5px] font-semibold text-slate-500">Rata-rata</p>
-                        <p className="text-lg font-extrabold leading-none text-[#D7263D]">{rata(draf[s.penempatanId]) ?? "–"}</p>
+                        <p className="text-[10.5px] font-semibold text-slate-500">Nilai akhir</p>
+                        <p className="text-lg font-extrabold leading-none text-[#D7263D]">{fmt(akhirAktif)}</p>
+                        {akhirAktif !== null && <p className="mt-0.5 text-[10.5px] font-bold text-slate-600">{predikat(akhirAktif)}</p>}
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      {KUNCI.map((k, i) => (
-                        <label key={k} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#2962FF]/10 text-[11px] font-extrabold text-[#1745B0]">{i + 1}</span>
-                          <span className="min-w-0 flex-1 text-[13px] leading-snug text-slate-700">{data.aspek[i]}</span>
-                          <input inputMode="decimal" value={draf[s.penempatanId]?.skor[k] ?? ""} onChange={(e) => ubahSkor(k, e.target.value)} placeholder="0-100"
-                            className="w-20 shrink-0 rounded-xl bg-white px-2 py-2.5 text-center text-[15px] font-extrabold text-slate-900 shadow-sm outline-none focus:ring-2 focus:ring-[#2962FF]/50" />
-                        </label>
-                      ))}
+                    <label className="mb-4 block">
+                      <span className="mb-1.5 block text-[12px] font-bold text-slate-500">Divisi / pekerjaan peserta PKL</span>
+                      <input value={draf[s.penempatanId]?.divisi ?? ""}
+                        onChange={(e) => { setDraf((d) => ({ ...d, [s.penempatanId]: { ...d[s.penempatanId], divisi: e.target.value } })); setPesan(null); }}
+                        placeholder="Contoh: Bagian keuangan" className={kelasInput} />
+                    </label>
+
+                    <div className="space-y-3">
+                      {elemen.map((e, ei) => {
+                        const warna = WARNA_ELEMEN[ei % WARNA_ELEMEN.length];
+                        return (
+                          <div key={e.id} className="rounded-2xl border border-slate-100 p-3">
+                            <div className="mb-2.5 flex items-center gap-2.5">
+                              <span className="flex h-7 w-9 shrink-0 items-center justify-center rounded-lg text-[11px] font-extrabold text-white" style={{ background: warna }}>E{ei + 1}</span>
+                              <p className="min-w-0 flex-1 text-[13px] font-extrabold leading-snug text-slate-900">{e.nama}</p>
+                              <span className="shrink-0 text-right">
+                                <span className="block text-[9.5px] font-semibold text-slate-500">Rata-rata</span>
+                                <span className="text-[15px] font-extrabold leading-none" style={{ color: warna }}>{fmt(rataElemen(e, draf[s.penempatanId]?.skor))}</span>
+                              </span>
+                            </div>
+                            {e.kelompok.map((k) => (
+                              <div key={k.nama} className="mb-2 last:mb-0">
+                                {e.kelompok.length > 1 || k.nama !== e.nama ? <p className="mb-1.5 text-[11.5px] font-bold italic text-slate-500">{k.nama}</p> : null}
+                                <div className="space-y-2">
+                                  {k.aspek.map((a) => (
+                                    <label key={a.id} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3">
+                                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white text-[11px] font-extrabold text-slate-500 shadow-sm">{a.id.slice(1)}</span>
+                                      <span className="min-w-0 flex-1 text-[13px] leading-snug text-slate-700">{a.label}</span>
+                                      <input inputMode="decimal" value={draf[s.penempatanId]?.skor[a.id] ?? ""} onChange={(ev) => ubahSkor(a.id, ev.target.value)} placeholder="0-100"
+                                        className="w-20 shrink-0 rounded-xl bg-white px-2 py-2.5 text-center text-[15px] font-extrabold text-slate-900 shadow-sm outline-none focus:ring-2 focus:ring-[#2962FF]/50" />
+                                    </label>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        );
+                      })}
                     </div>
 
-                    <label className="mt-3 block">
-                      <span className="mb-1.5 block text-[12px] font-bold text-slate-500">Catatan atau masukan dari instansi selama PKL</span>
-                      <textarea rows={3} value={draf[s.penempatanId]?.catatan ?? ""}
-                        onChange={(e) => setDraf((d) => ({ ...d, [s.penempatanId]: { ...d[s.penempatanId], catatan: e.target.value } }))}
-                        placeholder="Tulis catatan untuk siswa ini" className={`${kelasInput} resize-none`} />
-                    </label>
+                    <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2.5 text-[11.5px] leading-relaxed text-slate-500">
+                      Rubrik: 91–100 Sangat Baik · 81–90 Baik · 71–80 Cukup Baik · 0–70 Kurang Baik. Rata-rata elemen = total skor ÷ jumlah aspek.
+                    </p>
 
                     <div className="mt-4 flex gap-2">
                       <button type="button" disabled={aktif === 0} onClick={() => setAktif((a) => a - 1)}

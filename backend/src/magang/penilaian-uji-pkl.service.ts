@@ -3,7 +3,7 @@ import ExcelJS from 'exceljs';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../../generated/prisma/client';
-import { hitung, KUNCI_ASPEK, PenilaianPklService, Pengguna } from './penilaian-pkl.service';
+import { ELEMEN_PKL, hitung, PenilaianPklService, Pengguna } from './penilaian-pkl.service';
 
 const SINGLETON_ID = 'singleton';
 
@@ -130,10 +130,17 @@ export class PenilaianUjiPklService {
       where: this.instansi.filterPeran(u, tp),
       select: {
         id: true,
+        tanggalMulai: true,
+        tanggalSelesai: true,
         siswa: { select: { nis: true, nama: true, user: { select: { nama: true } }, kelas: { select: { nama: true } } } },
         guruPembimbing: { select: { user: { select: { nama: true } } } },
-        tempatMagang: { select: { id: true, namaTempat: true, instrukturPkl: { select: { nama: true, ttl: true, alamat: true } } } },
-        penilaianPkl: { select: { skor: true, catatan: true } },
+        tempatMagang: {
+          select: {
+            id: true, namaTempat: true,
+            instrukturPkl: { select: { nama: true, jabatan: true, nip: true, namaPimpinan: true, jabatanPimpinan: true, nipPimpinan: true } },
+          },
+        },
+        penilaianPkl: { select: { skor: true, catatan: true, divisi: true, sakit: true, izin: true, alpa: true } },
         nilaiUjiPkl: { select: { komponen: true, skor: true, tanggalUji: true, catatan: true } },
       },
     });
@@ -141,9 +148,11 @@ export class PenilaianUjiPklService {
 
   private async dasar(u: Pengguna, tp: string) {
     const rows = await this.ambilPenempatan(u, tp);
+    const otomatis = await this.instansi.kehadiranOtomatis(rows);
     return rows
       .map((r) => ({
         penempatanId: r.id,
+        kehadiranOtomatis: otomatis.get(r.id) ?? { sakit: 0, izin: 0, alpa: 0 },
         nama: r.siswa.user?.nama ?? r.siswa.nama ?? '-',
         nis: r.siswa.nis,
         kelas: r.siswa.kelas?.nama ?? '-',
@@ -249,10 +258,10 @@ export class PenilaianUjiPklService {
   }
 
   async excel(u: Pengguna, tpMasuk?: unknown) {
-    const [komponen, aspekInstansi, tp] = await Promise.all([this.komponen(), this.instansi.aspek(), this.instansi.tpAktif(u, tpMasuk)]);
+    const [komponen, tp] = await Promise.all([this.komponen(), this.instansi.tpAktif(u, tpMasuk)]);
     const data = await this.dasar(u, tp);
     const tahun = tp.replace('/', '-');
-    const kop = (judul: string) => [judul, 'PENGEMBANGAN PERANGKAT LUNAK DAN GIM', "SMK MA'ARIF NU 01 LIMPUNG", `TAHUN ${tahun}`];
+    const kop = (judul: string) => [judul, 'AKUNTANSI DAN KEUANGAN LEMBAGA', "SMK MA'ARIF NU 01 LIMPUNG", `TAHUN PELAJARAN ${tp}`];
     const identitas = (d: (typeof data)[number], i: number) => ({ no: i + 1, pembimbing: d.pembimbing, instansi: d.instansi, nama: d.nama.toUpperCase(), kelas: d.kelas });
     const kolomIdentitas: Kolom[] = [
       { header: 'NO', key: 'no', width: 5, tengah: true },
@@ -275,7 +284,7 @@ export class PenilaianUjiPklService {
     isiSheet(sheet('Rekap'), kop('REKAP NILAI PRAKTIK KERJA LAPANGAN'), [
       ...kolomIdentitas,
       ...komponen.map((k) => ({ header: k.nama.toUpperCase(), key: `k_${k.id}`, width: 14, tengah: true })),
-      { header: 'LAPORAN AKHIR', key: 'nilaiInstansi', width: 14, tengah: true },
+      { header: 'NILAI DU/DI', key: 'nilaiInstansi', width: 14, tengah: true },
       { header: 'NILAI RATA-RATA', key: 'rata', width: 14, tengah: true, sorot: true },
     ], data.map((d, i) => {
       const r = this.hitungRekap(komponen, d);
@@ -311,28 +320,50 @@ export class PenilaianUjiPklService {
       }));
     }
 
-    isiSheet(sheet('Laporan Akhir'), kop('PENILAIAN LAPORAN AKHIR PRAKTIK KERJA LAPANGAN'), [
-      { header: 'No.', key: 'no', width: 5, tengah: true },
-      { header: 'PEMBIMBING', key: 'pembimbing', width: 30 },
-      { header: 'PILIH INSTANSI PKL', key: 'instansi', width: 36 },
-      { header: 'NAMA SISWA PKL', key: 'nama', width: 34 },
-      { header: 'KELAS', key: 'kelas', width: 11, tengah: true },
-      ...aspekInstansi.map((a, i) => ({ header: a, key: KUNCI_ASPEK[i], width: 7, tengah: true, putar: true })),
+    // Lembar Penilaian PKL AKL: skor per aspek, rata-rata per elemen, nilai akhir & predikat,
+    // kehadiran, dan data pembimbing DU/DI + pimpinan (untuk sertifikat).
+    const kolomLembar: Kolom[] = [...kolomIdentitas, { header: 'DIVISI / PEKERJAAN', key: 'divisi', width: 22 }];
+    ELEMEN_PKL.forEach((e, ei) => {
+      e.kelompok.flatMap((k) => k.aspek).forEach((a) => {
+        kolomLembar.push({ header: `${a.id.slice(1)}. ${a.label}`, key: a.id, width: 7, tengah: true, putar: true });
+      });
+      kolomLembar.push({ header: `RATA-RATA ELEMEN ${ei + 1}\n${e.nama}`, key: `r_${e.id}`, width: 9, tengah: true, putar: true, sorot: true });
+    });
+    kolomLembar.push(
       { header: 'NILAI AKHIR', key: 'rata', width: 11, tengah: true, sorot: true },
-      { header: 'NAMA LENGKAP INSTRUKTUR', key: 'instruktur', width: 30 },
-      { header: 'TEMPAT , TANGGAL LAHIR INSTRUKTUR', key: 'ttl', width: 30 },
-      { header: 'ALAMAT LENGKAP', key: 'alamat', width: 46 },
-      { header: 'Catatan atau masukan dari Instansi selama Praktik Kerja Lapangan.', key: 'catatan', width: 70 },
-    ], data.map((d, i) => {
-      const skor = (d.penilaianInstansi?.skor ?? {}) as Record<string, number>;
+      { header: 'PREDIKAT', key: 'predikat', width: 13, tengah: true },
+      { header: 'SAKIT (HARI)', key: 'sakit', width: 8, tengah: true, putar: true },
+      { header: 'IJIN (HARI)', key: 'izin', width: 8, tengah: true, putar: true },
+      { header: 'TANPA KETERANGAN (HARI)', key: 'alpa', width: 8, tengah: true, putar: true },
+      { header: 'CATATAN GURU PEMBIMBING', key: 'catatan', width: 50 },
+      { header: 'PEMBIMBING DU/DI/INSTANSI', key: 'instruktur', width: 28 },
+      { header: 'JABATAN PEMBIMBING DU/DI', key: 'jabatan', width: 22 },
+      { header: 'NIP PEMBIMBING DU/DI', key: 'nip', width: 20 },
+      { header: 'NAMA PIMPINAN', key: 'pimpinan', width: 28 },
+      { header: 'JABATAN PIMPINAN', key: 'jabatanPimpinan', width: 22 },
+      { header: 'NIP PIMPINAN', key: 'nipPimpinan', width: 20 },
+    );
+    isiSheet(sheet('Lembar Penilaian'), kop('LEMBAR PENILAIAN PRAKTIK KERJA LAPANGAN'), kolomLembar, data.map((d, i) => {
+      const p = d.penilaianInstansi;
+      const skor = (p?.skor ?? {}) as Record<string, number>;
+      const h = hitung(skor);
       return {
         ...identitas(d, i),
-        ...Object.fromEntries(KUNCI_ASPEK.map((kk) => [kk, skor[kk] ?? null])),
-        rata: hitung(skor).rataRata,
+        divisi: p?.divisi ?? '',
+        ...Object.fromEntries(Object.keys(h.elemen).map((eid) => [`r_${eid}`, h.elemen[eid]])),
+        ...Object.fromEntries(ELEMEN_PKL.flatMap((e) => e.kelompok.flatMap((k) => k.aspek)).map((a) => [a.id, skor[a.id] ?? null])),
+        rata: h.rataRata,
+        predikat: h.predikat ?? '',
+        sakit: p?.sakit ?? d.kehadiranOtomatis.sakit,
+        izin: p?.izin ?? d.kehadiranOtomatis.izin,
+        alpa: p?.alpa ?? d.kehadiranOtomatis.alpa,
+        catatan: p?.catatan ?? '',
         instruktur: d.instruktur?.nama ?? '',
-        ttl: d.instruktur?.ttl ?? '',
-        alamat: d.instruktur?.alamat ?? '',
-        catatan: d.penilaianInstansi?.catatan ?? '',
+        jabatan: d.instruktur?.jabatan ?? '',
+        nip: d.instruktur?.nip ?? '',
+        pimpinan: d.instruktur?.namaPimpinan ?? '',
+        jabatanPimpinan: d.instruktur?.jabatanPimpinan ?? '',
+        nipPimpinan: d.instruktur?.nipPimpinan ?? '',
       };
     }));
 

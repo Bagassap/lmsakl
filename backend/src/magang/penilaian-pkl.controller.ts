@@ -57,16 +57,11 @@ export class PenilaianPklController {
     return this.uji.rekap({ id: req.user.id, role: req.user.role }, tp);
   }
 
+  /** Struktur Lembar Penilaian PKL AKL (4 elemen, 12 aspek) — tetap, mengikuti format sekolah. */
   @Roles(Role.ADMIN, Role.GURU)
   @Get('aspek')
   aspek() {
     return this.service.aspek();
-  }
-
-  @Roles(Role.ADMIN)
-  @Put('aspek')
-  simpanAspek(@Body('aspek') aspek: unknown) {
-    return this.service.simpanAspek(aspek);
   }
 
   @Roles(Role.ADMIN, Role.GURU)
