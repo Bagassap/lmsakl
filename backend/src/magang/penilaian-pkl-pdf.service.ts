@@ -49,6 +49,13 @@ export class PenilaianPklPdfService {
     return { buffer, nama, jumlah: siswa.length };
   }
 
+  /** Lembar Penilaian milik siswa yang login (hanya penempatannya sendiri). */
+  async lembarSaya(userId: string, penempatanId: string) {
+    const { detail, siswa, tp } = await this.penilaian.detailMilikSiswa(userId, penempatanId);
+    const buffer = await this.bangun(detail, [siswa], tp);
+    return { buffer, nama: `Lembar_Penilaian_PKL_${namaFile(siswa.nama)}.pdf` };
+  }
+
   private bangun(detail: Detail, siswa: SiswaDetail[], tp: string): Promise<Buffer> {
     return new Promise((resolve, reject) => {
       const doc = new PDFDocument({ size: 'A4', margins: { top: 28, bottom: 28, left: KIRI, right: KIRI }, autoFirstPage: false, info: { Title: 'Lembar Penilaian Praktik Kerja Lapangan' } });

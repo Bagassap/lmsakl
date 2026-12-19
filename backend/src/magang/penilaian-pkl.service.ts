@@ -230,6 +230,32 @@ export class PenilaianPklService {
       .sort((a, b) => a.namaTempat.localeCompare(b.namaTempat, 'id', { sensitivity: 'base', numeric: true }));
   }
 
+  /** Penempatan PKL (aktif/selesai) milik siswa yang login, terbaru dulu. */
+  penempatanSiswa(userId: string) {
+    return this.prisma.penempatanMagang.findMany({
+      where: { siswa: { userId }, status: { in: [...STATUS_DINILAI] } },
+      select: { id: true, tanggalMulai: true },
+      orderBy: { tanggalMulai: 'desc' },
+    });
+  }
+
+  /**
+   * Detail penilaian satu penempatan milik siswa yang login. Kepemilikan dicek lewat siswa.userId;
+   * detailInstansi dipanggil dengan peran ADMIN hanya agar tidak tersaring sebagai guru, lalu dipersempit ke penempatan ini.
+   */
+  async detailMilikSiswa(userId: string, penempatanId: string) {
+    const p = await this.prisma.penempatanMagang.findFirst({
+      where: { id: penempatanId, siswa: { userId }, status: { in: [...STATUS_DINILAI] } },
+      select: { tempatMagangId: true, tanggalMulai: true },
+    });
+    if (!p) throw new NotFoundException('Data PKL tidak ditemukan');
+    const tp = tpDari(p.tanggalMulai);
+    const detail = await this.detailInstansi({ id: userId, role: 'ADMIN' }, p.tempatMagangId, tp);
+    const siswa = detail.siswa.find((s) => s.penempatanId === penempatanId);
+    if (!siswa) throw new NotFoundException('Data PKL tidak ditemukan');
+    return { detail: { ...detail, siswa: [siswa] }, siswa, tp };
+  }
+
   async detailInstansi(u: Pengguna, tempatMagangId: string, tp?: string) {
     const tempat = await this.prisma.tempatMagang.findUnique({
       where: { id: tempatMagangId },
@@ -266,6 +292,8 @@ export class PenilaianPklService {
           nama: r.siswa.user?.nama ?? r.siswa.nama ?? '-',
           nis: r.siswa.nis,
           kelas: r.siswa.kelas?.nama ?? '-',
+          tanggalMulai: r.tanggalMulai,
+          tanggalSelesai: r.tanggalSelesai,
           pembimbing: r.guruPembimbing?.user.nama ?? null,
           skor,
           catatan: p?.catatan ?? null,

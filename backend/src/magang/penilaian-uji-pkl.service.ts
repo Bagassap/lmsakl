@@ -282,6 +282,53 @@ export class PenilaianUjiPklService {
     };
   }
 
+  /**
+   * Nilai PKL untuk siswa yang login: Lembar Penilaian DU/DI per penempatan, plus nilai Lapor Diri
+   * bila mode LAPOR_DIRI_DUDI aktif. Data pembimbing DU/DI yang ditampilkan hanya nama.
+   */
+  async nilaiSaya(userId: string) {
+    const [mode, komponen, daftar] = await Promise.all([this.mode(), this.komponenAktif(), this.instansi.penempatanSiswa(userId)]);
+    const penempatan = await Promise.all(daftar.map(async (p) => {
+      const { detail, siswa: s, tp } = await this.instansi.detailMilikSiswa(userId, p.id);
+      const uji = komponen.length
+        ? await this.prisma.nilaiUjiPkl.findMany({ where: { penempatanId: p.id }, select: { komponen: true, skor: true } })
+        : [];
+      const peta = new Map(uji.map((n) => [n.komponen, (n.skor ?? {}) as Record<string, number>]));
+      const laporDiri = komponen.map((k) => ({ id: k.id, nama: k.nama, nilai: nilaiUji(k, peta.get(k.id) ?? {}).nilai }));
+      const semua = [...laporDiri.map((x) => x.nilai), s.rataRata];
+      const nilaiAkhir = !komponen.length
+        ? s.rataRata
+        : semua.every((v) => v !== null)
+          ? Math.round(((semua as number[]).reduce((a, b) => a + b, 0) / semua.length) * 100) / 100
+          : null;
+      return {
+        penempatanId: p.id,
+        tp,
+        instansi: detail.instansi.namaTempat,
+        pembimbingSekolah: s.pembimbing,
+        pembimbingDudi: detail.instruktur.nama,
+        tanggalMulai: s.tanggalMulai,
+        tanggalSelesai: s.tanggalSelesai,
+        divisi: s.divisi,
+        skor: s.skor,
+        elemen: s.elemen,
+        nilaiDudi: s.rataRata,
+        predikatDudi: s.predikat,
+        laporDiri,
+        nilaiAkhir,
+        predikat: predikat(nilaiAkhir),
+        kehadiran: {
+          sakit: s.kehadiran.sakit ?? s.kehadiranOtomatis.sakit,
+          izin: s.kehadiran.izin ?? s.kehadiranOtomatis.izin,
+          alpa: s.kehadiran.alpa ?? s.kehadiranOtomatis.alpa,
+        },
+        catatan: s.catatan,
+        lengkap: s.rataRata !== null,
+      };
+    }));
+    return { mode, elemen: ELEMEN_PKL, penempatan };
+  }
+
   async excel(u: Pengguna, tpMasuk?: unknown) {
     const [komponen, tp] = await Promise.all([this.komponenAktif(), this.instansi.tpAktif(u, tpMasuk)]);
     const data = await this.dasar(u, tp);

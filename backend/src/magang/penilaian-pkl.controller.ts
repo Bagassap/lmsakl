@@ -7,6 +7,16 @@ import { Role } from '../../generated/prisma/client';
 import { PenilaianPklService } from './penilaian-pkl.service';
 import { PenilaianUjiPklService } from './penilaian-uji-pkl.service';
 import { PenilaianPklPdfService } from './penilaian-pkl-pdf.service';
+import { PenilaianPklSertifikatService } from './penilaian-pkl-sertifikat.service';
+
+function kirimPdf(res: Response, buffer: Buffer, nama: string) {
+  res.set({
+    'Content-Type': 'application/pdf',
+    'Content-Disposition': `attachment; filename="${nama}"`,
+    'Content-Length': buffer.length,
+  });
+  res.send(buffer);
+}
 
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('magang/penilaian')
@@ -15,6 +25,7 @@ export class PenilaianPklController {
     private readonly service: PenilaianPklService,
     private readonly uji: PenilaianUjiPklService,
     private readonly pdf: PenilaianPklPdfService,
+    private readonly sertifikat: PenilaianPklSertifikatService,
   ) {}
 
   private async tp(req: any, tp: unknown) {
@@ -109,12 +120,16 @@ export class PenilaianPklController {
   async lembarPdf(@Request() req: any, @Param('id') id: string, @Query('tp') tp: string, @Query('penempatanId') penempatanId: string, @Res() res: Response) {
     const u = { id: req.user.id, role: req.user.role };
     const { buffer, nama } = await this.pdf.lembar(u, id, await this.tp(req, tp), penempatanId || undefined);
-    res.set({
-      'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="${nama}"`,
-      'Content-Length': buffer.length,
-    });
-    res.send(buffer);
+    kirimPdf(res, buffer, nama);
+  }
+
+  /** Sertifikat PKL (sertifikat + daftar nilai) untuk siswa yang penilaiannya lengkap. */
+  @Roles(Role.ADMIN, Role.GURU)
+  @Get('instansi/:id/sertifikat')
+  async sertifikatPdf(@Request() req: any, @Param('id') id: string, @Query('tp') tp: string, @Query('penempatanId') penempatanId: string, @Res() res: Response) {
+    const u = { id: req.user.id, role: req.user.role };
+    const { buffer, nama } = await this.sertifikat.instansi(u, id, await this.tp(req, tp), penempatanId || undefined);
+    kirimPdf(res, buffer, nama);
   }
 
   @Roles(Role.ADMIN, Role.GURU)
@@ -133,6 +148,35 @@ export class PenilaianPklController {
   @Delete('instansi/:id/link')
   hapusLink(@Request() req: any, @Param('id') id: string) {
     return this.service.hapusLink({ id: req.user.id, role: req.user.role }, id);
+  }
+}
+
+/** Nilai PKL milik siswa yang login, serta unduhan Lembar Penilaian dan Sertifikat miliknya sendiri. */
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(Role.SISWA)
+@Controller('magang/penilaian-saya')
+export class PenilaianPklSiswaController {
+  constructor(
+    private readonly uji: PenilaianUjiPklService,
+    private readonly pdf: PenilaianPklPdfService,
+    private readonly sertifikat: PenilaianPklSertifikatService,
+  ) {}
+
+  @Get()
+  nilai(@Request() req: any) {
+    return this.uji.nilaiSaya(req.user.id);
+  }
+
+  @Get(':penempatanId/lembar')
+  async lembar(@Request() req: any, @Param('penempatanId') penempatanId: string, @Res() res: Response) {
+    const { buffer, nama } = await this.pdf.lembarSaya(req.user.id, penempatanId);
+    kirimPdf(res, buffer, nama);
+  }
+
+  @Get(':penempatanId/sertifikat')
+  async sertifikatSaya(@Request() req: any, @Param('penempatanId') penempatanId: string, @Res() res: Response) {
+    const { buffer, nama } = await this.sertifikat.saya(req.user.id, penempatanId);
+    kirimPdf(res, buffer, nama);
   }
 }
 

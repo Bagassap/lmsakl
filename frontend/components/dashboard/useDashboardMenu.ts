@@ -68,6 +68,7 @@ export const MENUS: Record<string, MenuItem[]> = {
         { href: "/siswa/magang/penempatan", label: "Penempatan", icon: Building2 },
         { href: "/siswa/magang/absensi",    label: "Absensi",    icon: ClipboardCheck },
         { href: "/siswa/magang/rekap",      label: "Rekap",      icon: FileBarChart },
+        { href: "/siswa/magang/nilai",      label: "Nilai & Sertifikat", icon: Trophy },
       ],
     },
     {
