@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Megaphone, Users, Briefcase,
   FileText,
   Building2, ClipboardCheck, FileBarChart,
-  CalendarDays, Trophy, NotebookPen, BookOpen, Settings, ClipboardList, ClipboardPen,
+  CalendarDays, Trophy, NotebookPen, BookOpen, Settings, ClipboardList, ClipboardPen, Award,
 } from "lucide-react";
 import type { UserPayload } from "@/lib/auth";
 
@@ -34,6 +34,7 @@ export const MENUS: Record<string, MenuItem[]> = {
         { href: "/admin/magang/absensi",    label: "Absensi",       icon: ClipboardCheck },
         { href: "/admin/magang/rekap",      label: "Rekap & Laporan", icon: FileBarChart },
         { href: "/admin/magang/penilaian",  label: "Penilaian",     icon: ClipboardPen },
+        { href: "/admin/magang/sertifikat", label: "Sertifikat",    icon: Award },
       ],
     },
     { key: "ujian-ukk", href: "/admin/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText },
@@ -52,6 +53,7 @@ export const MENUS: Record<string, MenuItem[]> = {
         { href: "/guru/magang/absensi",    label: "Absensi",        icon: ClipboardCheck },
         { href: "/guru/magang/rekap",      label: "Rekap & Laporan",icon: FileBarChart },
         { href: "/guru/magang/penilaian",  label: "Penilaian",      icon: ClipboardPen },
+        { href: "/guru/magang/sertifikat", label: "Sertifikat",     icon: Award },
       ],
     },
     { key: "ujian-ukk", href: "/guru/ujian-ukk/jadwal-soal", label: "UKK", icon: FileText },
@@ -68,7 +70,8 @@ export const MENUS: Record<string, MenuItem[]> = {
         { href: "/siswa/magang/penempatan", label: "Penempatan", icon: Building2 },
         { href: "/siswa/magang/absensi",    label: "Absensi",    icon: ClipboardCheck },
         { href: "/siswa/magang/rekap",      label: "Rekap",      icon: FileBarChart },
-        { href: "/siswa/magang/nilai",      label: "Nilai & Sertifikat", icon: Trophy },
+        { href: "/siswa/magang/nilai",      label: "Nilai",      icon: Trophy },
+        { href: "/siswa/magang/sertifikat", label: "Sertifikat", icon: Award },
       ],
     },
     {

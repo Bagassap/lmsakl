@@ -12,11 +12,11 @@ export default function SiswaNilaiPklPage() {
 
   return (
     <div className="space-y-5">
-      <KepalaHalamanPkl judul="Nilai & Sertifikat PKL" />
+      <KepalaHalamanPkl judul="Nilai PKL" />
       {appMode ? (
         <div className="lg:hidden">
           <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">PKL</p>
-          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Nilai & Sertifikat</h1>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Nilai PKL</h1>
         </div>
       ) : (
         <div className="relative -mx-4 -mt-4 lg:hidden" style={{ background: "#D7263D" }}>
@@ -25,7 +25,7 @@ export default function SiswaNilaiPklPage() {
               className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white active:bg-white/25">
               <ChevronLeft size={18} />
             </button>
-            <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">Nilai & Sertifikat PKL</h1>
+            <h1 className="absolute inset-x-0 text-center text-base font-bold text-white">Nilai PKL</h1>
           </div>
         </div>
       )}

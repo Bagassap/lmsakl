@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Building2, CalendarDays, CheckCircle2, ChevronRight, ClipboardCheck, Clock, Eye, FileBarChart, FileText, Loader2, MapPin,
-  MessageCircle, Navigation, Phone, Timer, Trophy, Upload, User, UserCheck,
+  MessageCircle, Navigation, Phone, Timer, Trophy, Award, Upload, User, UserCheck,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 
@@ -142,11 +142,12 @@ export function StatusPenempatanSiswa({ p, onChanged }: { p: PenempatanMagang; o
       </div>
 
       {aktif && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {[
             { href: "/siswa/magang/absensi", icon: ClipboardCheck, label: "Absensi PKL" },
             { href: "/siswa/magang/rekap", icon: FileBarChart, label: "Rekap & Laporan" },
-            { href: "/siswa/magang/nilai", icon: Trophy, label: "Nilai & Sertifikat" },
+            { href: "/siswa/magang/nilai", icon: Trophy, label: "Nilai PKL" },
+            { href: "/siswa/magang/sertifikat", icon: Award, label: "Sertifikat" },
           ].map((x) => (
             <Link key={x.href} href={x.href}
               className="group flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[0_8px_24px_-16px_rgba(166,27,46,0.35)] transition-transform hover:-translate-y-0.5 dark:bg-[#1E293B]">

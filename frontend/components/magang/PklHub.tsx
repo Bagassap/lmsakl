@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ComponentType } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, ClipboardList, ClipboardPen, Lock, LogIn, LogOut, Trophy } from "lucide-react";
+import { Award, BarChart3, Briefcase, Building2, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, ClipboardList, ClipboardPen, Lock, LogIn, LogOut, Trophy } from "lucide-react";
 import type { Tone3D } from "@/components/shared/Icon3D";
 import { RiwayatAbsenPkl } from "./RiwayatAbsenPkl";
 import { LoadingState } from "@/components/shared/LoadingState";
@@ -29,7 +29,10 @@ const KETERANGAN: Record<string, string> = {
   "siswa:instansi": "Lihat instansi dan sisa kuota",
   "siswa:absensi": "Absen datang dan pulang",
   "siswa:rekap": "Riwayat kehadiran PKL",
-  "siswa:nilai": "Nilai PKL dan unduh sertifikat",
+  "siswa:nilai": "Nilai PKL per elemen dan aspek",
+  "siswa:sertifikat": "Lihat dan unduh sertifikat PKL",
+  "admin:sertifikat": "Nomor dan cetak sertifikat PKL",
+  "guru:sertifikat": "Sertifikat PKL siswa bimbingan",
   "admin:penilaian": "Nilai PKL dari instansi",
   "guru:penilaian": "Nilai PKL dari instansi",
 };
@@ -45,19 +48,22 @@ const HALAMAN: Record<Role, Omit<Sub, "href">[]> = {
     { key: "absensi", label: "Absensi", icon: ClipboardCheck, tone: "emerald", Comp: dynamic(() => import("@/app/admin/magang/absensi/page"), { ssr: false, loading: memuat }) },
     { key: "rekap", label: "Rekap & Laporan", icon: BarChart3, tone: "sky", Comp: dynamic(() => import("@/app/admin/magang/rekap/page"), { ssr: false, loading: memuat }) },
     { key: "penilaian", label: "Penilaian", icon: ClipboardPen, tone: "violet", Comp: dynamic(() => import("@/app/admin/magang/penilaian/page"), { ssr: false, loading: memuat }) },
+    { key: "sertifikat", label: "Sertifikat", icon: Award, tone: "amber", Comp: dynamic(() => import("@/app/admin/magang/sertifikat/page"), { ssr: false, loading: memuat }) },
   ],
   guru: [
     { key: "penempatan", label: "Penempatan", icon: Building2, tone: "amber", Comp: dynamic(() => import("@/app/guru/magang/penempatan/page"), { ssr: false, loading: memuat }) },
     { key: "absensi", label: "Absensi", icon: ClipboardCheck, tone: "emerald", Comp: dynamic(() => import("@/app/guru/magang/absensi/page"), { ssr: false, loading: memuat }) },
     { key: "rekap", label: "Rekap & Laporan", icon: BarChart3, tone: "sky", Comp: dynamic(() => import("@/app/guru/magang/rekap/page"), { ssr: false, loading: memuat }) },
     { key: "penilaian", label: "Penilaian", icon: ClipboardPen, tone: "violet", Comp: dynamic(() => import("@/app/guru/magang/penilaian/page"), { ssr: false, loading: memuat }) },
+    { key: "sertifikat", label: "Sertifikat", icon: Award, tone: "amber", Comp: dynamic(() => import("@/app/guru/magang/sertifikat/page"), { ssr: false, loading: memuat }) },
   ],
   siswa: [
     { key: "penempatan", label: "Pendaftaran & Penempatan", icon: Building2, tone: "amber", Comp: dynamic(() => import("@/app/siswa/magang/penempatan/page"), { ssr: false, loading: memuat }) },
     { key: "instansi", label: "Daftar Instansi", icon: ClipboardList, tone: "violet", Comp: dynamic(() => import("./DaftarInstansiPkl"), { ssr: false, loading: memuat }) },
     { key: "absensi", label: "Absensi", icon: ClipboardCheck, tone: "emerald", Comp: dynamic(() => import("@/app/siswa/magang/absensi/page"), { ssr: false, loading: memuat }) },
     { key: "rekap", label: "Rekap", icon: BarChart3, tone: "sky", Comp: dynamic(() => import("@/app/siswa/magang/rekap/page"), { ssr: false, loading: memuat }) },
-    { key: "nilai", label: "Nilai & Sertifikat", icon: Trophy, tone: "violet", Comp: dynamic(() => import("@/app/siswa/magang/nilai/page"), { ssr: false, loading: memuat }) },
+    { key: "nilai", label: "Nilai PKL", icon: Trophy, tone: "violet", Comp: dynamic(() => import("@/app/siswa/magang/nilai/page"), { ssr: false, loading: memuat }) },
+    { key: "sertifikat", label: "Sertifikat", icon: Award, tone: "amber", Comp: dynamic(() => import("@/app/siswa/magang/sertifikat/page"), { ssr: false, loading: memuat }) },
   ],
 };
 

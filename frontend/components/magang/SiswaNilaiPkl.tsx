@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Award, Building2, CalendarCheck, ChevronDown, ClipboardList, Download, Loader2, MessageSquareText, Printer, RefreshCw, Trophy, UserCheck } from "lucide-react";
+import Link from "next/link";
+import { Award, Building2, CalendarCheck, ChevronDown, ClipboardList, Loader2, MessageSquareText, Printer, RefreshCw, Trophy, UserCheck } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { namaOrang } from "@/lib/nama";
 import { HeroStatusPkl, KosongPkl, SeksiPkl } from "./SeksiPkl";
@@ -75,7 +76,7 @@ export function SiswaNilaiPkl() {
 
   useEffect(() => { muat(); }, [muat]);
 
-  async function ambilPdf(p: Penempatan, jenis: "lembar" | "sertifikat") {
+  async function ambilPdf(p: Penempatan, jenis: "lembar") {
     setUnduh(jenis);
     try {
       const r = await fetch(`/api/magang/penilaian-saya/${encodeURIComponent(p.penempatanId)}/${jenis}`, { cache: "no-store" });
@@ -84,7 +85,7 @@ export function SiswaNilaiPkl() {
         throw new Error(typeof d?.message === "string" ? d.message : "Coba lagi");
       }
       const blob = await r.blob();
-      const nama = /filename="?([^";]+)"?/.exec(r.headers.get("content-disposition") ?? "")?.[1] ?? (jenis === "sertifikat" ? "Sertifikat_PKL.pdf" : "Lembar_Penilaian_PKL.pdf");
+      const nama = /filename="?([^";]+)"?/.exec(r.headers.get("content-disposition") ?? "")?.[1] ?? "Lembar_Penilaian_PKL.pdf";
       const href = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = href;
@@ -92,7 +93,7 @@ export function SiswaNilaiPkl() {
       a.click();
       setTimeout(() => URL.revokeObjectURL(href), 1000);
     } catch (e) {
-      toast.error(jenis === "sertifikat" ? "Gagal mengunduh sertifikat" : "Gagal mengunduh lembar penilaian", e instanceof Error ? e.message : "Coba lagi");
+      toast.error("Gagal mengunduh lembar penilaian", e instanceof Error ? e.message : "Coba lagi");
     } finally {
       setUnduh(null);
     }
@@ -145,15 +146,14 @@ export function SiswaNilaiPkl() {
               style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}>
               {unduh === "lembar" ? <Loader2 size={15} className="animate-spin" /> : <Printer size={15} />} Lembar Penilaian
             </button>
-            <button type="button" data-keep-style disabled={unduh !== null || !p.lengkap} onClick={() => ambilPdf(p, "sertifikat")} className={tombol}
-              title={p.lengkap ? "Unduh sertifikat PKL" : "Sertifikat tersedia setelah semua aspek dinilai"}
+            <Link href="/siswa/magang/sertifikat" data-keep-style className={tombol}
               style={{ background: "rgba(255,255,255,0.96)", color: "#A61B2E" }}>
-              {unduh === "sertifikat" ? <Loader2 size={15} className="animate-spin" /> : <Award size={15} />} Sertifikat
-            </button>
+              <Award size={15} /> Sertifikat
+            </Link>
           </div>
         </div>
         {!p.lengkap && (
-          <p className="mt-3 text-[12px]" style={{ color: "rgba(255,255,255,0.8)" }}>Penilaian belum lengkap. Sertifikat bisa diunduh setelah ke-12 aspek dinilai.</p>
+          <p className="mt-3 text-[12px]" style={{ color: "rgba(255,255,255,0.8)" }}>Penilaian belum lengkap. Sertifikat tersedia setelah semua nilai lengkap dan nomor sertifikat diisi admin.</p>
         )}
       </HeroStatusPkl>
 
@@ -250,12 +250,6 @@ export function SiswaNilaiPkl() {
             <p className="whitespace-pre-line text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">{p.catatan?.trim() || "Belum ada catatan."}</p>
           </SeksiPkl>
 
-          {p.lengkap && (
-            <button type="button" data-keep-style disabled={unduh !== null} onClick={() => ambilPdf(p, "sertifikat")}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-[13.5px] font-bold text-white transition hover:bg-emerald-700 disabled:opacity-60 lg:hidden">
-              {unduh === "sertifikat" ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Unduh Sertifikat PKL
-            </button>
-          )}
         </div>
       </div>
     </div>
