@@ -155,6 +155,7 @@ export type StatusDokumentasiSaya = { terkirim: string | null; buka: boolean; la
 export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?: (s: StatusDokumentasiSaya) => void; penuh?: boolean }) {
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
+  const galeriRef = useRef<HTMLInputElement>(null);
   const [data, setData] = useState<DataSaya | null>(null);
   const [minggu, setMinggu] = useState<DataMinggu | null>(null);
   const [acuan, setAcuan] = useState<string | null>(null);
@@ -205,7 +206,7 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
 
   async function simpan() {
     const isi = deskripsi.trim();
-    if (!data?.hariIni && !fotoFile) { toast.error("Foto dokumentasi wajib", "Ambil foto project hari ini"); return; }
+    if (!data?.hariIni && !fotoFile) { toast.error("Foto dokumentasi wajib", "Ambil foto atau pilih dari galeri"); return; }
     if (isi.length < 5) { toast.error("Deskripsi wajib diisi", "Minimal 5 karakter"); return; }
     setKirim(true);
     try {
@@ -270,6 +271,7 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
       ) : tampilForm ? (
         <div className="space-y-3">
           <input ref={fileRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={pilihFoto} />
+          <input ref={galeriRef} type="file" accept="image/*" className="hidden" onChange={pilihFoto} />
           <button type="button" data-keep-style onClick={() => fileRef.current?.click()} disabled={kompres}
             className={`relative flex h-40 w-full items-center justify-center overflow-hidden rounded-2xl bg-slate-50 text-slate-500 dark:bg-slate-900/60 dark:text-slate-400 ${fotoKurang ? "ring-2 ring-[#2962FF]/40" : ""}`}>
             {fotoTampil ? (
@@ -279,12 +281,17 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
             ) : (
               <span className="flex flex-col items-center gap-1.5 text-xs font-bold"><Camera size={22} />Foto project hari ini</span>
             )}
-            {fotoTampil && (
-              <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-lg px-2 py-1 text-[10.5px] font-bold text-white" style={{ background: "rgba(15,23,42,0.6)" }}>
-                <ImageIcon size={11} />Ganti foto
-              </span>
-            )}
           </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" data-keep-style onClick={() => fileRef.current?.click()} disabled={kompres}
+              className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 text-xs font-bold text-[#1745B0] disabled:opacity-50 dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+              <Camera size={14} /> {fotoTampil ? "Foto ulang" : "Kamera"}
+            </button>
+            <button type="button" data-keep-style onClick={() => galeriRef.current?.click()} disabled={kompres}
+              className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 text-xs font-bold text-[#1745B0] disabled:opacity-50 dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+              <ImageIcon size={14} /> Galeri
+            </button>
+          </div>
           {fotoKurang && <p className="-mt-1 text-[11px] font-semibold text-[#A61B2E] dark:text-[#F5A3AE]">Foto project wajib diisi</p>}
           <textarea value={deskripsi} onChange={(e) => setDeskripsi(e.target.value)} maxLength={1000} rows={3}
             placeholder="Deskripsi project yang dikerjakan hari ini..."

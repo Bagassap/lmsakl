@@ -10,7 +10,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { CreateUserDto } from './dto/create-user.dto';
 import { Role, StatusPasswordReset } from '../../generated/prisma/client';
-import { SUPER_ADMIN_LOGIN_ID } from '../auth/guards/super-admin.guard';
+import { isSuperAdmin } from '../auth/guards/super-admin.guard';
 import { enkripsiPassword, dekripsiPassword } from '../common/password-vault';
 import * as bcrypt from 'bcrypt';
 
@@ -40,7 +40,7 @@ export class UsersService {
     });
     if (!user) throw new NotFoundException('User tidak ditemukan');
 
-    if (user.role !== Role.SISWA && admin.loginId !== SUPER_ADMIN_LOGIN_ID) {
+    if (user.role !== Role.SISWA && !isSuperAdmin(admin.loginId)) {
       throw new ForbiddenException('Hanya super admin yang dapat mereset password akun ini');
     }
 
