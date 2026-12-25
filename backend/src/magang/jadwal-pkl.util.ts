@@ -4,6 +4,18 @@ export type ModeJadwalPkl = 'NORMAL' | 'KHUSUS' | 'BEBAS';
 export type SumberJadwalPkl = 'NORMAL' | 'KHUSUS' | 'BEBAS' | 'POLA' | 'PILIHAN';
 
 export const JADWAL_PKL_NORMAL = { hadirMulai: 7 * 60, hadirSelesai: 10 * 60, pulangMulai: 15 * 60, pulangSelesai: 17 * 60 };
+export type JamUmumPkl = typeof JADWAL_PKL_NORMAL;
+let jamUmum: JamUmumPkl = { ...JADWAL_PKL_NORMAL };
+export function aturJamUmumPkl(j: JamUmumPkl) {
+  jamUmum = { hadirMulai: j.hadirMulai, hadirSelesai: j.hadirSelesai, pulangMulai: j.pulangMulai, pulangSelesai: j.pulangSelesai };
+}
+export function jamUmumPkl(): JamUmumPkl {
+  return jamUmum;
+}
+export function jamUmumValid(j: JamUmumPkl) {
+  const v = [j.hadirMulai, j.hadirSelesai, j.pulangMulai, j.pulangSelesai];
+  return v.every((x) => Number.isInteger(x) && x >= 0 && x < 1440) && j.hadirMulai < j.hadirSelesai && j.hadirSelesai <= j.pulangMulai && j.pulangMulai < j.pulangSelesai;
+}
 export const HARI_POLA = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 export const ENTRI_KHUSUS_POLA = ['NORMAL', 'LIBUR', 'BEBAS'];
 
@@ -100,7 +112,7 @@ export function entriPola(pola: PolaShiftPkl, tanggal: string) {
 }
 
 function dasar(mode: ModeJadwalPkl, sumber: SumberJadwalPkl, catatan: string | null): JadwalPkl {
-  return { mode, sumber, libur: false, namaShift: null, ...JADWAL_PKL_NORMAL, lintasHari: false, catatan };
+  return { mode, sumber, libur: false, namaShift: null, ...jamUmum, lintasHari: false, catatan };
 }
 
 export function jadwalDariShift(s: Omit<ShiftPkl, 'id'>, sumber: SumberJadwalPkl, catatan: string | null = null): JadwalPkl {

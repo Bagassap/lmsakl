@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import ExcelJS from 'exceljs';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type SiswaExportRow = {
   nama: string | null;
@@ -25,7 +26,7 @@ type KelasGroup = {
 
 function formatTanggalLahir(tempatLahir: string | null, tanggalLahir: Date | null): string {
   const tgl = tanggalLahir
-    ? tanggalLahir.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' })
+    ? tglDMY(tanggalLahir)
     : null;
   if (tempatLahir && tgl) return `${tempatLahir}, ${tgl}`;
   return tempatLahir || tgl || '-';

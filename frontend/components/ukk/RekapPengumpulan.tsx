@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useEffect, useMemo, useState } from "react";
 import { Check, CheckCircle2, ChevronLeft, ChevronRight, Copy, Download, Eye, FolderOpen, Loader2, UserX, X } from "lucide-react";
 import { ArsipViewer } from "@/components/ukk/ArsipViewer";
@@ -32,13 +33,10 @@ function urlZip(o: { tahapanId?: string; kelasId?: string }) {
 }
 
 function tgl(s: string) {
-  return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(s);
 }
 function tglJam(s: string) {
-  const d = new Date(s);
-  const t = d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
-  const j = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).replace(".", ":");
-  return `${t}, ${j} WIB`;
+  return tglDMY(s, { jam: true, wib: true });
 }
 const adalahArsip = (s: SubmisiRow) => s.fileUrl.startsWith("/uploads/") && /\.(zip|rar)$/i.test(s.fileName || s.fileUrl);
 function labelBerkas(url: string) {

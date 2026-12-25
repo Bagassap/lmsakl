@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
@@ -11,7 +12,7 @@ import { Portal } from "@/components/shared/Portal";
 import { useIsAppMode } from "@/lib/pwaInstall";
 
 function fmtTgl(iso: string): string {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export function LaporanAkhirReviewModal({ row, onClose, onReview }: {

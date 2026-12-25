@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Pin, PinOff, AlertCircle, Megaphone, MessageCircle, Pencil, Trash2, Loader2 } from "lucide-react";
@@ -17,10 +18,7 @@ import { gayaKategori } from "./gayaPengumuman";
 type PengumumanDetail = PengumumanItem & { komentar: KomentarItem[] };
 
 function formatDate(iso: string) {
-  return `${new Date(iso).toLocaleDateString("id-ID", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric",
-    hourCycle: "h23", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta",
-  })} WIB`;
+  return `${tglDMY(iso, { hari: "long", jam: true })} WIB`;
 }
 
 export function PengumumanDetailPage({

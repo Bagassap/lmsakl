@@ -1,4 +1,6 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { promises as fs } from 'fs';
+import { join, normalize } from 'path';
 import { PrismaService } from '../prisma/prisma.service';
 import { jakartaParts, todayJakarta } from '../common/utils/jakarta-date.util';
 import { ATURAN_DOKUMENTASI_BAWAAN, statusDokumentasi, type AturanDokumentasi } from './jadwal-pkl.util';
@@ -83,7 +85,8 @@ export class DokumentasiMagangService {
 
     const kunci = { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal: status.tanggal } };
     const ada = await this.prisma.dokumentasiMagang.findUnique({ where: kunci });
-    if (!ada && !fotoUrl) throw new BadRequestException('Foto dokumentasi project wajib diunggah');
+    if (ada) throw new BadRequestException('Dokumentasi hari ini sudah dikirim dan tidak bisa diulang');
+    if (!fotoUrl) throw new BadRequestException('Foto dokumentasi project wajib diunggah');
 
     const { hour, minute } = jakartaParts();
     const waktuKirim = `${pad(hour)}.${pad(minute)}`;
@@ -100,6 +103,24 @@ export class DokumentasiMagangService {
         deskripsi: isi,
       },
     });
+  }
+
+  async hapus(id: string, userId: string, role: string) {
+    const d = await this.prisma.dokumentasiMagang.findUnique({
+      where: { id },
+      select: { id: true, foto: true, penempatan: { select: { guruPembimbing: { select: { userId: true } } } } },
+    });
+    if (!d) throw new NotFoundException('Dokumentasi tidak ditemukan');
+    if (role === 'GURU' && d.penempatan?.guruPembimbing?.userId !== userId) {
+      throw new ForbiddenException('Anda bukan pembimbing PKL untuk siswa ini');
+    }
+    await this.prisma.dokumentasiMagang.delete({ where: { id } });
+    if (d.foto?.startsWith('/uploads/dokumentasi-magang/')) {
+      const akar = join(process.cwd(), 'uploads');
+      const p = normalize(join(process.cwd(), d.foto));
+      if (p.startsWith(akar)) await fs.unlink(p).catch(() => undefined);
+    }
+    return { id };
   }
 
   async resolveSiswaId(userId: string, role: string, siswaId?: string) {

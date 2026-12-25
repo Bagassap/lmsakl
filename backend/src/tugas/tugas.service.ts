@@ -46,6 +46,32 @@ function parseJsonArray<T>(raw: string | undefined, label: string): T[] {
 }
 
 const NEEDS_SOAL = new Set(['PILIHAN_GANDA', 'ESSAY']);
+const TOLERANSI_MS = 90 * 1000;
+
+function aturKuis(dto: { durasiMenit?: string; acakSoal?: string; mulaiAt?: string }, tipe: string) {
+  const hasil: { durasiMenit?: number | null; acakSoal?: boolean; mulaiAt?: Date | null } = {};
+  if (dto.durasiMenit !== undefined) {
+    const n = dto.durasiMenit === '' ? null : Number(dto.durasiMenit);
+    if (n !== null && (!Number.isInteger(n) || n < 1 || n > 600)) throw new BadRequestException('Durasi kuis 1 sampai 600 menit');
+    hasil.durasiMenit = NEEDS_SOAL.has(tipe) ? n : null;
+  }
+  if (dto.acakSoal !== undefined) hasil.acakSoal = NEEDS_SOAL.has(tipe) && (dto.acakSoal === 'true' || dto.acakSoal === '1');
+  if (dto.mulaiAt !== undefined) {
+    const d = dto.mulaiAt ? new Date(dto.mulaiAt) : null;
+    if (d && Number.isNaN(d.getTime())) throw new BadRequestException('Waktu mulai tidak valid');
+    hasil.mulaiAt = NEEDS_SOAL.has(tipe) ? d : null;
+  }
+  return hasil;
+}
+
+function acak<T>(arr: T[]) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 @Injectable()
 export class TugasService {
@@ -211,9 +237,18 @@ export class TugasService {
             select: { id: true, urutan: true, pertanyaan: true, pilihanA: true, pilihanB: true, pilihanC: true, pilihanD: true },
           },
           _count: { select: { submisi: true } },
+          sesi: siswa ? { where: { siswaId: siswa.id } } : false,
         },
       });
-      return list;
+      return list.map((t) => {
+        const sesi = Array.isArray(t.sesi) ? t.sesi[0] : undefined;
+        const sudah = Array.isArray(t.submisi) && t.submisi.length > 0;
+        return {
+          ...t,
+          soal: this.perluMulai(t) && !sesi && !sudah ? [] : this.urutkan(t.soal, sesi?.urutan),
+          sesi: sesi ? { mulaiAt: sesi.mulaiAt, batasAt: this.batasSesi(t, sesi.mulaiAt) } : null,
+        };
+      });
     }
     return this.prisma.tugas.findMany({
       where: actor.role === 'GURU' ? { createdById: actor.id } : undefined,
@@ -245,26 +280,74 @@ export class TugasService {
     }
     if (actor.role === 'SISWA') {
       const siswa = await this.prisma.siswa.findUnique({ where: { userId: actor.id }, select: { id: true } });
-      const submisi = siswa
-        ? await this.prisma.tugasSubmisi.findMany({
-            where: { tugasId: id, siswaId: siswa.id },
-            include: { jawaban: { include: { soal: true } } },
-          })
-        : [];
+      const [submisi, sesi] = siswa
+        ? await Promise.all([
+            this.prisma.tugasSubmisi.findMany({
+              where: { tugasId: id, siswaId: siswa.id },
+              include: { jawaban: { include: { soal: true } } },
+            }),
+            this.prisma.tugasSesi.findUnique({ where: { tugasId_siswaId: { tugasId: id, siswaId: siswa.id } } }),
+          ])
+        : [[], null];
       const personal = siswa && tugas.tipe === 'SPREADSHEET'
         ? await this.prisma.tugasSpreadsheetStarter.findUnique({
             where: { tugasId_siswaId: { tugasId: id, siswaId: siswa.id } },
             select: { snapshot: true },
           })
         : null;
+      const soalAman = tugas.soal.map(({ jawabanBenar: _jawabanBenar, ...rest }) => rest);
+      const soal = this.perluMulai(tugas) && !sesi && !submisi.length ? [] : this.urutkan(soalAman, sesi?.urutan);
       return {
         ...tugas,
         ...(personal ? { starterSpreadsheet: personal.snapshot } : {}),
         submisi,
-        soal: tugas.soal.map(({ jawabanBenar: _jawabanBenar, ...rest }) => rest),
+        soal,
+        sesi: sesi ? { mulaiAt: sesi.mulaiAt, batasAt: this.batasSesi(tugas, sesi.mulaiAt) } : null,
       };
     }
     return tugas;
+  }
+
+  private perluMulai(t: { tipe: string; durasiMenit: number | null; mulaiAt: Date | null; acakSoal: boolean }) {
+    return NEEDS_SOAL.has(t.tipe) && (!!t.durasiMenit || !!t.mulaiAt || t.acakSoal);
+  }
+
+  private urutkan<T extends { id: string }>(soal: T[], urutan: unknown) {
+    if (!Array.isArray(urutan)) return soal;
+    const posisi = new Map((urutan as string[]).map((id, i) => [id, i]));
+    return [...soal].sort((a, b) => (posisi.get(a.id) ?? 9999) - (posisi.get(b.id) ?? 9999));
+  }
+
+  private batasSesi(tugas: { durasiMenit: number | null; deadline: Date }, mulaiAt: Date) {
+    const batas = tugas.durasiMenit ? new Date(mulaiAt.getTime() + tugas.durasiMenit * 60000) : tugas.deadline;
+    return batas < tugas.deadline ? batas : tugas.deadline;
+  }
+
+  async mulaiKuis(userId: string, tugasId: string) {
+    const siswa = await this.prisma.siswa.findUnique({ where: { userId }, select: { id: true, kelasId: true } });
+    if (!siswa) throw new ForbiddenException('Profil siswa tidak ditemukan');
+    const tugas = await this.prisma.tugas.findUnique({
+      where: { id: tugasId },
+      include: { kelasList: { select: { id: true } }, soal: { ...SOAL_ORDER, select: { id: true, urutan: true, pertanyaan: true, pilihanA: true, pilihanB: true, pilihanC: true, pilihanD: true } } },
+    });
+    if (!tugas) throw new NotFoundException('Tugas tidak ditemukan');
+    if (tugas.kelasList.length && !tugas.kelasList.some((k) => k.id === siswa.kelasId)) throw new ForbiddenException('Tugas ini bukan untuk kelasmu');
+    if (!NEEDS_SOAL.has(tugas.tipe)) throw new BadRequestException('Tugas ini bukan kuis');
+    const sekarang = new Date();
+    if (tugas.mulaiAt && tugas.mulaiAt > sekarang) throw new BadRequestException('Kuis belum dibuka');
+    const sudah = await this.prisma.tugasSubmisi.findUnique({ where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } }, select: { id: true } });
+    let sesi = await this.prisma.tugasSesi.findUnique({ where: { tugasId_siswaId: { tugasId, siswaId: siswa.id } } });
+    if (!sesi) {
+      if (sudah) throw new BadRequestException('Kuis sudah dikerjakan');
+      if (tugas.deadline < sekarang) throw new BadRequestException('Batas waktu kuis sudah lewat');
+      const urutan = (tugas.acakSoal ? acak(tugas.soal) : tugas.soal).map((s) => s.id);
+      sesi = await this.prisma.tugasSesi.create({ data: { tugasId, siswaId: siswa.id, urutan } });
+    }
+    return {
+      mulaiAt: sesi.mulaiAt,
+      batasAt: this.batasSesi(tugas, sesi.mulaiAt),
+      soal: this.urutkan(tugas.soal, sesi.urutan),
+    };
   }
 
   async create(dto: CreateTugasDto, fileUrl: string | undefined, fileName: string | undefined, actor: Actor) {
@@ -283,6 +366,7 @@ export class TugasService {
         fileName,
         starterSpreadsheet: dto.starterSpreadsheet,
         starterSpreadsheetSourceUrl: dto.starterSpreadsheetSourceUrl,
+        ...aturKuis(dto, tipe),
         createdById: actor.id,
       },
     });
@@ -315,6 +399,7 @@ export class TugasService {
         ...(dto.starterSpreadsheet !== undefined ? { starterSpreadsheet: dto.starterSpreadsheet } : {}),
         ...(dto.starterSpreadsheetSourceUrl !== undefined ? { starterSpreadsheetSourceUrl: dto.starterSpreadsheetSourceUrl } : {}),
         ...(fileUrl ? { fileUrl, fileName } : {}),
+        ...aturKuis(dto, dto.tipe ?? existing.tipe),
       },
     });
     if (dto.soal !== undefined) {
@@ -400,6 +485,14 @@ export class TugasService {
 
     const isSpreadsheet = tugas.tipe === 'SPREADSHEET';
     const isSoalBased = NEEDS_SOAL.has(tugas.tipe);
+    if (isSoalBased && tugas.mulaiAt && tugas.mulaiAt > new Date()) throw new BadRequestException('Kuis belum dibuka');
+    if (isSoalBased && tugas.durasiMenit) {
+      const sesi = await this.prisma.tugasSesi.findUnique({ where: { tugasId_siswaId: { tugasId: tugas.id, siswaId: siswa.id } } });
+      if (!sesi) throw new BadRequestException('Mulai kuis terlebih dahulu');
+      const sudah = await this.prisma.tugasSubmisi.findUnique({ where: { tugasId_siswaId: { tugasId: tugas.id, siswaId: siswa.id } }, select: { status: true } });
+      if (sudah && sudah.status !== 'REVISI') throw new BadRequestException('Kuis sudah dikumpulkan');
+      if (Date.now() > this.batasSesi(tugas, sesi.mulaiAt).getTime() + TOLERANSI_MS) throw new BadRequestException('Waktu kuis sudah habis');
+    }
     const linkDrive = dto.driveUrl?.trim();
     if (!isSpreadsheet && !isSoalBased && !fileUrl && linkDrive) {
       if (!/^https:\/\/(drive|docs)\.google\.com\/\S+$/i.test(linkDrive)) {

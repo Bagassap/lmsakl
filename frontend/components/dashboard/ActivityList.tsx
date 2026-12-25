@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 
@@ -12,7 +13,7 @@ export function timeAgo(iso: string): string {
   if (h < 24) return `${h} jam lalu`;
   const d = Math.floor(h / 24);
   if (d < 7)  return `${d} hari lalu`;
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export interface ActivityItem {

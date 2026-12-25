@@ -62,6 +62,16 @@ export function effectiveWeekdaysInRange(startStr: string, endStr: string): stri
   return days;
 }
 
+export function semuaHariDalamRentang(startStr: string, endStr: string): string[] {
+  const start = parseIsoDateUTC(startStr);
+  const end = parseIsoDateUTC(endStr);
+  const days: string[] = [];
+  for (const d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    days.push(`${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`);
+  }
+  return days;
+}
+
 export function monthToDateRange(bulan: number, tahun: number): { start: string; end: string } {
   const lastDay = new Date(Date.UTC(tahun, bulan, 0)).getUTCDate();
   return { start: `${tahun}-${pad2(bulan)}-01`, end: `${tahun}-${pad2(bulan)}-${pad2(lastDay)}` };

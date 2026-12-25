@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -153,7 +154,7 @@ function ItemDesktop({ p, isOpen, detail, detailLoading, canManage, currentUserI
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-extrabold text-slate-900 dark:text-white">{penulis}</p>
                     <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      {p.author.role === "ADMIN" ? "Admin" : "Guru"} · {new Date(p.createdAt).toLocaleString("id-ID", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })}
+                      {p.author.role === "ADMIN" ? "Admin" : "Guru"} · {tglDMY(p.createdAt, { jam: true })}
                     </p>
                   </div>
                 </div>

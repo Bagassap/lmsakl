@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import ExcelJS from 'exceljs';
 import { PrismaService } from '../prisma/prisma.service';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 const LABEL_LAPORAN: Record<string, string> = { TERKIRIM: 'Menunggu Review', DITERIMA: 'Diterima', REVISI: 'Perlu Revisi' };
 const WARNA: Record<string, string> = {
@@ -94,7 +95,7 @@ export class RekapLaporanPklService {
     ws.getCell(1, 1).value = 'REKAP & LAPORAN PKL';
     ws.getCell(1, 1).font = { bold: true, size: 14, color: { argb: 'FFD7263D' } };
     ws.mergeCells(2, 1, 2, kolom.length);
-    ws.getCell(2, 1).value = `Dicetak ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })} · ${baris.length} siswa`;
+    ws.getCell(2, 1).value = `Dicetak ${tglDMY(new Date())} · ${baris.length} siswa`;
     ws.getCell(2, 1).font = { size: 10, color: { argb: 'FF64748B' } };
     const head = ws.getRow(3);
     head.values = kolom.map((k) => k.header);

@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
 import { JudulKolom } from "@/components/shared/JudulKolom";
 import { Users, Download, CheckCircle2, XCircle } from "lucide-react";
@@ -9,7 +10,7 @@ import type { LaporDiriRow } from "./lapor-diri-types";
 import { namaSiswa, namaOrang } from "@/lib/nama";
 
 function fmtTgl(iso: string): string {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export function LaporDiriTable({ loading, rows, showPembimbing = false, mobileNative = false, tanpaBingkai = false }: {

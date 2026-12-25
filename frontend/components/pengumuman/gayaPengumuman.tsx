@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { AlertTriangle, Bell, BookOpen, Briefcase, FileText, Flame, Megaphone, Pin, type LucideIcon } from "lucide-react";
 
 export const KATEGORI_PENGUMUMAN = ["Umum", "Akademik", "Magang", "Ujian", "Lainnya"] as const;
@@ -23,7 +24,7 @@ export function waktuLalu(iso: string): string {
   if (diff < 86400) return `${Math.floor(diff / 3600)} jam lalu`;
   if (diff < 86400 * 2) return "Kemarin";
   if (diff < 86400 * 7) return `${Math.floor(diff / 86400)} hari lalu`;
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export function KotakKategori({ kategori, ukuran = "h-11 w-11", ikon = 19 }: { kategori: string; ukuran?: string; ikon?: number }) {

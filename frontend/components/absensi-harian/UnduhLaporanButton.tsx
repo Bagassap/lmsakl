@@ -35,7 +35,7 @@ export function UnduhLaporanButton({ tanggal, kelasId, kelasNama, siswaList, sum
 }) {
   const pkl = sumber === "pkl";
   const toast = useToast();
-  const exportRange = useExportRange(tanggal);
+  const exportRange = useExportRange(tanggal, pkl);
   const [buka, setBuka] = useState(false);
   const [proses, setProses] = useState<Jenis | null>(null);
   const [picker, setPicker] = useState<"pdf" | "excel" | null>(null);

@@ -4,13 +4,13 @@ import { useMemo, useState } from "react";
 import { weekRangeFor } from "./shared";
 import type { ExportRange, ExportRangeMode } from "./shared";
 
-export function useExportRange(tanggal: string) {
+export function useExportRange(tanggal: string, pkl = false) {
   const [rangeMode, setRangeMode] = useState<ExportRangeMode>("harian");
   const [weekAnchor, setWeekAnchor] = useState(tanggal);
   const [bulan, setBulan] = useState(() => Number(tanggal.slice(5, 7)));
   const [tahun, setTahun] = useState(() => Number(tanggal.slice(0, 4)));
 
-  const weekRange = useMemo(() => weekRangeFor(weekAnchor), [weekAnchor]);
+  const weekRange = useMemo(() => weekRangeFor(weekAnchor, pkl), [weekAnchor, pkl]);
   const range: ExportRange = useMemo(() => {
     if (rangeMode === "mingguan") return { mode: "mingguan", tanggalMulai: weekRange.start, tanggalSelesai: weekRange.end };
     if (rangeMode === "bulanan") return { mode: "bulanan", bulan, tahun };

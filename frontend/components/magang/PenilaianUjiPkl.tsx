@@ -1,5 +1,6 @@
 "use client";
 
+import { TanggalDMY } from "@/components/shared/TanggalDMY";
 import { useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, Building2, ClipboardList, ListChecks, Loader2, Plus, Save, Trash2, Trophy, X } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
@@ -181,8 +182,8 @@ export function UjiPkl({ data, tempatMagangId, namaInstansi, tp, onSimpan, onBer
                           <span className={`inline-block min-w-11 rounded-lg px-2 py-1 text-[12px] font-extrabold tabular-nums ${h.nilai !== null ? "bg-[#2962FF] text-white" : "text-slate-500 dark:text-slate-300"}`}>{tampilNilai(h)}</span>
                         </td>
                         <td className="px-2 py-2.5">
-                          <input type="date" value={d?.tanggalUji ?? ""} onChange={(e) => ubahTanggal(s.penempatanId, e.target.value)}
-                            className="w-full rounded-lg bg-slate-100 px-2 py-2 text-[12px] font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-[#2962FF]/50 dark:bg-slate-800 dark:text-slate-200" />
+                          <TanggalDMY value={d?.tanggalUji ?? ""} onChange={(v) => ubahTanggal(s.penempatanId, v)} ariaLabel="Tanggal uji"
+                            kelas="w-full rounded-lg bg-slate-100 py-2 pl-2 pr-1 text-[12px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200" />
                         </td>
                       </tr>
                     );
@@ -215,8 +216,8 @@ export function UjiPkl({ data, tempatMagangId, namaInstansi, tp, onSimpan, onBer
                     </div>
                     <label className="mt-2.5 flex items-center gap-2">
                       <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400">Tanggal uji</span>
-                      <input type="date" value={d?.tanggalUji ?? ""} onChange={(e) => ubahTanggal(s.penempatanId, e.target.value)}
-                        className="min-w-0 flex-1 rounded-lg bg-white px-2.5 py-2 text-[12px] font-semibold text-slate-700 outline-none dark:bg-slate-900 dark:text-slate-200" />
+                      <TanggalDMY value={d?.tanggalUji ?? ""} onChange={(v) => ubahTanggal(s.penempatanId, v)} ariaLabel="Tanggal uji"
+                        kelas="min-w-0 flex-1 rounded-lg bg-white py-2 pl-2.5 pr-1 text-[12px] font-semibold text-slate-700 dark:bg-slate-900 dark:text-slate-200" />
                     </label>
                   </div>
                 );

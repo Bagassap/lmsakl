@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -15,7 +16,7 @@ import { namaOrang } from "@/lib/nama";
 const MAKS_SURAT = 10 * 1024 * 1024;
 
 function fmt(iso: string) {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 const GRADIEN = "linear-gradient(140deg, #A61B2E 0%, #D7263D 50%, #F0566A 100%)";

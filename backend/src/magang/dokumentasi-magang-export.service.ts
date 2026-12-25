@@ -5,6 +5,7 @@ import sharp from 'sharp';
 import { promises as fs } from 'fs';
 import { join, normalize } from 'path';
 import type { DataMingguDokumentasi } from './dokumentasi-magang.service';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 const UPLOADS_ROOT = join(process.cwd(), 'uploads');
 const FONT_REGULAR = join(process.cwd(), 'src', 'assets', 'fonts', 'Satoshi-Regular.ttf');
@@ -35,7 +36,7 @@ async function bacaGambar(url?: string | null): Promise<Gambar | null> {
 function hariTanggal(t: string) {
   const d = new Date(`${t}T00:00:00Z`);
   const hari = d.toLocaleDateString('id-ID', { weekday: 'long', timeZone: 'UTC' });
-  const tgl = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const tgl = tglDMY(t);
   return { hari, tgl };
 }
 

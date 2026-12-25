@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Building2, CalendarDays, FileText, Loader2, MapPin, Phone, Undo2, User, UserCheck, X, XCircle } from "lucide-react";
@@ -12,7 +13,7 @@ import { Portal } from "@/components/shared/Portal";
 import { BuktiSuratViewer } from "./BuktiSuratViewer";
 
 function fmt(iso: string) {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 function Baris({ icon: Icon, label, children, bg, fg }: { icon: typeof MapPin; label: string; children: React.ReactNode; bg: string; fg: string }) {

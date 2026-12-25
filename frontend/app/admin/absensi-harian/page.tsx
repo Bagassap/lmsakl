@@ -15,6 +15,7 @@ import { AbsensiDesktopShell } from "@/components/absensi-harian/AbsensiDesktopS
 import { UnduhLaporanButton } from "@/components/absensi-harian/UnduhLaporanButton";
 import { BelumAbsenPanel } from "@/components/absensi-harian/BelumAbsenPanel";
 import { LaporanSeringTidakHadir } from "@/components/absensi-harian/LaporanSeringTidakHadir";
+import { TombolRekapKehadiran } from "@/components/absensi-harian/RekapKehadiran";
 import { JadwalAbsenCard } from "@/components/absensi-harian/JadwalAbsenCard";
 import { KelolaKelasModal, type Guru } from "@/components/absensi-harian/KelolaKelasModal";
 import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
@@ -293,7 +294,6 @@ export default function AdminAbsensiHarianPage() {
   const { pageItems: pagedSiswa, pageCount: tablePageCount, start: tableStart, end: tableEnd } = paginate(filteredSiswa, tablePage, tablePageSize);
 
 
-  const hadirPct = total > 0 ? Math.round((rekap.HADIR / total) * 100) : 0;
   const sudahAbsen = siswaList.filter((s) => s.status !== null).length;
   const filterOptions: { key: FilterAbsensi | null; label: string; icon: React.ElementType; count: number; color: string }[] = [
     { key: null, label: "Semua", icon: Users, count: total, color: "#334155" },
@@ -315,6 +315,7 @@ export default function AdminAbsensiHarianPage() {
                 <Settings2 size={14} /> Kelola Kelas
               </button>
               <JadwalAbsenCard tombol />
+              <TombolRekapKehadiran />
               <UnduhLaporanButton tanggal={tanggal} kelasId={selectedId} kelasNama={selected?.kelas.nama ?? "Kelas"} siswaList={siswaList} />
               <button type="button" onClick={loadRekap} disabled={loading}
                 className="flex h-10 items-center gap-1.5 rounded-xl bg-[#D97706] px-4 text-xs font-bold text-white disabled:opacity-60">
@@ -366,9 +367,6 @@ export default function AdminAbsensiHarianPage() {
         onTanggal={setTanggal}
         loading={loading}
         onRefresh={loadRekap}
-        hadirPct={hadirPct}
-        sudahAbsen={sudahAbsen}
-        total={total}
         filterOptions={filterOptions}
         activeFilter={activeFilter}
         onFilter={setActiveFilter}
@@ -380,7 +378,7 @@ export default function AdminAbsensiHarianPage() {
         kosong={siswaList.length === 0 ? "Belum ada siswa di kelas ini" : "Tidak ada siswa yang cocok"}
         aksi={[{ ikon: Download, label: "Unduh", onClick: () => setLaporanOpen(true) }, { ikon: Settings2, label: "Kelola Kelas", onClick: () => setShowKelola(true) }]}
         belumAbsen={<div className="space-y-2.5"><BelumAbsenPanel siswaList={siswaList} compact /><KirimPengingatCard tanggal={tanggal} siswaList={rekapAll.flatMap((r) => r.siswa)} /></div>}
-        tambahan={<><LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.kelas.nama} cta /><JadwalAbsenCard /></>}
+        tambahan={<><TombolRekapKehadiran kartu /><LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selected?.kelas.nama} cta /><JadwalAbsenCard /></>}
       />
       {typeof document !== "undefined" && createPortal(
         <AnimatePresence>

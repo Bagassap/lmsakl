@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CornerUpLeft, Send, Loader2, X, MessageCircle } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
@@ -29,7 +30,7 @@ function hari(iso: string): string {
   const kemarin = new Date(now.getTime() - 86400000);
   if (key(d) === key(now)) return "Hari ini";
   if (key(d) === key(kemarin)) return "Kemarin";
-  return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(d);
 }
 
 export function KomentarSection({

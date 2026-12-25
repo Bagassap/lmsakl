@@ -76,7 +76,8 @@ const SEARCH_ITEMS: SearchItem[] = [
   { href: "/admin/magang/pendaftaran",   label: "Pendaftaran PKL",    desc: "Verifikasi pendaftaran PKL",    icon: Briefcase,       roles: ["ADMIN"] },
   { href: "/admin/magang/penempatan",    label: "Penempatan PKL",     desc: "Data penempatan PKL",           icon: Briefcase,       roles: ["ADMIN"] },
   { href: "/admin/magang/absensi",       label: "Absensi PKL",        desc: "Data kehadiran PKL",            icon: CheckCircle2,    roles: ["ADMIN"] },
-  { href: "/admin/magang/monitoring",    label: "Monitoring PKL",     desc: "Pantau perkembangan PKL",       icon: Briefcase,       roles: ["ADMIN"] },
+  { href: "/admin/magang/kunjungan",     label: "Kunjungan PKL",      desc: "Monitoring guru ke instansi",   icon: Briefcase,       roles: ["ADMIN"] },
+  { href: "/guru/magang/kunjungan",      label: "Kunjungan PKL",      desc: "Catat monitoring ke instansi",  icon: Briefcase,       roles: ["GURU"] },
   { href: "/admin/magang/rekap",         label: "Rekap & Laporan",    desc: "Rekapitulasi PKL",              icon: FileText,        roles: ["ADMIN"] },
   { href: "/admin/magang/penilaian",     label: "Penilaian PKL",      desc: "Nilai PKL dari instansi",       icon: FileText,        roles: ["ADMIN"] },
   { href: "/admin/magang/sertifikat",    label: "Sertifikat PKL",     desc: "Nomor dan cetak sertifikat PKL", icon: FileText,        roles: ["ADMIN"] },
@@ -152,6 +153,8 @@ const PURPLE_MOBILE_HEADER_PATHS = new Set([
   "/magang/rekap",
   "/magang/sertifikat",
   "/magang/penilaian",
+  "/magang/sertifikat",
+  "/magang/kunjungan",
   "/ujian-ukk/jadwal-soal",
   "/ujian-ukk/penilaian",
 ]);

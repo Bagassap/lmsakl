@@ -15,6 +15,7 @@ import { AbsensiDesktopShell } from "@/components/absensi-harian/AbsensiDesktopS
 import { UnduhLaporanButton } from "@/components/absensi-harian/UnduhLaporanButton";
 import { BelumAbsenPanel } from "@/components/absensi-harian/BelumAbsenPanel";
 import { LaporanSeringTidakHadir } from "@/components/absensi-harian/LaporanSeringTidakHadir";
+import { TombolRekapKehadiran } from "@/components/absensi-harian/RekapKehadiran";
 import { StatusBadge } from "@/components/absensi-harian/StatusBadge";
 import { Avatar } from "@/components/shared/Avatar";
 import { AbsensiMobile } from "@/components/absensi-harian/AbsensiMobile";
@@ -263,7 +264,6 @@ export default function GuruAbsensiHarianPage() {
   const pulangCount = selected?.pulangCount ?? 0;
   const total = siswaList.length;
   const sudahAbsen = siswaList.filter((s) => s.status !== null).length;
-  const hadirPct = total > 0 ? Math.round((rekap.HADIR / total) * 100) : 0;
 
 
 
@@ -339,6 +339,7 @@ export default function GuruAbsensiHarianPage() {
         <AbsensiDesktopShell
           judul="Absensi Harian"
           aksi={<>
+              <TombolRekapKehadiran />
               <UnduhLaporanButton tanggal={tanggal} kelasId={selectedId} kelasNama={selectedKelas?.nama ?? "Kelas"} siswaList={siswaList} />
               <button type="button" onClick={loadRekap} disabled={loading}
               className="flex h-10 items-center gap-1.5 rounded-xl bg-[#D97706] px-4 text-xs font-bold text-white disabled:opacity-60">
@@ -391,9 +392,6 @@ export default function GuruAbsensiHarianPage() {
         onTanggal={setTanggal}
         loading={loading}
         onRefresh={loadRekap}
-        hadirPct={hadirPct}
-        sudahAbsen={sudahAbsen}
-        total={total}
         filterOptions={filterOptions}
         activeFilter={activeFilter}
         onFilter={setActiveFilter}
@@ -405,7 +403,7 @@ export default function GuruAbsensiHarianPage() {
         kosong={siswaList.length === 0 ? "Belum ada siswa di kelas ini" : "Tidak ada siswa yang cocok"}
         aksi={[{ ikon: Download, label: "Unduh Laporan", onClick: () => setLaporanOpen(true) }]}
         belumAbsen={<div className="space-y-2.5"><BelumAbsenPanel siswaList={siswaList} compact /><KirimPengingatCard kelasId={selectedId} tanggal={tanggal} siswaList={siswaList} /></div>}
-        tambahan={<LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selectedKelas?.nama} cta />}
+        tambahan={<><TombolRekapKehadiran kartu /><LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selectedKelas?.nama} cta /></>}
       />
 
       {typeof document !== "undefined" && createPortal(

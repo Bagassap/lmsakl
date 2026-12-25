@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
 import { UkkDriveHeader } from "@/components/ukk/UkkDriveHeader";
 import { UnduhSemuaTask } from "@/components/ukk/UnduhSemuaTask";
@@ -34,7 +35,7 @@ interface Soal { id: string; judul: string; deskripsi?: string; fileUrl: string;
 interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; tanggalSelesai?: string | null; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; driveLink?: string | null; soal: Soal[]; }
 interface Submisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; status: "TERKIRIM"|"DITERIMA"|"REVISI"; submittedAt: string; soal: { id: string; judul: string }; siswa: { id: string; kelasId?: string | null; kelas?: { id: string; nama: string } | null; nama: string; user: { id: string; nama: string } }; }
 
-function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }); }
+function formatTgl(s: string) { return tglDMY(s); }
 
 const ROW_PALETTES = [
   { bg: "#FDECEE", text: "#D7263D", bar: "#D7263D", gradient: "#D7263D" },

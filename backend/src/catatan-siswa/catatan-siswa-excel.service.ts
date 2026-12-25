@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import ExcelJS from 'exceljs';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type CatatanRow = {
   judul: string;
@@ -32,7 +33,7 @@ const COLUMNS: Partial<ExcelJS.Column>[] = [
 ];
 
 function formatTanggal(d: Date): string {
-  return new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  return tglDMY(d);
 }
 
 function styleSheet(sheet: ExcelJS.Worksheet) {

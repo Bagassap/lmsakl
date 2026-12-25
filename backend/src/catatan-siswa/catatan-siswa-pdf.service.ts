@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import PDFDocument from 'pdfkit';
 import { join } from 'path';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type CatatanRow = {
   id: string;
@@ -38,14 +39,11 @@ function registerFonts(doc: PDFKit.PDFDocument) {
 }
 
 function formatTanggal(d: Date): string {
-  return new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  return tglDMY(d);
 }
 
 function formatGeneratedAt(): string {
-  return new Date().toLocaleDateString('id-ID', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
-    hourCycle: 'h23', timeZone: 'Asia/Jakarta',
-  }) + ' WIB';
+  return tglDMY(new Date(), { jam: true, wib: true });
 }
 
 function drawPageHeader(doc: PDFKit.PDFDocument, title: string, subtitle: string) {

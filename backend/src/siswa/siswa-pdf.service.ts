@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import PDFDocument from 'pdfkit';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type SiswaExportRow = {
   nama: string | null;
@@ -27,7 +28,7 @@ const BRAND = '#6334F4';
 
 function formatTanggalLahir(tempatLahir: string | null, tanggalLahir: Date | null): string {
   const tgl = tanggalLahir
-    ? tanggalLahir.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' })
+    ? tglDMY(tanggalLahir)
     : null;
   if (tempatLahir && tgl) return `${tempatLahir}, ${tgl}`;
   return tempatLahir || tgl || '-';
@@ -91,7 +92,7 @@ export class SiswaPdfService {
     doc
       .fontSize(8)
       .fillColor('#e5e0fb')
-      .text(`${group.siswa.length} siswa · dicetak ${new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta' })}`, margin, y + 12, {
+      .text(`${group.siswa.length} siswa · dicetak ${tglDMY(new Date())}`, margin, y + 12, {
         width: pageWidth - margin * 2 - 12,
         align: 'right',
       });

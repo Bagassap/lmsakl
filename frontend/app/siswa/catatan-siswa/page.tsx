@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useEffect, useState } from "react";
 import { NotebookPen, Calendar, User as UserIcon, ClipboardList } from "lucide-react";
 import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
@@ -24,7 +25,7 @@ type DetailResponse = {
 };
 
 function formatTgl(s: string) {
-  return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(s);
 }
 
 const ROLE_LABEL: Record<string, string> = { ADMIN: "Admin", GURU: "Guru", SISWA: "Siswa" };

@@ -3,6 +3,7 @@ import ExcelJS from 'exceljs';
 import { promises as fs } from 'fs';
 import { join, normalize } from 'path';
 import { getStaticMapImage } from '../common/utils/static-map.util';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type SiswaRekap = {
   siswaId: string;
@@ -59,13 +60,7 @@ function formatTanggalHeader(tanggal: string): string {
 
 function formatTanggalFull(tanggal: string): string {
   try {
-    return new Date(`${tanggal}T00:00:00`).toLocaleDateString('id-ID', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'Asia/Jakarta',
-    });
+    return tglDMY(tanggal, { hari: 'long' });
   } catch {
     return tanggal;
   }

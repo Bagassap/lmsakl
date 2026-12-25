@@ -1,4 +1,6 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, OnModuleInit } from '@nestjs/common';
+import { aturJamUmumPkl, jamUmumValid } from '../magang/jadwal-pkl.util';
+import { segarkanJamUmumPkl } from '../magang/jadwal-pkl.loader';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdatePengaturanDto } from './dto/update-pengaturan.dto';
 
@@ -34,8 +36,12 @@ function keWaktu(v: string | null | undefined) {
 }
 
 @Injectable()
-export class PengaturanService {
+export class PengaturanService implements OnModuleInit {
   constructor(private readonly prisma: PrismaService) {}
+
+  async onModuleInit() {
+    await segarkanJamUmumPkl(this.prisma, true);
+  }
 
   private denganStatus<T extends { magangAktif: boolean; ukkAktif: boolean; magangDibuka: Date | null; magangSelesai: Date | null; ukkDibuka: Date | null; ukkSelesai: Date | null }>(r: T) {
     return {
@@ -60,6 +66,16 @@ export class PengaturanService {
       throw new BadRequestException('Jam mulai dan selesai dokumentasi tidak boleh sama');
     }
     const lama = await this.ambil();
+    const jamPkl = {
+      hadirMulai: dto.pklHadirMulai ?? lama.pklHadirMulai,
+      hadirSelesai: dto.pklHadirSelesai ?? lama.pklHadirSelesai,
+      pulangMulai: dto.pklPulangMulai ?? lama.pklPulangMulai,
+      pulangSelesai: dto.pklPulangSelesai ?? lama.pklPulangSelesai,
+    };
+    const ubahJamPkl = [dto.pklHadirMulai, dto.pklHadirSelesai, dto.pklPulangMulai, dto.pklPulangSelesai].some((v) => v !== undefined);
+    if (ubahJamPkl && !jamUmumValid(jamPkl)) {
+      throw new BadRequestException('Urutan jam tidak valid: datang dibuka < datang ditutup ≤ pulang dibuka < pulang ditutup');
+    }
     const jadwal = {
       magangDibuka: keWaktu(dto.magangDibuka),
       magangMulai: keTanggal(dto.magangMulai),
@@ -85,6 +101,7 @@ export class PengaturanService {
       ...(dto.dokumentasiMulai !== undefined ? { dokumentasiMulai: dto.dokumentasiMulai } : {}),
       ...(dto.dokumentasiSelesai !== undefined ? { dokumentasiSelesai: dto.dokumentasiSelesai } : {}),
       ...Object.fromEntries(Object.entries(jadwal).filter(([, v]) => v !== undefined)),
+      ...(ubahJamPkl ? { pklHadirMulai: jamPkl.hadirMulai, pklHadirSelesai: jamPkl.hadirSelesai, pklPulangMulai: jamPkl.pulangMulai, pklPulangSelesai: jamPkl.pulangSelesai } : {}),
     };
     const hasil = await this.prisma.pengaturanSistem.update({
       where: { id: SINGLETON_ID },
@@ -95,6 +112,7 @@ export class PengaturanService {
         ...tambahan,
       },
     });
+    if (ubahJamPkl) aturJamUmumPkl(jamPkl);
     return this.denganStatus(hasil);
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BarChart3, Building2, ChevronRight, Eye, FileSpreadsheet, Loader2, Search, Users } from "lucide-react";
 import { KartuSamping, PanelDesktopShell, PilihanSelect, StatistikRingkas } from "@/components/shared/PanelDesktop";
@@ -133,7 +134,7 @@ function TabelDokumentasi({ rows, list, loading, onLihat, tampilPembimbing }: {
                     </div>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
-                    {r.terakhir ? `${new Date(`${r.terakhir.tanggal}T00:00:00Z`).toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })} · ${r.terakhir.waktuKirim}` : "—"}
+                    {r.terakhir ? `${tglDMY(r.terakhir.tanggal, { hari: "short" })} · ${r.terakhir.waktuKirim}` : "—"}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <button type="button" data-keep-style onClick={() => onLihat(r)}

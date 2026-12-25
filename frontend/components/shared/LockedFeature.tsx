@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -29,7 +30,7 @@ const CONFIG: Record<FeatureType, {
 function tglId(v: string, jam = false) {
   const d = new Date(jam ? v : `${v.slice(0, 10)}T00:00:00+07:00`);
   if (Number.isNaN(d.getTime())) return "";
-  const tgl = d.toLocaleDateString("id-ID", { weekday: jam ? "long" : undefined, day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  const tgl = tglDMY(d, jam ? { hari: "long" } : {});
   if (!jam) return tgl;
   const j = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }).replace(":", ".");
   return `${tgl} · ${j} WIB`;

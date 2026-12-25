@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { CalendarClock, CalendarRange, Check, ChevronLeft, Clock, Hand, Loader2, Moon, Pencil, Plus, Search, Shuffle, Sun, Sunrise, Trash2, Users, X, type LucideIcon } from "lucide-react";
 import { Portal } from "@/components/shared/Portal";
@@ -9,6 +9,38 @@ import { Avatar } from "@/components/shared/Avatar";
 import { useToast } from "@/components/shared/ToastSystem";
 import { namaSiswa } from "@/lib/nama";
 import { warnaInisial } from "@/lib/inisial";
+
+let jamUmum: number[] = [7 * 60, 10 * 60, 15 * 60, 17 * 60];
+const pendengarJam = new Set<() => void>();
+let jamDimuat = false;
+
+function simpanJamUmum(j: number[]) {
+  jamUmum = j;
+  pendengarJam.forEach((f) => f());
+}
+
+function langgananJam(f: () => void) {
+  pendengarJam.add(f);
+  if (!jamDimuat) {
+    jamDimuat = true;
+    fetch("/api/pengaturan", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const j = [d?.pklHadirMulai, d?.pklHadirSelesai, d?.pklPulangMulai, d?.pklPulangSelesai];
+        if (j.every((x) => typeof x === "number")) simpanJamUmum(j as number[]);
+      })
+      .catch(() => { jamDimuat = false; });
+  }
+  return () => { pendengarJam.delete(f); };
+}
+
+function useJamUmum() {
+  return useSyncExternalStore(langgananJam, () => jamUmum, () => jamUmum);
+}
+
+function labelJamUmum() {
+  return `${labelMenit(jamUmum[0])}–${labelMenit(jamUmum[1])} · ${labelMenit(jamUmum[2])}–${labelMenit(jamUmum[3])}`;
+}
 
 type Mode = "NORMAL" | "KHUSUS" | "BEBAS" | "POLA";
 
@@ -84,7 +116,7 @@ export function labelJadwal(b: Pick<BarisJadwal, "jadwalMode" | "hadirMulai" | "
   if (b.jadwalMode === "KHUSUS" && b.hadirMulai != null && b.pulangMulai != null && b.hadirSelesai != null && b.pulangSelesai != null) {
     return `${labelMenit(b.hadirMulai)}–${labelMenit(b.hadirSelesai)} · ${labelMenit(b.pulangMulai)}–${labelMenit(b.pulangSelesai)}${tambahan}`;
   }
-  return `07.00–10.00 · 15.00–17.00${tambahan}`;
+  return `${labelJamUmum()}${tambahan}`;
 }
 
 function ChipMode({ mode }: { mode: Mode }) {
@@ -259,7 +291,6 @@ function DaftarShiftInstansi({ tempat, shifts, onTersimpan }: { tempat: { id: st
   );
 }
 
-const JAM_BAWAAN = [7 * 60, 10 * 60, 15 * 60, 17 * 60];
 
 function bacaJam(e: string): number[] | null {
   const m = /^JAM:(\d{1,4})-(\d{1,4})-(\d{1,4})-(\d{1,4})$/.exec(e);
@@ -272,7 +303,7 @@ function jamValid(e: string) {
 }
 
 function JamHari({ label, entri, onUbah }: { label: string; entri: string; onUbah: (v: string) => void }) {
-  const j = bacaJam(entri) ?? JAM_BAWAAN;
+  const j = bacaJam(entri) ?? jamUmum;
   const set = (i: number, v: string) => {
     const m = dariJam(v);
     if (m == null) return;
@@ -346,7 +377,7 @@ function PolaEditor({ shifts, minggu, setMinggu, mingguIni, setMingguIni }: {
             {minggu.map((m, w) => {
               const jam = bacaJam(m[i]);
               return (
-                <select key={w} value={jam ? "JAM" : m[i]} onChange={(e) => ubah(w, i, e.target.value === "JAM" ? `JAM:${JAM_BAWAAN.join("-")}` : e.target.value)} aria-label={`${h} minggu ${w + 1}`}
+                <select key={w} value={jam ? "JAM" : m[i]} onChange={(e) => ubah(w, i, e.target.value === "JAM" ? `JAM:${jamUmum.join("-")}` : e.target.value)} aria-label={`${h} minggu ${w + 1}`}
                   className={`w-full rounded-lg border-0 px-2 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#2962FF] ${warna(m[i])}`}>
                   {opsi.map((o) => <option key={o.value} value={o.value}>{o.value === "JAM" && jam ? `Jam ${keJam(jam[0]).replace(":", ".")}–${keJam(jam[3]).replace(":", ".")}` : o.label}</option>)}
                 </select>
@@ -466,7 +497,7 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
         </div>
 
         <div className="space-y-2">
-          <PilihanMode aktif={mode === "NORMAL"} ikon={Clock} judul="Jadwal normal" keterangan="Datang 07.00–10.00 · Pulang 15.00–17.00" onClick={() => setMode("NORMAL")} />
+          <PilihanMode aktif={mode === "NORMAL"} ikon={Clock} judul="Jadwal normal" keterangan={`Datang ${labelMenit(jamUmum[0])}–${labelMenit(jamUmum[1])} · Pulang ${labelMenit(jamUmum[2])}–${labelMenit(jamUmum[3])}`} onClick={() => setMode("NORMAL")} />
           <PilihanMode aktif={mode === "KHUSUS"} ikon={CalendarClock} judul="Shift tetap" keterangan="Jam shift yang sama setiap hari" onClick={() => setMode("KHUSUS")} />
           <PilihanMode aktif={mode === "POLA"} ikon={CalendarRange} judul="Pola mingguan" keterangan="Shift berbeda tiap hari, bisa selang-seling 2 minggu" onClick={() => setMode("POLA")} />
           <PilihanMode aktif={mode === "BEBAS"} ikon={Shuffle} judul="Jam bebas" keterangan="Tanpa batas jam absen" onClick={() => setMode("BEBAS")} />
@@ -547,6 +578,7 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
 }
 
 export function JadwalShiftModal({ tempatId, onClose }: { tempatId?: string; onClose: () => void }) {
+  useJamUmum();
   const [rows, setRows] = useState<BarisJadwal[]>([]);
   const [loading, setLoading] = useState(true);
   const [cari, setCari] = useState("");

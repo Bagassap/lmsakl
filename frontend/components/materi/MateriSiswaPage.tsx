@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
 import { JudulKolom } from "@/components/shared/JudulKolom";
 import { useEffect, useMemo, useState } from "react";
@@ -23,7 +24,7 @@ function chunkOf4<T>(items: T[]): T[][] {
 }
 
 function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 const ROW_PALETTES = [

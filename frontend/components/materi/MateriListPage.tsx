@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,7 +23,7 @@ import { inisial, warnaInisial } from "@/lib/inisial";
 import { jenisMateri } from "./warnaJenis";
 
 function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 function chunkOf4<T>(items: T[]): T[][] {

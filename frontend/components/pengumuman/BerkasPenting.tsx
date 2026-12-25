@@ -1,5 +1,7 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
+import { TanggalDMY } from "@/components/shared/TanggalDMY";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -79,7 +81,7 @@ function bukaLink(url: string) {
 }
 
 function fmtBatas(iso: string) {
-  return new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }) + " WIB";
+  return tglDMY(iso, { jam: true }) + " WIB";
 }
 
 function pisahBatas(iso: string | null) {
@@ -98,7 +100,7 @@ function LencanaIzin({ f, kecil = false }: { f: { pengumpulan: boolean; jenisPen
 }
 
 function fmtTanggal(iso: string) {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 function urlUnduh(id: string) {
@@ -367,8 +369,8 @@ function DialogFolder({ judul, awal, onBatal, onSimpan }: { judul: string; awal:
               </div>
               {pakaiBatas && (
                 <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-2">
-                  <input type="date" value={tgl} onChange={(e) => setTgl(e.target.value)} aria-label="Tanggal batas"
-                    className="h-10 w-full rounded-xl border-0 bg-white px-3 text-sm font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF] dark:bg-slate-800 dark:text-slate-100" />
+                  <TanggalDMY value={tgl} onChange={setTgl} ariaLabel="Tanggal batas"
+                    kelas="h-10 w-full rounded-xl bg-white pl-3 pr-1 text-sm font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-100" />
                   <div className="flex items-center gap-1.5">
                     <TimeInput24 value={jam} onChange={setJam} className="h-10 rounded-xl border-0 bg-white px-1 text-sm font-bold tabular-nums text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF] dark:bg-slate-800 dark:text-slate-100" />
                     <span className="shrink-0 text-[10.5px] font-bold text-slate-400">WIB</span>
@@ -564,6 +566,21 @@ export function DriveBerkasModal({ folderAwal, onClose, onBerubah }: { folderAwa
     } catch (e) {
       toast.error((e as Error).message, "");
     }
+  }
+
+  async function hapusGrup(g: { nama: string; berkas: BerkasItem[] }) {
+    const jumlah = g.berkas.length;
+    if (!await toast.confirm(`Hapus kiriman ${g.nama}?`, `${jumlah} ${g.berkas.every((b) => b.link) ? "link" : "berkas"} milik ${g.nama} di folder ini akan dihapus permanen.`)) return;
+    let gagal = 0;
+    let pesan = "";
+    for (const b of g.berkas) {
+      try { await kirimJson(`/api/berkas-penting/${b.id}`, "DELETE"); } catch (e) { gagal++; pesan = (e as Error).message; }
+    }
+    if (gagal) toast.error(`${gagal} dari ${jumlah} gagal dihapus`, pesan);
+    else toast.success(`Kiriman ${g.nama} dihapus`, "");
+    setSiswaAktif(null);
+    muat();
+    onBerubah();
   }
 
   async function hapusBerkas(b: BerkasItem) {
@@ -799,6 +816,12 @@ export function DriveBerkasModal({ folderAwal, onClose, onBerubah }: { folderAwa
                     <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">{grupAktif.nama}</p>
                     <p className="truncate text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">{grupAktif.kelas ?? "Tanpa kelas"} · {labelIsi(grupAktif.berkas, grupAktif.ukuran)}</p>
                   </div>
+                  {grupAktif.berkas.length > 0 && grupAktif.berkas.every((b) => b.bisaHapus) && (
+                    <button type="button" onClick={() => hapusGrup(grupAktif)}
+                      className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-[#DC2626]/10 px-3 text-xs font-bold text-[#DC2626] hover:bg-[#DC2626]/20 dark:bg-[#DC2626]/20 dark:text-[#FCA5A5]">
+                      <Trash2 size={14} /> Hapus Semua
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -815,15 +838,19 @@ export function DriveBerkasModal({ folderAwal, onClose, onBerubah }: { folderAwa
                   </div>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {grupTampil.map((g) => (
-                      <button key={g.id} type="button" onClick={() => setSiswaAktif(g.id)}
-                        className="flex min-w-0 items-center gap-3 rounded-2xl bg-white px-3.5 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(166,27,46,0.5)] dark:bg-[#1E293B]">
+                      <div key={g.id} role="button" tabIndex={0} onClick={() => setSiswaAktif(g.id)} onKeyDown={(e) => { if (e.key === "Enter") setSiswaAktif(g.id); }}
+                        className="flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl bg-white px-3.5 py-3 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgba(166,27,46,0.5)] dark:bg-[#1E293B]">
                         <Folder size={26} className="shrink-0 text-[#2962FF]" fill="currentColor" fillOpacity={0.2} />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-bold text-slate-800 dark:text-slate-100" title={g.nama}>{g.nama}</span>
                           <span className="block truncate text-[11px] font-semibold text-slate-400">{g.kelas ?? "Tanpa kelas"} · {labelIsi(g.berkas, g.ukuran)}</span>
                         </span>
+                        {g.berkas.every((b) => b.bisaHapus) && (
+                          <button type="button" aria-label={`Hapus kiriman ${g.nama}`} title="Hapus" onClick={(e) => { e.stopPropagation(); hapusGrup(g); }}
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-[#DC2626]/10 hover:text-[#DC2626]"><Trash2 size={14} /></button>
+                        )}
                         <ChevronRight size={15} className="shrink-0 text-slate-300" />
-                      </button>
+                      </div>
                     ))}
                   </div>
                 </section>

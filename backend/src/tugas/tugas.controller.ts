@@ -108,6 +108,13 @@ export class TugasController {
   }
 
   @UseGuards(RolesGuard)
+  @Roles(Role.SISWA)
+  @Post(':id/mulai')
+  mulaiKuis(@Request() req: any, @Param('id') id: string) {
+    return this.service.mulaiKuis(req.user.id, id);
+  }
+
+  @UseGuards(RolesGuard)
   @Roles(Role.ADMIN, Role.GURU)
   @Get(':id/export-spreadsheet-template')
   async exportSpreadsheetTemplate(@Param('id') id: string, @Request() req: any, @Res() res: Response) {

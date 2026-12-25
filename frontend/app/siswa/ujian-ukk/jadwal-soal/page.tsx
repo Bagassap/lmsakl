@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { TabelPaginasi, usePaginasi } from "@/components/shared/TabelPaginasi";
 import { UkkDriveHeader } from "@/components/ukk/UkkDriveHeader";
 import { isTaskAktif, formatRentang, daftarTanggal, statusPengumpulan } from "@/lib/ukkWaktu";
@@ -28,7 +29,7 @@ interface Soal { id: string; judul: string; deskripsi?: string; fileUrl: string;
 interface Tahapan { id: string; hariKe: number; judul: string; tanggal: string; tanggalSelesai?: string | null; jamMulai: string; jamSelesai: string; lokasi: string; penguji?: string; keterangan?: string; driveLink?: string | null; soal: Soal[]; }
 interface MySubmisi { id: string; tahapan?: { id: string; judul: string }; fileUrl: string; fileName: string; catatan?: string; pesanRevisi?: string; status: "TERKIRIM"|"DITERIMA"|"REVISI"; submittedAt: string; soal: { id: string; judul: string }; }
 
-function formatTgl(s: string) { return new Date(s).toLocaleDateString("id-ID", { day:"numeric", month:"short", year:"numeric", timeZone: "Asia/Jakarta" }); }
+function formatTgl(s: string) { return tglDMY(s); }
 
 function statusInfo(s: "TERKIRIM"|"DITERIMA"|"REVISI") {
   if (s === "DITERIMA") return { bg:"#FDECEE", color:"#D7263D", label:"Diterima",      icon: <CheckCircle size={10}/> };
@@ -849,7 +850,7 @@ export default function SiswaJadwalSoalPage() {
                   <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-700">
                     <span className="text-xs text-slate-500">Dikirim pada</span>
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                      {new Date(detailTarget.submittedAt).toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hourCycle: "h23", hour: "2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"})} WIB
+                      {tglDMY(detailTarget.submittedAt, { jam: true })} WIB
                     </span>
                   </div>
                   {detailTarget.catatan && (

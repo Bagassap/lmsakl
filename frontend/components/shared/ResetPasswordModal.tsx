@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -14,10 +15,7 @@ const INPUT =
 function printSlip(opts: { nama: string; loginId?: string; password: string }) {
   const w = window.open("", "_blank", "width=420,height=600");
   if (!w) return;
-  const tanggal = new Intl.DateTimeFormat("id-ID", {
-    timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric",
-    hourCycle: "h23", hour: "2-digit", minute: "2-digit",
-  }).format(new Date()) + " WIB";
+  const tanggal = tglDMY(new Date(), { hari: "long", jam: true, wib: true });
   w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>Slip Password — ${opts.nama}</title>
     <style>
       body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:24px;color:#0F172A;}

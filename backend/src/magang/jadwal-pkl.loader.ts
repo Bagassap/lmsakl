@@ -1,6 +1,20 @@
 import { PrismaService } from '../prisma/prisma.service';
 import { todayJakarta } from '../common/utils/jakarta-date.util';
-import { bacaShiftList, jadwalHari, kemarin, type ShiftPkl } from './jadwal-pkl.util';
+import { aturJamUmumPkl, bacaShiftList, jadwalHari, jamUmumValid, kemarin, type ShiftPkl } from './jadwal-pkl.util';
+
+let dimuatPada = 0;
+
+export async function segarkanJamUmumPkl(prisma: PrismaService, paksa = false) {
+  if (!paksa && Date.now() - dimuatPada < 30_000) return;
+  dimuatPada = Date.now();
+  const p = await prisma.pengaturanSistem.findUnique({
+    where: { id: 'singleton' },
+    select: { pklHadirMulai: true, pklHadirSelesai: true, pklPulangMulai: true, pklPulangSelesai: true },
+  }).catch(() => null);
+  if (!p) return;
+  const j = { hadirMulai: p.pklHadirMulai, hadirSelesai: p.pklHadirSelesai, pulangMulai: p.pklPulangMulai, pulangSelesai: p.pklPulangSelesai };
+  if (jamUmumValid(j)) aturJamUmumPkl(j);
+}
 
 type PenempatanJadwal = {
   id: string;
@@ -16,6 +30,7 @@ type PenempatanJadwal = {
 };
 
 export async function muatJadwalSiswa(prisma: PrismaService, p: PenempatanJadwal, hariIni: string = todayJakarta()) {
+  await segarkanJamUmumPkl(prisma);
   const kmrn = kemarin(hariIni);
   const [tempat, records] = await Promise.all([
     prisma.tempatMagang.findUnique({ where: { id: p.tempatMagangId }, select: { shiftPkl: true } }),

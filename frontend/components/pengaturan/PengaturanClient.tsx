@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
-  Briefcase, CalendarClock, Camera, ChevronRight, ClipboardCheck, Clock, FileSpreadsheet, FileText, GraduationCap, Loader2, Save, Settings,
-  ShieldCheck, ToggleRight, UserPlus, UsersRound, type LucideIcon,
+  AlarmClock, Briefcase, CalendarClock, Camera, ChevronRight, ClipboardCheck, Clock, FileSpreadsheet, FileText, GraduationCap, History, Loader2, Save, Settings,
+  ShieldCheck, ToggleRight, UserPlus, UsersRound, X, type LucideIcon,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { TimeInput24 } from "@/components/shared/TimeInput24";
+import { TanggalDMY, keDMY } from "@/components/shared/TanggalDMY";
 import { DataSiswaHeader } from "@/components/data-siswa/DataSiswaHeader";
 import { ResetPasswordModal } from "@/components/shared/ResetPasswordModal";
 import { PasswordSiswaModal } from "@/components/shared/PasswordSiswaModal";
@@ -14,11 +16,14 @@ import { KelolaGuruModal } from "@/components/akun/KelolaGuruModal";
 import { KelolaAdminModal } from "@/components/akun/KelolaAdminModal";
 import { ImportSiswaModal } from "@/components/akun/ImportSiswaModal";
 import { CreateAccountModal } from "@/components/akun/CreateAccountModal";
+import { LogAktivitasModal } from "@/components/akun/LogAktivitasModal";
 import type { Kelas } from "@/components/absensi-harian/types";
 
 type Pengaturan = { magangAktif: boolean; ukkAktif: boolean; absensiHarianXIIAktif: boolean };
 type Key = keyof Pengaturan;
 type AturDok = { bebas: boolean; mulai: string; selesai: string };
+type JamPkl = { hadirMulai: string; hadirSelesai: string; pulangMulai: string; pulangSelesai: string };
+const JAM_PKL_BAWAAN: JamPkl = { hadirMulai: "07:00", hadirSelesai: "10:00", pulangMulai: "15:00", pulangSelesai: "17:00" };
 type JenisJadwal = "magang" | "ukk";
 type AturJadwal = { tglBuka: string; jamBuka: string; mulai: string; selesai: string };
 
@@ -36,7 +41,7 @@ function keMenit(jam: string) {
   return h < 24 && mm < 60 ? h * 60 + mm : null;
 }
 
-function WaktuDokumentasi({ awal }: { awal: AturDok }) {
+function WaktuDokumentasi({ awal, onSaved }: { awal: AturDok; onSaved: (v: AturDok) => void }) {
   const toast = useToast();
   const [isi, setIsi] = useState(awal);
   const [tersimpan, setTersimpan] = useState(awal);
@@ -60,6 +65,7 @@ function WaktuDokumentasi({ awal }: { awal: AturDok }) {
         throw new Error(Array.isArray(d?.message) ? d.message[0] : d?.message);
       }
       setTersimpan(isi);
+      onSaved(isi);
       toast.success("Waktu dokumentasi disimpan", isi.bebas ? "Siswa bisa mengirim kapan saja" : `Dibuka ${isi.mulai}–${isi.selesai} WIB`);
     } catch (e) {
       toast.error("Gagal menyimpan", e instanceof Error && e.message ? e.message : "Coba lagi.");
@@ -75,11 +81,10 @@ function WaktuDokumentasi({ awal }: { awal: AturDok }) {
   );
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
-      <div className="flex items-center gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white" style={{ background: GRADIEN }}><Camera size={21} /></span>
-        <p className="min-w-0 flex-1 truncate text-sm font-extrabold text-slate-900 dark:text-white">Waktu Dokumentasi PKL</p>
-        <span className="hidden shrink-0 items-center gap-1 rounded-full bg-[#2962FF]/10 px-2.5 py-1 text-[11px] font-bold text-[#1745B0] sm:inline-flex dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-3 dark:bg-slate-900/40">
+        <span className="min-w-0 flex-1 text-[12.5px] font-bold text-slate-600 dark:text-slate-300">Berlaku sekarang</span>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2962FF]/10 px-2.5 py-1 text-[11px] font-bold text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
           <Clock size={12} /> {tersimpan.bebas ? "Kapan saja" : `${tersimpan.mulai}–${tersimpan.selesai} WIB`}
         </span>
       </div>
@@ -108,6 +113,88 @@ function WaktuDokumentasi({ awal }: { awal: AturDok }) {
     </div>
   );
 }
+function JamAbsensiPkl({ awal, onSaved }: { awal: JamPkl; onSaved: (v: JamPkl) => void }) {
+  const toast = useToast();
+  const [isi, setIsi] = useState(awal);
+  const [tersimpan, setTersimpan] = useState(awal);
+  const [simpan, setSimpan] = useState(false);
+  const menit = {
+    hadirMulai: keMenit(isi.hadirMulai), hadirSelesai: keMenit(isi.hadirSelesai),
+    pulangMulai: keMenit(isi.pulangMulai), pulangSelesai: keMenit(isi.pulangSelesai),
+  };
+  const lengkap = Object.values(menit).every((v) => v !== null);
+  const urut = lengkap && menit.hadirMulai! < menit.hadirSelesai! && menit.hadirSelesai! <= menit.pulangMulai! && menit.pulangMulai! < menit.pulangSelesai!;
+  const berubah = (Object.keys(isi) as (keyof JamPkl)[]).some((k) => isi[k] !== tersimpan[k]);
+  const bawaan = (Object.keys(isi) as (keyof JamPkl)[]).every((k) => isi[k] === JAM_PKL_BAWAAN[k]);
+
+  async function kirim() {
+    if (!urut) return;
+    setSimpan(true);
+    try {
+      const res = await fetch("/api/pengaturan", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pklHadirMulai: menit.hadirMulai, pklHadirSelesai: menit.hadirSelesai, pklPulangMulai: menit.pulangMulai, pklPulangSelesai: menit.pulangSelesai }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => null);
+        throw new Error(Array.isArray(d?.message) ? d.message[0] : d?.message);
+      }
+      setTersimpan(isi);
+      onSaved(isi);
+      toast.success("Jam absensi PKL disimpan", `Datang ${isi.hadirMulai}–${isi.hadirSelesai} · Pulang ${isi.pulangMulai}–${isi.pulangSelesai} WIB`);
+    } catch (e) {
+      toast.error("Gagal menyimpan", e instanceof Error && e.message ? e.message : "Coba lagi.");
+    } finally {
+      setSimpan(false);
+    }
+  }
+
+  const masukan = (k: keyof JamPkl, label: string) => (
+    <label className="block min-w-0">
+      <span className="mb-1 block text-[11px] font-bold text-slate-500 dark:text-slate-400">{label}</span>
+      <TimeInput24 value={isi[k]} onChange={(v) => setIsi((x) => ({ ...x, [k]: v }))}
+        className="w-full rounded-xl bg-white px-2 py-2.5 text-sm font-bold tabular-nums text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-800 dark:text-slate-100" />
+    </label>
+  );
+
+  const kolom = (judul: string, a: keyof JamPkl, b: keyof JamPkl) => (
+    <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-900/40">
+      <p className="mb-2 text-[12px] font-extrabold text-[#A61B2E] dark:text-[#BFDBFE]">{judul}</p>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
+        {masukan(a, "Dibuka")}
+        <span className="pb-3 text-[11px] font-bold text-slate-400">s/d</span>
+        {masukan(b, "Ditutup")}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-3 dark:bg-slate-900/40">
+        <span className="min-w-0 flex-1 text-[12.5px] font-bold text-slate-600 dark:text-slate-300">Berlaku sekarang</span>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2962FF]/10 px-2.5 py-1 text-[11px] font-bold text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+          <Clock size={12} /> {tersimpan.hadirMulai}–{tersimpan.hadirSelesai} · {tersimpan.pulangMulai}–{tersimpan.pulangSelesai}
+        </span>
+      </div>
+      {kolom("Absen datang", "hadirMulai", "hadirSelesai")}
+      {kolom("Absen pulang", "pulangMulai", "pulangSelesai")}
+      <p className="text-[11.5px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">Berlaku untuk siswa dengan jadwal normal. Siswa yang diberi jam khusus, shift, pola mingguan, atau jam bebas tetap mengikuti jadwalnya sendiri.</p>
+      {lengkap && !urut && <p className="text-[11.5px] font-bold text-[#B91C1C] dark:text-[#FCA5A5]">Urutan jam harus: datang dibuka, datang ditutup, lalu pulang dibuka, pulang ditutup.</p>}
+      <div className="flex gap-2">
+        {!bawaan && (
+          <button type="button" onClick={() => setIsi(JAM_PKL_BAWAAN)}
+            className="h-11 shrink-0 rounded-xl bg-slate-100 px-4 text-xs font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-200">Bawaan</button>
+        )}
+        <button type="button" data-keep-style onClick={kirim} disabled={!berubah || !urut || simpan}
+          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-sm font-bold disabled:opacity-50" style={{ background: GRADIEN, color: "#FFFFFF" }}>
+          {simpan ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Simpan Jam
+        </button>
+      </div>
+    </div>
+  );
+}
+
 const ZONA_WIB = 7 * 3600 * 1000;
 
 function dariIso(iso: string | null | undefined) {
@@ -127,9 +214,7 @@ function bacaJadwal(d: Record<string, unknown> | null, f: JenisJadwal): AturJadw
 }
 
 function formatTgl(ymd: string) {
-  if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return keDMY(ymd);
 }
 
 function statusJadwal(j: AturJadwal, aktif: boolean) {
@@ -140,9 +225,7 @@ function statusJadwal(j: AturJadwal, aktif: boolean) {
   return { label: "Terbuka", warna: "hijau" as const };
 }
 
-const INPUT_TGL = "w-full min-w-0 rounded-xl bg-slate-100 px-3 py-2.5 text-sm font-bold tabular-nums text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900/60 dark:text-slate-100 [color-scheme:light] dark:[color-scheme:dark]";
-
-function JadwalFitur({ jenis, judul, ikon: Ikon, awal, aktif, saving, onToggle }: { jenis: JenisJadwal; judul: string; ikon: LucideIcon; awal: AturJadwal; aktif: boolean; saving: boolean; onToggle: () => void }) {
+function JadwalFitur({ jenis, judul, awal, aktif, saving, onToggle, onSaved }: { jenis: JenisJadwal; judul: string; awal: AturJadwal; aktif: boolean; saving: boolean; onToggle: () => void; onSaved: (v: AturJadwal) => void }) {
   const toast = useToast();
   const [isi, setIsi] = useState(awal);
   const [tersimpan, setTersimpan] = useState(awal);
@@ -171,6 +254,7 @@ function JadwalFitur({ jenis, judul, ikon: Ikon, awal, aktif, saving, onToggle }
         throw new Error(Array.isArray(d?.message) ? d.message[0] : d?.message);
       }
       setTersimpan(isi);
+      onSaved(isi);
       toast.success(`Jadwal ${judul} disimpan`, isi.tglBuka ? `Menu dibuka ${formatTgl(isi.tglBuka)} pukul ${isi.jamBuka.replace(":", ".")} WIB` : "Menu mengikuti saklar");
     } catch (e) {
       toast.error("Gagal menyimpan", e instanceof Error && e.message ? e.message : "Coba lagi.");
@@ -188,22 +272,15 @@ function JadwalFitur({ jenis, judul, ikon: Ikon, awal, aktif, saving, onToggle }
   const label = (t: string) => <span className="mb-1.5 block text-[11.5px] font-bold text-slate-500 dark:text-slate-400">{t}</span>;
 
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
-      <div className="flex items-center gap-3">
-        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${aktif ? "text-white" : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"}`}
-          style={aktif ? { background: GRADIEN } : undefined}><Ikon size={21} /></span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">Menu {judul}</p>
-          <span className={`mt-1 inline-flex max-w-full items-center gap-1 truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold ${kelasStatus}`}>
-            <CalendarClock size={11} className="shrink-0" /> {aktif ? status.label : "Nonaktif"}
-          </span>
-        </div>
-        {saving ? <Loader2 size={22} className="animate-spin text-[#2962FF]" /> : <Saklar checked={aktif} onClick={onToggle} />}
-      </div>
+    <div className="flex flex-col gap-4">
+      <BarisSaklar label={`Menu ${judul} aktif`} checked={aktif} saving={saving} onToggle={onToggle}
+        chip={<span className={`inline-flex max-w-full items-center gap-1 truncate rounded-full px-2 py-0.5 text-[10.5px] font-bold ${kelasStatus}`}>
+          <CalendarClock size={11} className="shrink-0" /> {aktif ? status.label : "Nonaktif"}
+        </span>} />
       <div>
         {label("Menu dibuka")}
         <div className="flex items-center gap-2">
-          <input type="date" value={isi.tglBuka} onChange={(e) => setIsi((x) => ({ ...x, tglBuka: e.target.value }))} className={INPUT_TGL} aria-label="Tanggal menu dibuka" />
+          <TanggalDMY value={isi.tglBuka} onChange={(v) => setIsi((x) => ({ ...x, tglBuka: v }))} ariaLabel="Tanggal menu dibuka" className="flex-1" />
           <TimeInput24 value={isi.jamBuka} onChange={(v) => setIsi((x) => ({ ...x, jamBuka: v }))}
             className="rounded-xl bg-slate-100 px-2 py-2.5 text-sm font-bold tabular-nums text-slate-800 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900/60 dark:text-slate-100" />
           <span className="shrink-0 text-[11px] font-bold text-slate-400">WIB</span>
@@ -212,11 +289,11 @@ function JadwalFitur({ jenis, judul, ikon: Ikon, awal, aktif, saving, onToggle }
       <div className="grid grid-cols-2 gap-3">
         <label className="block min-w-0">
           {label("Pelaksanaan mulai")}
-          <input type="date" value={isi.mulai} onChange={(e) => setIsi((x) => ({ ...x, mulai: e.target.value }))} className={INPUT_TGL} />
+          <TanggalDMY value={isi.mulai} onChange={(v) => setIsi((x) => ({ ...x, mulai: v }))} ariaLabel="Pelaksanaan mulai" />
         </label>
         <label className="block min-w-0">
           {label("Pelaksanaan selesai")}
-          <input type="date" value={isi.selesai} min={isi.mulai || undefined} onChange={(e) => setIsi((x) => ({ ...x, selesai: e.target.value }))} className={INPUT_TGL} />
+          <TanggalDMY value={isi.selesai} min={isi.mulai || undefined} onChange={(v) => setIsi((x) => ({ ...x, selesai: v }))} ariaLabel="Pelaksanaan selesai" />
         </label>
       </div>
       {(urutanSalah || bukaTerlambat) && (
@@ -264,38 +341,60 @@ function JudulBagian({ ikon: Ikon, children }: { ikon: LucideIcon; children: Rea
   );
 }
 
-function KartuFitur({ ikon: Ikon, judul, checked, saving, onToggle }: {
-  ikon: LucideIcon; judul: string; checked: boolean; saving: boolean; onToggle: () => void;
-}) {
+function BarisSaklar({ label, chip, checked, saving, onToggle }: { label: string; chip: React.ReactNode; checked: boolean; saving: boolean; onToggle: () => void }) {
   return (
-    <div className="flex flex-col gap-4 self-start rounded-3xl bg-white p-5 shadow-[0_4px_18px_-10px_rgba(15,23,42,0.25)] dark:bg-slate-800">
-      <div className="flex items-center gap-3">
-        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${checked ? "text-white" : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"}`}
-          style={checked ? { background: GRADIEN } : undefined}>
-          <Ikon size={21} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">{judul}</p>
-          <span className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold ${checked
-            ? "bg-[#22A06B]/12 text-[#15803D] dark:bg-[#22A06B]/20 dark:text-[#86EFAC]"
-            : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300"}`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${checked ? "bg-[#22A06B]" : "bg-slate-400"}`} />
-            {checked ? "Aktif" : "Nonaktif"}
-          </span>
-        </div>
-        {saving ? <Loader2 size={22} className="animate-spin text-[#2962FF]" /> : <Saklar checked={checked} onClick={onToggle} />}
+    <div className="flex items-center gap-3 rounded-2xl bg-slate-50 px-3.5 py-3 dark:bg-slate-900/40">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[13px] font-extrabold text-slate-800 dark:text-slate-100">{label}</p>
+        <div className="mt-1">{chip}</div>
       </div>
+      {saving ? <Loader2 size={22} className="animate-spin text-[#2962FF]" /> : <Saklar checked={checked} onClick={onToggle} />}
     </div>
   );
 }
 
-function KartuAkun({ ikon: Ikon, warna, judul, keterangan, onClick }: {
-  ikon: LucideIcon; warna: string; judul: string; keterangan: string; onClick: () => void;
+function ChipAktif({ aktif }: { aktif: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold ${aktif
+      ? "bg-[#22A06B]/12 text-[#15803D] dark:bg-[#22A06B]/20 dark:text-[#86EFAC]"
+      : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300"}`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${aktif ? "bg-[#22A06B]" : "bg-slate-400"}`} />
+      {aktif ? "Aktif" : "Nonaktif"}
+    </span>
+  );
+}
+
+function ModalFitur({ ikon: Ikon, judul, onClose, children }: { ikon: LucideIcon; judul: string; onClose: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    const tutup = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", tutup);
+    const lama = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", tutup); document.body.style.overflow = lama; };
+  }, [onClose]);
+  return createPortal(
+    <div className="fixed inset-0 z-70 flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl dark:bg-slate-800 sm:rounded-3xl">
+        <div className="app-sheet-header flex shrink-0 items-center gap-3 px-5 py-4" style={{ background: GRADIEN, color: "#FFFFFF" }}>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)" }}><Ikon size={17} /></span>
+          <p className="min-w-0 flex-1 truncate text-[15px] font-extrabold" style={{ color: "#FFFFFF" }}>{judul}</p>
+          <button type="button" data-keep-style onClick={onClose} aria-label="Tutup"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}><X size={16} /></button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function KartuAkun({ ikon: Ikon, warna, judul, keterangan, redup, onClick }: {
+  ikon: LucideIcon; warna: string; judul: string; keterangan: string; redup?: boolean; onClick: () => void;
 }) {
   return (
     <button type="button" onClick={onClick} data-keep-style
       className="group flex w-full items-center gap-3 rounded-2xl bg-white p-3.5 text-left shadow-[0_4px_18px_-12px_rgba(15,23,42,0.3)] transition-all hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] dark:bg-slate-800">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: `${warna}1A`, color: warna }}>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${redup ? "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500" : ""}`} style={redup ? undefined : { background: `${warna}1A`, color: warna }}>
         <Ikon size={19} />
       </span>
       <span className="min-w-0 flex-1">
@@ -313,15 +412,20 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
   const toast = useToast();
   const [data, setData] = useState<Pengaturan | null>(null);
   const [dok, setDok] = useState<AturDok | null>(null);
+  const [jamPkl, setJamPkl] = useState<JamPkl | null>(null);
   const [jadwal, setJadwal] = useState<Record<JenisJadwal, AturJadwal> | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<Key | null>(null);
+  const [bukaFitur, setBukaFitur] = useState<"magang" | "ukk" | "absensi" | "dokumentasi" | null>(null);
+  const tutupFitur = useCallback(() => setBukaFitur(null), []);
 
   const [kelasList, setKelasList] = useState<Kelas[]>([]);
   const [kelolaGuru, setKelolaGuru] = useState(false);
   const [kelolaAdmin, setKelolaAdmin] = useState(false);
   const [impor, setImpor] = useState(false);
   const [buatAkun, setBuatAkun] = useState(false);
+  const [lihatLog, setLihatLog] = useState(false);
+  const tutupLog = useCallback(() => setLihatLog(false), []);
   const [resetTarget, setResetTarget] = useState<TargetAkun | null>(null);
   const [lihatGuru, setLihatGuru] = useState<TargetAkun | null>(null);
 
@@ -331,6 +435,7 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
       .then((d) => {
         setData({ magangAktif: !!d?.magangAktif, ukkAktif: !!d?.ukkAktif, absensiHarianXIIAktif: d?.absensiHarianXIIAktif !== false });
         setDok({ bebas: !!d?.dokumentasiBebas, mulai: keJam(d?.dokumentasiMulai ?? 660), selesai: keJam(d?.dokumentasiSelesai ?? 780) });
+        setJamPkl({ hadirMulai: keJam(d?.pklHadirMulai ?? 420), hadirSelesai: keJam(d?.pklHadirSelesai ?? 600), pulangMulai: keJam(d?.pklPulangMulai ?? 900), pulangSelesai: keJam(d?.pklPulangSelesai ?? 1020) });
         setJadwal({ magang: bacaJadwal(d, "magang"), ukk: bacaJadwal(d, "ukk") });
       })
       .catch(() => toast.error("Gagal memuat pengaturan"))
@@ -402,14 +507,15 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
                 <Loader2 size={16} className="animate-spin" /> Memuat…
               </div>
             ) : (
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {jadwal && <JadwalFitur jenis="magang" judul="PKL" ikon={Briefcase} awal={jadwal.magang} aktif={data.magangAktif} saving={saving === "magangAktif"} onToggle={() => toggle("magangAktif")} />}
-                  {jadwal && <JadwalFitur jenis="ukk" judul="UKK" ikon={FileText} awal={jadwal.ukk} aktif={data.ukkAktif} saving={saving === "ukkAktif"} onToggle={() => toggle("ukkAktif")} />}
-                  <KartuFitur ikon={ClipboardCheck} judul="Absensi Harian Kelas XII"
-                    checked={data.absensiHarianXIIAktif} saving={saving === "absensiHarianXIIAktif"} onToggle={() => toggle("absensiHarianXIIAktif")} />
-                  {dok && <WaktuDokumentasi awal={dok} />}
-                </div>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+                <KartuAkun ikon={Briefcase} warna="#2962FF" judul="Menu PKL" redup={!data.magangAktif}
+                  keterangan={data.magangAktif && jadwal ? statusJadwal(jadwal.magang, true).label : "Nonaktif"} onClick={() => setBukaFitur("magang")} />
+                <KartuAkun ikon={FileText} warna="#0EA5E9" judul="Menu UKK" redup={!data.ukkAktif}
+                  keterangan={data.ukkAktif && jadwal ? statusJadwal(jadwal.ukk, true).label : "Nonaktif"} onClick={() => setBukaFitur("ukk")} />
+                <KartuAkun ikon={ClipboardCheck} warna="#16A34A" judul="Absensi Harian XII" redup={!data.absensiHarianXIIAktif}
+                  keterangan={data.absensiHarianXIIAktif ? "Aktif" : "Nonaktif"} onClick={() => setBukaFitur("absensi")} />
+                <KartuAkun ikon={Camera} warna="#D97706" judul="Dokumentasi PKL"
+                  keterangan={dok ? (dok.bebas ? "Kapan saja" : `${dok.mulai}–${dok.selesai} WIB`) : "-"} onClick={() => setBukaFitur("dokumentasi")} />
               </div>
             )}
           </section>
@@ -422,11 +528,42 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
                 <KartuAkun ikon={ShieldCheck} warna="#2962FF" judul="Kelola Admin" keterangan="Daftar dan password admin" onClick={() => setKelolaAdmin(true)} />
                 <KartuAkun ikon={FileSpreadsheet} warna="#16A34A" judul="Impor Siswa Massal" keterangan="Tambah banyak siswa dari Excel" onClick={() => setImpor(true)} />
                 <KartuAkun ikon={UserPlus} warna="#D97706" judul="Buat Akun" keterangan="Admin, guru, atau siswa baru" onClick={() => setBuatAkun(true)} />
+                <KartuAkun ikon={History} warna="#0F766E" judul="Log Aktivitas" keterangan="Siapa mengubah apa dan kapan" onClick={() => setLihatLog(true)} />
               </div>
             </section>
           )}
         </div>
       </div>
+
+      {data && jadwal && bukaFitur === "magang" && (
+        <ModalFitur ikon={Briefcase} judul="Menu PKL" onClose={tutupFitur}>
+          <JadwalFitur jenis="magang" judul="PKL" awal={jadwal.magang} aktif={data.magangAktif} saving={saving === "magangAktif"}
+            onToggle={() => toggle("magangAktif")} onSaved={(v) => setJadwal((j) => (j ? { ...j, magang: v } : j))} />
+          {jamPkl && (
+            <div className="mt-5 pt-5 shadow-[0_-1px_0_rgba(148,163,184,0.18)]">
+              <p className="mb-3 flex items-center gap-2 text-[13px] font-extrabold text-[#A61B2E] dark:text-[#BFDBFE]"><AlarmClock size={15} /> Jam Absensi PKL</p>
+              <JamAbsensiPkl awal={jamPkl} onSaved={setJamPkl} />
+            </div>
+          )}
+        </ModalFitur>
+      )}
+      {data && jadwal && bukaFitur === "ukk" && (
+        <ModalFitur ikon={FileText} judul="Menu UKK" onClose={tutupFitur}>
+          <JadwalFitur jenis="ukk" judul="UKK" awal={jadwal.ukk} aktif={data.ukkAktif} saving={saving === "ukkAktif"}
+            onToggle={() => toggle("ukkAktif")} onSaved={(v) => setJadwal((j) => (j ? { ...j, ukk: v } : j))} />
+        </ModalFitur>
+      )}
+      {data && bukaFitur === "absensi" && (
+        <ModalFitur ikon={ClipboardCheck} judul="Absensi Harian Kelas XII" onClose={tutupFitur}>
+          <BarisSaklar label="Absensi Harian kelas XII" chip={<ChipAktif aktif={data.absensiHarianXIIAktif} />}
+            checked={data.absensiHarianXIIAktif} saving={saving === "absensiHarianXIIAktif"} onToggle={() => toggle("absensiHarianXIIAktif")} />
+        </ModalFitur>
+      )}
+      {dok && bukaFitur === "dokumentasi" && (
+        <ModalFitur ikon={Camera} judul="Waktu Dokumentasi PKL" onClose={tutupFitur}>
+          <WaktuDokumentasi awal={dok} onSaved={setDok} />
+        </ModalFitur>
+      )}
 
       {superAdmin && (
         <>
@@ -436,6 +573,7 @@ export function PengaturanClient({ superAdmin = false }: { superAdmin?: boolean 
           <ImportSiswaModal open={impor} onClose={() => setImpor(false)} onImported={muatKelas} />
           <CreateAccountModal open={buatAkun} kelasList={kelasList.map((k) => ({ id: k.id, nama: k.nama }))}
             onClose={() => setBuatAkun(false)} onCreated={muatKelas} />
+          <LogAktivitasModal open={lihatLog} onClose={tutupLog} />
         </>
       )}
 

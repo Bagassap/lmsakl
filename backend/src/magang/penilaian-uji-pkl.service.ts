@@ -4,6 +4,7 @@ import { randomBytes } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../../generated/prisma/client';
 import { ELEMEN_PKL, hitung, PenilaianPklService, Pengguna, predikat } from './penilaian-pkl.service';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 const SINGLETON_ID = 'singleton';
 
@@ -394,7 +395,7 @@ export class PenilaianUjiPklService {
           ...Object.fromEntries(k.aspek.map((a) => [`a_${a.id}`, skor[a.id] ?? null])),
           total: h.total,
           nilai: h.nilai,
-          tanggal: n?.tanggalUji ? n.tanggalUji.toISOString().slice(0, 10).split('-').reverse().join('-') : '',
+          tanggal: n?.tanggalUji ? tglDMY(n.tanggalUji.toISOString().slice(0, 10)) : '',
           catatan: n?.catatan ?? '',
         };
       }));

@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
 import {
@@ -12,7 +13,7 @@ import type { LaporDiriStatusSaya } from "./lapor-diri-types";
 import { GRADIEN_PKL, HeroStatusPkl, KosongPkl, SeksiPkl, TautanBerkasHero } from "./SeksiPkl";
 
 function fmtTgl(iso: string): string {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export function SiswaLaporDiriPanel() {

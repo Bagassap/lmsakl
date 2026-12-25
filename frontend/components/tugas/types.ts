@@ -1,3 +1,4 @@
+import { tglDMY } from "@/lib/tanggal";
 export type StatusTugas = "TERKIRIM" | "DITERIMA" | "REVISI";
 export type TugasTipe = "SUBMIT" | "PILIHAN_GANDA" | "ESSAY" | "SPREADSHEET";
 
@@ -63,14 +64,18 @@ export type TugasItem = {
   submisi?: TugasSubmisiItem[];
   soal?: TugasSoalItem[];
   spreadsheetStarters?: SpreadsheetStarterRef[];
+  durasiMenit?: number | null;
+  acakSoal?: boolean;
+  mulaiAt?: string | null;
+  sesi?: { mulaiAt: string; batasAt: string } | null;
 };
 
 export function formatTgl(s: string) {
-  return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(s);
 }
 
 export function formatTglJam(s: string) {
-  const formatted = new Date(s).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hourCycle: "h23", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
+  const formatted = tglDMY(s, { jam: true });
   return `${formatted} WIB`;
 }
 

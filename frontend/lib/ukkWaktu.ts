@@ -1,3 +1,4 @@
+import { tglDMY } from "@/lib/tanggal";
 export type TaskWaktu = { tanggal: string; tanggalSelesai?: string | null; jamMulai?: string; jamSelesai?: string };
 
 const ymd = (s: string) => s.slice(0, 10);
@@ -21,8 +22,7 @@ export function isTaskAktif(t: TaskWaktu) {
   return now.menit < (h || 0) * 60 + (m || 0);
 }
 
-const fmt = (s: string, withYear: boolean) =>
-  new Date(`${ymd(s)}T00:00:00Z`).toLocaleDateString("id-ID", { day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" });
+const fmt = (s: string, withYear: boolean) => tglDMY(ymd(s), { tahun: withYear });
 
 export function formatRentang(t: TaskWaktu) {
   const a = ymd(t.tanggal);

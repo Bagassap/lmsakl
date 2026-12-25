@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Building2, CalendarDays, CheckCircle2, FileText, Loader2, Pencil, Trash2, Undo2, UserCheck, X } from "lucide-react";
@@ -11,7 +12,7 @@ import { Portal } from "@/components/shared/Portal";
 import { useToast } from "@/components/shared/ToastSystem";
 
 function fmt(iso: string) {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export function PenempatanTempatModal({ judul, rows, menunggu, guruList, onVerifikasiInstansi, busyId, onPeriksa, onGuruTersimpan, onUbahStatus, onBatalVerifikasi, onEdit, onHapus, onClose }: {

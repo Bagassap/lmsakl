@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { DateInputID } from "@/components/shared/DateInputID";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -50,8 +51,7 @@ function kelasShort(kelas: string): string {
 }
 function formatTanggal(iso: string | null): string {
   if (!iso) return "—";
-  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso.slice(0, 10));
 }
 
 const INPUT_DEFAULT =

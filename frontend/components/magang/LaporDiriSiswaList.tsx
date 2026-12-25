@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Clock, FileText, Loader2, Upload, X } from "lucide-react";
@@ -9,7 +10,7 @@ import type { LaporDiriFile, LaporDiriStatusSaya } from "./lapor-diri-types";
 import { Portal } from "@/components/shared/Portal";
 
 function fmtTgl(iso: string): string {
-  return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 export function LaporDiriSiswaList() {

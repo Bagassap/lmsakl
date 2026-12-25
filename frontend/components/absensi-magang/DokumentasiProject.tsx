@@ -1,8 +1,9 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Camera, ChevronLeft, ChevronRight, Clock, FileSpreadsheet, FileText, ImageIcon, Loader2, NotebookPen, Search, Send, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, Clock, FileSpreadsheet, FileText, ImageIcon, Loader2, NotebookPen, Search, Send, Trash2, X } from "lucide-react";
 import { Portal } from "@/components/shared/Portal";
 import { Avatar } from "@/components/shared/Avatar";
 import { useToast } from "@/components/shared/ToastSystem";
@@ -43,7 +44,7 @@ function fmt(t: string, opsi: Intl.DateTimeFormatOptions) {
 
 export function labelMinggu(list: string[]) {
   if (list.length === 0) return "";
-  return `${fmt(list[0], { day: "numeric", month: "short" })} – ${fmt(list[list.length - 1], { day: "numeric", month: "short", year: "numeric" })}`;
+  return `${tglDMY(list[0])} – ${tglDMY(list[list.length - 1])}`;
 }
 
 function useUnduh() {
@@ -77,7 +78,7 @@ function useUnduh() {
   return { proses, unduh };
 }
 
-function TombolUnduh({ params, kecil }: { params: URLSearchParams; kecil?: boolean }) {
+function TombolUnduh({ params, kecil, pdfSaja }: { params: URLSearchParams; kecil?: boolean; pdfSaja?: boolean }) {
   const { proses, unduh } = useUnduh();
   const kelas = kecil ? "h-9 px-3 text-[11px]" : "h-10 px-4 text-xs";
   return (
@@ -86,10 +87,12 @@ function TombolUnduh({ params, kecil }: { params: URLSearchParams; kecil?: boole
         className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl font-bold text-white disabled:opacity-60 ${kelas}`} style={{ background: GRADIEN }}>
         {proses === "pdf" ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}PDF
       </button>
-      <button type="button" data-keep-style onClick={() => unduh("excel", params)} disabled={!!proses}
-        className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE] ${kelas}`}>
-        {proses === "excel" ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}Excel
-      </button>
+      {!pdfSaja && (
+        <button type="button" data-keep-style onClick={() => unduh("excel", params)} disabled={!!proses}
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE] ${kelas}`}>
+          {proses === "excel" ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}Excel
+        </button>
+      )}
     </div>
   );
 }
@@ -106,7 +109,7 @@ export function NavMinggu({ list, onGeser, bolehMaju = true }: { list: string[];
   );
 }
 
-export function DaftarMingguDokumentasi({ data }: { data: DataMinggu }) {
+export function DaftarMingguDokumentasi({ data, onHapus, menghapus }: { data: DataMinggu; onHapus?: (tanggal: string) => void; menghapus?: string | null }) {
   const [foto, setFoto] = useState<string | null>(null);
   return (
     <div className="space-y-2">
@@ -129,6 +132,12 @@ export function DaftarMingguDokumentasi({ data }: { data: DataMinggu }) {
                   <p className="line-clamp-3 text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-200">{item.deskripsi}</p>
                   <p className="mt-1 flex items-center gap-1 text-[10.5px] font-bold text-[#A61B2E] dark:text-[#F5A3AE]"><Clock size={10} />{item.waktuKirim} WIB</p>
                 </div>
+                {onHapus && (
+                  <button type="button" data-keep-style onClick={() => onHapus(t)} disabled={!!menghapus} aria-label="Hapus dokumentasi" title="Hapus dokumentasi"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center self-center rounded-xl bg-rose-50 text-rose-500 hover:bg-rose-100 disabled:opacity-50 dark:bg-rose-500/15 dark:text-rose-300">
+                    {menghapus === item.id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
+                  </button>
+                )}
               </>
             ) : (
               <p className="flex flex-1 items-center text-xs font-semibold text-slate-400">Belum ada dokumentasi</p>
@@ -262,10 +271,6 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold text-[#15803D] dark:text-[#86EFAC]">Terkirim {hariIni.waktuKirim} WIB</p>
             <p className="mt-0.5 line-clamp-3 text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-200">{hariIni.deskripsi}</p>
-            {j.buka && (
-              <button type="button" data-keep-style onClick={() => { setUbah(true); setDeskripsi(hariIni.deskripsi); }}
-                className="mt-1.5 text-[11px] font-bold text-[#A61B2E] dark:text-[#F5A3AE]">Ubah dokumentasi</button>
-            )}
           </div>
         </div>
       ) : tampilForm ? (
@@ -320,7 +325,7 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
           <div className={penuh ? "-mr-2 min-h-0 flex-1 overflow-y-auto pr-2" : ""}>
             <DaftarMingguDokumentasi data={minggu} />
           </div>
-          <TombolUnduh params={params} />
+          <TombolUnduh params={params} pdfSaja />
         </div>
       )}
     </div>
@@ -345,6 +350,8 @@ export function DokumentasiProjectModal({ tempatId, siswaIdAwal, tanggalAwal, on
   const [acuan, setAcuan] = useState(tanggalAwal ?? hariIniJakarta());
   const [minggu, setMinggu] = useState<DataMinggu | null>(null);
   const [memuatMinggu, setMemuatMinggu] = useState(false);
+  const [menghapus, setMenghapus] = useState<string | null>(null);
+  const toast = useToast();
   const [galat, setGalat] = useState("");
 
   useEffect(() => {
@@ -390,6 +397,25 @@ export function DokumentasiProjectModal({ tempatId, siswaIdAwal, tanggalAwal, on
 
   const params = useMemo(() => new URLSearchParams(dipilih ? { siswaId: dipilih.siswa.id, tanggal: acuan } : {}), [dipilih, acuan]);
   const terisi = minggu ? minggu.tanggalList.filter((t) => minggu.items[t]).length : 0;
+
+  async function hapusDokumentasi(tanggal: string) {
+    const item = minggu?.items[tanggal];
+    if (!item) return;
+    const ok = await toast.confirm("Hapus dokumentasi ini?", `${tglDMY(tanggal, { hari: "long" })}. Siswa bisa mengirim ulang selama jam dokumentasi hari itu masih buka.`);
+    if (!ok) return;
+    setMenghapus(item.id);
+    try {
+      const res = await fetch(`/api/magang/dokumentasi/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+      const d = await res.json().catch(() => null);
+      if (!res.ok) { toast.error("Gagal menghapus", d?.message ?? "Coba lagi"); return; }
+      setMinggu((m) => (m ? { ...m, items: { ...m.items, [tanggal]: null } } : m));
+      toast.success("Dokumentasi dihapus");
+    } catch {
+      toast.error("Gagal menghapus", "Periksa koneksi internet Anda");
+    } finally {
+      setMenghapus(null);
+    }
+  }
 
   return (
     <Portal>
@@ -461,7 +487,7 @@ export function DokumentasiProjectModal({ tempatId, siswaIdAwal, tanggalAwal, on
                   ) : galat ? (
                     <p className="py-10 text-center text-sm font-semibold text-slate-400">{galat}</p>
                   ) : minggu ? (
-                    <DaftarMingguDokumentasi data={minggu} />
+                    <DaftarMingguDokumentasi data={minggu} onHapus={hapusDokumentasi} menghapus={menghapus} />
                   ) : null}
                 </div>
               ) : (

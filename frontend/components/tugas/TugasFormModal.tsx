@@ -1,5 +1,7 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
+import { TanggalDMY } from "@/components/shared/TanggalDMY";
 import { DateInputID } from "@/components/shared/DateInputID";
 import { TimeInput24 } from "@/components/shared/TimeInput24";
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +9,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X, ClipboardList, Loader2, Upload, File as FileIcon, CalendarClock, Send,
-  ListChecks, PenLine, Plus, Trash2, CheckCircle2, Check, Sheet, FileDown, FileUp, Type, GraduationCap, AlignLeft, Eye,
+  ListChecks, PenLine, Plus, Trash2, CheckCircle2, Check, Sheet, FileDown, FileUp, Type, GraduationCap, AlignLeft, Eye, Library, Save, Timer, Shuffle,
 } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { formatTglJam } from "./types";
@@ -25,6 +27,7 @@ const UniverSpreadsheet = dynamic(() => import("./UniverSpreadsheet").then((m) =
 });
 import { BagianForm, DaftarCek, FormModalDesktop, INPUT_DESKTOP, LabelDesktop } from "@/components/shared/FormModalDesktop";
 import { downloadTemplateSoal, parseSoalDocx } from "@/lib/soalWord";
+import { PilihBankSoal, simpanKeBank } from "./BankSoal";
 
 type KelasOption = { id: string; nama: string };
 
@@ -102,6 +105,11 @@ export function TugasFormModal({
   const [soalList, setSoalList] = useState<SoalDraft[]>([emptySoal()]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [durasi, setDurasi] = useState("");
+  const [acakSoal, setAcakSoal] = useState(false);
+  const [mulaiAt, setMulaiAt] = useState("");
+  const [bukaBank, setBukaBank] = useState(false);
+  const [simpanBank, setSimpanBank] = useState(false);
 
   const isSoalBased = tipe === "PILIHAN_GANDA" || tipe === "ESSAY";
 
@@ -135,6 +143,9 @@ export function TugasFormModal({
           : [emptySoal()]
       );
       setError("");
+      setDurasi(tugas?.durasiMenit ? String(tugas.durasiMenit) : "");
+      setAcakSoal(!!tugas?.acakSoal);
+      setMulaiAt(tugas?.mulaiAt ? toLocalInputValue(tugas.mulaiAt) : "");
       if (fileInputRef.current) fileInputRef.current.value = "";
       fetch("/api/kelas").then((r) => r.json()).then((d) => setKelasOptions(Array.isArray(d) ? d : [])).catch(() => {});
     }
@@ -222,6 +233,27 @@ export function TugasFormModal({
       setWordBusy(false);
     }
   }
+  function ambilDariBank(hasil: SoalDraft[]) {
+    if (!hasil.length) return;
+    setSoalList((prev) => (prev.every(isKosong) ? hasil : [...prev.filter((x) => !isKosong(x)), ...hasil]));
+    toast.success(`${hasil.length} soal dari bank soal ditambahkan`);
+  }
+
+  async function simpanSoalKeBank() {
+    const isi = soalList.filter((s) => s.pertanyaan.trim());
+    if (!mapel.trim()) { toast.warning("Pilih mata pelajaran dulu"); return; }
+    if (!isi.length) { toast.warning("Belum ada soal untuk disimpan"); return; }
+    setSimpanBank(true);
+    try {
+      const h = await simpanKeBank(mapel, isi, tipe === "PILIHAN_GANDA");
+      toast.success(`${h.ditambah} soal disimpan ke bank soal`, h.dilewati ? `${h.dilewati} soal sudah ada sebelumnya` : mapel);
+    } catch (e) {
+      toast.error("Gagal menyimpan ke bank soal", e instanceof Error ? e.message : "Coba lagi");
+    } finally {
+      setSimpanBank(false);
+    }
+  }
+
   function removeSoal(idx: number) {
     setSoalList((prev) => (prev.length <= 1 ? prev : prev.filter((_, i) => i !== idx)));
   }
@@ -230,6 +262,14 @@ export function TugasFormModal({
     e.preventDefault();
     if (!judul.trim() || !mapel.trim() || !deadline) {
       setError("Mata pelajaran, judul, dan deadline wajib diisi.");
+      return;
+    }
+    if (isSoalBased && durasi.trim() && !(Number(durasi) >= 1 && Number(durasi) <= 600 && Number.isInteger(Number(durasi)))) {
+      setError("Durasi kuis harus 1 sampai 600 menit, atau kosongkan untuk tanpa batas waktu.");
+      return;
+    }
+    if (isSoalBased && mulaiAt && deadline && mulaiAt >= deadline) {
+      setError("Waktu kuis dibuka harus sebelum deadline.");
       return;
     }
     if (isSoalBased && soalList.every((s) => !s.pertanyaan.trim())) {
@@ -276,6 +316,9 @@ export function TugasFormModal({
               : { pertanyaan: s.pertanyaan, jawabanBenar: s.jawabanBenar }
           );
         fd.append("soal", JSON.stringify(payload));
+        fd.append("durasiMenit", durasi.trim());
+        fd.append("acakSoal", acakSoal ? "true" : "false");
+        fd.append("mulaiAt", mulaiAt ? wibInputToIso(mulaiAt) : "");
       }
       if (file) fd.append("file", file);
 
@@ -398,7 +441,15 @@ export function TugasFormModal({
                         <Plus size={12} /> Tambah {parseInt(bulk, 10) > 0 ? parseInt(bulk, 10) : ""} soal
                       </button>
                     </div>
-                    <div className="ml-auto flex items-center gap-1.5">
+                    <div className="ml-auto flex flex-wrap items-center gap-1.5">
+                      <button type="button" onClick={() => (mapel.trim() ? setBukaBank(true) : toast.warning("Pilih mata pelajaran dulu"))}
+                        className="flex h-9 items-center gap-1 rounded-xl bg-white px-3 text-[11px] font-bold text-[#D7263D]">
+                        <Library size={13} /> Ambil dari Bank Soal
+                      </button>
+                      <button type="button" onClick={simpanSoalKeBank} disabled={simpanBank}
+                        className="flex h-9 items-center gap-1 rounded-xl bg-white px-3 text-[11px] font-bold text-[#D7263D] disabled:opacity-60">
+                        {simpanBank ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />} Simpan ke Bank Soal
+                      </button>
                       <button type="button" onClick={() => downloadTemplateSoal(tipe)}
                         className="flex h-9 items-center gap-1 rounded-xl bg-white px-3 text-[11px] font-bold text-[#D7263D]">
                         <FileDown size={13} /> Templat Word
@@ -408,6 +459,35 @@ export function TugasFormModal({
                         {wordBusy ? <Loader2 size={13} className="animate-spin" /> : <FileUp size={13} />} Impor dari Word
                       </button>
                       <input ref={wordRef} type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="hidden" onChange={handleWord} />
+                    </div>
+                  </div>
+                  <div className="mb-3 grid grid-cols-1 gap-2 rounded-2xl bg-[#FDECEE] p-2.5 dark:bg-[#2962FF]/15 sm:grid-cols-3">
+                    <label className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-800">
+                      <Timer size={14} className="shrink-0 text-[#D7263D] dark:text-[#F5A3AE]" />
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Durasi</span>
+                      <input type="number" inputMode="numeric" min={1} max={600} value={durasi} onChange={(e) => setDurasi(e.target.value)} placeholder="Bebas"
+                        className="w-16 min-w-0 flex-1 bg-transparent text-right text-sm font-bold text-slate-800 outline-none placeholder:text-slate-400 dark:text-slate-100" />
+                      <span className="text-[11px] font-semibold text-slate-400">menit</span>
+                    </label>
+                    <label className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-3 py-2 dark:bg-slate-800">
+                      <Shuffle size={14} className="shrink-0 text-[#D7263D] dark:text-[#F5A3AE]" />
+                      <span className="flex-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">Acak urutan soal</span>
+                      <input type="checkbox" checked={acakSoal} onChange={(e) => setAcakSoal(e.target.checked)} className="h-4 w-4 accent-[#D7263D]" />
+                    </label>
+                    <div className="flex items-center gap-1.5 rounded-xl bg-white px-3 py-1.5 dark:bg-slate-800">
+                      <span className="shrink-0 text-[11px] font-bold text-slate-600 dark:text-slate-300">Dibuka</span>
+                      {mulaiAt ? (
+                        <>
+                          <TanggalDMY value={mulaiAt.slice(0, 10)} onChange={(v) => v && setMulaiAt(`${v}T${mulaiAt.slice(11, 16) || "07:00"}`)} ariaLabel="Tanggal dibuka"
+                            kelas="min-w-0 flex-1 bg-transparent text-[11px] font-bold text-slate-800 dark:text-slate-100" />
+                          <TimeInput24 value={mulaiAt.slice(11, 16) || "07:00"} onChange={(v) => setMulaiAt(`${mulaiAt.slice(0, 10)}T${v}`)}
+                            className="bg-transparent text-[11px] font-bold text-slate-800 outline-none dark:text-slate-100" />
+                          <button type="button" onClick={() => setMulaiAt("")} aria-label="Hapus waktu dibuka" className="text-slate-400 hover:text-[#C2410C]"><X size={13} /></button>
+                        </>
+                      ) : (
+                        <button type="button" onClick={() => setMulaiAt(toLocalInputValue(new Date().toISOString()))}
+                          className="flex-1 text-right text-[11px] font-bold text-[#D7263D] dark:text-[#F5A3AE]">Sekarang · atur jadwal</button>
+                      )}
                     </div>
                   </div>
                   <div className="space-y-3">
@@ -479,6 +559,7 @@ export function TugasFormModal({
                       </div>
                     ))}
                   </div>
+                  <PilihBankSoal open={bukaBank} mapel={mapel} pilihanGanda={tipe === "PILIHAN_GANDA"} onClose={() => setBukaBank(false)} onPilih={ambilDariBank} />
                 </div>
   ) : null;
 
@@ -487,7 +568,7 @@ export function TugasFormModal({
   const kelasTerpilih = kelasOptions.filter((k) => selectedKelasIds.includes(k.id));
   const opsiTipe = TIPE_OPTIONS.find((o) => o.value === tipe) ?? TIPE_OPTIONS[0];
   const soalTerisi = soalList.filter((x) => x.pertanyaan.trim()).length;
-  const tglDeadline = deadline ? new Date(`${deadline}:00+07:00`).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Jakarta" }) : "-";
+  const tglDeadline = deadline ? tglDMY(`${deadline}:00+07:00`, { jam: true }) : "-";
 
   const desktop = (
     <FormModalDesktop

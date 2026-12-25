@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Award, Building2, CalendarCheck, ChevronDown, ClipboardList, Loader2, MessageSquareText, Printer, RefreshCw, Trophy, UserCheck } from "lucide-react";
@@ -40,7 +41,7 @@ function fmt(n: number | null | undefined) {
 
 function tgl(iso: string | null) {
   if (!iso) return "-";
-  return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(iso);
 }
 
 const kapital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

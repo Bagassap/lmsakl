@@ -21,6 +21,8 @@ import { CatatanSiswaModule } from './catatan-siswa/catatan-siswa.module';
 import { TugasModule } from './tugas/tugas.module';
 import { MagangModule } from './magang/magang.module';
 import { PengaturanModule } from './pengaturan/pengaturan.module';
+import { BankSoalModule } from './bank-soal/bank-soal.module';
+import { LogAktivitasModule } from './log-aktivitas/log-aktivitas.module';
 
 @Module({
   imports: [
@@ -46,6 +48,8 @@ import { PengaturanModule } from './pengaturan/pengaturan.module';
     TugasModule,
     MagangModule,
     PengaturanModule,
+    LogAktivitasModule,
+    BankSoalModule,
   ],
   controllers: [AppController],
   providers: [AppService],

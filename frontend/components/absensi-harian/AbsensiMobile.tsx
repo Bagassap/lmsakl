@@ -14,7 +14,7 @@ export type OpsiFilterMobile = { key: FilterAbsensi | null; label: string; count
 
 export function AbsensiMobile<T>({
   judul, onKembali, pemilih, onPemilih, pilihan, aktifId, onPilih, tanggal, onTanggal, loading, onRefresh,
-  hadirPct, sudahAbsen, total, filterOptions, activeFilter, onFilter, cari, onCari,
+  filterOptions, activeFilter, onFilter, cari, onCari,
   siswa, kunci, renderSiswa, kosong, aksi, belumAbsen, tambahan,
 }: {
   judul: string;
@@ -28,9 +28,6 @@ export function AbsensiMobile<T>({
   onTanggal: (v: string) => void;
   loading: boolean;
   onRefresh: () => void;
-  hadirPct: number;
-  sudahAbsen: number;
-  total: number;
   filterOptions: OpsiFilterMobile[];
   activeFilter: FilterAbsensi | null;
   onFilter: (f: FilterAbsensi | null) => void;
@@ -53,15 +50,26 @@ export function AbsensiMobile<T>({
     setBatas(LANGKAH);
   }
   const tampil = siswa.slice(0, batas);
-  const progres = total > 0 ? Math.round((sudahAbsen / total) * 100) : 0;
-  const statistik = filterOptions.filter((o) => o.key !== null);
-
-  const tombolPemilih = (
-    <button type="button" data-keep-style onClick={onPemilih} disabled={!onPemilih}
-      className="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl px-3 py-2 text-left text-[12px] font-bold"
-      style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}>
+  const kelasPemilih = "flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl pl-2 pr-3 text-left text-[12px] font-bold";
+  const ikonPemilih = (
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ background: "rgba(255,255,255,0.18)" }}><Users size={13} /></span>
+  );
+  const tombolPemilih = !onPemilih && pilihan && pilihan.length > 0 && onPilih ? (
+    <label className={`relative ${kelasPemilih}`} style={{ background: "rgba(255,255,255,0.14)", color: "#FFFFFF" }}>
+      {ikonPemilih}
       <span className="min-w-0 flex-1 truncate">{pemilih}</span>
-      {onPemilih && <ChevronDown size={14} className="shrink-0" />}
+      <ChevronDown size={14} className="shrink-0 opacity-80" />
+      <select value={aktifId ?? ""} onChange={(e) => onPilih(e.target.value)} aria-label="Pilih"
+        className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+        {pilihan.map((p) => <option key={p.id} value={p.id}>{p.nama}</option>)}
+      </select>
+    </label>
+  ) : (
+    <button type="button" data-keep-style onClick={onPemilih} disabled={!onPemilih}
+      className={kelasPemilih} style={{ background: "rgba(255,255,255,0.14)", color: "#FFFFFF" }}>
+      {ikonPemilih}
+      <span className="min-w-0 flex-1 truncate">{pemilih}</span>
+      {onPemilih && <ChevronDown size={14} className="shrink-0 opacity-80" />}
     </button>
   );
 
@@ -96,50 +104,10 @@ export function AbsensiMobile<T>({
         </div>
       )}
 
-      <div className={`relative overflow-hidden rounded-[26px] p-4 shadow-[0_18px_40px_-24px_rgba(166,27,46,0.9)]`} style={{ background: GRADIEN, color: "#FFFFFF" }}>
-        <span className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }} />
-        <div className="relative flex items-center gap-2">
-          {tombolPemilih}
-          <MobileDatePicker value={tanggal} onChange={onTanggal} light />
-        </div>
-        {pilihan && pilihan.length > 1 && onPilih && (
-          <div className="relative -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {pilihan.map((p) => (
-              <button key={p.id} type="button" data-keep-style onClick={() => onPilih(p.id)}
-                className="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors"
-                style={aktifId === p.id ? { background: "rgba(255,255,255,0.96)", color: "#A61B2E" } : { background: "rgba(255,255,255,0.14)", color: "#FFFFFF" }}>
-                {p.nama}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="relative mt-4 flex items-end justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold" style={{ color: "rgba(255,255,255,0.72)" }}>Kehadiran</p>
-            <p className="text-[34px] font-black leading-none tabular-nums" style={{ color: "#FFFFFF" }}>{hadirPct}<span className="text-lg" style={{ color: "rgba(255,255,255,0.7)" }}>%</span></p>
-          </div>
-          <p className="mb-0.5 text-right text-[11px] font-semibold" style={{ color: "rgba(255,255,255,0.85)" }}>
-            <span className="text-base font-extrabold tabular-nums" style={{ color: "#FFFFFF" }}>{sudahAbsen}/{total}</span><br />sudah absen
-          </p>
-        </div>
-        <div className="relative mt-3 h-1.5 overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,0.18)" }}>
-          <div className="h-full rounded-full transition-all duration-700" style={{ width: `${progres}%`, background: "#FFFFFF" }} />
-        </div>
-        <div className="relative mt-3 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${statistik.length}, minmax(0, 1fr))` }}>
-          {statistik.map((o) => {
-            const aktif = activeFilter === o.key;
-            return (
-              <button key={String(o.key)} type="button" data-keep-style onClick={() => onFilter(aktif ? null : o.key)}
-                className="rounded-xl px-1 py-2 text-center transition-colors"
-                style={aktif ? { background: "rgba(255,255,255,0.96)", color: "#A61B2E" } : { background: "rgba(255,255,255,0.12)", color: "#FFFFFF" }}>
-                <p className="text-[15px] font-black leading-none tabular-nums">{o.count}</p>
-                <p className="mt-1 flex items-center justify-center gap-1 truncate text-[9.5px] font-bold" style={{ opacity: aktif ? 1 : 0.85 }}>
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: o.color }} />{o.label}
-                </p>
-              </button>
-            );
-          })}
-        </div>
+      <div className="relative flex items-center gap-2 overflow-hidden rounded-2xl p-2 shadow-[0_14px_32px_-22px_rgba(166,27,46,0.9)]" style={{ background: GRADIEN, color: "#FFFFFF" }}>
+        <span className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }} />
+        {tombolPemilih}
+        <div className="relative shrink-0"><MobileDatePicker value={tanggal} onChange={onTanggal} light /></div>
       </div>
 
       {aksi.length > 0 && (

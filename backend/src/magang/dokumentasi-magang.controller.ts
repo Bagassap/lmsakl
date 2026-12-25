@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Query, Body, UseGuards, Request, Res, UseInterceptors, UploadedFile } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Post, Query, Body, UseGuards, Request, Res, UseInterceptors, UploadedFile } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname, join } from 'path';
@@ -58,6 +58,12 @@ export class DokumentasiMagangController {
   }
 
   @Roles(Role.ADMIN, Role.GURU)
+  @Delete(':id')
+  hapus(@Param('id') id: string, @Request() req: any) {
+    return this.service.hapus(id, req.user.id, req.user.role);
+  }
+
+  @Roles(Role.ADMIN, Role.GURU)
   @Get('rekap')
   rekap(@Query('tanggal') tanggal: string, @Request() req: any) {
     return this.service.getRekap(req.user.id, req.user.role, tanggal);
@@ -84,7 +90,7 @@ export class DokumentasiMagangController {
     res.send(buffer);
   }
 
-  @Roles(Role.ADMIN, Role.GURU, Role.SISWA)
+  @Roles(Role.ADMIN, Role.GURU)
   @Get('export-excel')
   async exportExcel(@Query('siswaId') siswaId: string, @Query('tanggal') tanggal: string, @Request() req: any, @Res() res: Response) {
     const id = await this.service.resolveSiswaId(req.user.id, req.user.role, siswaId);

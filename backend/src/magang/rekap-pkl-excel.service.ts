@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import ExcelJS from 'exceljs';
 import { PrismaService } from '../prisma/prisma.service';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type Kolom = { header: string; key: string; width: number };
 type Baris = Record<string, string | number>;
@@ -20,7 +21,7 @@ const WARNA_STATUS: Record<string, string> = {
 const PRIORITAS: Record<string, number> = { AKTIF: 0, SELESAI: 1, MENUNGGU: 2, BATAL: 3 };
 
 function tanggal(d: Date | null | undefined, zona = 'Asia/Jakarta') {
-  return d ? d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', timeZone: zona }) : '-';
+  return d ? tglDMY(d, { zona }) : '-';
 }
 
 function alamat(t: { alamat?: string | null; dukuh?: string | null; rt?: string | null; rw?: string | null; desa?: string | null; kecamatan?: string | null; kabupaten?: string | null }) {

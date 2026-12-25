@@ -9,6 +9,7 @@ import { GoogleDriveService } from '../google-drive/google-drive.service';
 import { NotificationService } from '../notification/notification.service';
 import { unlink } from 'fs';
 import { join } from 'path';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 const INCLUDE_USER = { select: { id: true, nama: true, role: true } };
 
@@ -224,7 +225,7 @@ export class UjianUkkService {
     const buka = new Date(`${ymd(task.tanggal)}T${task.jamMulai}:00+07:00`);
     const tutup = new Date(`${ymd(task.tanggalSelesai ?? task.tanggal)}T${task.jamSelesai}:00+07:00`);
     const label = (d: Date) =>
-      new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d) + ' WIB';
+      tglDMY(d, { jam: true, wib: true });
     const sekarang = new Date();
     if (!Number.isNaN(buka.getTime()) && sekarang < buka) {
       throw new BadRequestException(`Pengumpulan task "${task.judul}" belum dibuka. Dibuka ${label(buka)}.`);

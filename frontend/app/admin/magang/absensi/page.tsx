@@ -152,7 +152,7 @@ export default function AdminMagangAbsensiPage() {
   const [tempatList, setTempatList] = useState<TempatMagang[]>([]);
   const [selectedId, setSelectedId] = useState<string>(SEMUA);
   const [tanggal, setTanggal] = useState(() => todayJakarta());
-  const exportRange = useExportRange(tanggal);
+  const exportRange = useExportRange(tanggal, true);
   const [rekapAll, setRekapAll] = useState<RekapTempat[]>([]);
   const [loading, setLoading] = useState(false);
   const [dokumenSiswa, setDokumenSiswa] = useState<SiswaAbsensi | null>(null);
@@ -226,7 +226,6 @@ export default function AdminMagangAbsensiPage() {
   const { pageItems: pagedSiswa, pageCount: tablePageCount, start: tableStart, end: tableEnd } = paginate(filteredSiswa, tablePage, tablePageSize);
 
 
-  const hadirPct = total > 0 ? Math.round((rekap.HADIR / total) * 100) : 0;
   const filterOptions: { key: FilterAbsensi | null; label: string; icon: React.ElementType; count: number; color: string }[] = [
     { key: null, label: "Semua", icon: Users, count: total, color: "#334155" },
     { key: "HADIR", label: "Hadir", icon: STATUS_CFG.HADIR.icon, count: rekap.HADIR, color: STATUS_CFG.HADIR.clr },
@@ -301,9 +300,6 @@ export default function AdminMagangAbsensiPage() {
         onTanggal={setTanggal}
         loading={loading}
         onRefresh={loadRekap}
-        hadirPct={hadirPct}
-        sudahAbsen={sudahAbsen}
-        total={total}
         filterOptions={filterOptions}
         activeFilter={activeFilter}
         onFilter={setActiveFilter}

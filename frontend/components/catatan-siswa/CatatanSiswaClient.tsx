@@ -1,5 +1,6 @@
 "use client";
 
+import { tglDMY } from "@/lib/tanggal";
 import { JudulKolom } from "@/components/shared/JudulKolom";
 import { DateInputID } from "@/components/shared/DateInputID";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -50,7 +51,7 @@ type DetailResponse = {
 };
 
 function formatTgl(s: string) {
-  return new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return tglDMY(s);
 }
 
 function todayInput() {

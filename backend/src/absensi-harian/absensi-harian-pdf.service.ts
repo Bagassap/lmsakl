@@ -3,6 +3,7 @@ import PDFDocument from 'pdfkit';
 import { promises as fs } from 'fs';
 import { join, normalize } from 'path';
 import { getStaticMapImage } from '../common/utils/static-map.util';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 
 type SiswaRekap = {
   siswaId: string;
@@ -114,13 +115,7 @@ function decodeTtdBuffer(ttd?: string | null): Buffer | null {
 
 function formatTanggal(tanggal: string): string {
   try {
-    return new Date(`${tanggal}T00:00:00`).toLocaleDateString('id-ID', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'Asia/Jakarta',
-    });
+    return tglDMY(tanggal, { hari: 'long' });
   } catch {
     return tanggal;
   }
@@ -128,12 +123,7 @@ function formatTanggal(tanggal: string): string {
 
 function formatTanggalShort(tanggal: string): string {
   try {
-    return new Date(`${tanggal}T00:00:00`).toLocaleDateString('id-ID', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      timeZone: 'Asia/Jakarta',
-    });
+    return tglDMY(tanggal, { hari: 'short' });
   } catch {
     return tanggal;
   }
@@ -263,8 +253,9 @@ export class AbsensiHarianPdfService {
     const colFrac = [0.19, 0.11, 0.135, 0.135, 0.13, 0.13, 0.14];
     const colWidths = colFrac.map((f) => f * contentWidth);
     const headers = ['Tanggal', 'Status', 'Waktu Hadir', 'Waktu Pulang', 'Selfie', 'TTD', 'GPS'];
-    const rowH = 22;
-    const thumb = 16;
+    const ruang = doc.page.maxY() - 24 - (y + 17);
+    const rowH = Math.max(14, Math.min(22, Math.floor(ruang / Math.max(tanggalList.length, 1))));
+    const thumb = rowH - 6;
 
     const rowMedia = await Promise.all(
       tanggalList.map(async (tgl) => {
@@ -347,7 +338,7 @@ export class AbsensiHarianPdfService {
     doc
       .fontSize(7)
       .fillColor('#cbd5e1')
-      .text(`Dicetak ${new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', hourCycle: 'h23' })}`, margin, doc.page.maxY() - 14, {
+      .text(`Dicetak ${tglDMY(new Date(), { jam: true, wib: true })}`, margin, doc.page.maxY() - 14, {
         width: contentWidth,
         align: 'center',
         height: 14,
@@ -495,7 +486,7 @@ export class AbsensiHarianPdfService {
     doc
       .fontSize(7)
       .fillColor('#cbd5e1')
-      .text(`Dicetak ${new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', hourCycle: 'h23' })}`, margin, doc.page.maxY() - 14, {
+      .text(`Dicetak ${tglDMY(new Date(), { jam: true, wib: true })}`, margin, doc.page.maxY() - 14, {
         width: contentWidth,
         align: 'center',
         height: 14,

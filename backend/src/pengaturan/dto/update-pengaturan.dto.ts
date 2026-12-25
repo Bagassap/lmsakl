@@ -31,6 +31,30 @@ export class UpdatePengaturanDto {
   @IsOptional()
   dokumentasiSelesai?: number;
 
+  @IsInt()
+  @Min(0)
+  @Max(1439)
+  @IsOptional()
+  pklHadirMulai?: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(1439)
+  @IsOptional()
+  pklHadirSelesai?: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(1439)
+  @IsOptional()
+  pklPulangMulai?: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(1439)
+  @IsOptional()
+  pklPulangSelesai?: number;
+
   @ValidateIf((o) => o.ukkDriveLink !== undefined && o.ukkDriveLink !== null && o.ukkDriveLink !== '')
   @IsUrl({ require_protocol: true, protocols: ['http', 'https'] })
   @IsOptional()

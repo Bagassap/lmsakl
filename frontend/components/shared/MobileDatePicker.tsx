@@ -26,7 +26,7 @@ export function MobileDatePicker({ value, onChange, light, flat }: { value: stri
   const [viewM, setViewM] = useState(sel.m);
   const today = parseYmd(todayJakarta());
 
-  const label = new Date(sel.y, sel.m - 1, sel.d).toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+  const label = `${pad(sel.d)}/${pad(sel.m)}/${sel.y}`;
 
   function openPicker() {
     const s = parseYmd(value);
