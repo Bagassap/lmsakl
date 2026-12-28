@@ -84,7 +84,7 @@ export function RiwayatAbsenPkl() {
           statusColor={detail.row.status ? STATUS_CFG[detail.row.status].clr : "#D7263D"}
           waktu={detail.row.waktuAbsen}
           foto={detail.row.foto}
-          fotoLabel={detail.row.status && detail.row.status !== "HADIR" ? "Foto Surat Izin/Sakit" : "Foto Selfie"}
+          fotoLabel={detail.row.status === "LIBUR" ? "Foto Bukti Libur" : detail.row.status && detail.row.status !== "HADIR" ? "Foto Surat Izin/Sakit" : "Foto Selfie"}
           ttd={detail.row.ttd}
           lokasi={detail.row.lokasi}
           catatan={detail.row.catatan}

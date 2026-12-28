@@ -30,10 +30,13 @@ import { KunjunganPklService } from './kunjungan-pkl.service';
 import { KunjunganPklPdfService } from './kunjungan-pkl-pdf.service';
 import { NotificationModule } from '../notification/notification.module';
 import { AbsensiHarianModule } from '../absensi-harian/absensi-harian.module';
+import { RekapKehadiranPklController } from './rekap-kehadiran-pkl.controller';
+import { RekapKehadiranPklService } from './rekap-kehadiran-pkl.service';
 
 @Module({
   imports: [NotificationModule, AbsensiHarianModule],
   controllers: [
+    RekapKehadiranPklController,
     TempatMagangController,
     PendaftaranMagangController,
     PenempatanController,
@@ -50,6 +53,7 @@ import { AbsensiHarianModule } from '../absensi-harian/absensi-harian.module';
     KunjunganPklPublikController,
   ],
   providers: [
+    RekapKehadiranPklService,
     TempatMagangService,
     SuratPermohonanService,
     RekapPklExcelService,

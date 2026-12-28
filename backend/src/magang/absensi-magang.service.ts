@@ -4,12 +4,14 @@ import { NotificationService } from '../notification/notification.service';
 import { NotificationType } from '../../generated/prisma/client';
 import { jakartaParts, todayJakarta as todayStr, semuaHariDalamRentang, monthToDateRange, addDaysUTC } from '../common/utils/jakarta-date.util';
 import { isValidGpsLokasi } from '../common/utils/gps.util';
+import { tglDMY } from '../common/utils/tanggal-dmy.util';
 import { HARI_POLA, bacaPola, bacaShiftList, jadwalHari, entriPola, geserHari, jadwalDariShift, labelEntriPola, labelMenit, ringkasJadwal, seninDari, shiftBuka, snapshotShift, statusJendelaPkl } from './jadwal-pkl.util';
 import { muatJadwalSiswa } from './jadwal-pkl.loader';
+import { aturanAlpaPkl } from './mulai-absen-pkl.util';
 
 type BimbinganPenempatan = { id: string; siswaId: string; tempatMagangId: string };
 
-export type RangeSiswaSummary = { HADIR: number; IZIN: number; SAKIT: number; ALPA: number; totalHariEfektif: number; persentaseKehadiran: number };
+export type RangeSiswaSummary = { HADIR: number; IZIN: number; SAKIT: number; ALPA: number; LIBUR?: number; totalHariEfektif: number; persentaseKehadiran: number };
 export type RangeSiswaRow = {
   siswaId: string;
   nama: string | null;
@@ -69,7 +71,7 @@ export class AbsensiMagangService {
       : [];
     const docMap = new Map(existing.map((a) => [a.penempatanId, a]));
 
-    const rekap = { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
+    const rekap = { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0, LIBUR: 0 };
     let pulangCount = 0;
     const siswa = penempatanList.map((p) => {
       const doc = docMap.get(p.id) ?? null;
@@ -185,15 +187,73 @@ export class AbsensiMagangService {
       },
       sudahAbsen: !!record?.waktuAbsen,
       sudahPulang: !!record?.waktuPulang,
+      libur: record?.status === 'LIBUR',
       status: record?.status ?? null,
       tanggal: tgl,
       record,
     };
   }
 
+  async susulanSaya(userId: string) {
+    const siswa = await this.prisma.siswa.findUnique({ where: { userId }, select: { id: true } });
+    if (!siswa) return [];
+    const izin = await this.prisma.absenSusulanPkl.findMany({ where: { siswaId: siswa.id, dipakaiAt: null }, orderBy: { tanggal: 'asc' } });
+    if (!izin.length) return [];
+    const penempatan = await this.prisma.penempatanMagang.findFirst({ where: { siswaId: siswa.id, status: 'AKTIF' }, select: { id: true } });
+    if (!penempatan) return [];
+    const ada = await this.prisma.absensiMagang.findMany({
+      where: { penempatanId: penempatan.id, tanggal: { in: izin.map((i) => i.tanggal) } },
+      select: { tanggal: true, status: true },
+    });
+    const terisi = new Set(ada.filter((a) => a.status).map((a) => a.tanggal));
+    return izin.filter((i) => !terisi.has(i.tanggal)).map((i) => ({ id: i.id, tanggal: i.tanggal }));
+  }
+
+  async absenSusulan(
+    userId: string,
+    susulanId: string,
+    tipe: 'HADIR' | 'IZIN' | 'SAKIT',
+    extras: { lokasi?: string; ttd?: string; fotoUrl?: string; catatan?: string },
+  ) {
+    const siswa = await this.prisma.siswa.findUnique({ where: { userId }, select: { id: true } });
+    if (!siswa) throw new NotFoundException('Profil siswa tidak ditemukan');
+    const izin = await this.prisma.absenSusulanPkl.findUnique({ where: { id: susulanId } });
+    if (!izin || izin.siswaId !== siswa.id) throw new NotFoundException('Izin absen susulan tidak ditemukan');
+    if (izin.dipakaiAt) throw new BadRequestException('Absen susulan untuk tanggal ini sudah dikirim');
+    if (izin.tanggal >= todayStr()) throw new BadRequestException('Absen susulan hanya untuk hari yang sudah lewat');
+    const penempatan = await this.prisma.penempatanMagang.findFirst({ where: { siswaId: siswa.id, status: 'AKTIF' } });
+    if (!penempatan) throw new BadRequestException('Anda tidak memiliki penempatan PKL yang aktif saat ini');
+    const kunci = { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal: izin.tanggal } };
+    const existing = await this.prisma.absensiMagang.findUnique({ where: kunci });
+    if (existing?.status) throw new BadRequestException('Absensi tanggal ini sudah terisi');
+    const label = tipe === 'HADIR' ? 'absen hadir' : 'Izin/Sakit';
+    if (!extras.fotoUrl) throw new BadRequestException(`Foto wajib diisi untuk ${label}`);
+    if (!isValidGpsLokasi(extras.lokasi)) throw new BadRequestException(`Lokasi (GPS) wajib diisi dan harus berupa koordinat valid untuk ${label}`);
+    if (!extras.ttd) throw new BadRequestException(`Tanda tangan wajib diisi untuk ${label}`);
+    if (!extras.catatan?.trim()) throw new BadRequestException(`Keterangan wajib diisi untuk ${label}`);
+    const jam = jakartaParts();
+    const data = {
+      status: tipe,
+      lokasi: extras.lokasi,
+      waktuAbsen: `${String(jam.hour).padStart(2, '0')}.${String(jam.minute).padStart(2, '0')}`,
+      ttd: extras.ttd,
+      foto: extras.fotoUrl,
+      catatan: `[Absen susulan, diisi ${tglDMY(new Date(), { jam: true, wib: true })}] ${extras.catatan.trim()}`,
+    };
+    const [hasil] = await this.prisma.$transaction([
+      this.prisma.absensiMagang.upsert({
+        where: kunci,
+        update: data,
+        create: { siswaId: siswa.id, penempatanId: penempatan.id, tempatMagangId: penempatan.tempatMagangId, tanggal: izin.tanggal, ...data },
+      }),
+      this.prisma.absenSusulanPkl.update({ where: { id: izin.id }, data: { dipakaiAt: new Date() } }),
+    ]);
+    return hasil;
+  }
+
   async absenSendiri(
     userId: string,
-    tipe: 'HADIR' | 'PULANG' | 'IZIN' | 'SAKIT',
+    tipe: 'HADIR' | 'PULANG' | 'IZIN' | 'SAKIT' | 'LIBUR',
     extras: { lokasi?: string; waktuAbsen?: string; ttd?: string; fotoUrl?: string; catatan?: string; shiftId?: string } = {},
   ) {
     const siswa = await this.prisma.siswa.findUnique({ where: { userId } });
@@ -220,6 +280,9 @@ export class AbsensiMagangService {
       where: { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal } },
     });
 
+    if (tipe === 'PULANG' && existing?.status === 'LIBUR') {
+      throw new BadRequestException('Hari ini Anda tercatat libur, tidak ada absen pulang.');
+    }
     if (tipe === 'PULANG' && !jendela.pulangBuka) {
       const j = ringkasJadwal(jendela.jadwalPulang);
       throw new BadRequestException(jendela.jadwalPulang.libur
@@ -266,6 +329,11 @@ export class AbsensiMagangService {
       if (!extras.ttd) throw new BadRequestException('Tanda tangan wajib diisi untuk absen hadir');
       if (!extras.catatan?.trim()) throw new BadRequestException('Keterangan wajib diisi untuk absen hadir');
     }
+    if (tipe === 'LIBUR') {
+      if (!extras.fotoUrl) throw new BadRequestException('Foto wajib diisi untuk Libur');
+      if (!extras.catatan?.trim()) throw new BadRequestException('Keterangan wajib diisi untuk Libur');
+      if (!extras.ttd) throw new BadRequestException('Tanda tangan wajib diisi untuk Libur');
+    }
     if (tipe === 'IZIN' || tipe === 'SAKIT') {
       if (!extras.catatan?.trim()) throw new BadRequestException('Keterangan wajib diisi untuk Izin/Sakit');
       if (!extras.fotoUrl) throw new BadRequestException('Foto surat izin/sakit wajib diisi');
@@ -275,8 +343,8 @@ export class AbsensiMagangService {
 
     const data = {
       status: tipe,
-      ...(shiftSnapshot ? { shift: shiftSnapshot } : {}),
-      lokasi: extras.lokasi,
+      ...(shiftSnapshot && tipe !== 'LIBUR' ? { shift: shiftSnapshot } : {}),
+      lokasi: tipe === 'LIBUR' && !isValidGpsLokasi(extras.lokasi) ? null : extras.lokasi,
       waktuAbsen: waktuServer,
       ttd: extras.ttd,
       foto: extras.fotoUrl,
@@ -470,26 +538,30 @@ export class AbsensiMagangService {
       fotoPulang?: string | null; ttdPulang?: string | null; lokasiPulang?: string | null;
     }>,
     libur: (tanggal: string) => boolean = () => false,
+    bolehAlpa: (tanggal: string) => boolean = () => true,
   ): RangeSiswaRow {
     const byTanggal: RangeSiswaRow['byTanggal'] = {};
     const tally = { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
     let hariEfektif = 0;
+    let jumlahLibur = 0;
     for (const tgl of tanggalList) {
       const rec = recMap.get(`${siswaId}|${tgl}`);
-      const status = rec?.status ?? null;
+      const liburHari = rec?.status === 'LIBUR' || (!rec?.status && libur(tgl));
+      const status = liburHari ? 'LIBUR' : rec?.status ?? null;
       byTanggal[tgl] = {
         status, waktuAbsen: rec?.waktuAbsen ?? null, waktuPulang: rec?.waktuPulang ?? null,
         foto: rec?.foto ?? null, ttd: rec?.ttd ?? null, lokasi: rec?.lokasi ?? null,
         fotoPulang: rec?.fotoPulang ?? null, ttdPulang: rec?.ttdPulang ?? null, lokasiPulang: rec?.lokasiPulang ?? null,
       };
-      if (!status && libur(tgl)) continue;
+      if (liburHari) { jumlahLibur++; continue; }
+      if (!status && !bolehAlpa(tgl)) continue;
       hariEfektif++;
       const tallyKey = (status ?? 'ALPA') as keyof typeof tally;
       if (tallyKey in tally) tally[tallyKey]++;
     }
     const totalHariEfektif = hariEfektif;
     const persentaseKehadiran = totalHariEfektif > 0 ? Math.round((tally.HADIR / totalHariEfektif) * 1000) / 10 : 0;
-    return { siswaId, nama, nis, byTanggal, summary: { ...tally, totalHariEfektif, persentaseKehadiran } };
+    return { siswaId, nama, nis, byTanggal, summary: { ...tally, LIBUR: jumlahLibur, totalHariEfektif, persentaseKehadiran } };
   }
 
   async getRekapTempatRangeForExport(
@@ -516,9 +588,10 @@ export class AbsensiMagangService {
       : [];
     const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
     const libur = await this.penentuLibur(penempatanList, records);
+    const bolehAlpa = await aturanAlpaPkl(this.prisma, penempatanList);
 
     const siswa = penempatanList.map((p) =>
-      this.buildRangeSiswaRow(p.siswaId, p.siswa.user?.nama ?? p.siswa.nama, p.siswa.nis, tanggalList, recMap, libur(p)),
+      this.buildRangeSiswaRow(p.siswaId, p.siswa.user?.nama ?? p.siswa.nama, p.siswa.nis, tanggalList, recMap, libur(p), bolehAlpa(p)),
     );
 
     return { tempatMagang: { namaTempat: tempat.namaTempat }, tanggalMulai: start, tanggalSelesai: end, tanggalList, siswa };
@@ -571,12 +644,13 @@ export class AbsensiMagangService {
     });
     const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
     const libur = await this.penentuLibur(penempatanList, records);
+    const bolehAlpa = await aturanAlpaPkl(this.prisma, penempatanList);
 
     const siswa = penempatanList
       .map((p) => {
         const mulai = p.tanggalMulai.toISOString().slice(0, 10);
         const hari = tanggalList.filter((t) => t >= mulai);
-        const row = this.buildRangeSiswaRow(p.siswaId, p.siswa.user?.nama ?? p.siswa.nama, p.siswa.nis, hari, recMap, libur(p));
+        const row = this.buildRangeSiswaRow(p.siswaId, p.siswa.user?.nama ?? p.siswa.nama, p.siswa.nis, hari, recMap, libur(p), bolehAlpa(p));
         return {
           siswaId: row.siswaId,
           nama: row.nama,
@@ -670,7 +744,8 @@ export class AbsensiMagangService {
       : [];
     const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
     const libur = penempatan ? (await this.penentuLibur([penempatan], records))(penempatan) : undefined;
-    const row = this.buildRangeSiswaRow(siswa.id, siswa.user?.nama ?? siswa.nama, siswa.nis, tanggalList, recMap, libur);
+    const bolehAlpa = penempatan ? (await aturanAlpaPkl(this.prisma, [penempatan]))(penempatan) : () => false;
+    const row = this.buildRangeSiswaRow(siswa.id, siswa.user?.nama ?? siswa.nama, siswa.nis, tanggalList, recMap, libur, bolehAlpa);
 
     return {
       tempatMagang: penempatan ? { namaTempat: penempatan.tempatMagang.namaTempat } : null,

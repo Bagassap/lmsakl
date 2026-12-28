@@ -23,6 +23,7 @@ export type DataMinggu = {
   guruPembimbing: { nama: string; nip: string | null } | null;
   tanggalList: string[];
   items: Record<string, ItemDok | null>;
+  libur?: string[];
 };
 
 type DataSaya = {
@@ -97,39 +98,41 @@ function TombolUnduh({ params, kecil, pdfSaja }: { params: URLSearchParams; keci
   );
 }
 
-export function NavMinggu({ list, onGeser, bolehMaju = true }: { list: string[]; onGeser: (arah: -1 | 1) => void; bolehMaju?: boolean }) {
+const LAPIS = "bg-white shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800 lg:bg-slate-50 lg:shadow-none lg:dark:bg-slate-900/60";
+
+export function NavMinggu({ list, onGeser, bolehMaju = true, lapis }: { list: string[]; onGeser: (arah: -1 | 1) => void; bolehMaju?: boolean; lapis?: boolean }) {
   return (
-    <div className="flex items-center gap-2 rounded-2xl bg-slate-50 p-1.5 dark:bg-slate-900/60">
+    <div className={`flex items-center gap-2 rounded-2xl p-1.5 ${lapis ? LAPIS : "bg-slate-50 dark:bg-slate-900/60"}`}>
       <button type="button" data-keep-style onClick={() => onGeser(-1)} aria-label="Minggu sebelumnya"
-        className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300"><ChevronLeft size={15} /></button>
+        className={`flex h-8 w-8 items-center justify-center rounded-xl text-slate-600 shadow-sm dark:text-slate-300 ${lapis ? "bg-[#2962FF]/10 text-[#1745B0] shadow-none dark:bg-[#2962FF]/25 dark:text-[#93C5FD] lg:bg-white lg:text-slate-600 lg:shadow-sm lg:dark:bg-slate-800 lg:dark:text-slate-300" : "bg-white dark:bg-slate-800"}`}><ChevronLeft size={15} /></button>
       <p className="min-w-0 flex-1 truncate text-center text-xs font-extrabold tabular-nums text-slate-700 dark:text-slate-200">{labelMinggu(list)}</p>
       <button type="button" data-keep-style onClick={() => onGeser(1)} disabled={!bolehMaju} aria-label="Minggu berikutnya"
-        className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-slate-600 shadow-sm disabled:opacity-40 dark:bg-slate-800 dark:text-slate-300"><ChevronRight size={15} /></button>
+        className={`flex h-8 w-8 items-center justify-center rounded-xl text-slate-600 shadow-sm disabled:opacity-40 dark:text-slate-300 ${lapis ? "bg-[#2962FF]/10 text-[#1745B0] shadow-none dark:bg-[#2962FF]/25 dark:text-[#93C5FD] lg:bg-white lg:text-slate-600 lg:shadow-sm lg:dark:bg-slate-800 lg:dark:text-slate-300" : "bg-white dark:bg-slate-800"}`}><ChevronRight size={15} /></button>
     </div>
   );
 }
 
-export function DaftarMingguDokumentasi({ data, onHapus, menghapus }: { data: DataMinggu; onHapus?: (tanggal: string) => void; menghapus?: string | null }) {
+export function DaftarMingguDokumentasi({ data, onHapus, menghapus, lapis }: { data: DataMinggu; onHapus?: (tanggal: string) => void; menghapus?: string | null; lapis?: boolean }) {
   const [foto, setFoto] = useState<string | null>(null);
   return (
     <div className="space-y-2">
       {data.tanggalList.map((t) => {
         const item = data.items[t];
         return (
-          <div key={t} className="flex gap-3 rounded-2xl bg-slate-50 p-2.5 dark:bg-slate-900/60">
-            <div className="w-14 shrink-0 text-center">
+          <div key={t} className={`flex gap-2.5 rounded-2xl p-2.5 lg:gap-3 ${lapis ? LAPIS : "bg-slate-50 dark:bg-slate-900/60"}`}>
+            <div className="w-11 shrink-0 text-center lg:w-14">
               <p className="text-[10.5px] font-bold uppercase text-slate-500 dark:text-slate-400">{fmt(t, { weekday: "short" })}</p>
-              <p className="text-lg font-extrabold leading-tight text-slate-900 dark:text-white">{fmt(t, { day: "numeric" })}</p>
+              <p className="text-base font-extrabold leading-tight text-slate-900 dark:text-white lg:text-lg">{fmt(t, { day: "numeric" })}</p>
               <p className="text-[10px] font-semibold text-slate-400">{fmt(t, { month: "short" })}</p>
             </div>
             {item ? (
               <>
                 <button type="button" data-keep-style onClick={() => setFoto(resolveMediaSrc(item.foto) ?? null)}
-                  className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-700" aria-label="Lihat foto dokumentasi">
+                  className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-700 lg:h-16 lg:w-16" aria-label="Lihat foto dokumentasi">
                   <img src={resolveMediaSrc(item.foto) ?? ""} alt="" className="h-full w-full object-cover" />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-3 text-xs font-medium leading-relaxed text-slate-700 dark:text-slate-200">{item.deskripsi}</p>
+                  <p className="line-clamp-3 text-[11.5px] font-medium leading-relaxed text-slate-700 dark:text-slate-200 lg:text-xs">{item.deskripsi}</p>
                   <p className="mt-1 flex items-center gap-1 text-[10.5px] font-bold text-[#A61B2E] dark:text-[#F5A3AE]"><Clock size={10} />{item.waktuKirim} WIB</p>
                 </div>
                 {onHapus && (
@@ -140,7 +143,7 @@ export function DaftarMingguDokumentasi({ data, onHapus, menghapus }: { data: Da
                 )}
               </>
             ) : (
-              <p className="flex flex-1 items-center text-xs font-semibold text-slate-400">Belum ada dokumentasi</p>
+              <p className="flex flex-1 items-center text-[11.5px] font-semibold text-slate-400 lg:text-xs">{data.libur?.includes(t) ? "Libur" : "Belum ada dokumentasi"}</p>
             )}
           </div>
         );
@@ -315,7 +318,7 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
         </div>
       ) : (
         <p className="rounded-2xl bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-500 dark:bg-slate-900/60 dark:text-slate-400">
-          Dokumentasi project hari ini dapat dikirim pukul {j.label}.
+          {j.label === "Libur" ? "Hari ini libur, tidak ada dokumentasi project." : `Dokumentasi project hari ini dapat dikirim pukul ${j.label}.`}
         </p>
       )}
 
@@ -422,28 +425,28 @@ export function DokumentasiProjectModal({ tempatId, siswaIdAwal, tanggalAwal, on
       <div data-plain className="fixed inset-0 z-[80] flex items-end justify-center lg:items-center lg:p-6">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose} className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" />
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", damping: 26, stiffness: 320 }}
-          className="relative z-10 flex h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[28px] bg-slate-100 shadow-2xl dark:bg-slate-900 lg:h-[84dvh] lg:rounded-[28px]">
-          <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-4 text-white" style={{ background: GRADIEN }}>
+          className="relative z-10 flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-slate-100 shadow-2xl dark:bg-slate-900 lg:h-[84dvh] lg:rounded-[28px]">
+          <div className="relative flex shrink-0 items-center gap-2.5 overflow-hidden px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white lg:gap-3 lg:px-6 lg:py-4" style={{ background: GRADIEN }}>
             <span className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }} />
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl" style={{ background: "rgba(255,255,255,0.16)" }}>
-              <NotebookPen size={19} />
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl lg:h-10 lg:w-10 lg:rounded-2xl" style={{ background: "rgba(255,255,255,0.16)" }}>
+              <NotebookPen size={17} />
             </span>
-            <h2 className="relative min-w-0 flex-1 truncate text-base font-extrabold">Dokumentasi Project PKL</h2>
-            <button type="button" onClick={onClose} aria-label="Tutup" className="relative flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)" }}>
-              <X size={17} />
+            <h2 className="relative min-w-0 flex-1 truncate text-[15px] font-extrabold lg:text-base" style={{ color: "#FFFFFF" }}>Dokumentasi Project PKL</h2>
+            <button type="button" onClick={onClose} aria-label="Tutup" className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl lg:h-9 lg:w-9" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}>
+              <X size={16} />
             </button>
           </div>
 
           <div className="grid min-h-0 flex-1 lg:grid-cols-[20rem_minmax(0,1fr)]">
             <div className={`min-h-0 flex-col ${dipilih ? "hidden lg:flex" : "flex"}`}>
-              <div className="shrink-0 p-4">
-                <label className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 shadow-sm focus-within:ring-2 focus-within:ring-[#2962FF] dark:bg-slate-800">
-                  <Search size={15} className="shrink-0 text-slate-400" />
+              <div className="shrink-0 p-3 lg:p-4">
+                <label className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-sm focus-within:ring-2 focus-within:ring-[#2962FF] dark:bg-slate-800 lg:py-2.5">
+                  <Search size={14} className="shrink-0 text-slate-400" />
                   <input value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari siswa atau instansi..." aria-label="Cari siswa atau instansi"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none dark:text-slate-100" />
+                    className="min-w-0 flex-1 bg-transparent text-[13px] lg:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none dark:text-slate-100" />
                 </label>
               </div>
-              <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 pb-4">
+              <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))] lg:px-4 lg:pb-4">
                 {loading ? (
                   [0, 1, 2, 3].map((i) => <div key={i} className="h-16 animate-pulse rounded-2xl bg-white dark:bg-slate-800" />)
                 ) : tampil.length === 0 ? (
@@ -453,11 +456,11 @@ export function DokumentasiProjectModal({ tempatId, siswaIdAwal, tanggalAwal, on
                   const aktif = r.id === dipilih?.id;
                   return (
                     <button key={r.id} type="button" data-keep-style onClick={() => setDipilih(r)}
-                      className={`flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left transition-all dark:bg-slate-800 ${aktif ? "ring-2 ring-[#2962FF]" : "hover:shadow-md"}`}>
-                      <Avatar src={r.siswa.user?.fotoProfil} nama={nama} sizePx={36} fallbackBg={warnaInisial(nama)} textClassName="text-[11px] font-bold" />
+                      className={`flex w-full items-center gap-2.5 rounded-2xl bg-white p-2.5 text-left shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] transition-all dark:bg-slate-800 lg:gap-3 lg:p-3 lg:shadow-none ${aktif ? "ring-2 ring-[#2962FF]" : "hover:shadow-md"}`}>
+                      <Avatar src={r.siswa.user?.fotoProfil} nama={nama} sizePx={34} fallbackBg={warnaInisial(nama)} textClassName="text-[10px] font-bold" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">{nama}</span>
-                        <span className="block truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{r.tempatMagang.namaTempat}</span>
+                        <span className="block truncate text-[13px] font-bold text-slate-900 dark:text-white lg:text-sm">{nama}</span>
+                        <span className="block truncate text-[10.5px] lg:text-[11px] font-medium text-slate-500 dark:text-slate-400">{r.tempatMagang.namaTempat}</span>
                       </span>
                       <ChevronRight size={15} className="shrink-0 text-slate-400" />
                     </button>
@@ -466,30 +469,36 @@ export function DokumentasiProjectModal({ tempatId, siswaIdAwal, tanggalAwal, on
               </div>
             </div>
 
-            <div className={`min-h-0 flex-col bg-white/60 dark:bg-slate-800/40 lg:flex ${dipilih ? "flex" : "hidden"}`}>
+            <div className={`min-h-0 flex-col lg:flex lg:bg-white/60 lg:dark:bg-slate-800/40 ${dipilih ? "flex" : "hidden"}`}>
               {dipilih ? (
-                <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-5">
-                  <div className="flex items-center gap-3">
+                <>
+                <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3 lg:space-y-3 lg:p-5">
+                  <div className="flex items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800 lg:gap-3 lg:bg-transparent lg:p-0 lg:shadow-none lg:dark:bg-transparent">
                     <button type="button" data-keep-style onClick={() => setDipilih(null)} aria-label="Kembali ke daftar"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 lg:hidden dark:bg-slate-700 dark:text-slate-300">
-                      <ChevronLeft size={17} />
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0] lg:hidden dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+                      <ChevronLeft size={16} />
                     </button>
+                    <Avatar src={dipilih.siswa.user?.fotoProfil} nama={namaSiswa(dipilih.siswa.user?.nama ?? "Siswa")} sizePx={34} fallbackBg={warnaInisial(namaSiswa(dipilih.siswa.user?.nama ?? "Siswa"))} textClassName="text-[10px] font-bold" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">{namaSiswa(dipilih.siswa.user?.nama ?? "Siswa")}</p>
+                      <p className="truncate text-[13px] lg:text-sm font-extrabold text-slate-900 dark:text-white">{namaSiswa(dipilih.siswa.user?.nama ?? "Siswa")}</p>
                       <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{dipilih.tempatMagang.namaTempat}</p>
                     </div>
-                    <span className="shrink-0 rounded-md bg-[#2962FF]/10 px-1.5 py-0.5 text-[10.5px] font-bold text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">{terisi}/7 hari</span>
+                    <span className="shrink-0 rounded-md bg-[#2962FF]/10 px-1.5 py-0.5 text-[10.5px] font-bold text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">{terisi}/{(minggu?.tanggalList.length ?? 7) - (minggu?.libur?.length ?? 0)} hari</span>
                   </div>
-                  <NavMinggu list={minggu?.tanggalList ?? []} onGeser={(a) => setAcuan(geserTanggal(acuan, a * 7))} />
-                  <div className="lg:max-w-md"><TombolUnduh params={params} kecil /></div>
+                  <NavMinggu lapis list={minggu?.tanggalList ?? []} onGeser={(a) => setAcuan(geserTanggal(acuan, a * 7))} />
+                  <div className="hidden lg:block lg:max-w-md"><TombolUnduh params={params} kecil /></div>
                   {memuatMinggu ? (
                     <div className="space-y-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-20 animate-pulse rounded-2xl bg-white dark:bg-slate-800" />)}</div>
                   ) : galat ? (
                     <p className="py-10 text-center text-sm font-semibold text-slate-400">{galat}</p>
                   ) : minggu ? (
-                    <DaftarMingguDokumentasi data={minggu} onHapus={hapusDokumentasi} menghapus={menghapus} />
+                    <DaftarMingguDokumentasi lapis data={minggu} onHapus={hapusDokumentasi} menghapus={menghapus} />
                   ) : null}
                 </div>
+                <div className="shrink-0 bg-white px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:bg-slate-800 lg:hidden">
+                  <TombolUnduh params={params} />
+                </div>
+                </>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
                   <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"><NotebookPen size={24} /></span>

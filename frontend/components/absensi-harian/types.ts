@@ -1,4 +1,4 @@
-export type StatusAbsensi = "HADIR" | "IZIN" | "SAKIT" | "ALPA";
+export type StatusAbsensi = "HADIR" | "IZIN" | "SAKIT" | "ALPA" | "LIBUR";
 export type FilterAbsensi = StatusAbsensi | "PULANG";
 export type AbsenWindow = "HADIR" | "PULANG" | "BOTH" | "CLOSED";
 

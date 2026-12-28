@@ -4,8 +4,8 @@ import { Type } from 'class-transformer';
 export class AbsenSendiriMagangDto {
   @IsString()
   @IsOptional()
-  @IsIn(['HADIR', 'PULANG', 'IZIN', 'SAKIT'])
-  tipe?: 'HADIR' | 'PULANG' | 'IZIN' | 'SAKIT';
+  @IsIn(['HADIR', 'PULANG', 'IZIN', 'SAKIT', 'LIBUR'])
+  tipe?: 'HADIR' | 'PULANG' | 'IZIN' | 'SAKIT' | 'LIBUR';
 
   @IsString()
   @IsOptional()
@@ -26,6 +26,27 @@ export class AbsenSendiriMagangDto {
   @IsString()
   @IsOptional()
   shiftId?: string;
+}
+
+export class AbsenSusulanMagangDto {
+  @IsString()
+  susulanId!: string;
+
+  @IsString()
+  @IsIn(['HADIR', 'IZIN', 'SAKIT'])
+  tipe!: 'HADIR' | 'IZIN' | 'SAKIT';
+
+  @IsString()
+  @IsOptional()
+  lokasi?: string;
+
+  @IsString()
+  @IsOptional()
+  ttd?: string;
+
+  @IsString()
+  @IsOptional()
+  catatan?: string;
 }
 
 class AbsensiMagangItemDto {

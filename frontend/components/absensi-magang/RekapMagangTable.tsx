@@ -67,7 +67,7 @@ export function RekapMagangHarianTable({ loading, siswa }: { loading: boolean; s
                     </td>
                     <td className="whitespace-nowrap px-4 py-3"><StatusBadge status={s.status} /></td>
                     <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{s.waktuAbsen ?? "—"}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{s.waktuPulang ?? "—"}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{s.status === "LIBUR" ? "Libur" : s.waktuPulang ?? "—"}</td>
                   </tr>
                 );
               })}

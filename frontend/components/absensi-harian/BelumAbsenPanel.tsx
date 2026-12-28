@@ -261,7 +261,7 @@ export function BelumAbsenPanel({ siswaList, compact, inline, kotak }: { siswaLi
   const [activeModal, setActiveModal] = useState<"hadir" | "pulang" | null>(null);
 
   const belumHadir = siswaList.filter((s) => !s.status || s.status === "ALPA");
-  const belumPulang = siswaList.filter((s) => !s.waktuPulang);
+  const belumPulang = siswaList.filter((s) => !s.waktuPulang && s.status !== "LIBUR");
   const hadirIdx = 3;
   const pulangIdx = 2;
 

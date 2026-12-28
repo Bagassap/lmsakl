@@ -4,7 +4,7 @@ import { tglDMY } from "@/lib/tanggal";
 import { useEffect, useMemo, useState } from "react";
 import { Portal } from "@/components/shared/Portal";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, ArrowDownWideNarrow, CalendarCheck2, ChevronLeft, ChevronRight, Eye, CalendarRange, Download, Loader2, Percent, Search, Users, X } from "lucide-react";
+import { AlertTriangle, ArrowDownWideNarrow, CalendarCheck2, ChevronLeft, ChevronRight, Eye, CalendarRange, Download, FileText, Loader2, Percent, Search, Users, X } from "lucide-react";
 import { useToast } from "@/components/shared/ToastSystem";
 import { Avatar } from "@/components/shared/Avatar";
 import { JudulKolom } from "@/components/shared/JudulKolom";
@@ -18,18 +18,21 @@ import { unduhBerkas } from "@/lib/unduhBerkas";
 const GRADIEN = "linear-gradient(135deg, #A61B2E 0%, #D7263D 45%, #F0566A 100%)";
 const KUNCI_BATAS = "lms_batas_hadir";
 
-type St = "HADIR" | "IZIN" | "SAKIT" | "ALPA";
-type Baris = { siswaId: string; nis: string; nama: string; fotoProfil: string | null; HADIR: number; IZIN: number; SAKIT: number; ALPA: number; persen: number | null; tidakHadir: { tanggal: string; status: St }[] };
-type Data = { kelas: { id: string; nama: string }; dari: string; sampai: string; hariEfektif: number; siswa: Baris[] };
+type St = "HADIR" | "IZIN" | "SAKIT" | "ALPA" | "LIBUR";
+type Baris = { siswaId: string; nis: string; nama: string; fotoProfil: string | null; HADIR: number; IZIN: number; SAKIT: number; ALPA: number; LIBUR?: number; persen: number | null; tidakHadir: { tanggal: string; status: St }[] };
+type Data = { kelas: { id: string; nama: string }; dari: string; sampai: string; hariEfektif: number; totalLibur?: number; siswa: Baris[] };
 type Filter = "semua" | "perhatian" | "alpa";
 
-const GRID_REKAP = "20px 32px minmax(0,2fr) minmax(0,1fr) 3.5rem 3.5rem 3.5rem 3.5rem minmax(0,1.6fr) minmax(0,1.1fr) 5.5rem";
+const gridRekap = (n: number) => `20px 32px minmax(0,2fr) minmax(0,1fr) ${"3.5rem ".repeat(n)}minmax(0,1.6fr) minmax(0,1.1fr) 5.5rem`;
+const ST_SEKOLAH = ["HADIR", "IZIN", "SAKIT", "ALPA"] as const;
+const ST_PKL = ["HADIR", "IZIN", "SAKIT", "LIBUR", "ALPA"] as const;
 
 const WARNA_ST: Record<St, string> = {
   HADIR: "bg-[#22A06B]/12 text-[#15803D] dark:bg-[#22A06B]/20 dark:text-[#86EFAC]",
   IZIN: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
   SAKIT: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
   ALPA: "bg-[#D97706]/12 text-[#C2410C] dark:bg-[#D97706]/20 dark:text-[#FDBA74]",
+  LIBUR: "bg-slate-100 text-slate-500 dark:bg-slate-700/60 dark:text-slate-300",
 };
 
 function tglPanjang(ymd: string) {
@@ -63,8 +66,11 @@ function BatangPersen({ persen, batas }: { persen: number | null; batas: number 
   );
 }
 
-export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
+export function RekapKehadiran({ modal, pkl }: { modal?: boolean; pkl?: boolean } = {}) {
   const toast = useToast();
+  const api = pkl ? "/api/rekap-kehadiran-pkl" : "/api/rekap-kehadiran";
+  const daftarSt = pkl ? ST_PKL : ST_SEKOLAH;
+  const GRID_REKAP = gridRekap(daftarSt.length);
   const bulan = useMemo(() => daftarBulan(), []);
   const semester = useMemo(() => daftarSemester(), []);
   const [kelasList, setKelasList] = useState<{ id: string; nama: string }[] | null>(null);
@@ -79,6 +85,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
   const [urutPersen, setUrutPersen] = useState(false);
   const [detail, setDetail] = useState<Baris | null>(null);
   const [unduh, setUnduh] = useState(false);
+  const [unduhPdf, setUnduhPdf] = useState(false);
   const [hal, setHal] = useState(0);
   const [ukuran, setUkuran] = useState<number>(25);
 
@@ -90,7 +97,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
       const b = Number(localStorage.getItem(KUNCI_BATAS));
       if (b > 0 && b <= 100) queueMicrotask(() => { if (!batal) setBatas(b); });
     } catch {}
-    fetch("/api/rekap-kehadiran/kelas", { cache: "no-store" })
+    fetch(`${api}/kelas`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : []))
       .then((d: { id: string; nama: string }[]) => {
         if (batal) return;
@@ -100,7 +107,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
       })
       .catch(() => { if (!batal) { setKelasList([]); setGalat("Server tidak dapat dijangkau"); } });
     return () => { batal = true; };
-  }, []);
+  }, [api]);
 
   const qs = useMemo(() => new URLSearchParams({ kelasId, dari: rentang.dari, sampai: rentang.sampai }).toString(), [kelasId, rentang.dari, rentang.sampai]);
 
@@ -108,7 +115,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
     if (!kelasId) return;
     let batal = false;
     queueMicrotask(() => { if (!batal) { setMemuat(true); setGalat(""); } });
-    fetch(`/api/rekap-kehadiran?${qs}`, { cache: "no-store" })
+    fetch(`${api}?${qs}`, { cache: "no-store" })
       .then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => null) }))
       .then(({ ok, d }) => {
         if (batal) return;
@@ -118,7 +125,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
       .catch(() => { if (!batal) setGalat("Server tidak dapat dijangkau"); })
       .finally(() => { if (!batal) setMemuat(false); });
     return () => { batal = true; };
-  }, [qs, kelasId]);
+  }, [qs, kelasId, api]);
 
   const hitung = useMemo(() => {
     const list = data?.siswa ?? [];
@@ -151,9 +158,16 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
 
   async function unduhExcel() {
     setUnduh(true);
-    try { await unduhBerkas(`/api/rekap-kehadiran/excel?${qs}&batas=${batas}`, "Rekap_Kehadiran.xlsx"); }
+    try { await unduhBerkas(`${api}/excel?${qs}&batas=${batas}`, pkl ? "Rekap_Kehadiran_PKL.xlsx" : "Rekap_Kehadiran.xlsx"); }
     catch (e) { toast.error("Gagal mengunduh", e instanceof Error ? e.message : "Coba lagi"); }
     finally { setUnduh(false); }
+  }
+
+  async function unduhPdfRekap() {
+    setUnduhPdf(true);
+    try { await unduhBerkas(`${api}/pdf?${qs}&batas=${batas}`, "Rekap_Kehadiran_PKL.pdf"); }
+    catch (e) { toast.error("Gagal mengunduh", e instanceof Error ? e.message : "Coba lagi"); }
+    finally { setUnduhPdf(false); }
   }
 
   const PILIH = "w-full min-w-0 rounded-xl bg-slate-100 px-3 py-2.5 text-[12.5px] font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#2962FF]/40 dark:bg-slate-900/60 dark:text-slate-200";
@@ -167,10 +181,18 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
   return (
     <div className={modal ? "space-y-4" : "space-y-4 pb-24"}>
       {modal ? (data && data.siswa.length > 0 && (
-        <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
-          className="flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-60 sm:ml-auto sm:w-auto" style={{ background: "#D7263D", color: "#FFFFFF" }}>
-          {unduh ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Unduh Excel
-        </button>
+        <div className="flex gap-2 sm:justify-end">
+          {pkl && (
+            <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-4 py-2.5 text-xs font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE] sm:flex-none">
+              {unduhPdf ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />} Unduh PDF
+            </button>
+          )}
+          <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-60 sm:flex-none" style={{ background: "#D7263D", color: "#FFFFFF" }}>
+            {unduh ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Unduh Excel
+          </button>
+        </div>
       )) : (
       <HeaderHalaman judul="Rekap Kehadiran" ikon={CalendarCheck2}
         aksi={data && data.siswa.length > 0 ? (
@@ -182,13 +204,13 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
       )}
 
       {kelasList && kelasList.length === 0 ? (
-        <p className={`${KARTU} px-6 py-14 text-center text-sm font-semibold text-slate-500 dark:text-slate-400`}>Rekap kehadiran tersedia untuk wali kelas</p>
+        <p className={`${KARTU} px-6 py-14 text-center text-sm font-semibold text-slate-500 dark:text-slate-400`}>{pkl ? "Belum ada instansi PKL dengan siswa aktif" : "Rekap kehadiran tersedia untuk wali kelas"}</p>
       ) : (
         <>
           <div className={`${KARTU} grid grid-cols-2 gap-2 p-3 lg:grid-cols-[1fr_1.4fr_auto]`}>
             <label className="relative flex items-center">
               <Users size={13} className="pointer-events-none absolute left-3 text-[#A61B2E] dark:text-[#F5A3AE]" />
-              <select value={kelasId} onChange={(e) => setKelasId(e.target.value)} aria-label="Kelas" className={`${PILIH} pl-8`}>
+              <select value={kelasId} onChange={(e) => setKelasId(e.target.value)} aria-label={pkl ? "Instansi" : "Kelas"} className={`${PILIH} pl-8`}>
                 {!kelasList && <option value="">Memuat…</option>}
                 {kelasList?.map((k) => <option key={k.id} value={k.id}>{k.nama}</option>)}
               </select>
@@ -209,9 +231,10 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
           </div>
 
           {data && (
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className={`grid gap-2.5 ${pkl ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-3"}`}>
               {[
-                { label: "Hari efektif", nilai: data.hariEfektif },
+                { label: pkl ? "Hari kerja" : "Hari efektif", nilai: data.hariEfektif },
+                ...(pkl ? [{ label: "Total hari libur", nilai: data.totalLibur ?? 0 }] : []),
                 { label: "Rata-rata hadir", nilai: hitung.rata === null ? "–" : `${hitung.rata}%` },
                 { label: "Perlu perhatian", nilai: hitung.perhatian },
               ].map((r) => (
@@ -265,7 +288,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
                       <Avatar src={b.fotoProfil} nama={b.nama} sizePx={34} fallbackBg="#D7263D" textClassName="text-[10px] font-extrabold" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[13px] font-bold text-slate-800 dark:text-slate-100">{namaSiswa(b.nama)}</p>
-                        <p className="text-[10.5px] font-medium tabular-nums text-slate-500 dark:text-slate-400">H {b.HADIR} · I {b.IZIN} · S {b.SAKIT} · A {b.ALPA}</p>
+                        <p className="text-[10.5px] font-medium tabular-nums text-slate-500 dark:text-slate-400">H {b.HADIR} · I {b.IZIN} · S {b.SAKIT}{pkl ? ` · L ${b.LIBUR ?? 0}` : ""} · A {b.ALPA}</p>
                       </div>
                       <Lencana k={kategori(b, batas)} />
                     </div>
@@ -280,7 +303,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
                   <span />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>Nama</JudulKolom></span>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>NIS</JudulKolom></span>
-                  {(["HADIR", "IZIN", "SAKIT", "ALPA"] as const).map((k) => (
+                  {daftarSt.map((k) => (
                     <span key={k} className="text-center text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom tengah>{STATUS_CFG[k].label}</JudulKolom></span>
                   ))}
                   <span className="text-[10px] font-bold uppercase tracking-wider text-white"><JudulKolom>Kehadiran</JudulKolom></span>
@@ -302,10 +325,10 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
                         <Avatar src={b.fotoProfil} nama={b.nama} sizePx={36} fallbackBg={avatarColor(b.nama)} textClassName="text-[10px] font-extrabold" />
                         <p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{namaSiswa(b.nama)}</p>
                         <p className="truncate text-xs font-medium tabular-nums text-slate-400 dark:text-slate-500">{b.nis || "—"}</p>
-                        {(["HADIR", "IZIN", "SAKIT", "ALPA"] as const).map((k) => (
+                        {daftarSt.map((k) => (
                           <span key={k} className="flex justify-center">
                             <span className="inline-flex min-w-8 justify-center rounded-lg px-2 py-1 text-[11px] font-bold tabular-nums"
-                              style={b[k] ? { backgroundColor: STATUS_CFG[k].bg, color: STATUS_CFG[k].clr } : { color: "#CBD5E1" }}>{b[k]}</span>
+                              style={b[k] ? { backgroundColor: STATUS_CFG[k].bg, color: STATUS_CFG[k].clr } : { color: "#CBD5E1" }}>{b[k] ?? 0}</span>
                           </span>
                         ))}
                         <BatangPersen persen={b.persen} batas={batas} />
@@ -353,10 +376,18 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
                   </div>
                 )}
               </div>
-              <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-bold disabled:opacity-60 lg:hidden" style={{ background: GRADIEN, color: "#FFFFFF" }}>
-                {unduh ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Unduh Excel
-              </button>
+              <div className="flex gap-2 lg:hidden">
+                {pkl && (
+                  <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
+                    className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#2962FF]/10 text-sm font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE]">
+                    {unduhPdf ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />} Unduh PDF
+                  </button>
+                )}
+                <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
+                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl text-sm font-bold disabled:opacity-60" style={{ background: GRADIEN, color: "#FFFFFF" }}>
+                  {unduh ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Unduh Excel
+                </button>
+              </div>
             </>
           )}
         </>
@@ -375,17 +406,17 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}><X size={16} /></button>
               </div>
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
-                <div className="grid grid-cols-4 gap-2">
-                  {(["HADIR", "IZIN", "SAKIT", "ALPA"] as const).map((k) => (
+                <div className={`grid gap-2 ${pkl ? "grid-cols-5" : "grid-cols-4"}`}>
+                  {daftarSt.map((k) => (
                     <div key={k} className={`rounded-2xl px-2 py-2.5 text-center ${WARNA_ST[k]}`}>
-                      <p className="text-lg font-extrabold tabular-nums">{detail[k]}</p>
+                      <p className="text-lg font-extrabold tabular-nums">{detail[k] ?? 0}</p>
                       <p className="text-[10px] font-bold capitalize">{k.toLowerCase()}</p>
                     </div>
                   ))}
                 </div>
                 <BatangPersen persen={detail.persen} batas={batas} />
                 {detail.tidakHadir.length === 0 ? (
-                  <p className="rounded-2xl bg-slate-50 py-6 text-center text-xs font-semibold text-slate-500 dark:bg-slate-900/40 dark:text-slate-400">Hadir setiap hari</p>
+                  <p className="rounded-2xl bg-slate-50 py-6 text-center text-xs font-semibold text-slate-500 dark:bg-slate-900/40 dark:text-slate-400">{pkl ? "Hadir setiap hari kerja" : "Hadir setiap hari"}</p>
                 ) : (
                   <div className="space-y-1.5">
                     {detail.tidakHadir.map((t) => (
@@ -405,7 +436,7 @@ export function RekapKehadiran({ modal }: { modal?: boolean } = {}) {
   );
 }
 
-export function TombolRekapKehadiran({ kartu }: { kartu?: boolean }) {
+export function TombolRekapKehadiran({ kartu, pkl }: { kartu?: boolean; pkl?: boolean }) {
   const [buka, setBuka] = useState(false);
 
   useEffect(() => {
@@ -438,11 +469,11 @@ export function TombolRekapKehadiran({ kartu }: { kartu?: boolean }) {
             <div className="flex h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-surface shadow-2xl dark:bg-[#0F172A] sm:h-[90vh] sm:max-w-6xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
               <div className="flex shrink-0 items-center gap-3 px-4 py-3.5 sm:px-5" style={{ background: "linear-gradient(135deg, #A61B2E 0%, #D7263D 45%, #F0566A 100%)", color: "#FFFFFF" }}>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)" }}><CalendarCheck2 size={17} /></span>
-                <h2 className="min-w-0 flex-1 truncate text-sm font-extrabold sm:text-base" style={{ color: "#FFFFFF" }}>Rekap Kehadiran</h2>
+                <h2 className="min-w-0 flex-1 truncate text-sm font-extrabold sm:text-base" style={{ color: "#FFFFFF" }}>{pkl ? "Rekap Kehadiran PKL" : "Rekap Kehadiran"}</h2>
                 <button type="button" aria-label="Tutup" onClick={() => setBuka(false)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}><X size={16} /></button>
               </div>
               <div className="flex-1 overflow-y-auto p-3 sm:p-5">
-                <RekapKehadiran modal />
+                <RekapKehadiran modal pkl={pkl} />
               </div>
             </div>
           </div>

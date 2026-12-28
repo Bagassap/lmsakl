@@ -121,7 +121,7 @@ export class DokumentasiMagangExportService {
           ellipsis: true,
         });
       } else {
-        doc.font('Satoshi').fontSize(7.5).fillColor('#94A3B8').text('Tidak ada dokumentasi', cx + 6, y + tinggiBaris / 2 - 5, { width: kolom[1] - 12, align: 'center' });
+        doc.font('Satoshi').fontSize(7.5).fillColor('#94A3B8').text(data.libur?.includes(t) ? 'Libur' : 'Tidak ada dokumentasi', cx + 6, y + tinggiBaris / 2 - 5, { width: kolom[1] - 12, align: 'center' });
       }
       cx += kolom[1];
 
@@ -229,7 +229,7 @@ export class DokumentasiMagangExportService {
       const row = ws.getRow(nomor);
       row.height = tinggiPt;
       row.getCell(1).value = item ? `${hari}\n${tgl}\nDikirim ${item.waktuKirim} WIB` : `${hari}\n${tgl}`;
-      row.getCell(2).value = item ? item.deskripsi : 'Tidak ada dokumentasi';
+      row.getCell(2).value = item ? item.deskripsi : data.libur?.includes(t) ? 'Libur' : 'Tidak ada dokumentasi';
       row.getCell(3).value = gambar[i] ? '' : '-';
       row.getCell(4).value = '';
       for (let c = 1; c <= 4; c++) {

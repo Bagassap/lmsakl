@@ -11,8 +11,8 @@ export function gabungSemuaInstansi(rekapAll: RekapTempat[]) {
     .flatMap((r) => r.siswa.map((s) => ({ ...s, tempatMagangId: r.tempatMagangId, namaTempat: r.tempatMagang.namaTempat })))
     .sort((a, b) => Number(a.status !== null) - Number(b.status !== null) || a.nama.localeCompare(b.nama));
   const rekap = rekapAll.reduce(
-    (acc, r) => ({ HADIR: acc.HADIR + r.rekap.HADIR, IZIN: acc.IZIN + r.rekap.IZIN, SAKIT: acc.SAKIT + r.rekap.SAKIT, ALPA: acc.ALPA + r.rekap.ALPA }),
-    { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 },
+    (acc, r) => ({ HADIR: acc.HADIR + r.rekap.HADIR, IZIN: acc.IZIN + r.rekap.IZIN, SAKIT: acc.SAKIT + r.rekap.SAKIT, ALPA: acc.ALPA + r.rekap.ALPA, LIBUR: acc.LIBUR + (r.rekap.LIBUR ?? 0) }),
+    { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0, LIBUR: 0 },
   );
   return { siswa, rekap, pulangCount: rekapAll.reduce((n, r) => n + r.pulangCount, 0) };
 }

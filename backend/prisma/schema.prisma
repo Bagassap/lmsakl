@@ -164,6 +164,7 @@ model Siswa {
   absensiMagang     AbsensiMagang[]
   dokumentasiMagang DokumentasiMagang[]
   izinMagang        IzinMagang[]
+  absenSusulanPkl   AbsenSusulanPkl[]
   laporDiriMagang    LaporDiriMagang[]
   laporanAkhirMagang LaporanAkhirMagang[]
   absensiUkk        AbsensiUjianUKK[]
@@ -667,6 +668,19 @@ model LaporanAkhirMagang {
   updatedAt   DateTime @updatedAt
 
   @@map("laporan_akhir_magang")
+}
+
+model AbsenSusulanPkl {
+  id         String    @id @default(cuid())
+  siswaId    String
+  siswa      Siswa     @relation(fields: [siswaId], references: [id], onDelete: Cascade)
+  tanggal    String
+  dibuatOleh String?
+  dipakaiAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@unique([siswaId, tanggal])
+  @@map("absen_susulan_pkl")
 }
 
 model DokumentasiMagang {

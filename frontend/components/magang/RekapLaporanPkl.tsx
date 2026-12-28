@@ -29,6 +29,7 @@ type RekapDok = {
   tempatMagang: { id: string; namaTempat: string };
   guruPembimbing: { nama: string | null } | null;
   terisi: string[];
+  libur?: string[];
   terakhir: { tanggal: string; waktuKirim: string } | null;
 };
 
@@ -68,14 +69,25 @@ function senin(t: string) {
   return d.toISOString().slice(0, 10);
 }
 
-function TitikMinggu({ list, terisi }: { list: string[]; terisi: string[] }) {
+function hariWajib(list: string[], r: RekapDok) {
+  return list.length - (r.libur?.length ?? 0);
+}
+
+function ChipLibur({ r }: { r: RekapDok }) {
+  const n = r.libur?.length ?? 0;
+  if (!n) return null;
+  return <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">Libur {n} hari</span>;
+}
+
+function TitikMinggu({ list, terisi, libur = [] }: { list: string[]; terisi: string[]; libur?: string[] }) {
   const ada = new Set(terisi);
+  const off = new Set(libur);
   const hari = ["S", "S", "R", "K", "J", "S", "M"];
   return (
     <div className="flex items-center gap-1">
       {list.map((t, i) => (
-        <span key={t} title={t}
-          className={`flex h-6 w-6 items-center justify-center rounded-lg text-[10px] font-extrabold ${ada.has(t) ? "bg-[#2962FF] text-white" : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"}`}>
+        <span key={t} title={off.has(t) ? `${t} · Libur` : t}
+          className={`flex h-6 w-6 items-center justify-center rounded-lg text-[10px] font-extrabold ${ada.has(t) ? "bg-[#2962FF] text-white" : off.has(t) ? "bg-transparent text-slate-300 line-through dark:text-slate-600" : "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-500"}`}>
           {hari[i]}
         </span>
       ))}
@@ -129,8 +141,9 @@ function TabelDokumentasi({ rows, list, loading, onLihat, tampilPembimbing }: {
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <TitikMinggu list={list} terisi={r.terisi} />
-                      <span className="text-xs font-extrabold tabular-nums text-slate-700 dark:text-slate-200">{r.terisi.length}/7</span>
+                      <TitikMinggu list={list} terisi={r.terisi} libur={r.libur} />
+                      <span className="text-xs font-extrabold tabular-nums text-slate-700 dark:text-slate-200">{r.terisi.length}/{hariWajib(list, r)}</span>
+                      <ChipLibur r={r} />
                     </div>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">
@@ -168,9 +181,12 @@ function DaftarDokumentasiApp({ rows, list, onLihat }: { rows: RekapDok[]; list:
                 <p className="truncate text-[13px] font-bold text-slate-900 dark:text-white">{nama}</p>
                 <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{r.tempatMagang.namaTempat}</p>
               </div>
-              <span className="shrink-0 rounded-md bg-[#2962FF]/10 px-1.5 py-0.5 text-[10.5px] font-bold text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">{r.terisi.length}/7</span>
+              <span className="shrink-0 rounded-md bg-[#2962FF]/10 px-1.5 py-0.5 text-[10.5px] font-bold text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">{r.terisi.length}/{hariWajib(list, r)}</span>
             </div>
-            <TitikMinggu list={list} terisi={r.terisi} />
+            <div className="flex items-center justify-between gap-2">
+              <TitikMinggu list={list} terisi={r.terisi} libur={r.libur} />
+              <ChipLibur r={r} />
+            </div>
           </button>
         );
       })}
@@ -299,8 +315,8 @@ export function RekapLaporanPkl({ peran }: { peran: "admin" | "guru" }) {
     cocok(r.siswa, r.tempatMagang)
     && (!status
       || (status === "HARI_INI" && r.terisi.includes(hariIni))
-      || (status === "BELUM_HARI_INI" && !r.terisi.includes(hariIni))
-      || (status === "KOSONG" && r.terisi.length === 0))), [dok, cocok, status, hariIni]);
+      || (status === "BELUM_HARI_INI" && !r.terisi.includes(hariIni) && !r.libur?.includes(hariIni))
+      || (status === "KOSONG" && r.terisi.length === 0 && hariWajib(dok?.tanggalList ?? [], r) > 0))), [dok, cocok, status, hariIni]);
 
   const instansiList = useMemo(() => {
     const sumber: { tempatMagang: { id: string; namaTempat: string } }[] =
@@ -344,18 +360,23 @@ export function RekapLaporanPkl({ peran }: { peran: "admin" | "guru" }) {
       };
     }
     const rows = dok?.rows ?? [];
-    const sudah = rows.filter((r) => r.terisi.includes(hariIni)).length;
-    const kosong = rows.filter((r) => r.terisi.length === 0).length;
-    const rata = rows.length ? (rows.reduce((t, r) => t + r.terisi.length, 0) / rows.length).toFixed(1) : "0";
+    const daftarTgl = dok?.tanggalList ?? [];
+    const wajibHariIni = rows.filter((r) => !r.libur?.includes(hariIni));
+    const liburHariIni = rows.length - wajibHariIni.length;
+    const sudah = wajibHariIni.filter((r) => r.terisi.includes(hariIni)).length;
+    const kosong = rows.filter((r) => r.terisi.length === 0 && hariWajib(daftarTgl, r) > 0).length;
+    const totalWajib = rows.reduce((t, r) => t + hariWajib(daftarTgl, r), 0);
+    const rata = totalWajib ? Math.round((rows.reduce((t, r) => t + r.terisi.length, 0) / totalWajib) * 100) : 0;
     return {
-      persen: rows.length ? Math.round((sudah / rows.length) * 100) : 0,
+      persen: wajibHariIni.length ? Math.round((sudah / wajibHariIni.length) * 100) : 0,
       labelPersen: "siswa kirim dokumentasi hari ini",
       status: { teks: kosong === 0 ? "Semua aktif minggu ini" : `${kosong} kosong minggu ini`, ok: kosong === 0 },
       segmen: [
         { label: "Sudah kirim hari ini", nilai: sudah, warna: "#2962FF" },
-        { label: "Belum kirim hari ini", nilai: rows.length - sudah, warna: "#D97706" },
+        { label: "Belum kirim hari ini", nilai: wajibHariIni.length - sudah, warna: "#D97706" },
+        ...(liburHariIni ? [{ label: "Libur hari ini", nilai: liburHariIni, warna: "#94A3B8" }] : []),
       ],
-      kaki: [{ label: "Total siswa", nilai: `${rows.length}` }, { label: "Rata-rata hari terisi", nilai: `${rata} / 7` }],
+      kaki: [{ label: "Total siswa", nilai: `${rows.length}` }, { label: "Hari terisi minggu ini", nilai: `${rata}%` }],
     };
   }, [kategori, laporDiri, laporan, dok, hariIni]);
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
-import { CalendarClock, CalendarRange, Check, ChevronLeft, Clock, Hand, Loader2, Moon, Pencil, Plus, Search, Shuffle, Sun, Sunrise, Trash2, Users, X, type LucideIcon } from "lucide-react";
+import { CalendarClock, CalendarRange, Check, ChevronLeft, ChevronRight, Clock, Hand, Loader2, Moon, Pencil, Plus, Search, Shuffle, Sun, Sunrise, Trash2, Users, X, type LucideIcon } from "lucide-react";
 import { Portal } from "@/components/shared/Portal";
 import { TimeInput24 } from "@/components/shared/TimeInput24";
 import { Avatar } from "@/components/shared/Avatar";
@@ -132,39 +132,39 @@ function ChipMode({ mode }: { mode: Mode }) {
 function PilihanMode({ aktif, ikon: Ikon, judul, keterangan, onClick }: { aktif: boolean; ikon: LucideIcon; judul: string; keterangan: string; onClick: () => void }) {
   return (
     <button type="button" data-keep-style onClick={onClick}
-      className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-all ${aktif ? "bg-[#2962FF]/10 ring-2 ring-[#2962FF] dark:bg-[#2962FF]/20" : "bg-slate-50 hover:bg-slate-100 dark:bg-slate-900/60 dark:hover:bg-slate-900"}`}>
-      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${aktif ? "text-white" : "bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-300"}`} style={aktif ? { background: GRADIEN } : undefined}>
-        <Ikon size={18} />
+      className={`flex w-full items-center gap-2.5 rounded-2xl p-2.5 text-left transition-all lg:gap-3 lg:p-3 ${aktif ? "bg-[#2962FF]/10 ring-2 ring-[#2962FF] dark:bg-[#2962FF]/20" : "bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700/70"}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl lg:h-10 lg:w-10 ${aktif ? "text-white" : "bg-white text-slate-500 dark:bg-slate-800 dark:text-slate-300"}`} style={aktif ? { background: GRADIEN } : undefined}>
+        <Ikon size={16} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-extrabold text-slate-900 dark:text-white">{judul}</span>
-        <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">{keterangan}</span>
+        <span className="block text-[13px] font-extrabold text-slate-900 dark:text-white lg:text-sm">{judul}</span>
+        <span className="block text-[10.5px] font-medium leading-snug text-slate-500 dark:text-slate-400 lg:text-[11px]">{keterangan}</span>
       </span>
       {aktif && <Check size={16} className="shrink-0 text-[#A61B2E] dark:text-[#F5A3AE]" />}
     </button>
   );
 }
 
-const INPUT_JAM = "w-full rounded-xl border-0 bg-slate-50 px-1.5 py-2.5 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2962FF] dark:bg-slate-900/60 dark:text-slate-100";
-const KARTU = "space-y-3 rounded-2xl bg-white p-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800";
+const INPUT_JAM = "w-full min-w-0 rounded-xl border-0 bg-slate-50 px-1 py-2 text-[13px] font-bold lg:px-1.5 lg:py-2.5 lg:text-sm tabular-nums text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2962FF] dark:bg-slate-900/60 dark:text-slate-100";
+const KARTU = "space-y-3 rounded-2xl bg-white p-3.5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800 lg:p-4";
 
 function EmpatJam({ jam, setJam }: { jam: [string, string, string, string]; setJam: (j: [string, string, string, string]) => void }) {
   const ubah = (i: number, v: string) => setJam(jam.map((x, k) => (k === i ? v : x)) as [string, string, string, string]);
   return (
     <>
       <div>
-        <p className="mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">Absen datang <span className="text-slate-400">(WIB)</span></p>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <p className="mb-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300 lg:text-xs">Absen datang <span className="text-slate-400">(WIB)</span></p>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 lg:gap-2">
           <TimeInput24 value={jam[0]} onChange={(v) => ubah(0, v)} className={INPUT_JAM} />
-          <span className="text-xs font-bold text-slate-400">s/d</span>
+          <span className="text-[10.5px] font-bold text-slate-400 lg:text-xs">s/d</span>
           <TimeInput24 value={jam[1]} onChange={(v) => ubah(1, v)} className={INPUT_JAM} />
         </div>
       </div>
       <div>
-        <p className="mb-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">Absen pulang <span className="text-slate-400">(WIB)</span></p>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <p className="mb-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-300 lg:text-xs">Absen pulang <span className="text-slate-400">(WIB)</span></p>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 lg:gap-2">
           <TimeInput24 value={jam[2]} onChange={(v) => ubah(2, v)} className={INPUT_JAM} />
-          <span className="text-xs font-bold text-slate-400">s/d</span>
+          <span className="text-[10.5px] font-bold text-slate-400 lg:text-xs">s/d</span>
           <TimeInput24 value={jam[3]} onChange={(v) => ubah(3, v)} className={INPUT_JAM} />
         </div>
       </div>
@@ -229,7 +229,7 @@ function DaftarShiftInstansi({ tempat, shifts, onTersimpan }: { tempat: { id: st
     <div className={KARTU}>
       <div className="flex items-center gap-2">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"><CalendarClock size={15} /></span>
-        <p className="min-w-0 flex-1 truncate text-sm font-extrabold text-slate-900 dark:text-white">Daftar Shift {tempat.namaTempat}</p>
+        <p className="min-w-0 flex-1 truncate text-[13px] font-extrabold text-slate-900 dark:text-white lg:text-sm">Daftar Shift {tempat.namaTempat}</p>
       </div>
       <p className="text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">Berlaku untuk semua siswa di instansi ini.</p>
 
@@ -277,11 +277,11 @@ function DaftarShiftInstansi({ tempat, shifts, onTersimpan }: { tempat: { id: st
       </div>
 
       {(berubah || galat) && (
-        <div className="flex items-center gap-2">
-          <p className="min-w-0 flex-1 text-[11px] font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">{galat}</p>
+        <div className="space-y-2 lg:flex lg:items-center lg:gap-2 lg:space-y-0">
+          {galat && <p className="min-w-0 text-[11px] font-semibold text-[#B91C1C] dark:text-[#FCA5A5] lg:flex-1">{galat}</p>}
           {berubah && (
             <button type="button" data-keep-style onClick={kirim} disabled={simpan}
-              className="flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-bold text-white disabled:opacity-60" style={{ background: GRADIEN }}>
+              className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-bold text-white disabled:opacity-60 lg:ml-auto lg:w-auto" style={{ background: GRADIEN }}>
               {simpan && <Loader2 size={13} className="animate-spin" />}Simpan daftar shift
             </button>
           )}
@@ -340,13 +340,10 @@ function PolaEditor({ shifts, minggu, setMinggu, mingguIni, setMingguIni }: {
     { value: "NORMAL", label: "Normal 07–17" },
     { value: "JAM", label: "Atur jam…" },
     { value: "BEBAS", label: "Jam bebas" },
-    { value: "LIBUR", label: "Libur" },
   ];
   const dua = minggu.length === 2;
   const ubah = (w: number, h: number, v: string) => setMinggu(minggu.map((m, i) => (i === w ? m.map((x, k) => (k === h ? v : x)) : m)));
-  const warna = (v: string) => v === "LIBUR"
-    ? "bg-slate-100 text-slate-400 dark:bg-slate-700 dark:text-slate-400"
-    : v === "NORMAL" ? "bg-slate-50 text-slate-700 dark:bg-slate-900/60 dark:text-slate-200"
+  const warna = (v: string) => v === "NORMAL" ? "bg-slate-50 text-slate-700 dark:bg-slate-900/60 dark:text-slate-200"
       : "bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#BFDBFE]";
 
   return (
@@ -364,7 +361,7 @@ function PolaEditor({ shifts, minggu, setMinggu, mingguIni, setMingguIni }: {
         ))}
       </div>
 
-      <div className={`grid gap-1.5 ${dua ? "grid-cols-[4.5rem_1fr_1fr]" : "grid-cols-[4.5rem_1fr]"}`}>
+      <div className={`grid gap-1.5 ${dua ? "grid-cols-[3.25rem_minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[4.5rem_1fr_1fr]" : "grid-cols-[3.25rem_minmax(0,1fr)] lg:grid-cols-[4.5rem_1fr]"}`}>
         <span />
         {minggu.map((_, w) => (
           <span key={w} className="text-center text-[10.5px] font-extrabold text-slate-500 dark:text-slate-400">
@@ -373,12 +370,12 @@ function PolaEditor({ shifts, minggu, setMinggu, mingguIni, setMingguIni }: {
         ))}
         {HARI.map((h, i) => (
           <div key={h} className="contents">
-            <span className="self-center text-xs font-bold text-slate-700 dark:text-slate-300">{h}</span>
+            <span className="self-center text-[11px] font-bold text-slate-700 dark:text-slate-300 lg:text-xs">{h}</span>
             {minggu.map((m, w) => {
               const jam = bacaJam(m[i]);
               return (
                 <select key={w} value={jam ? "JAM" : m[i]} onChange={(e) => ubah(w, i, e.target.value === "JAM" ? `JAM:${jamUmum.join("-")}` : e.target.value)} aria-label={`${h} minggu ${w + 1}`}
-                  className={`w-full rounded-lg border-0 px-2 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#2962FF] ${warna(m[i])}`}>
+                  className={`w-full min-w-0 rounded-lg border-0 px-1.5 py-2 text-[11px] font-bold focus:outline-none lg:px-2 lg:text-xs focus:ring-2 focus:ring-[#2962FF] ${warna(m[i])}`}>
                   {opsi.map((o) => <option key={o.value} value={o.value}>{o.value === "JAM" && jam ? `Jam ${keJam(jam[0]).replace(":", ".")}–${keJam(jam[3]).replace(":", ".")}` : o.label}</option>)}
                 </select>
               );
@@ -421,8 +418,8 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
   ]);
   const [minggu, setMinggu] = useState<string[][]>(() => {
     const p = baris.polaShift;
-    const awal = p?.minggu?.length ? p.minggu : [["NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "LIBUR", "LIBUR"]];
-    return awal.map((m) => m.map((e) => (["NORMAL", "LIBUR", "BEBAS"].includes(e) || idShift.has(e) || bacaJam(e) ? e : "NORMAL")));
+    const awal = p?.minggu?.length ? p.minggu : [["NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL", "NORMAL"]];
+    return awal.map((m) => m.map((e) => (["NORMAL", "BEBAS"].includes(e) || idShift.has(e) || bacaJam(e) ? e : "NORMAL")));
   });
   const [mingguIni, setMingguIni] = useState(() => (baris.polaShift?.minggu?.length ? indeksMinggu(baris.polaShift, hariIniJakarta()) : 0));
   const [bolehPilih, setBolehPilih] = useState(baris.bolehPilihShift);
@@ -483,15 +480,15 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
-        <div className="flex items-center gap-3">
+      <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4 lg:space-y-4 lg:p-5">
+        <div className="flex items-center gap-2.5 rounded-2xl bg-white p-2.5 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800 lg:gap-3 lg:bg-transparent lg:p-0 lg:shadow-none lg:dark:bg-transparent">
           <button type="button" data-keep-style onClick={onBatal} aria-label="Kembali ke daftar"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600 lg:hidden dark:bg-slate-700 dark:text-slate-300">
-            <ChevronLeft size={17} />
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0] lg:hidden dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+            <ChevronLeft size={16} />
           </button>
-          <Avatar src={baris.siswa.user?.fotoProfil} nama={nama} sizePx={40} fallbackBg={warnaInisial(nama)} textClassName="text-xs font-bold" />
+          <Avatar src={baris.siswa.user?.fotoProfil} nama={nama} sizePx={36} fallbackBg={warnaInisial(nama)} textClassName="text-[11px] font-bold" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-extrabold text-slate-900 dark:text-white">{nama}</p>
+            <p className="truncate text-[13px] font-extrabold text-slate-900 dark:text-white lg:text-sm">{nama}</p>
             <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{baris.tempatMagang.namaTempat}</p>
           </div>
         </div>
@@ -525,7 +522,7 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
         {mode === "POLA" && <PolaEditor shifts={shifts} minggu={minggu} setMinggu={setMinggu} mingguIni={mingguIni} setMingguIni={setMingguIni} />}
 
         <button type="button" data-keep-style onClick={() => setBolehPilih(!bolehPilih)}
-          className="flex w-full items-center gap-3 rounded-2xl bg-white p-3.5 text-left shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800">
+          className="flex w-full items-center gap-2.5 rounded-2xl bg-white p-3 text-left shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800 lg:gap-3 lg:p-3.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"><Hand size={16} /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-extrabold text-slate-900 dark:text-white">Siswa boleh pilih shift</span>
@@ -543,7 +540,7 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
 
         {rekan.length > 0 && (
           <button type="button" data-keep-style onClick={() => setSemua(!semua)}
-            className="flex w-full items-center gap-3 rounded-2xl bg-white p-3.5 text-left shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800">
+            className="flex w-full items-center gap-2.5 rounded-2xl bg-white p-3 text-left shadow-[0_2px_10px_-4px_rgba(15,23,42,0.15)] dark:bg-slate-800 lg:gap-3 lg:p-3.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"><Users size={16} /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-extrabold text-slate-900 dark:text-white">Terapkan juga ke {rekan.length} siswa lain</span>
@@ -564,14 +561,16 @@ function Editor({ baris, rekan, onBatal, onTersimpan, onShiftTempat }: {
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 bg-white px-5 py-4 dark:bg-slate-800">
-        <p className="min-w-0 flex-1 text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5]">{galat}</p>
-        <button type="button" data-keep-style onClick={onBatal}
-          className="h-10 rounded-xl bg-slate-100 px-4 text-sm font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-200">Batal</button>
-        <button type="button" data-keep-style onClick={kirim} disabled={simpan}
-          className="flex h-10 items-center gap-2 rounded-xl px-5 text-sm font-bold text-white disabled:opacity-60" style={{ background: GRADIEN }}>
-          {simpan && <Loader2 size={14} className="animate-spin" />}{semua ? `Simpan ${rekan.length + 1} siswa` : "Simpan"}
-        </button>
+      <div className="shrink-0 space-y-2 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:bg-slate-800 lg:flex lg:items-center lg:gap-2 lg:space-y-0 lg:px-5 lg:py-4">
+        {galat ? <p className="min-w-0 text-xs font-semibold text-[#B91C1C] dark:text-[#FCA5A5] lg:flex-1">{galat}</p> : <span className="hidden lg:block lg:flex-1" />}
+        <div className="flex gap-2">
+          <button type="button" data-keep-style onClick={onBatal}
+            className="h-10 flex-1 rounded-xl bg-slate-100 px-4 text-sm font-bold text-slate-600 dark:bg-slate-700 dark:text-slate-200 lg:flex-none">Batal</button>
+          <button type="button" data-keep-style onClick={kirim} disabled={simpan}
+            className="flex h-10 flex-[2] items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold text-white disabled:opacity-60 lg:flex-none" style={{ background: GRADIEN }}>
+            {simpan && <Loader2 size={14} className="animate-spin" />}{semua ? `Simpan ${rekan.length + 1} siswa` : "Simpan"}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -613,38 +612,38 @@ export function JadwalShiftModal({ tempatId, onClose }: { tempatId?: string; onC
       <div data-plain className="fixed inset-0 z-[80] flex items-end justify-center lg:items-center lg:p-6">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose} className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" />
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", damping: 26, stiffness: 320 }}
-          className="relative z-10 flex h-[90dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[28px] bg-slate-100 shadow-2xl dark:bg-slate-900 lg:h-[86dvh] lg:rounded-[28px]">
-          <div className="relative flex shrink-0 items-center gap-3 overflow-hidden px-6 py-4 text-white" style={{ background: GRADIEN }}>
+          className="relative z-10 flex h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-slate-100 shadow-2xl dark:bg-slate-900 lg:h-[86dvh] lg:rounded-[28px]">
+          <div className="relative flex shrink-0 items-center gap-2.5 overflow-hidden px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white lg:gap-3 lg:px-6 lg:py-4" style={{ background: GRADIEN }}>
             <span className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full" style={{ background: "rgba(255,255,255,0.08)" }} />
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl" style={{ background: "rgba(255,255,255,0.16)" }}>
-              <CalendarClock size={19} />
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl lg:h-10 lg:w-10 lg:rounded-2xl" style={{ background: "rgba(255,255,255,0.16)" }}>
+              <CalendarClock size={17} />
             </span>
-            <h2 className="relative min-w-0 flex-1 truncate text-base font-extrabold">Jadwal Shift PKL</h2>
-            <span className="relative hidden rounded-full px-3 py-1 text-[11px] font-bold sm:inline" style={{ background: "rgba(255,255,255,0.16)" }}>{jumlahShift} siswa shift</span>
-            <button type="button" onClick={onClose} aria-label="Tutup" className="relative flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "rgba(255,255,255,0.16)" }}>
-              <X size={17} />
+            <h2 className="relative min-w-0 flex-1 truncate text-[15px] font-extrabold lg:text-base" style={{ color: "#FFFFFF" }}>Jadwal Shift PKL</h2>
+            <span className="relative shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold lg:px-3 lg:text-[11px]" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}>{jumlahShift} shift</span>
+            <button type="button" onClick={onClose} aria-label="Tutup" className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl lg:h-9 lg:w-9" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}>
+              <X size={16} />
             </button>
           </div>
 
           <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_27rem]">
             <div className={`min-h-0 flex-col ${baris ? "hidden lg:flex" : "flex"}`}>
-              <div className="shrink-0 space-y-2.5 p-4">
-                <label className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 shadow-sm focus-within:ring-2 focus-within:ring-[#2962FF] dark:bg-slate-800">
-                  <Search size={15} className="shrink-0 text-slate-400" />
+              <div className="shrink-0 space-y-2 p-3 lg:space-y-2.5 lg:p-4">
+                <label className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 shadow-sm lg:py-2.5 focus-within:ring-2 focus-within:ring-[#2962FF] dark:bg-slate-800">
+                  <Search size={14} className="shrink-0 text-slate-400" />
                   <input value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari siswa atau instansi..." aria-label="Cari siswa atau instansi"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none dark:text-slate-100" />
+                    className="min-w-0 flex-1 bg-transparent text-[13px] text-slate-800 placeholder:text-slate-400 lg:text-sm focus:outline-none dark:text-slate-100" />
                 </label>
                 {tempatId && (
                   <div className="flex gap-1 rounded-xl bg-white p-1 shadow-sm dark:bg-slate-800">
                     {([[true, "Tempat terpilih"], [false, "Semua tempat"]] as const).map(([v, l]) => (
                       <button key={l} type="button" data-keep-style onClick={() => setHanyaTempat(v)}
-                        className={`flex-1 rounded-lg py-1.5 text-xs font-bold ${hanyaTempat === v ? "text-white" : "text-slate-500 dark:text-slate-400"}`}
+                        className={`flex-1 rounded-lg py-1.5 text-[11px] font-bold lg:text-xs ${hanyaTempat === v ? "text-white" : "text-slate-500 dark:text-slate-400"}`}
                         style={hanyaTempat === v ? { background: GRADIEN } : undefined}>{l}</button>
                     ))}
                   </div>
                 )}
               </div>
-              <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 pb-4">
+              <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-3 pb-[max(1rem,env(safe-area-inset-bottom))] lg:px-4 lg:pb-4">
                 {loading ? (
                   [0, 1, 2, 3].map((i) => <div key={i} className="h-16 animate-pulse rounded-2xl bg-white dark:bg-slate-800" />)
                 ) : tampil.length === 0 ? (
@@ -654,16 +653,21 @@ export function JadwalShiftModal({ tempatId, onClose }: { tempatId?: string; onC
                   const aktif = r.id === dipilih;
                   return (
                     <button key={r.id} type="button" data-keep-style onClick={() => setDipilih(r.id)}
-                      className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left transition-all ${aktif ? "bg-white ring-2 ring-[#2962FF] dark:bg-slate-800" : "bg-white hover:shadow-md dark:bg-slate-800"}`}>
-                      <Avatar src={r.siswa.user?.fotoProfil} nama={nama} sizePx={36} fallbackBg={warnaInisial(nama)} textClassName="text-[11px] font-bold" />
+                      className={`flex w-full items-center gap-2.5 rounded-2xl p-2.5 text-left transition-all lg:gap-3 lg:p-3 ${aktif ? "bg-white ring-2 ring-[#2962FF] dark:bg-slate-800" : "bg-white hover:shadow-md dark:bg-slate-800"}`}>
+                      <Avatar src={r.siswa.user?.fotoProfil} nama={nama} sizePx={34} fallbackBg={warnaInisial(nama)} textClassName="text-[10px] font-bold" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold text-slate-900 dark:text-white">{nama}</span>
-                        <span className="block truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{r.tempatMagang.namaTempat}</span>
+                        <span className="block truncate text-[13px] font-bold text-slate-900 dark:text-white lg:text-sm">{nama}</span>
+                        <span className="block truncate text-[10.5px] font-medium text-slate-500 dark:text-slate-400 lg:text-[11px]">{r.tempatMagang.namaTempat}</span>
+                        <span className="mt-1 flex min-w-0 items-center gap-1.5 lg:hidden">
+                          <ChipMode mode={r.jadwalMode} />
+                          <span className="truncate text-[10.5px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">{labelJadwal(r)}</span>
+                        </span>
                       </span>
-                      <span className="flex shrink-0 flex-col items-end gap-1">
+                      <span className="hidden shrink-0 flex-col items-end gap-1 lg:flex">
                         <ChipMode mode={r.jadwalMode} />
                         <span className="text-[10.5px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">{labelJadwal(r)}</span>
                       </span>
+                      <ChevronRight size={15} className="shrink-0 text-slate-300 dark:text-slate-600 lg:hidden" />
                     </button>
                   );
                 })}

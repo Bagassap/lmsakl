@@ -10,7 +10,13 @@ import { useDashboardMenu, type MenuItem } from "./useDashboardMenu";
 import { useIsAppMode } from "@/lib/pwaInstall";
 
 const SIDE_KEYS = ["absensi-harian", "materi", "magang"];
+const CADANGAN_KEYS = ["pengumuman", "catatan-siswa", "ujian-ukk", "data-siswa", "pengaturan"];
 const PINNED_LABELS: Record<string, string> = {
+  pengumuman: "Info",
+  "catatan-siswa": "Catatan",
+  "ujian-ukk": "UKK",
+  "data-siswa": "Siswa",
+  pengaturan: "Atur",
   dashboard: "Dashboard",
   "absensi-harian": "Absensi",
   materi: "Materi",
@@ -32,13 +38,18 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
   const OFF = "#94a3b8";
 
   const dashboardItem = items.find((i) => i.key === "dashboard");
+  const cadangan = CADANGAN_KEYS
+    .map((key) => items.find((i) => i.key === key && !!i.href))
+    .filter((i): i is MenuItem => !!i);
   const side = SIDE_KEYS
     .map((key) => items.find((i) => i.key === key))
+    .map((i) => i ?? cadangan.shift())
     .filter((i): i is MenuItem => !!i)
     .map((i) => (i.key === "magang" ? { ...i, href: `/${user.role.toLowerCase()}/magang`, submenu: undefined } : i));
+  const sideKeys = side.map((i) => i.key);
   const leftPinned = side.slice(0, 2);
   const rightPinned = side.slice(2);
-  const rest = items.filter((i) => i.key !== "dashboard" && !SIDE_KEYS.includes(i.key));
+  const rest = items.filter((i) => i.key !== "dashboard" && !sideKeys.includes(i.key));
   const menuHref = `/${user.role.toLowerCase()}/menu`;
   const moreActive = rest.some((i) => isItemActive(i, pathname)) || pathname === menuHref;
   const dashboardActive = dashboardItem ? isItemActive(dashboardItem, pathname) : false;
@@ -95,7 +106,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
             >
               <span className={`flex h-8 w-14 items-center justify-center rounded-xl transition-colors ${appMode && active ? "bg-[#FDECEE]" : ""}`}><item.icon size={20} style={{ color: active ? ON : OFF }} /></span>
               <span className={`text-[10px] font-semibold ${active ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
-                {PINNED_LABELS[item.key]}
+                {PINNED_LABELS[item.key] ?? item.label}
               </span>
             </Link>
           );
@@ -128,7 +139,7 @@ export function MobileBottomNav({ user }: { user: UserPayload }) {
             >
               <span className={`flex h-8 w-14 items-center justify-center rounded-xl transition-colors ${appMode && active ? "bg-[#FDECEE]" : ""}`}><item.icon size={20} style={{ color: active ? ON : OFF }} /></span>
               <span className={`text-[10px] font-semibold ${active ? "text-[#D7263D]" : "text-slate-400 dark:text-slate-500"}`}>
-                {PINNED_LABELS[item.key]}
+                {PINNED_LABELS[item.key] ?? item.label}
               </span>
             </Link>
           );

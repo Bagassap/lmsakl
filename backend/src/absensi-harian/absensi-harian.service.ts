@@ -5,6 +5,7 @@ import { KelasService } from '../kelas/kelas.service';
 import { NotificationService } from '../notification/notification.service';
 import { NotificationType } from '../../generated/prisma/client';
 import { jakartaParts, todayJakarta as todayStr, effectiveWeekdaysInRange, monthToDateRange, addDaysUTC } from '../common/utils/jakarta-date.util';
+import { aturanAlpaHarian } from './aturan-alpa-harian.util';
 
 export type RangeSiswaSummary = { HADIR: number; IZIN: number; SAKIT: number; ALPA: number; totalHariEfektif: number; persentaseKehadiran: number };
 export type RangeSiswaRow = {
@@ -306,10 +307,11 @@ export class AbsensiHarianService {
       ? await this.prisma.absensiHarian.findMany({ where: { kelasId: { in: kelasIds }, tanggal: { in: tanggalList } } })
       : [];
     const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
+    const bolehAlpa = await aturanAlpaHarian(this.prisma, tanggalList, siswaList.map((s) => s.id));
 
     const siswa = siswaList
       .map((s) => {
-        const row = this.buildRangeSiswaRow(s.id, s.user?.nama ?? s.nama, s.nis, tanggalList, recMap);
+        const row = this.buildRangeSiswaRow(s.id, s.user?.nama ?? s.nama, s.nis, tanggalList, recMap, bolehAlpa(s.id));
         return {
           siswaId: row.siswaId,
           nama: row.nama,
@@ -346,9 +348,11 @@ export class AbsensiHarianService {
       foto?: string | null; ttd?: string | null; lokasi?: string | null;
       fotoPulang?: string | null; ttdPulang?: string | null; lokasiPulang?: string | null;
     }>,
+    bolehAlpa: (tanggal: string) => boolean = () => true,
   ): RangeSiswaRow {
     const byTanggal: RangeSiswaRow['byTanggal'] = {};
     const tally = { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
+    let hariEfektif = 0;
     for (const tgl of tanggalList) {
       const rec = recMap.get(`${siswaId}|${tgl}`);
       const status = rec?.status ?? null;
@@ -357,10 +361,12 @@ export class AbsensiHarianService {
         foto: rec?.foto ?? null, ttd: rec?.ttd ?? null, lokasi: rec?.lokasi ?? null,
         fotoPulang: rec?.fotoPulang ?? null, ttdPulang: rec?.ttdPulang ?? null, lokasiPulang: rec?.lokasiPulang ?? null,
       };
+      if (!status && !bolehAlpa(tgl)) continue;
+      hariEfektif++;
       const tallyKey = (status ?? 'ALPA') as keyof typeof tally;
       if (tallyKey in tally) tally[tallyKey]++;
     }
-    const totalHariEfektif = tanggalList.length;
+    const totalHariEfektif = hariEfektif;
     const persentaseKehadiran = totalHariEfektif > 0 ? Math.round((tally.HADIR / totalHariEfektif) * 1000) / 10 : 0;
     return { siswaId, nama, nis, byTanggal, summary: { ...tally, totalHariEfektif, persentaseKehadiran } };
   }
@@ -417,9 +423,10 @@ export class AbsensiHarianService {
       ? await this.prisma.absensiHarian.findMany({ where: { kelasId, tanggal: { in: tanggalList } } })
       : [];
     const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
+    const bolehAlpa = await aturanAlpaHarian(this.prisma, tanggalList, siswaList.map((s) => s.id));
 
     const siswa = siswaList.map((s) =>
-      this.buildRangeSiswaRow(s.id, s.user?.nama ?? s.nama, s.nis, tanggalList, recMap),
+      this.buildRangeSiswaRow(s.id, s.user?.nama ?? s.nama, s.nis, tanggalList, recMap, bolehAlpa(s.id)),
     );
 
     return { kelas: { nama: kelas.nama }, tanggalMulai: start, tanggalSelesai: end, tanggalList, siswa };
@@ -440,7 +447,8 @@ export class AbsensiHarianService {
       ? await this.prisma.absensiHarian.findMany({ where: { siswaId, tanggal: { in: tanggalList } } })
       : [];
     const recMap = new Map(records.map((r) => [`${r.siswaId}|${r.tanggal}`, r]));
-    const row = this.buildRangeSiswaRow(siswa.id, siswa.user?.nama ?? siswa.nama, siswa.nis, tanggalList, recMap);
+    const bolehAlpa = await aturanAlpaHarian(this.prisma, tanggalList, [siswa.id]);
+    const row = this.buildRangeSiswaRow(siswa.id, siswa.user?.nama ?? siswa.nama, siswa.nis, tanggalList, recMap, bolehAlpa(siswa.id));
 
     return {
       kelas: siswa.kelas ? { nama: siswa.kelas.nama } : null,

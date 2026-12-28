@@ -14,6 +14,7 @@ import { AbsensiMagangTable } from "@/components/absensi-magang/AbsensiMagangTab
 import { RingkasanInstansi, SEMUA_INSTANSI as SEMUA, gabungSemuaInstansi } from "@/components/absensi-magang/RingkasanInstansi";
 import { AbsensiDesktopShell } from "@/components/absensi-harian/AbsensiDesktopShell";
 import { UnduhLaporanButton } from "@/components/absensi-harian/UnduhLaporanButton";
+import { TombolRekapKehadiran } from "@/components/absensi-harian/RekapKehadiran";
 import { JadwalShiftModal } from "@/components/absensi-magang/JadwalShiftModal";
 import { DokumentasiProjectModal } from "@/components/absensi-magang/DokumentasiProject";
 import { ExportButtons } from "@/components/absensi-magang/ExportButtons";
@@ -43,7 +44,8 @@ function MobileSiswaCard({
   const [saving, setSaving] = useState(false);
   const canEdit = !!tempatMagangId && !!tanggal && !isPulangView;
   const ac = avatarColor(s.nama);
-  const waktu = isPulangView ? s.waktuPulang : s.waktuAbsen;
+  const liburPulang = isPulangView && s.status === "LIBUR";
+  const waktu = liburPulang ? "Libur" : isPulangView ? s.waktuPulang : s.waktuAbsen;
   const lokasiRaw = isPulangView ? s.lokasiPulang : s.lokasi;
   const fotoRaw = isPulangView ? s.fotoPulang : s.foto;
   const ttdRaw = isPulangView ? s.ttdPulang : s.ttd;
@@ -123,7 +125,9 @@ function MobileSiswaCard({
         )}
       </div>
       <div className="flex shrink-0 flex-col items-end gap-1.5">
-        {isPulangView ? (
+        {liburPulang ? (
+          <StatusBadge status="LIBUR" />
+        ) : isPulangView ? (
           <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold"
             style={{ backgroundColor: PULANG_CFG.bg, color: PULANG_CFG.clr }}>
             <PULANG_CFG.icon size={9} /> Pulang
@@ -189,7 +193,7 @@ export default function GuruMagangAbsensiPage() {
   const selected = semua ? null : rekapAll.find((r) => r.tempatMagangId === selectedId) ?? null;
   const gabung = gabungSemuaInstansi(rekapAll);
   const siswaList = semua ? gabung.siswa : selected?.siswa ?? [];
-  const rekap = semua ? gabung.rekap : selected?.rekap ?? { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0 };
+  const rekap = semua ? gabung.rekap : selected?.rekap ?? { HADIR: 0, IZIN: 0, SAKIT: 0, ALPA: 0, LIBUR: 0 };
   const pulangCount = semua ? gabung.pulangCount : selected?.pulangCount ?? 0;
   const tempatId = semua ? "" : selectedId;
   const opsiTempat = [...(bisaSemua ? [{ id: SEMUA, nama: "Semua Instansi" }] : []), ...tempatList.map((t) => ({ id: t.id, nama: t.namaTempat }))];
@@ -199,7 +203,7 @@ export default function GuruMagangAbsensiPage() {
   const statusSiswa = !activeFilter
     ? siswaList
     : activeFilter === "PULANG"
-      ? siswaList.filter((s) => !!s.waktuPulang)
+      ? siswaList.filter((s) => !!s.waktuPulang || s.status === "LIBUR").sort((a, b) => Number(a.status === "LIBUR") - Number(b.status === "LIBUR"))
       : siswaList.filter((s) => s.status === activeFilter);
   const kataCari = cari.toLowerCase();
   const filteredSiswa = kataCari
@@ -214,6 +218,7 @@ export default function GuruMagangAbsensiPage() {
     { key: "IZIN", label: "Izin", icon: STATUS_CFG.IZIN.icon, count: rekap.IZIN, color: STATUS_CFG.IZIN.clr },
     { key: "SAKIT", label: "Sakit", icon: STATUS_CFG.SAKIT.icon, count: rekap.SAKIT, color: STATUS_CFG.SAKIT.clr },
     { key: "ALPA", label: "Alpa", icon: STATUS_CFG.ALPA.icon, count: rekap.ALPA, color: STATUS_CFG.ALPA.clr },
+    { key: "LIBUR", label: "Libur", icon: STATUS_CFG.LIBUR.icon, count: rekap.LIBUR ?? 0, color: STATUS_CFG.LIBUR.clr },
     { key: "PULANG", label: "Pulang", icon: PULANG_CFG.icon, count: pulangCount, color: PULANG_CFG.clr },
   ];
 
@@ -277,6 +282,7 @@ export default function GuruMagangAbsensiPage() {
                 className="flex h-10 items-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-4 text-xs font-bold text-[#1745B0] hover:bg-[#2962FF]/20 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE]">
                 <NotebookPen size={14} /> Dokumentasi
               </button>
+              <TombolRekapKehadiran pkl />
               {!semua && <UnduhLaporanButton sumber="pkl" tanggal={tanggal} kelasId={selectedId} kelasNama={selectedTempat?.namaTempat ?? "Tempat"} siswaList={siswaList} />}
               <button type="button" onClick={loadRekap} disabled={loading}
                 className="flex h-10 items-center gap-1.5 rounded-xl bg-[#D97706] px-4 text-xs font-bold text-white disabled:opacity-60">
@@ -338,7 +344,7 @@ export default function GuruMagangAbsensiPage() {
         kosong={siswaList.length === 0 ? "Belum ada siswa PKL di tempat ini" : "Tidak ada siswa yang cocok"}
         aksi={[{ ikon: CalendarClock, label: "Jadwal Shift", onClick: () => setJadwalOpen(true) }, { ikon: NotebookPen, label: "Dokumentasi", onClick: () => setDokOpen(true) }, ...(semua ? [] : [{ ikon: Download, label: "Unduh", onClick: () => setLaporanOpen(true) }])]}
         belumAbsen={<BelumAbsenPanel siswaList={siswaList} compact />}
-        tambahan={semua ? <RingkasanInstansi rekapAll={rekapAll} onPilih={setSelectedId} /> : <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selectedTempat?.namaTempat} sumber="pkl" cta />}
+        tambahan={<><TombolRekapKehadiran kartu pkl />{semua ? <RingkasanInstansi rekapAll={rekapAll} onPilih={setSelectedId} /> : <LaporanSeringTidakHadir kelasId={selectedId} kelasNama={selectedTempat?.namaTempat} sumber="pkl" cta />}</>}
       />
 
       {typeof document !== "undefined" && createPortal(

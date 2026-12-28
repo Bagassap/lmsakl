@@ -9,7 +9,7 @@ import type { Response } from 'express';
 import { AbsensiMagangService } from './absensi-magang.service';
 import { AbsensiHarianPdfService } from '../absensi-harian/absensi-harian-pdf.service';
 import { AbsensiHarianExcelService } from '../absensi-harian/absensi-harian-excel.service';
-import { AbsenSendiriMagangDto, UpsertAbsensiMagangDto, KirimPengingatMagangDto } from './dto/absensi-magang.dto';
+import { AbsenSendiriMagangDto, AbsenSusulanMagangDto, UpsertAbsensiMagangDto, KirimPengingatMagangDto } from './dto/absensi-magang.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../common/decorators/roles.decorator';
@@ -290,6 +290,32 @@ export class AbsensiMagangController {
     @Request() req: any,
   ) {
     return this.service.getForActor(req.user.id, req.user.role, tanggal || todayStr(), tempatMagangId || undefined);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.SISWA)
+  @Get('saya/susulan')
+  getSusulanSaya(@Request() req: any) {
+    return this.service.susulanSaya(req.user.id);
+  }
+
+  @UseGuards(RolesGuard)
+  @Roles(Role.SISWA)
+  @Post('saya/susulan')
+  @UseInterceptors(FileInterceptor('foto', { storage: absensiMagangStorage, ...imageUploadOptions }))
+  async absenSusulan(
+    @Body() dto: AbsenSusulanMagangDto,
+    @Request() req: any,
+    @UploadedFile() foto?: Express.Multer.File,
+  ) {
+    if (foto) await compressUploadedImageInPlace(foto.path);
+    const fotoUrl = foto ? `/uploads/absensi-magang/${foto.filename}` : undefined;
+    try {
+      return await this.service.absenSusulan(req.user.id, dto.susulanId, dto.tipe, { lokasi: dto.lokasi, ttd: dto.ttd, catatan: dto.catatan, fotoUrl });
+    } catch (e) {
+      if (foto) await fs.promises.unlink(foto.path).catch(() => undefined);
+      throw e;
+    }
   }
 
   @UseGuards(RolesGuard)

@@ -1,5 +1,5 @@
 import { tglDMY } from "@/lib/tanggal";
-import { CheckCircle2, MinusCircle, AlertCircle, Thermometer, LogOut, CalendarDays, CalendarRange, CalendarCheck2 } from "lucide-react";
+import { CheckCircle2, MinusCircle, AlertCircle, Thermometer, LogOut, CalendarOff, CalendarDays, CalendarRange, CalendarCheck2 } from "lucide-react";
 import type { StatusAbsensi } from "./types";
 import type { Tone3D } from "@/components/shared/Icon3D";
 import { isAppModeNow } from "@/lib/pwaInstall";
@@ -11,6 +11,7 @@ export const STATUS_CFG: Record<StatusAbsensi, {
   IZIN:  { label: "Izin",  bg: "#E6F7FF", clr: "#0EA5E9", darkBg: "#0EA5E920", icon: AlertCircle  },
   SAKIT: { label: "Sakit", bg: "#E6F7FF", clr: "#0EA5E9", darkBg: "#0EA5E920", icon: Thermometer  },
   ALPA:  { label: "Alpa",  bg: "#F2F2F2", clr: "#0F172A", darkBg: "#0F172A20", icon: MinusCircle  },
+  LIBUR: { label: "Libur", bg: "#F1F5F9", clr: "#64748B", darkBg: "#64748B20", icon: CalendarOff  },
 };
 
 export const PULANG_CFG = {
@@ -22,6 +23,7 @@ export const STATUS_GRADIENT: Record<StatusAbsensi, string> = {
   IZIN:  "#0EA5E9",
   SAKIT: "#0EA5E9",
   ALPA:  "#0F172A",
+  LIBUR: "#64748B",
 };
 export const PULANG_GRADIENT = "#D7263D";
 

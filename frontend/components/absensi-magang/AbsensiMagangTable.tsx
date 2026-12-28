@@ -123,7 +123,8 @@ export function AbsensiMagangTable({
             {pagedSiswa.map((s, idx) => {
               const ac = avatarColor(s.nama);
               const isPulangView = activeFilter === "PULANG";
-              const waktu = isPulangView ? s.waktuPulang : s.waktuAbsen;
+              const liburPulang = isPulangView && s.status === "LIBUR";
+              const waktu = liburPulang ? "Libur" : isPulangView ? s.waktuPulang : s.waktuAbsen;
               const lokasiRaw = isPulangView ? s.lokasiPulang : s.lokasi;
               const fotoRaw = isPulangView ? s.fotoPulang : s.foto;
               const ttdRaw = isPulangView ? s.ttdPulang : s.ttd;
@@ -150,7 +151,9 @@ export function AbsensiMagangTable({
                     {s.namaTempat && <p className="truncate text-[10.5px] font-semibold text-[#A61B2E] dark:text-[#F5A3AE]">{s.namaTempat}</p>}
                   </div>
                   <p className="truncate text-xs font-medium tabular-nums text-slate-400 dark:text-slate-500">{s.nis ?? "—"}</p>
-                  {isPulangView ? (
+                  {liburPulang ? (
+                    <StatusBadge status="LIBUR" />
+                  ) : isPulangView ? (
                     <span className="inline-flex w-fit items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold"
                       style={{ backgroundColor: PULANG_CFG.bg, color: PULANG_CFG.clr }}>
                       <PULANG_CFG.icon size={10} /> Pulang

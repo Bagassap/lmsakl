@@ -37,7 +37,7 @@ type RangeSiswaRow = {
     foto: string | null; ttd: string | null; lokasi: string | null;
     fotoPulang: string | null; ttdPulang: string | null; lokasiPulang: string | null;
   }>;
-  summary: { HADIR: number; IZIN: number; SAKIT: number; ALPA: number; totalHariEfektif: number; persentaseKehadiran: number };
+  summary: { HADIR: number; IZIN: number; SAKIT: number; ALPA: number; LIBUR?: number; totalHariEfektif: number; persentaseKehadiran: number };
 };
 type RekapRangeData = {
   kelas: { nama: string } | null;
@@ -52,18 +52,21 @@ const STATUS_LABEL: Record<string, string> = {
   IZIN: 'Izin',
   SAKIT: 'Sakit',
   ALPA: 'Alpa',
+  LIBUR: 'Libur',
 };
 const STATUS_COLOR: Record<string, string> = {
   HADIR: '#00D67F',
   IZIN: '#0082FB',
   SAKIT: '#8A9E1F',
   ALPA: '#EF4444',
+  LIBUR: '#64748B',
 };
 const STATUS_BG: Record<string, string> = {
   HADIR: '#E3FBF0',
   IZIN: '#EAF3FF',
   SAKIT: '#F4FFD9',
   ALPA: '#FEE9EA',
+  LIBUR: '#F1F5F9',
 };
 
 const UPLOADS_ROOT = join(process.cwd(), 'uploads');
@@ -231,6 +234,7 @@ export class AbsensiHarianPdfService {
       { label: 'Hadir', count: summary.HADIR, clr: STATUS_COLOR.HADIR, bg: STATUS_BG.HADIR },
       { label: 'Izin', count: summary.IZIN, clr: STATUS_COLOR.IZIN, bg: STATUS_BG.IZIN },
       { label: 'Sakit', count: summary.SAKIT, clr: STATUS_COLOR.SAKIT, bg: STATUS_BG.SAKIT },
+      ...(summary.LIBUR !== undefined ? [{ label: 'Libur', count: summary.LIBUR, clr: STATUS_COLOR.LIBUR, bg: STATUS_BG.LIBUR }] : []),
       { label: 'Alpa', count: summary.ALPA, clr: STATUS_COLOR.ALPA, bg: STATUS_BG.ALPA },
     ];
     const pctW = 130;
@@ -299,7 +303,7 @@ export class AbsensiHarianPdfService {
       cx += colWidths[1];
       doc.fontSize(8).fillColor('#334155').text(rec?.waktuAbsen || '-', cx, rowMidY, { width: colWidths[2], align: 'center' });
       cx += colWidths[2];
-      doc.fontSize(8).fillColor('#334155').text(rec?.waktuPulang || '-', cx, rowMidY, { width: colWidths[3], align: 'center' });
+      doc.fontSize(8).fillColor('#334155').text(status === 'LIBUR' ? 'Libur' : rec?.waktuPulang || '-', cx, rowMidY, { width: colWidths[3], align: 'center' });
       cx += colWidths[3];
 
       const fotoX = cx + (colWidths[4] - thumb) / 2;
@@ -408,7 +412,7 @@ export class AbsensiHarianPdfService {
     doc.fillColor('#94a3b8').fontSize(8).text('WAKTU HADIR', margin, y, { width: colW - 10 });
     doc.fillColor('#94a3b8').fontSize(8).text('WAKTU PULANG', margin + colW, y, { width: colW - 10 });
     doc.fillColor('#334155').fontSize(10).text(s.waktuAbsen || '-', margin, y + 11, { width: colW - 10 });
-    doc.fillColor('#334155').fontSize(10).text(s.waktuPulang || '-', margin + colW, y + 11, { width: colW - 10 });
+    doc.fillColor('#334155').fontSize(10).text(s.status === 'LIBUR' ? 'Libur' : s.waktuPulang || '-', margin + colW, y + 11, { width: colW - 10 });
     y += rowH;
 
     const lokasiUrl = googleMapsUrl(s.lokasi);
