@@ -54,10 +54,7 @@ export function Sidebar({
 }) {
   const pathname = usePathname();
   const compact = collapsed && !hover;
-  const menu = useDashboardMenu(user);
-  const pendingResetCount = menu.pendingResetCount;
-  const dasarPkl = `/${user.role.toLowerCase()}/magang`;
-  const items = menu.items.map((i) => (i.key === "magang" && i.submenu && !i.locked ? { ...i, href: i.submenu[0].href, submenu: undefined } : i));
+  const { items, pendingResetCount } = useDashboardMenu(user);
   const PRIMARY  = SIDEBAR_ACCENT;
   const greeting = GREETINGS[jakartaWeekday() % GREETINGS.length];
 
@@ -81,7 +78,6 @@ export function Sidebar({
   }
 
   function isItemActive(item: MenuItem): boolean {
-    if (item.key === "magang") return pathname === dasarPkl || pathname.startsWith(`${dasarPkl}/`);
     if (item.href) return pathname === item.href || pathname.startsWith(item.href + "/");
     return item.submenu?.some((s) => pathname.startsWith(s.href)) ?? false;
   }
