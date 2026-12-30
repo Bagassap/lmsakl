@@ -157,7 +157,16 @@ export default function SiswaAbsensiHarianPage() {
   }, [data]);
 
   const needsActionDatang = (window_ === "HADIR" || window_ === "BOTH") && !data?.sudahAbsen;
-  const needsActionPulang = (window_ === "PULANG" || window_ === "BOTH") && !data?.sudahPulang;
+  const statusHari = data?.status ?? null;
+  const pulangTertutup = !!data && !data.sudahPulang && statusHari !== "HADIR";
+  const pesanPulang = statusHari === "IZIN" ? "Hari ini Anda tercatat izin, tidak ada absen pulang."
+    : statusHari === "SAKIT" ? "Hari ini Anda tercatat sakit, tidak ada absen pulang."
+      : statusHari === "ALPA" ? "Hari ini Anda tercatat alpa, tidak ada absen pulang."
+        : "Absen datang (Hadir) dulu sebelum absen pulang.";
+  const labelPulangTutup = statusHari === "IZIN" ? "Tercatat Izin, Tanpa Absen Pulang"
+    : statusHari === "SAKIT" ? "Tercatat Sakit, Tanpa Absen Pulang"
+      : statusHari === "ALPA" ? "Tercatat Alpa, Tanpa Absen Pulang" : "Absen Datang Dulu";
+  const needsActionPulang = (window_ === "PULANG" || window_ === "BOTH") && !data?.sudahPulang && !pulangTertutup;
   const needsAction = activeTab === "DATANG" ? needsActionDatang : needsActionPulang;
   const activeTipe = activeTab === "PULANG" ? "PULANG" : statusPilihan;
 
@@ -406,6 +415,15 @@ export default function SiswaAbsensiHarianPage() {
                         submitting={submitting} onSubmit={handleSubmit}
                       />
                     </motion.div>
+                  ) : pulangTertutup ? (
+                    <motion.div key="pulang-tertutup" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                      className="flex flex-col items-center rounded-2xl bg-white px-6 py-12 text-center shadow-sm dark:bg-slate-800">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]">
+                        <AlertCircle size={26} />
+                      </div>
+                      <h2 className="mt-4 text-base font-extrabold text-slate-800 dark:text-white">Tidak Ada Absen Pulang</h2>
+                      <p className="mt-1.5 max-w-sm text-sm text-slate-500 dark:text-slate-400">{pesanPulang}</p>
+                    </motion.div>
                   ) : (
                     <motion.div key="pulang-closed" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex flex-col items-center rounded-2xl border border-slate-100 bg-white px-6 py-12 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
@@ -445,6 +463,7 @@ export default function SiswaAbsensiHarianPage() {
             <AbsensiAppMobile
               today={today} jam={jam} data={data} summary={summary}
               window_={window_} needsActionDatang={needsActionDatang} needsActionPulang={needsActionPulang}
+              labelPulangTutup={pulangTertutup ? labelPulangTutup : null}
               selectedRiwayatTab={selectedRiwayatTab} setSelectedRiwayatTab={setSelectedRiwayatTab}
               riwayatData={riwayatData} riwayatLoading={riwayatLoading}
               onDetail={(tab, row) => setRiwayatDetail({ tab, row })}
@@ -541,7 +560,7 @@ export default function SiswaAbsensiHarianPage() {
               const mainDone = mainTab === "DATANG" ? data?.sudahAbsen : data?.sudahPulang;
               const mainAccent = mainTab === "PULANG" ? PULANG_CFG.clr : BRAND_GRADIENT;
               const mainName = mainTab === "DATANG" ? "Absen Datang" : "Absen Pulang";
-              const label = mainDone ? `${mainName} Sudah Tercatat` : mainNeedsAction ? `${mainName} Sekarang` : `${mainName} Ditutup`;
+              const label = mainDone ? `${mainName} Sudah Tercatat` : mainNeedsAction ? `${mainName} Sekarang` : mainTab === "PULANG" && pulangTertutup ? labelPulangTutup : `${mainName} Ditutup`;
               return (
                 <motion.button whileTap={mainNeedsAction ? { scale: 0.97 } : undefined} type="button"
                   disabled={!mainNeedsAction}

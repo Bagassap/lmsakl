@@ -30,6 +30,7 @@ type RekapDok = {
   guruPembimbing: { nama: string | null } | null;
   terisi: string[];
   libur?: string[];
+  keterangan?: Record<string, string>;
   terakhir: { tanggal: string; waktuKirim: string } | null;
 };
 
@@ -76,7 +77,8 @@ function hariWajib(list: string[], r: RekapDok) {
 function ChipLibur({ r }: { r: RekapDok }) {
   const n = r.libur?.length ?? 0;
   if (!n) return null;
-  return <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">Libur {n} hari</span>;
+  const jenis = [...new Set((r.libur ?? []).map((t) => r.keterangan?.[t] ?? "Libur"))].join("/");
+  return <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">{jenis} {n} hari</span>;
 }
 
 function TitikMinggu({ list, terisi, libur = [] }: { list: string[]; terisi: string[]; libur?: string[] }) {

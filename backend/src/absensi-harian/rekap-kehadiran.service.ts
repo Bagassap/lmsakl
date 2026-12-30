@@ -6,6 +6,7 @@ import { effectiveWeekdaysInRange, todayJakarta } from '../common/utils/jakarta-
 import { tglDMY } from '../common/utils/tanggal-dmy.util';
 import { aturanAlpaHarian } from './aturan-alpa-harian.util';
 import { tambahSheetDetailAbsensi, type BarisDetailAbsensi } from '../common/utils/excel-detail-absensi.util';
+import { buatPdfRekapKehadiran } from '../common/utils/pdf-rekap-kehadiran.util';
 
 type Actor = { id: string; role: string };
 const POLA = /^\d{4}-\d{2}-\d{2}$/;
@@ -95,6 +96,24 @@ export class RekapKehadiranService {
       for (let c = 4; c <= 9; c++) row.getCell(c).alignment = { horizontal: 'center', vertical: 'middle' };
       if (ket !== 'Baik' && ket !== '-') row.getCell(9).font = { bold: true, color: { argb: 'FFC2410C' } };
     });
+    const detail = await this.detailBaris(d);
+    await tambahSheetDetailAbsensi(wb, `DETAIL ABSENSI KELAS ${d.kelas.nama} · ${tglDMY(d.dari)} s/d ${tglDMY(d.sampai)}`, detail);
+    return { buffer: Buffer.from(await wb.xlsx.writeBuffer()), kelas: d.kelas.nama };
+  }
+
+  async pdf(actor: Actor, kelasId?: string, dari?: string, sampai?: string, batas = 80) {
+    const d = await this.rekap(actor, kelasId, dari, sampai);
+    const buffer = await buatPdfRekapKehadiran({
+      judul: `REKAP KEHADIRAN KELAS ${d.kelas.nama}`,
+      periode: `${tglDMY(d.dari)} s/d ${tglDMY(d.sampai)}`,
+      batas,
+      ringkasan: d.siswa,
+      detail: await this.detailBaris(d),
+    });
+    return { buffer, kelas: d.kelas.nama };
+  }
+
+  private async detailBaris(d: Awaited<ReturnType<RekapKehadiranService['rekap']>>): Promise<BarisDetailAbsensi[]> {
     const ids = d.siswa.map((s) => s.siswaId);
     const records = ids.length
       ? await this.prisma.absensiHarian.findMany({ where: { kelasId: d.kelas.id, siswaId: { in: ids }, tanggal: { gte: d.dari, lte: d.sampai } } })
@@ -106,7 +125,6 @@ export class RekapKehadiranService {
       ...tercatat.map((r) => ({ ...r, nis: info.get(r.siswaId)?.nis ?? null, nama: info.get(r.siswaId)?.nama ?? '-' })),
       ...d.siswa.flatMap((s) => s.tidakHadir.filter((t) => !ada.has(`${s.siswaId}|${t.tanggal}`)).map((t) => ({ tanggal: t.tanggal, nis: s.nis, nama: s.nama, status: t.status }))),
     ].sort((a, b) => a.nama.localeCompare(b.nama, 'id', { sensitivity: 'base' }) || a.tanggal.localeCompare(b.tanggal));
-    await tambahSheetDetailAbsensi(wb, `DETAIL ABSENSI KELAS ${d.kelas.nama} · ${tglDMY(d.dari)} s/d ${tglDMY(d.sampai)}`, detail);
-    return { buffer: Buffer.from(await wb.xlsx.writeBuffer()), kelas: d.kelas.nama };
+    return detail;
   }
 }

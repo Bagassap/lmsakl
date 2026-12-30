@@ -25,7 +25,7 @@ type StatusLite = { sudahAbsen: boolean; sudahPulang: boolean } | null;
 type Summary = { hadir: number; izin: number; sakit: number; alpa: number } | null;
 
 export function AbsensiAppMobile<R extends RowLite>({
-  today, jam, data, window_, needsActionDatang, needsActionPulang,
+  today, jam, data, window_, needsActionDatang, needsActionPulang, labelPulangTutup,
   selectedRiwayatTab, setSelectedRiwayatTab, riwayatData, riwayatLoading, onDetail, onOpenWizard,
 }: {
   today: string;
@@ -35,6 +35,7 @@ export function AbsensiAppMobile<R extends RowLite>({
   window_: AbsenWindow;
   needsActionDatang: boolean;
   needsActionPulang: boolean;
+  labelPulangTutup?: string | null;
   selectedRiwayatTab: Tab;
   setSelectedRiwayatTab: (t: Tab) => void;
   riwayatData: R[] | null;
@@ -54,7 +55,7 @@ export function AbsensiAppMobile<R extends RowLite>({
   const mainName = mainTab === "DATANG" ? "Absen Datang" : "Absen Pulang";
   const ctaLabel = mainDone
     ? `${mainName} Sudah Tercatat`
-    : mainNeedsAction ? `${mainName} Sekarang` : `${mainName} Ditutup`;
+    : mainNeedsAction ? `${mainName} Sekarang` : mainTab === "PULANG" && labelPulangTutup ? labelPulangTutup : `${mainName} Ditutup`;
 
   const statusText = data?.sudahAbsen && data?.sudahPulang
     ? "Absensi hari ini lengkap"

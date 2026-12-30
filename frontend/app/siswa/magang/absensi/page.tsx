@@ -192,7 +192,7 @@ function HeroSiswaPkl({ app, tanggal, tempat, jadwal, datang, pulang, dokumentas
   onDokumentasi?: () => void;
 }) {
   const shift = jadwal?.libur ? "Libur" : jadwal?.namaShift ?? (jadwal?.mode === "BEBAS" ? "Jam bebas" : null);
-  const nilaiDok = dokumentasi?.terkirim ? dokumentasi.terkirim : dokumentasi?.libur ? "Libur" : dokumentasi?.buka ? "Dibuka" : "Belum";
+  const nilaiDok = dokumentasi?.terkirim ? dokumentasi.terkirim : dokumentasi?.libur ? dokumentasi.label : dokumentasi?.buka ? "Dibuka" : "Belum";
   return (
     <div className={`relative overflow-hidden text-white shadow-[0_18px_40px_-24px_rgba(166,27,46,0.9)] ${app ? "rounded-[28px] p-5" : "rounded-3xl p-6"}`} style={{ background: GRADIEN_PKL }}>
       <span className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 rounded-full" style={{ background: "rgba(255,255,255,0.07)" }} />
@@ -311,8 +311,15 @@ export default function SiswaMagangAbsensiPage() {
 
   const hasPenempatan = data?.hasPenempatan ?? false;
   const needsActionDatang = hasPenempatan && !data?.sudahAbsen;
-  const liburHariIni = !!data?.libur;
-  const needsActionPulang = hasPenempatan && !data?.sudahPulang && !liburHariIni;
+  const statusHari = data?.status ?? null;
+  const pulangTertutup = hasPenempatan && !data?.sudahPulang && statusHari !== "HADIR";
+  const pesanPulang = statusHari === "LIBUR" ? "Hari ini Anda tercatat libur, tidak ada absen pulang."
+    : statusHari === "IZIN" ? "Hari ini Anda tercatat izin, tidak ada absen pulang."
+      : statusHari === "SAKIT" ? "Hari ini Anda tercatat sakit, tidak ada absen pulang."
+        : statusHari === "ALPA" ? "Hari ini Anda tercatat alpa, tidak ada absen pulang."
+          : "Absen datang (Hadir) dulu sebelum absen pulang.";
+  const labelPulangTutup = statusHari === "LIBUR" ? "Libur" : statusHari === "IZIN" ? "Izin" : statusHari === "SAKIT" ? "Sakit" : statusHari === "ALPA" ? "Alpa" : "Absen datang dulu";
+  const needsActionPulang = hasPenempatan && !data?.sudahPulang && !pulangTertutup;
   const needsAction = activeTab === "DATANG" ? needsActionDatang : needsActionPulang;
   const activeTipe = activeTab === "PULANG" ? "PULANG" : statusPilihan;
 
@@ -558,11 +565,11 @@ export default function SiswaMagangAbsensiPage() {
                         />
                       </motion.div>
                     )
-                  ) : liburHariIni ? (
+                  ) : pulangTertutup ? (
                     <motion.div key="pulang-libur" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-900/40">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2962FF]/10 text-[#1745B0] dark:bg-[#2962FF]/25 dark:text-[#93C5FD]"><CalendarOff size={18} /></span>
-                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Hari ini Anda tercatat libur, tidak ada absen pulang.</p>
+                      <p className="text-sm font-bold text-slate-700 dark:text-slate-200">{pesanPulang}</p>
                     </motion.div>
                   ) : (
                     data?.sudahPulang ? (
@@ -641,7 +648,7 @@ export default function SiswaMagangAbsensiPage() {
                 <div className="space-y-3">
                   {([
                     { tab: "DATANG" as const, label: "Absen Datang", icon: LogIn, done: !!data?.sudahAbsen, doneLabel: cfg.label, waktu: data?.record?.waktuAbsen, actionable: needsActionDatang, jam: data?.jadwal?.labelHadir, buka: jendelaBuka(data?.jadwal, "HADIR", menit, shiftDipilih) },
-                    { tab: "PULANG" as const, label: "Absen Pulang", icon: LogOut, done: !!data?.sudahPulang, doneLabel: "Pulang", waktu: data?.record?.waktuPulang, actionable: needsActionPulang, jam: liburHariIni ? "Libur, tidak ada absen pulang" : data?.jadwal?.labelPulang, buka: jendelaBuka(data?.jadwal, "PULANG", menit) },
+                    { tab: "PULANG" as const, label: "Absen Pulang", icon: LogOut, done: !!data?.sudahPulang, doneLabel: "Pulang", waktu: data?.record?.waktuPulang, actionable: needsActionPulang, jam: pulangTertutup ? labelPulangTutup : data?.jadwal?.labelPulang, buka: jendelaBuka(data?.jadwal, "PULANG", menit) },
                   ]).map((r) => (
                     <KartuAksiAbsen key={r.tab} ikon={r.icon} judul={r.label} done={r.done} doneLabel={r.doneLabel} waktu={r.waktu} jam={r.jam} buka={r.buka}
                       onAbsen={r.actionable && !r.done ? () => openWizard(r.tab) : undefined} onLihat={r.done ? () => setDetailTab(r.tab) : undefined} />
@@ -706,7 +713,7 @@ export default function SiswaMagangAbsensiPage() {
                   doneLabel="Pulang"
                   doneWaktu={data?.record?.waktuPulang}
                   actionable={needsActionPulang}
-                  windowText={liburHariIni ? "Libur" : "Kapan saja"}
+                  windowText={pulangTertutup ? labelPulangTutup : "Kapan saja"}
                   onAction={() => openWizard("PULANG")}
                   onDetail={() => setDetailTab("PULANG")}
                 />

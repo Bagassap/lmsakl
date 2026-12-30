@@ -24,11 +24,12 @@ export type DataMinggu = {
   tanggalList: string[];
   items: Record<string, ItemDok | null>;
   libur?: string[];
+  keterangan?: Record<string, string>;
 };
 
 type DataSaya = {
   hasPenempatan: boolean;
-  jendela?: { buka: boolean; label: string; tanggal: string; bebas: boolean };
+  jendela?: { buka: boolean; label: string; tanggal: string; bebas: boolean; libur?: boolean; pesan?: string | null };
   hariIni?: ItemDok | null;
   minggu?: DataMinggu;
 };
@@ -143,7 +144,7 @@ export function DaftarMingguDokumentasi({ data, onHapus, menghapus, lapis }: { d
                 )}
               </>
             ) : (
-              <p className="flex flex-1 items-center text-[11.5px] font-semibold text-slate-400 lg:text-xs">{data.libur?.includes(t) ? "Libur" : "Belum ada dokumentasi"}</p>
+              <p className="flex flex-1 items-center text-[11.5px] font-semibold text-slate-400 lg:text-xs">{data.libur?.includes(t) ? data.keterangan?.[t] ?? "Libur" : "Belum ada dokumentasi"}</p>
             )}
           </div>
         );
@@ -183,7 +184,7 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
     const d: DataSaya | null = await res.json().catch(() => null);
     if (!res.ok || !d) return;
     setData(d);
-    if (d.jendela) onStatus?.({ terkirim: d.hariIni?.waktuKirim ?? null, buka: d.jendela.buka, label: d.jendela.bebas ? "Jam bebas" : d.jendela.label, libur: d.jendela.label === "Libur" });
+    if (d.jendela) onStatus?.({ terkirim: d.hariIni?.waktuKirim ?? null, buka: d.jendela.buka, label: d.jendela.bebas ? "Jam bebas" : d.jendela.label, libur: !!d.jendela.libur });
     setMinggu(d.minggu ?? null);
     setAcuan(d.jendela?.tanggal ?? null);
   }, [onStatus]);
@@ -318,7 +319,7 @@ export function DokumentasiProjectSiswa({ onStatus, penuh = false }: { onStatus?
         </div>
       ) : (
         <p className="rounded-2xl bg-slate-50 px-3.5 py-3 text-xs font-semibold text-slate-500 dark:bg-slate-900/60 dark:text-slate-400">
-          {j.label === "Libur" ? "Hari ini libur, tidak ada dokumentasi project." : `Dokumentasi project hari ini dapat dikirim pukul ${j.label}.`}
+          {j.pesan ?? (j.label === "Libur" ? "Hari ini libur, tidak ada dokumentasi project." : `Dokumentasi project hari ini dapat dikirim pukul ${j.label}.`)}
         </p>
       )}
 

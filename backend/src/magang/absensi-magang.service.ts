@@ -280,8 +280,11 @@ export class AbsensiMagangService {
       where: { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal } },
     });
 
-    if (tipe === 'PULANG' && existing?.status === 'LIBUR') {
-      throw new BadRequestException('Hari ini Anda tercatat libur, tidak ada absen pulang.');
+    if (tipe === 'PULANG' && existing?.status !== 'HADIR') {
+      const st = existing?.status;
+      throw new BadRequestException(st === 'LIBUR' || st === 'IZIN' || st === 'SAKIT' || st === 'ALPA'
+        ? `Hari ini Anda tercatat ${st === 'LIBUR' ? 'libur' : st === 'IZIN' ? 'izin' : st === 'SAKIT' ? 'sakit' : 'alpa'}, tidak ada absen pulang.`
+        : 'Anda belum absen datang (Hadir) hari ini. Absen pulang hanya bisa setelah absen datang.');
     }
     if (tipe === 'PULANG' && !jendela.pulangBuka) {
       const j = ringkasJadwal(jendela.jadwalPulang);

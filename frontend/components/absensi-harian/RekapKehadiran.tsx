@@ -165,7 +165,7 @@ export function RekapKehadiran({ modal, pkl }: { modal?: boolean; pkl?: boolean 
 
   async function unduhPdfRekap() {
     setUnduhPdf(true);
-    try { await unduhBerkas(`${api}/pdf?${qs}&batas=${batas}`, "Rekap_Kehadiran_PKL.pdf"); }
+    try { await unduhBerkas(`${api}/pdf?${qs}&batas=${batas}`, pkl ? "Rekap_Kehadiran_PKL.pdf" : "Rekap_Kehadiran.pdf"); }
     catch (e) { toast.error("Gagal mengunduh", e instanceof Error ? e.message : "Coba lagi"); }
     finally { setUnduhPdf(false); }
   }
@@ -182,12 +182,10 @@ export function RekapKehadiran({ modal, pkl }: { modal?: boolean; pkl?: boolean 
     <div className={modal ? "space-y-4" : "space-y-4 pb-24"}>
       {modal ? (data && data.siswa.length > 0 && (
         <div className="flex gap-2 sm:justify-end">
-          {pkl && (
-            <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-4 py-2.5 text-xs font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE] sm:flex-none">
-              {unduhPdf ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />} Unduh PDF
-            </button>
-          )}
+          <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2962FF]/10 px-4 py-2.5 text-xs font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE] sm:flex-none">
+            {unduhPdf ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />} Unduh PDF
+          </button>
           <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-60 sm:flex-none" style={{ background: "#D7263D", color: "#FFFFFF" }}>
             {unduh ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Unduh Excel
@@ -196,10 +194,16 @@ export function RekapKehadiran({ modal, pkl }: { modal?: boolean; pkl?: boolean 
       )) : (
       <HeaderHalaman judul="Rekap Kehadiran" ikon={CalendarCheck2}
         aksi={data && data.siswa.length > 0 ? (
-          <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
-            className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-60" style={{ background: "rgba(255,255,255,0.96)", color: "#A61B2E" }}>
-            {unduh ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Unduh Excel
-          </button>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
+              className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-60" style={{ background: "rgba(255,255,255,0.16)", color: "#FFFFFF" }}>
+              {unduhPdf ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />} Unduh PDF
+            </button>
+            <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
+              className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold disabled:opacity-60" style={{ background: "rgba(255,255,255,0.96)", color: "#A61B2E" }}>
+              {unduh ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} Unduh Excel
+            </button>
+          </div>
         ) : undefined} />
       )}
 
@@ -377,12 +381,10 @@ export function RekapKehadiran({ modal, pkl }: { modal?: boolean; pkl?: boolean 
                 )}
               </div>
               <div className="flex gap-2 lg:hidden">
-                {pkl && (
-                  <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
-                    className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#2962FF]/10 text-sm font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE]">
-                    {unduhPdf ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />} Unduh PDF
-                  </button>
-                )}
+                <button type="button" data-keep-style onClick={unduhPdfRekap} disabled={unduhPdf}
+                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#2962FF]/10 text-sm font-bold text-[#1745B0] disabled:opacity-60 dark:bg-[#2962FF]/25 dark:text-[#BFDBFE]">
+                  {unduhPdf ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />} Unduh PDF
+                </button>
                 <button type="button" data-keep-style onClick={unduhExcel} disabled={unduh}
                   className="flex h-11 flex-1 items-center justify-center gap-2 rounded-2xl text-sm font-bold disabled:opacity-60" style={{ background: GRADIEN, color: "#FFFFFF" }}>
                   {unduh ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} />} Unduh Excel

@@ -35,4 +35,18 @@ export class RekapKehadiranController {
     });
     res.send(buffer);
   }
+
+  @Get('pdf')
+  async pdf(@Request() req: any, @Res() res: Response, @Query('kelasId') kelasId?: string, @Query('dari') dari?: string,
+    @Query('sampai') sampai?: string, @Query('batas') batas?: string) {
+    const b = Number(batas);
+    const { buffer, kelas } = await this.service.pdf(req.user, kelasId, dari, sampai, b > 0 && b <= 100 ? b : 80);
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="Rekap_Kehadiran_${kelas.replace(/[^a-zA-Z0-9]+/g, '_')}.pdf"`,
+      'Content-Length': buffer.length,
+      'Cache-Control': 'no-store',
+    });
+    res.send(buffer);
+  }
 }

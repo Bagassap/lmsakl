@@ -600,6 +600,12 @@ export class AbsensiHarianService {
         );
       }
       if (existing?.waktuPulang) throw new BadRequestException('Anda sudah absen pulang dan tidak bisa mengulang');
+      if (existing?.status !== 'HADIR') {
+        const st = existing?.status;
+        throw new BadRequestException(st === 'IZIN' || st === 'SAKIT' || st === 'ALPA'
+          ? `Hari ini Anda tercatat ${st === 'IZIN' ? 'izin' : st === 'SAKIT' ? 'sakit' : 'alpa'}, tidak ada absen pulang.`
+          : 'Anda belum absen datang (Hadir) hari ini. Absen pulang hanya bisa setelah absen datang.');
+      }
       if (!extras.fotoUrl) throw new BadRequestException('Foto wajib diisi untuk absen pulang');
       if (!isValidGpsLokasi(extras.lokasi)) throw new BadRequestException('Lokasi (GPS) wajib diisi dan harus berupa koordinat valid untuk absen pulang');
       if (!extras.ttd) throw new BadRequestException('Tanda tangan wajib diisi untuk absen pulang');

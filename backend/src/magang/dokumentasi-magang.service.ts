@@ -6,6 +6,8 @@ import { jakartaParts, todayJakarta } from '../common/utils/jakarta-date.util';
 import { ATURAN_DOKUMENTASI_BAWAAN, statusDokumentasi, type AturanDokumentasi } from './jadwal-pkl.util';
 import { muatJadwalSiswa } from './jadwal-pkl.loader';
 
+const LABEL_BEBAS: Record<string, string> = { LIBUR: 'Libur', IZIN: 'Izin', SAKIT: 'Sakit' };
+
 function pad(n: number) {
   return String(n).padStart(2, '0');
 }
@@ -33,6 +35,7 @@ export type DataMingguDokumentasi = {
   tanggalList: string[];
   items: Record<string, { id: string; tanggal: string; waktuKirim: string; foto: string; deskripsi: string } | null>;
   libur: string[];
+  keterangan?: Record<string, string>;
 };
 
 @Injectable()
@@ -55,12 +58,18 @@ export class DokumentasiMagangService {
     return { siswa, penempatan };
   }
 
-  private async liburPada(penempatanId: string, tanggal: string) {
+  private async tutupKarenaAbsen(penempatanId: string, tanggal: string) {
     const a = await this.prisma.absensiMagang.findUnique({
       where: { penempatanId_tanggal: { penempatanId, tanggal } },
       select: { status: true },
     });
-    return a?.status === 'LIBUR';
+    const st = a?.status ?? null;
+    if (st === 'HADIR') return null;
+    if (st === 'LIBUR') return { label: 'Libur', bebas: true, pesan: 'Hari ini Anda tercatat libur, tidak ada dokumentasi project.' };
+    if (st === 'IZIN') return { label: 'Izin', bebas: true, pesan: 'Hari ini Anda tercatat izin, tidak ada dokumentasi project.' };
+    if (st === 'SAKIT') return { label: 'Sakit', bebas: true, pesan: 'Hari ini Anda tercatat sakit, tidak ada dokumentasi project.' };
+    if (st === 'ALPA') return { label: 'Alpa', bebas: false, pesan: 'Hari ini Anda tercatat alpa, tidak ada dokumentasi project.' };
+    return { label: 'Belum absen datang', bebas: false, pesan: 'Anda belum absen datang (Hadir) hari ini. Dokumentasi project hanya bisa dikirim setelah absen datang.' };
   }
 
   async getSaya(userId: string, tanggal?: string) {
@@ -68,14 +77,15 @@ export class DokumentasiMagangService {
     if (!penempatan) return { hasPenempatan: false };
     const muat = await muatJadwalSiswa(this.prisma, penempatan);
     const status = statusDokumentasi(muat.hariIni, muat.kemarin, await this.aturan());
-    const libur = await this.liburPada(penempatan.id, status.tanggal);
+    const tutup = await this.tutupKarenaAbsen(penempatan.id, status.tanggal);
+    const libur = !!tutup?.bebas;
     const minggu = await this.getMinggu(siswa.id, tanggalValid(tanggal) ? tanggal! : status.tanggal, userId, 'SISWA');
     const hariIni = await this.prisma.dokumentasiMagang.findUnique({
       where: { penempatanId_tanggal: { penempatanId: penempatan.id, tanggal: status.tanggal } },
     });
     return {
       hasPenempatan: true,
-      jendela: { buka: status.buka && !libur, label: libur ? 'Libur' : status.label, tanggal: status.tanggal, bebas: status.bebas, mulai: status.mulai, selesai: status.selesai, libur },
+      jendela: { buka: status.buka && !tutup, label: tutup ? tutup.label : status.label, tanggal: status.tanggal, bebas: status.bebas, mulai: status.mulai, selesai: status.selesai, libur, pesan: tutup?.pesan ?? null },
       hariIni,
       minggu,
     };
@@ -86,9 +96,8 @@ export class DokumentasiMagangService {
     if (!penempatan) throw new BadRequestException('Anda tidak memiliki penempatan PKL yang aktif saat ini');
     const muat = await muatJadwalSiswa(this.prisma, penempatan);
     const status = statusDokumentasi(muat.hariIni, muat.kemarin, await this.aturan());
-    if (await this.liburPada(penempatan.id, status.tanggal)) {
-      throw new BadRequestException('Hari ini Anda tercatat libur, tidak ada dokumentasi project.');
-    }
+    const tutup = await this.tutupKarenaAbsen(penempatan.id, status.tanggal);
+    if (tutup) throw new BadRequestException(tutup.pesan);
     if (!status.buka) {
       throw new BadRequestException(`Dokumentasi project hanya bisa dikirim pukul ${status.label}`);
     }
@@ -174,8 +183,8 @@ export class DokumentasiMagangService {
     });
     const peta = new Map(rows.map((r) => [r.tanggal, r]));
     const absenLibur = await this.prisma.absensiMagang.findMany({
-      where: { siswaId, tanggal: { in: tanggalList }, status: 'LIBUR' },
-      select: { tanggal: true },
+      where: { siswaId, tanggal: { in: tanggalList }, status: { in: ['LIBUR', 'IZIN', 'SAKIT'] } },
+      select: { tanggal: true, status: true },
     });
     return {
       siswa: { id: siswa.id, nama: siswa.user?.nama ?? siswa.nama ?? '-', nis: siswa.nis, kelas: siswa.kelas?.nama ?? null },
@@ -184,6 +193,7 @@ export class DokumentasiMagangService {
       tanggalList,
       items: Object.fromEntries(tanggalList.map((t) => [t, peta.get(t) ?? null])),
       libur: absenLibur.map((a) => a.tanggal).filter((t) => !peta.has(t)),
+      keterangan: Object.fromEntries(absenLibur.filter((a) => !peta.has(a.tanggal)).map((a) => [a.tanggal, LABEL_BEBAS[a.status ?? ''] ?? 'Libur'])),
     };
   }
 
@@ -196,7 +206,7 @@ export class DokumentasiMagangService {
         tempatMagang: { select: { id: true, namaTempat: true } },
         guruPembimbing: { select: { user: { select: { nama: true } } } },
         dokumentasi: { where: { tanggal: { in: tanggalList } }, select: { tanggal: true, waktuKirim: true }, orderBy: { tanggal: 'desc' } },
-        absensi: { where: { tanggal: { in: tanggalList }, status: 'LIBUR' }, select: { tanggal: true } },
+        absensi: { where: { tanggal: { in: tanggalList }, status: { in: ['LIBUR', 'IZIN', 'SAKIT'] } }, select: { tanggal: true, status: true } },
       },
     });
     return {
@@ -209,6 +219,7 @@ export class DokumentasiMagangService {
           guruPembimbing: { nama: p.guruPembimbing?.user.nama ?? null },
           terisi: p.dokumentasi.map((d) => d.tanggal),
           libur: p.absensi.map((a) => a.tanggal).filter((t) => !p.dokumentasi.some((d) => d.tanggal === t)),
+          keterangan: Object.fromEntries(p.absensi.filter((a) => !p.dokumentasi.some((d) => d.tanggal === a.tanggal)).map((a) => [a.tanggal, LABEL_BEBAS[a.status ?? ''] ?? 'Libur'])),
           terakhir: p.dokumentasi[0] ?? null,
         }))
         .sort((a, b) => (a.siswa.nama ?? '').localeCompare(b.siswa.nama ?? '', 'id')),
